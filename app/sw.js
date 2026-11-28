@@ -7,7 +7,7 @@
 // (iber-shell-v<N>) and the same <N> in index.html (test/pwa.test.cjs checks both).
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v6';
+var CACHE_NAME = 'iber-shell-v7';
 var SHELL = [
   './',
   'index.html',

@@ -141,4 +141,7 @@ test('product photos: MM2629 C6 is the first product, its photos exist in app/ a
     }
   }
   assert.deepEqual(withPhotos, ['mm-2629/c6']);
+  // name and measurements given by FILIP 2026-11-28 (51-20-140)
+  assert.equal(D.PRODUCTS[0].name, 'MM2629 SATURA');
+  assert.deepEqual(D.PRODUCTS[0].size, { lens: 51, bridge: 20, temple: 140 });
 });
