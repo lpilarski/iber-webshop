@@ -1,0 +1,103 @@
+/* Demo catalogue for the iBer Eyewear B2B prototype.
+ * All models, prices, dimensions and stock levels are PLACEHOLDERS until the real
+ * collection data (and photos) are delivered. Prices are wholesale, net, in EUR. */
+(function (root) {
+  'use strict';
+
+  var COLLECTIONS = [
+    { id: 'moloka', name: 'Moloka', tagline: 'Moderne Klassik aus Acetat', tone: '#2a2622' },
+    { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#33403a' },
+    { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#2b3340' },
+    { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#3d2a2c' },
+    { id: 'nce', name: 'NCE', tagline: 'Titan und Leichtigkeit', tone: '#1d1d1f' }
+  ];
+
+  var C = {
+    black: { name: 'Schwarz', hex: '#141414' },
+    havana: { name: 'Havanna', hex: '#6b3f22' },
+    crystal: { name: 'Kristall', hex: '#c9ccc9' },
+    gold: { name: 'Gold', hex: '#b8975a' },
+    silver: { name: 'Silber', hex: '#9da3a8' },
+    olive: { name: 'Oliv', hex: '#4b5233' },
+    burgundy: { name: 'Bordeaux', hex: '#5e1f2a' },
+    navy: { name: 'Marine', hex: '#23324a' },
+    rose: { name: 'Rosé', hex: '#c98f8a' },
+    honey: { name: 'Honig', hex: '#b07a3a' },
+    sky: { name: 'Hellblau', hex: '#6f9cc4' },
+    gunmetal: { name: 'Anthrazit', hex: '#4a4d52' }
+  };
+
+  // stock: one entry per colour: 'in' = auf Lager, 'low' = wenige verfügbar, 'out' = nicht verfügbar
+  function p(id, collection, name, shape, colors, stock, size, material, price, isNew, sun) {
+    return {
+      id: id,
+      collection: collection,
+      name: name,
+      shape: shape,
+      colors: colors.map(function (key, i) {
+        return { key: key, name: C[key].name, hex: C[key].hex, stock: stock[i] };
+      }),
+      size: { lens: size[0], bridge: size[1], temple: size[2] },
+      material: material,
+      price: price,
+      isNew: !!isNew,
+      sun: !!sun
+    };
+  }
+
+  var PRODUCTS = [
+    p('mk-101', 'moloka', 'MK 101 Lena', 'panto', ['havana', 'black', 'crystal'], ['in', 'in', 'low'], [49, 20, 145], 'Acetat', 54.9, true),
+    p('mk-102', 'moloka', 'MK 102 Ida', 'cateye', ['black', 'burgundy', 'havana'], ['in', 'low', 'in'], [52, 17, 140], 'Acetat', 57.9, true),
+    p('mk-103', 'moloka', 'MK 103 Jonas', 'square', ['black', 'havana', 'olive'], ['in', 'in', 'out'], [53, 19, 145], 'Acetat', 54.9),
+    p('mk-104', 'moloka', 'MK 104 Mira', 'round', ['crystal', 'rose', 'havana'], ['low', 'in', 'in'], [47, 21, 140], 'Acetat', 52.9),
+    p('mk-105', 'moloka', 'MK 105 Sol', 'cateye', ['black', 'havana'], ['in', 'in'], [54, 18, 145], 'Acetat', 59.9, true, true),
+
+    p('sx-201', 'success', 'SX 201 Pia', 'round', ['rose', 'sky', 'crystal'], ['in', 'in', 'in'], [42, 16, 125], 'TR90, flexibel', 32.9, true),
+    p('sx-202', 'success', 'SX 202 Leo', 'square', ['navy', 'black', 'olive'], ['in', 'low', 'in'], [44, 16, 130], 'TR90, flexibel', 32.9),
+    p('sx-203', 'success', 'SX 203 Emma', 'panto', ['honey', 'rose'], ['in', 'out'], [43, 17, 125], 'Acetat', 36.9),
+    p('sx-204', 'success', 'SX 204 Finn', 'square', ['sky', 'gunmetal'], ['low', 'in'], [46, 15, 130], 'TR90, flexibel', 34.9, true),
+
+    p('bg-301', 'bergman', 'BG 301 Arne', 'round', ['gold', 'silver', 'gunmetal'], ['in', 'in', 'low'], [49, 21, 145], 'Edelstahl', 44.9),
+    p('bg-302', 'bergman', 'BG 302 Liv', 'pilot', ['gold', 'silver'], ['in', 'in'], [55, 16, 145], 'Edelstahl', 46.9, true),
+    p('bg-303', 'bergman', 'BG 303 Nils', 'square', ['gunmetal', 'black', 'gold'], ['in', 'low', 'in'], [54, 18, 145], 'Edelstahl', 44.9),
+    p('bg-304', 'bergman', 'BG 304 Saga', 'panto', ['silver', 'rose'], ['out', 'in'], [50, 19, 140], 'Edelstahl', 42.9),
+
+    p('tq-401', 'trunique', 'TQ 401 Vera', 'cateye', ['burgundy', 'black', 'honey'], ['in', 'in', 'low'], [53, 16, 140], 'Acetat', 64.9, true),
+    p('tq-402', 'trunique', 'TQ 402 Otto', 'square', ['olive', 'havana', 'black'], ['low', 'in', 'in'], [55, 18, 145], 'Acetat', 62.9),
+    p('tq-403', 'trunique', 'TQ 403 Romy', 'round', ['honey', 'navy'], ['in', 'in'], [48, 22, 145], 'Acetat', 59.9),
+    p('tq-404', 'trunique', 'TQ 404 Kai', 'pilot', ['black', 'havana'], ['in', 'out'], [57, 15, 145], 'Acetat', 66.9, false, true),
+
+    p('nc-501', 'nce', 'NCE 501 Titan', 'round', ['gold', 'gunmetal', 'silver'], ['in', 'in', 'in'], [48, 21, 145], 'Titan', 79.9, true),
+    p('nc-502', 'nce', 'NCE 502 Air', 'square', ['silver', 'black'], ['in', 'low'], [52, 18, 145], 'Titan, randlos', 84.9),
+    p('nc-503', 'nce', 'NCE 503 Line', 'panto', ['gunmetal', 'gold'], ['low', 'in'], [50, 20, 140], 'Titan', 79.9),
+    p('nc-504', 'nce', 'NCE 504 Aero', 'pilot', ['gold', 'gunmetal'], ['in', 'in'], [56, 16, 145], 'Titan', 89.9, true, true)
+  ];
+
+  // Seeded order history of the demo customer (feeds "Nachbestellen").
+  var SEED_ORDERS = [
+    {
+      id: 'IB-240871',
+      date: '2026-10-14',
+      items: [
+        { productId: 'mk-101', color: 'havana', qty: 2 },
+        { productId: 'bg-301', color: 'gold', qty: 1 },
+        { productId: 'sx-201', color: 'rose', qty: 3 }
+      ]
+    },
+    {
+      id: 'IB-251203',
+      date: '2026-11-06',
+      items: [
+        { productId: 'mk-101', color: 'black', qty: 2 },
+        { productId: 'nc-501', color: 'gunmetal', qty: 1 },
+        { productId: 'tq-402', color: 'havana', qty: 2 }
+      ]
+    }
+  ];
+
+  var DEMO_CUSTOMER = { company: 'Optik Muster GmbH (Demo)', customerNo: '10042', city: 'Berlin' };
+
+  var api = { COLLECTIONS: COLLECTIONS, PRODUCTS: PRODUCTS, SEED_ORDERS: SEED_ORDERS, DEMO_CUSTOMER: DEMO_CUSTOMER };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.IberData = api;
+})(this);

@@ -1,0 +1,108 @@
+// Unit tests for the prototype's pure logic and demo data. Run: node --test test/
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const S = require('../app/js/store.js');
+const D = require('../app/js/data.js');
+const F = require('../app/js/frames.js');
+
+test('prices are visible only with a signed-in customer', () => {
+  assert.equal(S.canSeePrices(null), false);
+  assert.equal(S.canSeePrices({}), false);
+  assert.equal(S.canSeePrices({ customerNo: '' }), false);
+  assert.equal(S.canSeePrices({ customerNo: '10042' }), true);
+});
+
+test('formatEUR uses German format', () => {
+  assert.equal(S.formatEUR(1234.5).replace(/\s/g, ' '), '1.234,50 €');
+  assert.equal(S.formatDate('2026-11-06'), '06.11.2026');
+});
+
+test('cartAdd merges the same model and colour, keeps other colours apart', () => {
+  let cart = S.cartAdd([], { productId: 'mk-101', color: 'havana', qty: 2 });
+  cart = S.cartAdd(cart, { productId: 'mk-101', color: 'havana', qty: 1 });
+  cart = S.cartAdd(cart, { productId: 'mk-101', color: 'black' });
+  assert.deepEqual(cart, [
+    { productId: 'mk-101', color: 'havana', qty: 3 },
+    { productId: 'mk-101', color: 'black', qty: 1 }
+  ]);
+});
+
+test('cartAdd does not mutate the input cart', () => {
+  const cart = [{ productId: 'mk-101', color: 'havana', qty: 1 }];
+  S.cartAdd(cart, { productId: 'mk-101', color: 'havana', qty: 1 });
+  assert.equal(cart[0].qty, 1);
+});
+
+test('cartSetQty changes a line and removes it at 0', () => {
+  const cart = [
+    { productId: 'mk-101', color: 'havana', qty: 3 },
+    { productId: 'bg-301', color: 'gold', qty: 1 }
+  ];
+  assert.equal(S.cartSetQty(cart, 'mk-101', 'havana', 5)[0].qty, 5);
+  assert.deepEqual(S.cartSetQty(cart, 'bg-301', 'gold', 0), [cart[0]]);
+});
+
+test('cartTotal sums in cents and ignores unknown products', () => {
+  const products = [{ id: 'a', price: 0.1 }, { id: 'b', price: 0.2 }];
+  const cart = [
+    { productId: 'a', color: 'x', qty: 1 },
+    { productId: 'b', color: 'x', qty: 1 },
+    { productId: 'gone', color: 'x', qty: 4 }
+  ];
+  assert.equal(S.cartTotal(cart, products), 0.3);
+  assert.equal(S.cartCount(cart), 6);
+});
+
+test('toggleFav adds and removes', () => {
+  assert.deepEqual(S.toggleFav([], 'x'), ['x']);
+  assert.deepEqual(S.toggleFav(['x', 'y'], 'x'), ['y']);
+});
+
+test('reorderCandidates: newest order first, one line per model+colour, counts repeats', () => {
+  const orders = [
+    { id: 'o1', date: '2026-10-14', items: [{ productId: 'a', color: 'x', qty: 2 }, { productId: 'b', color: 'x', qty: 1 }] },
+    { id: 'o2', date: '2026-11-06', items: [{ productId: 'a', color: 'x', qty: 5 }] }
+  ];
+  const c = S.reorderCandidates(orders);
+  assert.equal(c.length, 2);
+  assert.deepEqual(c[0], { productId: 'a', color: 'x', lastQty: 5, lastDate: '2026-11-06', timesOrdered: 2 });
+  assert.equal(c[1].productId, 'b');
+  assert.equal(S.lastOrderOf(orders, 'a').date, '2026-11-06');
+  assert.equal(S.lastOrderOf(orders, 'zzz'), null);
+});
+
+test('filterProducts by collection, new and query', () => {
+  const moloka = S.filterProducts(D.PRODUCTS, 'moloka', '', false);
+  assert.ok(moloka.length > 0 && moloka.every((p) => p.collection === 'moloka'));
+  assert.ok(S.filterProducts(D.PRODUCTS, null, '', true).every((p) => p.isNew));
+  assert.deepEqual(S.filterProducts(D.PRODUCTS, null, '  titan ', false).map((p) => p.collection).filter((c) => c !== 'nce'), []);
+  assert.equal(S.filterProducts(D.PRODUCTS, null, 'gibt es nicht', false).length, 0);
+});
+
+test('demo data: the five collections, consistent products and seed orders', () => {
+  assert.deepEqual(D.COLLECTIONS.map((c) => c.name), ['Moloka', 'Success', 'Bergman', 'Trunique', 'NCE']);
+  const ids = new Set();
+  for (const p of D.PRODUCTS) {
+    assert.ok(!ids.has(p.id), 'duplicate id ' + p.id);
+    ids.add(p.id);
+    assert.ok(D.COLLECTIONS.some((c) => c.id === p.collection), p.id + ' collection');
+    assert.ok(F.SHAPES.includes(p.shape), p.id + ' shape');
+    assert.ok(p.price > 0);
+    for (const c of p.colors) assert.ok(['in', 'low', 'out'].includes(c.stock), p.id + ' stock');
+  }
+  for (const c of D.COLLECTIONS) assert.ok(D.PRODUCTS.some((p) => p.collection === c.id), c.id + ' has products');
+  for (const o of D.SEED_ORDERS) {
+    for (const i of o.items) {
+      const p = S.findProduct(D.PRODUCTS, i.productId);
+      assert.ok(p && S.findColor(p, i.color), o.id + ' ' + i.productId + ' ' + i.color);
+    }
+  }
+});
+
+test('frameSvg draws both lenses in the given colour', () => {
+  const svg = F.frameSvg('cateye', '#123456', { sun: true });
+  assert.match(svg, /^<svg/);
+  assert.equal((svg.match(/stroke="#123456"/g) || []).length, 2);
+  assert.match(svg, /scale\(-1 1\)/);
+});

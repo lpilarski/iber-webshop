@@ -1,0 +1,144 @@
+/* Pure state logic of the prototype (no DOM, no storage) - tested in test/store.test.cjs.
+ * Cart item: { productId, color, qty }. Order: { id, date, items: [cart items] }. */
+(function (root) {
+  'use strict';
+
+  var EUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+
+  function formatEUR(n) {
+    return EUR.format(n);
+  }
+
+  function formatDate(iso) {
+    var parts = iso.split('-');
+    return parts[2] + '.' + parts[1] + '.' + parts[0];
+  }
+
+  // Wholesale prices and ordering are for signed-in business customers only.
+  function canSeePrices(session) {
+    return !!(session && session.customerNo);
+  }
+
+  function findProduct(products, id) {
+    for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i];
+    return null;
+  }
+
+  function findColor(product, key) {
+    for (var i = 0; i < product.colors.length; i++) if (product.colors[i].key === key) return product.colors[i];
+    return null;
+  }
+
+  // Returns a new cart; the same model in the same colour is merged into one line.
+  function cartAdd(cart, item) {
+    var qty = Math.max(1, Math.floor(item.qty || 1));
+    var merged = false;
+    var next = cart.map(function (line) {
+      if (line.productId === item.productId && line.color === item.color) {
+        merged = true;
+        return { productId: line.productId, color: line.color, qty: line.qty + qty };
+      }
+      return line;
+    });
+    if (!merged) next.push({ productId: item.productId, color: item.color, qty: qty });
+    return next;
+  }
+
+  // qty <= 0 removes the line.
+  function cartSetQty(cart, productId, color, qty) {
+    return cart
+      .map(function (line) {
+        if (line.productId === productId && line.color === color) {
+          return { productId: line.productId, color: line.color, qty: Math.floor(qty) };
+        }
+        return line;
+      })
+      .filter(function (line) { return line.qty > 0; });
+  }
+
+  function cartCount(cart) {
+    return cart.reduce(function (sum, line) { return sum + line.qty; }, 0);
+  }
+
+  // Lines whose product is no longer in the catalogue count 0.
+  function cartTotal(cart, products) {
+    var cents = cart.reduce(function (sum, line) {
+      var product = findProduct(products, line.productId);
+      return product ? sum + Math.round(product.price * 100) * line.qty : sum;
+    }, 0);
+    return cents / 100;
+  }
+
+  function toggleFav(favs, productId) {
+    return favs.indexOf(productId) >= 0
+      ? favs.filter(function (id) { return id !== productId; })
+      : favs.concat([productId]);
+  }
+
+  // Every product+colour ever ordered, newest order first: what "Nachbestellen" offers.
+  function reorderCandidates(orders) {
+    var sorted = orders.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var seen = {};
+    var out = [];
+    sorted.forEach(function (order) {
+      order.items.forEach(function (item) {
+        var key = item.productId + '|' + item.color;
+        if (seen[key]) {
+          seen[key].timesOrdered += 1;
+          return;
+        }
+        seen[key] = {
+          productId: item.productId,
+          color: item.color,
+          lastQty: item.qty,
+          lastDate: order.date,
+          timesOrdered: 1
+        };
+        out.push(seen[key]);
+      });
+    });
+    return out;
+  }
+
+  function lastOrderOf(orders, productId) {
+    var hit = null;
+    orders.forEach(function (order) {
+      order.items.forEach(function (item) {
+        if (item.productId === productId && (!hit || order.date > hit.date)) {
+          hit = { date: order.date, qty: item.qty, color: item.color };
+        }
+      });
+    });
+    return hit;
+  }
+
+  function filterProducts(products, collectionId, query, onlyNew) {
+    var q = (query || '').trim().toLowerCase();
+    return products.filter(function (product) {
+      if (collectionId && product.collection !== collectionId) return false;
+      if (onlyNew && !product.isNew) return false;
+      if (!q) return true;
+      var haystack = (product.name + ' ' + product.collection + ' ' + product.material + ' ' +
+        product.colors.map(function (c) { return c.name; }).join(' ')).toLowerCase();
+      return haystack.indexOf(q) >= 0;
+    });
+  }
+
+  var api = {
+    formatEUR: formatEUR,
+    formatDate: formatDate,
+    canSeePrices: canSeePrices,
+    findProduct: findProduct,
+    findColor: findColor,
+    cartAdd: cartAdd,
+    cartSetQty: cartSetQty,
+    cartCount: cartCount,
+    cartTotal: cartTotal,
+    toggleFav: toggleFav,
+    reorderCandidates: reorderCandidates,
+    lastOrderOf: lastOrderOf,
+    filterProducts: filterProducts
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.IberStore = api;
+})(this);

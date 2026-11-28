@@ -1,0 +1,4 @@
+# Agent loop (S1/S2/FILIP) - local only, never pushed
+agents/
+CLAUDE.local.md
+.claude/settings.local.json

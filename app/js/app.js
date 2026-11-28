@@ -1,0 +1,519 @@
+/* iBer Eyewear B2B prototype - views, routing and local persistence.
+ * Routes (hash): #/start[?c=<collection>], #/neu, #/p/<id>, #/fav, #/nach, #/cart, #/konto, #/danke/<orderId> */
+(function () {
+  'use strict';
+
+  var D = window.IberData;
+  var S = window.IberStore;
+  var F = window.IberFrames;
+
+  // ---------- persistence ----------
+  var KEYS = { cart: 'iber.cart', fav: 'iber.fav', session: 'iber.session', orders: 'iber.orders' };
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode: keep in memory only */ }
+  }
+
+  var state = {
+    cart: load(KEYS.cart, []),
+    favs: load(KEYS.fav, []),
+    session: load(KEYS.session, null),
+    orders: load(KEYS.orders, D.SEED_ORDERS),
+    query: ''
+  };
+
+  function setCart(cart) { state.cart = cart; save(KEYS.cart, cart); updateBadges(); }
+  function setFavs(favs) { state.favs = favs; save(KEYS.fav, favs); }
+  function setSession(session) { state.session = session; save(KEYS.session, session); }
+  function setOrders(orders) { state.orders = orders; save(KEYS.orders, orders); }
+
+  // ---------- helpers ----------
+  var $view = document.getElementById('view');
+  var $title = document.getElementById('topbar-title');
+  var $back = document.getElementById('topbar-back');
+  var $toast = document.getElementById('toast');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function collectionOf(id) {
+    for (var i = 0; i < D.COLLECTIONS.length; i++) if (D.COLLECTIONS[i].id === id) return D.COLLECTIONS[i];
+    return null;
+  }
+
+  function isMetal(product) { return /Edelstahl|Titan/.test(product.material); }
+
+  var TONES = ['#efece7', '#e8e4dd', '#f4f2ee', '#e2ddd4', '#eceae6'];
+  var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
+
+  function picture(product, colorKey) {
+    var color = S.findColor(product, colorKey) || product.colors[0];
+    return F.frameSvg(product.shape, color.hex, { metal: isMetal(product), sun: product.sun });
+  }
+
+  function heartSvg(filled) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.5 4.5 7 4.5c2 0 3.4 1.1 5 2.9 1.6-1.8 3-2.9 5-2.9 3.5 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" ' +
+      (filled ? 'fill="currentColor"' : 'fill="none"') + ' stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  }
+
+  function priceHtml(product) {
+    if (S.canSeePrices(state.session)) {
+      return '<span class="price">' + S.formatEUR(product.price) + '</span>';
+    }
+    return '<span class="price price--locked">Preis nach Anmeldung</span>';
+  }
+
+  var STOCK = {
+    in: { label: 'Auf Lager', cls: 'ok' },
+    low: { label: 'Nur noch wenige verfügbar', cls: 'low' },
+    out: { label: 'Derzeit nicht verfügbar', cls: 'out' }
+  };
+
+  function toast(text) {
+    $toast.textContent = text;
+    $toast.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { $toast.classList.remove('show'); }, 1800);
+  }
+
+  function updateBadges() {
+    var n = S.cartCount(state.cart);
+    var badge = document.getElementById('cart-badge');
+    badge.textContent = n > 99 ? '99+' : String(n);
+    badge.hidden = n === 0;
+  }
+
+  function setTop(title, backHref) {
+    if (title) {
+      $title.innerHTML = '<span class="topbar__page">' + esc(title) + '</span>';
+    } else {
+      $title.innerHTML = '<img class="topbar__logo" src="img/iber-wordmark.svg" alt="iBer">';
+    }
+    $back.hidden = !backHref;
+    $back.setAttribute('data-href', backHref || '');
+  }
+
+  function setTab(name) {
+    var tabs = document.querySelectorAll('.tabbar a');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === name);
+    }
+  }
+
+  // ---------- tiles ----------
+  function tile(product, index) {
+    var fav = state.favs.indexOf(product.id) >= 0;
+    return (
+      '<article class="tile">' +
+      '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + RATIOS[index % RATIOS.length] +
+      ';background:' + TONES[index % TONES.length] + '">' + picture(product) +
+      (product.isNew ? '<span class="tag">Neu</span>' : '') + '</a>' +
+      '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
+      '<a class="tile__meta" href="#/p/' + product.id + '">' +
+      '<span class="tile__name">' + esc(product.name) + '</span>' +
+      '<span class="tile__sub">' + esc(collectionOf(product.collection).name) + ' · ' + priceHtml(product) + '</span>' +
+      '</a></article>'
+    );
+  }
+
+  // Dark mood card for a collection, mixed into the "Alle" feed.
+  function moodTile(collection) {
+    var sample = D.PRODUCTS.filter(function (p) { return p.collection === collection.id; })[0];
+    return (
+      '<a class="tile mood" href="#/start?c=' + collection.id + '" style="background:' + collection.tone + '">' +
+      '<span class="mood__frame">' + F.frameSvg(sample.shape, '#f3efe8', { metal: isMetal(sample) }) + '</span>' +
+      '<span class="mood__name">' + esc(collection.name) + '</span>' +
+      '<span class="mood__line">' + esc(collection.tagline) + '</span>' +
+      '<span class="mood__cta">Kollektion ansehen →</span></a>'
+    );
+  }
+
+  function masonry(products, withMood) {
+    if (!products.length) {
+      return '<p class="empty">Keine Fassungen gefunden.</p>';
+    }
+    var html = '';
+    products.forEach(function (product, i) {
+      if (withMood && i % 4 === 1) {
+        var c = D.COLLECTIONS[Math.floor(i / 4) % D.COLLECTIONS.length];
+        html += moodTile(c);
+      }
+      html += tile(product, i);
+    });
+    return '<div class="masonry">' + html + '</div>';
+  }
+
+  // ---------- views ----------
+  function viewStart(params) {
+    var c = params.c ? collectionOf(params.c) : null;
+    setTop(null, null);
+    setTab('start');
+    var chips = '<a class="chip' + (!c ? ' on' : '') + '" href="#/start">Alle</a>' +
+      D.COLLECTIONS.map(function (col) {
+        return '<a class="chip' + (c && c.id === col.id ? ' on' : '') + '" href="#/start?c=' + col.id + '">' + esc(col.name) + '</a>';
+      }).join('');
+
+    $view.innerHTML =
+      '<div class="searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+      '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
+      '<nav class="chips">' + chips + '</nav>' +
+      (c
+        ? '<section class="hero" style="background:' + c.tone + '"><h1>' + esc(c.name) + '</h1><p>' + esc(c.tagline) + '</p></section>'
+        : '') +
+      '<div id="neu-strip"></div>' +
+      '<div id="feed"></div>';
+
+    function renderFeed() {
+      var list = S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false);
+      var showStrip = !c && !state.query.trim();
+      document.getElementById('neu-strip').innerHTML = showStrip ? neuStrip() : '';
+      document.getElementById('feed').innerHTML =
+        (c ? '<h2 class="section-title">Alle Modelle ' + esc(c.name) + ' <span>(' + list.length + ')</span></h2>' : '') +
+        masonry(list, showStrip);
+    }
+
+    document.getElementById('search').addEventListener('input', function (e) {
+      state.query = e.target.value;
+      renderFeed();
+    });
+    renderFeed();
+  }
+
+  function neuStrip() {
+    var items = D.PRODUCTS.filter(function (p) { return p.isNew; }).slice(0, 8);
+    return (
+      '<section class="strip"><div class="strip__head"><h2 class="section-title">Neu bei iBer</h2><a href="#/neu">Alle Neuheiten</a></div>' +
+      '<div class="strip__row">' +
+      items.map(function (p, i) {
+        return '<a class="strip__item" href="#/p/' + p.id + '"><span class="strip__img" style="background:' + TONES[(i + 2) % TONES.length] + '">' +
+          picture(p) + '</span><span class="tile__name">' + esc(p.name) + '</span></a>';
+      }).join('') +
+      '</div></section>'
+    );
+  }
+
+  function viewNeu() {
+    setTop(null, null);
+    setTab('neu');
+    var list = S.filterProducts(D.PRODUCTS, null, '', true);
+    $view.innerHTML =
+      '<header class="page-head"><h1>Neu eingetroffen</h1><p>Die neuesten Fassungen aus allen Kollektionen – ' + list.length + ' Modelle.</p></header>' +
+      masonry(list, false);
+  }
+
+  function viewProduct(id) {
+    var product = S.findProduct(D.PRODUCTS, id);
+    if (!product) { location.hash = '#/start'; return; }
+    var collection = collectionOf(product.collection);
+    setTop(collection.name, '#/start?c=' + collection.id);
+    setTab('');
+    var selected = product.colors[0].key;
+    var qty = 1;
+    var priced = S.canSeePrices(state.session);
+    var last = priced ? S.lastOrderOf(state.orders, product.id) : null;
+
+    function render() {
+      var color = S.findColor(product, selected);
+      var stock = STOCK[color.stock];
+      var fav = state.favs.indexOf(product.id) >= 0;
+      $view.innerHTML =
+        '<div class="pdp">' +
+        '<div class="pdp__img">' + picture(product, selected) +
+        '<button class="fav fav--lg' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
+        (product.isNew ? '<span class="tag">Neu</span>' : '') + '</div>' +
+        '<div class="pdp__body">' +
+        '<p class="eyebrow">' + esc(collection.name) + (product.sun ? ' · Sonnenbrille' : '') + '</p>' +
+        '<h1>' + esc(product.name) + '</h1>' +
+        '<div class="pdp__price">' + priceHtml(product) + (priced ? '<small>Großhandelspreis, netto zzgl. MwSt.</small>' : '') + '</div>' +
+        '<h3>Farbe: <span>' + esc(color.name) + '</span></h3>' +
+        '<div class="swatches">' + product.colors.map(function (c) {
+          return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
+        }).join('') + '</div>' +
+        '<p class="stock stock--' + stock.cls + '"><i></i>' + stock.label + '</p>' +
+        '<dl class="specs">' +
+        '<div><dt>Glasbreite</dt><dd>' + product.size.lens + ' mm</dd></div>' +
+        '<div><dt>Steg</dt><dd>' + product.size.bridge + ' mm</dd></div>' +
+        '<div><dt>Bügel</dt><dd>' + product.size.temple + ' mm</dd></div>' +
+        '<div><dt>Material</dt><dd>' + esc(product.material) + '</dd></div>' +
+        '</dl>' +
+        (last ? '<p class="note">Zuletzt bestellt am ' + S.formatDate(last.date) + ' · ' + last.qty + ' Stk.</p>' : '') +
+        '</div></div>' +
+        '<div class="buybar">' +
+        (priced
+          ? '<div class="stepper"><button data-step="-1" aria-label="Weniger">−</button><span>' + qty + '</span><button data-step="1" aria-label="Mehr">+</button></div>' +
+            '<button class="btn btn--primary" id="add"' + (color.stock === 'out' ? ' disabled' : '') + '>' +
+            (color.stock === 'out' ? 'Nicht verfügbar' : 'In den Warenkorb') + '</button>'
+          : '<a class="btn btn--primary btn--wide" href="#/konto">Anmelden für Preise &amp; Bestellung</a>') +
+        '</div>';
+    }
+
+    $view.onclick = function (e) {
+      var sw = e.target.closest('[data-color]');
+      if (sw) { selected = sw.getAttribute('data-color'); render(); return; }
+      var st = e.target.closest('[data-step]');
+      if (st) { qty = Math.max(1, qty + Number(st.getAttribute('data-step'))); render(); return; }
+      if (e.target.closest('#add')) {
+        setCart(S.cartAdd(state.cart, { productId: product.id, color: selected, qty: qty }));
+        toast(qty + ' × ' + product.name + ' im Warenkorb');
+        qty = 1;
+        render();
+      }
+    };
+    render();
+  }
+
+  function viewFav() {
+    setTop(null, null);
+    setTab('fav');
+    var list = state.favs.map(function (id) { return S.findProduct(D.PRODUCTS, id); }).filter(Boolean);
+    if (!list.length) {
+      $view.innerHTML = '<div class="empty-state">' + heartSvg(false) +
+        '<h2>Noch keine Favoriten</h2><p>Tippen Sie auf das Herz, um Fassungen für Ihre nächste Bestellung zu merken.</p>' +
+        '<a class="btn btn--primary" href="#/start">Fassungen entdecken</a></div>';
+      return;
+    }
+    var priced = S.canSeePrices(state.session);
+    $view.innerHTML =
+      '<header class="page-head"><h1>Meine Favoriten</h1><p>' + list.length + ' gemerkte Fassungen für die nächste Bestellung.</p>' +
+      (priced ? '<button class="btn btn--ghost" id="fav-all">Alle in den Warenkorb</button>' : '') + '</header>' +
+      masonry(list, false);
+    $view.onclick = function (e) {
+      if (!e.target.closest('#fav-all')) return;
+      var cart = state.cart;
+      list.forEach(function (p) {
+        var color = p.colors.filter(function (c) { return c.stock !== 'out'; })[0];
+        if (color) cart = S.cartAdd(cart, { productId: p.id, color: color.key, qty: 1 });
+      });
+      setCart(cart);
+      toast('Favoriten im Warenkorb');
+    };
+  }
+
+  function needLogin(text) {
+    $view.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' +
+      '<h2>Nur für Fachkunden</h2><p>' + text + '</p><a class="btn btn--primary" href="#/konto">Anmelden</a></div>';
+  }
+
+  function lineRow(item, actionHtml) {
+    var p = S.findProduct(D.PRODUCTS, item.productId);
+    if (!p) return '';
+    var color = S.findColor(p, item.color) || p.colors[0];
+    return (
+      '<li class="line"><a class="line__img" href="#/p/' + p.id + '">' + picture(p, color.key) + '</a>' +
+      '<div class="line__body"><a href="#/p/' + p.id + '" class="line__name">' + esc(p.name) + '</a>' +
+      '<span class="line__sub"><i class="dot" style="background:' + color.hex + '"></i>' + esc(color.name) + ' · ' + esc(collectionOf(p.collection).name) + '</span>' +
+      actionHtml(p, color) + '</div></li>'
+    );
+  }
+
+  function viewReorder() {
+    setTop(null, null);
+    setTab('nach');
+    if (!S.canSeePrices(state.session)) {
+      needLogin('Melden Sie sich an, um verkaufte Modelle mit einem Tipp nachzubestellen.');
+      return;
+    }
+    var candidates = S.reorderCandidates(state.orders);
+    var orders = state.orders.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    $view.innerHTML =
+      '<header class="page-head"><h1>Nachbestellen</h1><p>Verkaufte Modelle schnell wieder auf Lager bringen.</p></header>' +
+      '<ul class="lines">' + candidates.map(function (c) {
+        return lineRow(c, function (p, color) {
+          var out = color.stock === 'out';
+          return '<span class="line__sub">Zuletzt ' + S.formatDate(c.lastDate) + ' · ' + c.lastQty + ' Stk.' +
+            (c.timesOrdered > 1 ? ' · ' + c.timesOrdered + '× bestellt' : '') + '</span>' +
+            '<div class="line__row">' + priceHtml(p) +
+            '<button class="btn btn--small" data-re="' + p.id + '|' + color.key + '|' + c.lastQty + '"' + (out ? ' disabled' : '') + '>' +
+            (out ? 'Nicht verfügbar' : '+ ' + c.lastQty + ' Stk.') + '</button></div>';
+        });
+      }).join('') + '</ul>' +
+      '<h2 class="section-title pad">Letzte Bestellungen</h2>' +
+      '<ul class="orders">' + orders.map(function (o) {
+        var count = o.items.reduce(function (s, i) { return s + i.qty; }, 0);
+        return '<li class="order"><div><strong>' + esc(o.id) + '</strong><span>' + S.formatDate(o.date) + ' · ' + count + ' Fassungen · ' +
+          S.formatEUR(S.cartTotal(o.items, D.PRODUCTS)) + '</span></div>' +
+          '<button class="btn btn--ghost btn--small" data-order="' + esc(o.id) + '">Wiederholen</button></li>';
+      }).join('') + '</ul>';
+
+    $view.onclick = function (e) {
+      var re = e.target.closest('[data-re]');
+      if (re) {
+        var parts = re.getAttribute('data-re').split('|');
+        setCart(S.cartAdd(state.cart, { productId: parts[0], color: parts[1], qty: Number(parts[2]) }));
+        toast('Zum Warenkorb hinzugefügt');
+        return;
+      }
+      var ob = e.target.closest('[data-order]');
+      if (ob) {
+        var order = state.orders.filter(function (o) { return o.id === ob.getAttribute('data-order'); })[0];
+        var cart = state.cart;
+        var skipped = 0;
+        order.items.forEach(function (i) {
+          var p = S.findProduct(D.PRODUCTS, i.productId);
+          var color = p && S.findColor(p, i.color);
+          if (!color || color.stock === 'out') { skipped++; return; }
+          cart = S.cartAdd(cart, i);
+        });
+        setCart(cart);
+        toast(skipped ? 'Bestellung übernommen, ' + skipped + ' Position(en) nicht verfügbar' : 'Bestellung in den Warenkorb übernommen');
+      }
+    };
+  }
+
+  function viewCart() {
+    setTop(null, null);
+    setTab('cart');
+    if (!S.canSeePrices(state.session)) {
+      needLogin('Bestellungen und Großhandelspreise sind nur für angemeldete Geschäftskunden sichtbar.');
+      return;
+    }
+    if (!state.cart.length) {
+      $view.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 016 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' +
+        '<h2>Ihr Warenkorb ist leer</h2><p>Stöbern Sie durch die Kollektionen oder bestellen Sie verkaufte Modelle nach.</p>' +
+        '<a class="btn btn--primary" href="#/start">Fassungen entdecken</a> <a class="btn btn--ghost" href="#/nach">Nachbestellen</a></div>';
+      return;
+    }
+    var total = S.cartTotal(state.cart, D.PRODUCTS);
+    $view.innerHTML =
+      '<header class="page-head"><h1>Warenkorb</h1><p>' + S.cartCount(state.cart) + ' Fassungen</p></header>' +
+      '<ul class="lines">' + state.cart.map(function (item) {
+        return lineRow(item, function (p) {
+          var key = p.id + '|' + item.color;
+          return '<div class="line__row"><div class="stepper stepper--small">' +
+            '<button data-q="' + key + '|' + (item.qty - 1) + '" aria-label="Weniger">−</button><span>' + item.qty + '</span>' +
+            '<button data-q="' + key + '|' + (item.qty + 1) + '" aria-label="Mehr">+</button></div>' +
+            '<span class="price">' + S.formatEUR(S.cartTotal([item], D.PRODUCTS)) + '</span></div>';
+        });
+      }).join('') + '</ul>' +
+      '<section class="summary">' +
+      '<label class="field"><span>Kommission / Bemerkung</span><input id="note" type="text" placeholder="z. B. Schaufenster Dezember"></label>' +
+      '<div class="summary__row"><span>Summe netto</span><strong>' + S.formatEUR(total) + '</strong></div>' +
+      '<p class="muted">zzgl. MwSt. · Lieferung an ' + esc(state.session.company) + '</p>' +
+      '<button class="btn btn--primary btn--wide" id="checkout">Bestellung absenden</button></section>';
+
+    $view.onclick = function (e) {
+      var q = e.target.closest('[data-q]');
+      if (q) {
+        var parts = q.getAttribute('data-q').split('|');
+        setCart(S.cartSetQty(state.cart, parts[0], parts[1], Number(parts[2])));
+        viewCart();
+        return;
+      }
+      if (e.target.closest('#checkout')) {
+        var today = new Date();
+        var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+        var order = { id: 'IB-' + String(Date.now()).slice(-6), date: iso, items: state.cart, note: document.getElementById('note').value };
+        setOrders(state.orders.concat([order]));
+        setCart([]);
+        location.hash = '#/danke/' + order.id;
+      }
+    };
+  }
+
+  function viewThanks(orderId) {
+    setTop('Bestellung', null);
+    setTab('');
+    $view.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.8 2.8L16.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<h2>Vielen Dank!</h2><p>Ihre Bestellung <strong>' + esc(orderId) + '</strong> ist bei uns eingegangen.<br>(Prototyp – es wurde nichts versendet.)</p>' +
+      '<a class="btn btn--primary" href="#/start">Weiter stöbern</a></div>';
+  }
+
+  function viewAccount() {
+    setTop('Konto', null);
+    setTab('');
+    if (S.canSeePrices(state.session)) {
+      $view.innerHTML = '<div class="account"><p class="eyebrow">Angemeldet als</p><h1>' + esc(state.session.company) + '</h1>' +
+        '<p class="muted">Kundennummer ' + esc(state.session.customerNo) + ' · ' + esc(state.session.city) + '</p>' +
+        '<a class="btn btn--ghost btn--wide" href="#/nach">Bestellhistorie &amp; Nachbestellen</a>' +
+        '<button class="btn btn--ghost btn--wide" id="logout">Abmelden</button></div>';
+      document.getElementById('logout').onclick = function () {
+        setSession(null);
+        toast('Abgemeldet');
+        location.hash = '#/start';
+      };
+      return;
+    }
+    $view.innerHTML = '<form class="account" id="login">' +
+      '<img class="account__logo" src="img/iber-logo.svg" alt="iBer Eyewear &amp; Lenses Berlin"><h1>Anmelden</h1>' +
+      '<p class="muted">Großhandelspreise und Bestellungen sind nur für registrierte Optiker sichtbar.</p>' +
+      '<label class="field"><span>Kundennummer</span><input name="no" inputmode="numeric" value="' + D.DEMO_CUSTOMER.customerNo + '" required></label>' +
+      '<label class="field"><span>Passwort</span><input name="pw" type="password" value="demo" required></label>' +
+      '<button class="btn btn--primary btn--wide" type="submit">Anmelden</button>' +
+      '<p class="muted small">Prototyp: Demo-Anmeldung, es wird nichts geprüft oder übertragen.</p></form>';
+    document.getElementById('login').onsubmit = function (e) {
+      e.preventDefault();
+      var no = e.target.elements.no.value.trim();
+      setSession({ customerNo: no || D.DEMO_CUSTOMER.customerNo, company: D.DEMO_CUSTOMER.company, city: D.DEMO_CUSTOMER.city });
+      toast('Willkommen zurück');
+      history.length > 1 ? history.back() : (location.hash = '#/start');
+    };
+  }
+
+  // ---------- global events ----------
+  document.addEventListener('click', function (e) {
+    var fav = e.target.closest('[data-fav]');
+    if (fav) {
+      e.preventDefault();
+      e.stopPropagation();
+      var id = fav.getAttribute('data-fav');
+      setFavs(S.toggleFav(state.favs, id));
+      var on = state.favs.indexOf(id) >= 0;
+      fav.classList.toggle('on', on);
+      fav.innerHTML = heartSvg(on);
+      toast(on ? 'In Favoriten gemerkt' : 'Aus Favoriten entfernt');
+    }
+  }, true);
+
+  $back.addEventListener('click', function () {
+    var href = $back.getAttribute('data-href');
+    if (history.length > 1) history.back();
+    else location.hash = href;
+  });
+
+  // ---------- router ----------
+  function route() {
+    $view.onclick = null;
+    var hash = location.hash.replace(/^#/, '') || '/start';
+    var qs = hash.split('?');
+    var parts = qs[0].split('/').filter(Boolean);
+    var params = {};
+    (qs[1] || '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var pair = kv.split('=');
+      params[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+    });
+    switch (parts[0]) {
+      case 'neu': viewNeu(); break;
+      case 'p': viewProduct(parts[1]); break;
+      case 'fav': viewFav(); break;
+      case 'nach': viewReorder(); break;
+      case 'cart': viewCart(); break;
+      case 'konto': viewAccount(); break;
+      case 'danke': viewThanks(parts[1] || ''); break;
+      default: viewStart(params);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', route);
+  updateBadges();
+  route();
+
+  // ---------- splash ----------
+  var splash = document.getElementById('splash');
+  function hideSplash() { splash.classList.add('gone'); setTimeout(function () { splash.remove(); }, 600); }
+  splash.addEventListener('click', hideSplash);
+  setTimeout(hideSplash, 1600);
+})();
