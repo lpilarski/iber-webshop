@@ -2,10 +2,15 @@
 // Uses curl (built into Windows 10+), no npm dependencies. Settings and passwords: agents/deploy.env
 // (outside git, see "Hosting" in README.md). Only committed files of app/ on a clean main are uploaded.
 // Remote files are only added or overwritten, never deleted (the host's .htaccess / password files stay).
+// Before an upload, a dry run or a zip, nothing is sent unless: the site still asks for the password
+// (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
+// CACHE_NAME in sw.js is not the live one (a forgotten version bump would leave phones on old files).
 //
-// Usage: node tools/deploy.cjs [--dry-run] [--check-only] [--any-branch] [--env <file>]
-//   --dry-run     print what would be uploaded, upload nothing
+// Usage: node tools/deploy.cjs [--dry-run] [--check-only] [--zip <file.zip>] [--any-branch] [--env <file>]
+//   --dry-run     run the checks and print what would be uploaded, upload nothing
 //   --check-only  skip the upload, only compare the live site with app/
+//   --zip <file>  run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual
+//                 upload in the host's file manager (FTP from abroad is cut, D10b); then --check-only
 //   --any-branch  allow a branch other than main (test uploads only)
 'use strict';
 const fs = require('node:fs');
@@ -84,7 +89,48 @@ function checkRepo(anyBranch) {
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
   if (branch !== 'main' && !anyBranch) throw new Error('on branch ' + branch + ': deploy only from main (or --any-branch)');
   if (git(['status', '--porcelain', '--', 'app'])) throw new Error('app/ has uncommitted changes - commit first');
-  return { branch, sha: git(['rev-parse', '--short', 'HEAD']) };
+  return { branch, sha: git(['rev-parse', '--short', 'HEAD']), head: git(['rev-parse', 'HEAD']) };
+}
+
+// full sha of origin/<branch> after a fresh fetch ('' when the branch is not on origin)
+function pushedHead(branch) {
+  git(['fetch', '--quiet', 'origin']);
+  const r = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'refs/remotes/origin/' + branch], { cwd: REPO, encoding: 'utf8' });
+  return r.status === 0 ? r.stdout.trim() : '';
+}
+
+// CACHE_NAME from the text of sw.js ('' when there is none)
+function cacheName(swText) {
+  const m = /\bCACHE_NAME = '(iber-shell-v\d+)'/.exec(swText || '');
+  return m ? m[1] : '';
+}
+
+// reasons to send nothing (D9); s = { url, anonStatus, appLogin, unreadable, branch, head, pushed, changed, localName, liveName }
+// unreadable = live files answering neither 200 nor 404 (e.g. 401 = wrong APP_PASS): the comparison means nothing then
+function refusals(s) {
+  const out = [];
+  if (s.anonStatus !== 401) out.push('without login ' + s.url + ' answers ' + s.anonStatus + ', expected 401 - password protection is off');
+  if (!s.appLogin) out.push('APP_USER / APP_PASS not set - cannot compare with the live site');
+  for (const u of s.unreadable) out.push('live ' + u + ' - cannot compare with the live site');
+  if (!s.pushed) out.push('origin/' + s.branch + ' does not exist - push first');
+  else if (s.pushed !== s.head) out.push('HEAD ' + s.head.slice(0, 7) + ' is not origin/' + s.branch + ' ' + s.pushed.slice(0, 7) + ' - push (or pull) first');
+  const n = /(\d+)$/.exec(s.localName || '');
+  if (!n) out.push('no CACHE_NAME in app/sw.js');
+  else if (s.changed.length && s.localName === s.liveName) {
+    out.push(s.changed.length + ' file(s) differ from the live site, but CACHE_NAME is still ' + s.localName +
+      ' - bump it and ?v=' + n[1] + ' in index.html');
+  }
+  return out;
+}
+
+// writes the committed app/ of HEAD as a zip; no CRLF conversion, so every file equals its git blob
+function writeZip(out) {
+  const abs = path.resolve(out);
+  if (!/\.zip$/i.test(abs)) throw new Error('--zip: the file name must end with .zip');
+  if (fs.existsSync(abs)) throw new Error('--zip: ' + abs + ' already exists - pick a new name');
+  if (abs.startsWith(APP + path.sep)) throw new Error('--zip: not inside app/');
+  git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=zip', '-o', abs, 'HEAD:app']);
+  return abs;
 }
 
 function upload(cfg, rel) {
@@ -100,24 +146,54 @@ function sha(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+// the live site: status without login, and (with the app login) each file's status and body
+async function fetchLive(cfg, files) {
+  const anon = await fetch(cfg.url, { redirect: 'manual' });
+  const live = { anonStatus: anon.status, entries: [] };
+  if (!cfg.appUser) return live;
+  const auth = 'Basic ' + Buffer.from(cfg.appUser + ':' + cfg.appPass).toString('base64');
+  for (const rel of files) {
+    const res = await fetch(cfg.url + encodePath(rel), { headers: { Authorization: auth } });
+    live.entries.push({ rel, status: res.status, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null });
+  }
+  return live;
+}
+
+// files whose live copy is missing or differs from app/ (dir = folder holding the local files)
+function changedFiles(entries, dir = APP) {
+  return entries.filter((e) => !e.body || sha(e.body) !== sha(fs.readFileSync(path.join(dir, e.rel)))).map((e) => e.rel);
+}
+
 // compares every app file on the live site with the local copy; also checks that the password prompt is on
 async function checkLive(cfg, files) {
   const problems = [];
-  const anon = await fetch(cfg.url, { redirect: 'manual' });
+  const live = await fetchLive(cfg, files);
   if (cfg.appUser) {
-    if (anon.status !== 401) problems.push('without login ' + cfg.url + ' answers ' + anon.status + ', expected 401 (password)');
+    if (live.anonStatus !== 401) problems.push('without login ' + cfg.url + ' answers ' + live.anonStatus + ', expected 401 (password)');
   } else {
     problems.push('APP_USER / APP_PASS not set - live files not compared');
     return problems;
   }
-  const auth = 'Basic ' + Buffer.from(cfg.appUser + ':' + cfg.appPass).toString('base64');
-  for (const rel of files) {
-    const res = await fetch(cfg.url + encodePath(rel), { headers: { Authorization: auth } });
-    if (res.status !== 200) { problems.push(rel + ': HTTP ' + res.status); continue; }
-    const live = Buffer.from(await res.arrayBuffer());
-    if (sha(live) !== sha(fs.readFileSync(path.join(APP, rel)))) problems.push(rel + ': live file differs from app/');
+  for (const e of live.entries) {
+    if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
+    else if (changedFiles([e]).length) problems.push(e.rel + ': live file differs from app/');
   }
   return problems;
+}
+
+// the D9 checks before anything is sent; returns { refused, changed }
+async function preflight(cfg, repo, files) {
+  const live = await fetchLive(cfg, files);
+  const liveSw = live.entries.find((e) => e.rel === 'sw.js');
+  const changed = changedFiles(live.entries);
+  const refused = refusals({
+    url: cfg.url, anonStatus: live.anonStatus, appLogin: !!cfg.appUser,
+    unreadable: live.entries.filter((e) => e.status !== 200 && e.status !== 404).map((e) => e.rel + ': HTTP ' + e.status),
+    branch: repo.branch, head: repo.head, pushed: pushedHead(repo.branch), changed,
+    localName: cacheName(fs.readFileSync(path.join(APP, 'sw.js'), 'utf8')),
+    liveName: liveSw && liveSw.body ? cacheName(liveSw.body.toString('utf8')) : '',
+  });
+  return { refused, changed };
 }
 
 async function main(argv) {
@@ -126,15 +202,35 @@ async function main(argv) {
   const envFile = envAt >= 0 ? path.resolve(argv[envAt + 1] || '') : DEFAULT_ENV;
   if (!fs.existsSync(envFile)) throw new Error('missing ' + envFile + ' (template: README.md, "Hosting")');
   const cfg = settings(parseEnv(fs.readFileSync(envFile, 'utf8')));
+  const zipAt = argv.indexOf('--zip');
+  const zipOut = zipAt >= 0 ? argv[zipAt + 1] || '' : null;
+  if (zipOut === '' || (zipOut && zipOut.startsWith('--'))) throw new Error('--zip needs a file name');
   const repo = checkRepo(flag('--any-branch'));
   const files = uploadOrder(appFiles());
 
-  console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ftp://' + cfg.host + cfg.dir);
-  if (flag('--dry-run')) {
-    for (const f of files) console.log('  would upload ' + f);
-    return 0;
-  }
+  const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
+  console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
   if (!flag('--check-only')) {
+    const pre = await preflight(cfg, repo, files);
+    for (const f of pre.changed) console.log('  changed ' + f);
+    if (pre.refused.length) {
+      for (const p of pre.refused) console.log('  REFUSED: ' + p);
+      console.log('deploy refused (' + pre.refused.length + ') - nothing sent');
+      return 1;
+    }
+    if (!pre.changed.length) {
+      console.log('nothing to deploy: ' + cfg.url + ' already = app/ at ' + repo.sha);
+      return 0;
+    }
+    if (flag('--dry-run')) {
+      for (const f of files) console.log('  would upload ' + f);
+      return 0;
+    }
+    if (zipOut) {
+      const abs = writeZip(zipOut);
+      console.log('zip written: ' + abs + ' (' + files.length + ' files, ' + repo.sha + ') - upload by hand, then --check-only');
+      return 0;
+    }
     for (const f of files) {
       upload(cfg, f);
       console.log('  uploaded ' + f);
@@ -153,4 +249,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath };
+module.exports = { parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, fetchLive, changedFiles, writeZip };

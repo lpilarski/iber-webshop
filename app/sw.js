@@ -7,7 +7,7 @@
 // (iber-shell-v<N>) and the same <N> in index.html (test/pwa.test.cjs checks both).
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v8';
+var CACHE_NAME = 'iber-shell-v9';
 var SHELL = [
   './',
   'index.html',
@@ -32,7 +32,11 @@ var SHELL = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(SHELL); })
+      // 'reload' = straight from the server: the host sends long max-age (icons ~120 days), so the default
+      // mode could store an old copy from the HTTP cache under the new CACHE_NAME (D8)
+      .then(function (cache) {
+        return cache.addAll(SHELL.map(function (url) { return new Request(url, { cache: 'reload' }); }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });

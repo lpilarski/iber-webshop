@@ -71,3 +71,87 @@ test('curl reads that config line back to the exact login (real curl against a l
     server.close();
   }
 });
+
+// D9: checks before an upload / zip
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const OK = {
+  url: 'https://app.i-ber.de/', anonStatus: 401, appLogin: true, unreadable: [], branch: 'main',
+  head: 'a'.repeat(40), pushed: 'a'.repeat(40), changed: ['js/app.js'], localName: 'iber-shell-v9', liveName: 'iber-shell-v8',
+};
+
+test('cacheName reads iber-shell-v<N> from sw.js, empty when missing', () => {
+  assert.equal(d.cacheName("var CACHE_NAME = 'iber-shell-v12';"), 'iber-shell-v12');
+  assert.equal(d.cacheName('<html>login</html>'), '');
+  assert.equal(d.cacheName(fs.readFileSync(path.resolve(__dirname, '../app/sw.js'), 'utf8')).startsWith('iber-shell-v'), true);
+});
+
+test('refusals: nothing when the password is on, HEAD is pushed and the version is bumped', () => {
+  assert.deepEqual(d.refusals(OK), []);
+  assert.deepEqual(d.refusals({ ...OK, changed: [], liveName: 'iber-shell-v9' }), [], 'nothing changed is not a refusal');
+  assert.deepEqual(d.refusals({ ...OK, liveName: '' }), [], 'first deploy: no live sw.js');
+});
+
+test('refusals (a): password protection off', () => {
+  assert.match(d.refusals({ ...OK, anonStatus: 200 }).join('\n'), /answers 200, expected 401 - password protection is off/);
+});
+
+test('refusals (b): HEAD not pushed, or the branch not on origin', () => {
+  assert.match(d.refusals({ ...OK, pushed: 'b'.repeat(40) }).join('\n'), /HEAD aaaaaaa is not origin\/main bbbbbbb - push/);
+  assert.match(d.refusals({ ...OK, pushed: '' }).join('\n'), /origin\/main does not exist - push first/);
+});
+
+test('refusals (c): files changed but CACHE_NAME equals the live one', () => {
+  const r = d.refusals({ ...OK, liveName: 'iber-shell-v9', changed: ['js/app.js', 'css/app.css'] });
+  assert.deepEqual(r, ['2 file(s) differ from the live site, but CACHE_NAME is still iber-shell-v9 - bump it and ?v=9 in index.html']);
+  assert.match(d.refusals({ ...OK, localName: '' }).join('\n'), /no CACHE_NAME in app\/sw.js/);
+});
+
+test('refusals: no app login, or live files that cannot be read (wrong APP_PASS)', () => {
+  assert.match(d.refusals({ ...OK, appLogin: false }).join('\n'), /APP_USER \/ APP_PASS not set/);
+  assert.match(d.refusals({ ...OK, unreadable: ['sw.js: HTTP 401'] }).join('\n'), /live sw.js: HTTP 401 - cannot compare/);
+});
+
+test('fetchLive + changedFiles against a local server: 401 without login, missing and different files', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-'));
+  fs.writeFileSync(path.join(dir, 'same.js'), 'same');
+  fs.writeFileSync(path.join(dir, 'new.js'), 'new');
+  fs.writeFileSync(path.join(dir, 'diff.js'), 'local');
+  const live = { '/same.js': 'same', '/diff.js': 'old' };
+  const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
+  const server = http.createServer((req, res) => {
+    if (req.headers.authorization !== auth) { res.statusCode = 401; return res.end('login'); }
+    if (!(req.url in live)) { res.statusCode = 404; return res.end(); }
+    res.end(live[req.url]);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  try {
+    const cfg = { url: 'http://127.0.0.1:' + server.address().port + '/', appUser: 'u', appPass: 'p' };
+    const got = await d.fetchLive(cfg, ['same.js', 'new.js', 'diff.js']);
+    assert.equal(got.anonStatus, 401);
+    assert.deepEqual(got.entries.map((e) => e.rel + ' ' + e.status), ['same.js 200', 'new.js 404', 'diff.js 200']);
+    assert.deepEqual(d.changedFiles(got.entries, dir), ['new.js', 'diff.js']);
+    const wrong = await d.fetchLive({ ...cfg, appPass: 'x' }, ['same.js']);
+    assert.deepEqual(wrong.entries.map((e) => e.status), [401]);
+    assert.deepEqual((await d.fetchLive({ ...cfg, appUser: '' }, ['same.js'])).entries, [], 'no login: files not fetched');
+  } finally {
+    server.close();
+    for (const f of ['same.js', 'new.js', 'diff.js']) fs.unlinkSync(path.join(dir, f));
+    fs.rmdirSync(dir);
+  }
+});
+
+test('writeZip writes HEAD:app as a zip and refuses an existing file, a non-.zip name or a path in app/', () => {
+  const out = path.join(os.tmpdir(), 'deploy-test-' + process.pid + '-' + Date.now() + '.zip');
+  try {
+    assert.equal(d.writeZip(out), out);
+    assert.equal(fs.readFileSync(out).toString('latin1', 0, 2), 'PK');
+    assert.throws(() => d.writeZip(out), /already exists/);
+  } finally {
+    if (fs.existsSync(out)) fs.unlinkSync(out);
+  }
+  assert.throws(() => d.writeZip(path.join(os.tmpdir(), 'x.tar')), /must end with \.zip/);
+  assert.throws(() => d.writeZip(path.resolve(__dirname, '../app/x.zip')), /not inside app/);
+});

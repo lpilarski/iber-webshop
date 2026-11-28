@@ -54,9 +54,15 @@ Zugangsdaten stehen nur lokal in `agents/deploy.env` (nie im Git):
 
 Hochladen (nur von einem sauberen `main`, per FTPS mit `curl`; Dateien werden nur ersetzt, nie gelöscht):
 
-    node tools/deploy.cjs --dry-run     # zeigt, was hochgeladen würde
-    node tools/deploy.cjs               # lädt hoch und vergleicht danach jede Datei live mit app/
+    node tools/deploy.cjs --dry-run     # prüft und zeigt, was hochgeladen würde
+    node tools/deploy.cjs               # prüft, lädt hoch und vergleicht danach jede Datei live mit app/
+    node tools/deploy.cjs --zip app.zip # prüft und schreibt app/ als Zip zum Hochladen im Dateimanager
     node tools/deploy.cjs --check-only  # nur der Vergleich
+
+Vor dem Hochladen (auch bei `--dry-run` und `--zip`) wird nichts gesendet, wenn die Seite ohne Login nicht
+mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/main`) oder Dateien sich von der
+Live-Seite unterscheiden, `CACHE_NAME` in `sw.js` aber noch der live Wert ist (Version nicht hochgezählt).
+Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (ohne FTP-Liste nicht prüfbar).
 
 ## Tests
 

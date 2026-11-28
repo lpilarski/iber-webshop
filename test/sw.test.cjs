@@ -124,6 +124,28 @@ test('POST and other origins are left to the browser', async () => {
   assert.deepEqual(sw.fetches, []);
 });
 
+test('install stores every SHELL file fetched with cache "reload", never from the HTTP cache (D8)', async () => {
+  const handlers = {};
+  const added = [];
+  let opened = null;
+  let skipped = false;
+  const ctx = {
+    Promise,
+    Request: function (url, init) { this.url = url; this.cache = init && init.cache; },
+    self: { addEventListener: (n, fn) => { handlers[n] = fn; }, location: { origin: ORIGIN }, skipWaiting: () => { skipped = true; } },
+    caches: { open: (name) => { opened = name; return Promise.resolve({ addAll: (reqs) => { added.push(...reqs); return Promise.resolve(); } }); } },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(SRC, ctx);
+  let wait = null;
+  handlers.install({ waitUntil: (p) => { wait = p; } });
+  await wait;
+  assert.equal(opened, ctx.CACHE_NAME);
+  assert.deepEqual(added.map((r) => r.url), [...ctx.SHELL]);
+  assert.deepEqual([...new Set(added.map((r) => r.cache))], ['reload']);
+  assert.ok(skipped, 'skipWaiting after the shell is stored');
+});
+
 test('offline, css/js asked as file?v=<N> are found under the plain SHELL name', async () => {
   const js = fakeResponse({ contentType: 'text/javascript' });
   const sw = loadSw(offline, { [ORIGIN + '/js/app.js']: js });
