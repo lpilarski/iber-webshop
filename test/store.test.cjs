@@ -119,3 +119,26 @@ test('collection logos: the file exists in app/ and width/height match the PNG (
     assert.equal(buf.readUInt32BE(20), c.logo.height, c.id + ' height');
   }
 });
+
+test('product photos: MM2629 C6 is the first product, its photos exist in app/ as JPEGs, sizes are optional', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  assert.equal(D.PRODUCTS[0].id, 'mm-2629');
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false)[0].id, 'mm-2629');
+  assert.equal(S.filterProducts(D.PRODUCTS, null, '', true)[0].id, 'mm-2629');
+  const withPhotos = [];
+  for (const p of D.PRODUCTS) {
+    assert.ok(p.size === null || [p.size.lens, p.size.bridge, p.size.temple].every((n) => n > 0), p.id + ' size');
+    for (const c of p.colors) {
+      if (!c.photos) continue;
+      withPhotos.push(p.id + '/' + c.key);
+      assert.ok(c.photos.length > 0, p.id + ' ' + c.key + ' has photos');
+      for (const photo of c.photos) {
+        const buf = fs.readFileSync(path.join(__dirname, '..', 'app', photo.src));
+        assert.equal(buf.toString('hex', 0, 3), 'ffd8ff', photo.src + ' is a JPEG');
+        assert.ok(photo.alt.startsWith(p.name + ' ' + c.name), photo.src + ' alt');
+      }
+    }
+  }
+  assert.deepEqual(withPhotos, ['mm-2629/c6']);
+});

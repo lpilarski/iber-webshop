@@ -58,9 +58,26 @@
   var TONES = ['#efece7', '#e8e4dd', '#f4f2ee', '#e2ddd4', '#eceae6'];
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
+  // Tile/list picture: the colour's first real photo when it has one, otherwise the SVG drawing.
   function picture(product, colorKey) {
     var color = S.findColor(product, colorKey) || product.colors[0];
+    if (color.photos && color.photos.length) {
+      var photo = color.photos[0];
+      return '<img class="frame photo" src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" loading="lazy" decoding="async">';
+    }
     return F.frameSvg(product.shape, color.hex, { metal: isMetal(product), sun: product.sun });
+  }
+
+  // Product page: swipeable gallery with dots when the colour has photos, otherwise the drawing.
+  function gallery(product, color) {
+    var photos = color.photos || [];
+    if (photos.length < 2) return picture(product, color.key);
+    return '<div class="gallery" id="gallery">' + photos.map(function (photo) {
+      return '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" decoding="async">';
+    }).join('') + '</div>' +
+      '<div class="gallery__dots">' + photos.map(function (photo, i) {
+        return '<button data-shot="' + i + '" aria-label="Bild ' + (i + 1) + ' von ' + photos.length + '"></button>';
+      }).join('') + '</div>';
   }
 
   function heartSvg(filled) {
@@ -225,6 +242,7 @@
     setTop('#/start?c=' + collection.id);
     setTab('');
     var selected = product.colors[0].key;
+    var shotIndex = 0; // gallery photo shown; kept when only the quantity changes
     var qty = 1;
     var priced = S.canSeePrices(state.session);
     var last = priced ? S.lastOrderOf(state.orders, product.id) : null;
@@ -235,7 +253,7 @@
       var fav = state.favs.indexOf(product.id) >= 0;
       $view.innerHTML =
         '<div class="pdp">' +
-        '<div class="pdp__img">' + picture(product, selected) +
+        '<div class="pdp__img' + (color.photos ? ' pdp__img--photos' : '') + '">' + gallery(product, color) +
         '<button class="fav fav--lg' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
         (product.isNew ? '<span class="tag">Neu</span>' : '') + '</div>' +
         '<div class="pdp__body">' +
@@ -247,10 +265,12 @@
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
         }).join('') + '</div>' +
         '<p class="stock stock--' + stock.cls + '"><i></i>' + stock.label + '</p>' +
-        '<dl class="specs">' +
-        '<div><dt>Glasbreite</dt><dd>' + product.size.lens + ' mm</dd></div>' +
-        '<div><dt>Steg</dt><dd>' + product.size.bridge + ' mm</dd></div>' +
-        '<div><dt>Bügel</dt><dd>' + product.size.temple + ' mm</dd></div>' +
+        '<dl class="specs' + (product.size ? '' : ' specs--one') + '">' +
+        (product.size
+          ? '<div><dt>Glasbreite</dt><dd>' + product.size.lens + ' mm</dd></div>' +
+            '<div><dt>Steg</dt><dd>' + product.size.bridge + ' mm</dd></div>' +
+            '<div><dt>Bügel</dt><dd>' + product.size.temple + ' mm</dd></div>'
+          : '') +
         '<div><dt>Material</dt><dd>' + esc(product.material) + '</dd></div>' +
         '</dl>' +
         (last ? '<p class="note">Zuletzt bestellt am ' + S.formatDate(last.date) + ' · ' + last.qty + ' Stk.</p>' : '') +
@@ -262,11 +282,34 @@
             (color.stock === 'out' ? 'Nicht verfügbar' : 'In den Warenkorb') + '</button>'
           : '<a class="btn btn--primary btn--wide" href="#/konto">Anmelden für Preise &amp; Bestellung</a>') +
         '</div>';
+      bindGallery();
+    }
+
+    // keeps the dots in step with swiping and restores the shown photo after a re-render
+    function bindGallery() {
+      var g = document.getElementById('gallery');
+      if (!g) return;
+      var dots = $view.querySelectorAll('[data-shot]');
+      function mark() {
+        for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === shotIndex);
+      }
+      g.scrollLeft = shotIndex * g.clientWidth;
+      mark();
+      g.addEventListener('scroll', function () {
+        var i = Math.round(g.scrollLeft / Math.max(1, g.clientWidth));
+        if (i !== shotIndex) { shotIndex = i; mark(); }
+      }, { passive: true });
     }
 
     $view.onclick = function (e) {
+      var dot = e.target.closest('[data-shot]');
+      if (dot) {
+        var g = document.getElementById('gallery');
+        g.scrollTo({ left: Number(dot.getAttribute('data-shot')) * g.clientWidth, behavior: 'smooth' });
+        return;
+      }
       var sw = e.target.closest('[data-color]');
-      if (sw) { selected = sw.getAttribute('data-color'); render(); return; }
+      if (sw) { selected = sw.getAttribute('data-color'); shotIndex = 0; render(); return; }
       var st = e.target.closest('[data-step]');
       if (st) { qty = Math.max(1, qty + Number(st.getAttribute('data-step'))); render(); return; }
       if (e.target.closest('#add')) {

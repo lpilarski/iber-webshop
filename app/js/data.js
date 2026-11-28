@@ -1,6 +1,7 @@
 /* Demo catalogue for the iBer Eyewear B2B prototype.
  * All models, prices, dimensions and stock levels are PLACEHOLDERS until the real
- * collection data (and photos) are delivered. Prices are wholesale, net, in EUR. */
+ * collection data (and photos) are delivered. Prices are wholesale, net, in EUR.
+ * Exception: MM2629 C6 is a real model with real photos (its price and stock are still demo values). */
 (function (root) {
   'use strict';
 
@@ -26,10 +27,13 @@
     rose: { name: 'Rosé', hex: '#c98f8a' },
     honey: { name: 'Honig', hex: '#b07a3a' },
     sky: { name: 'Hellblau', hex: '#6f9cc4' },
-    gunmetal: { name: 'Anthrazit', hex: '#4a4d52' }
+    gunmetal: { name: 'Anthrazit', hex: '#4a4d52' },
+    // real colour code of a real model (MM2629): cream leopard acetate on a blue metal front
+    c6: { name: 'C6', hex: '#d9cfbd' }
   };
 
   // stock: one entry per colour: 'in' = auf Lager, 'low' = wenige verfügbar, 'out' = nicht verfügbar
+  // size: [lens, bridge, temple] in mm, or null while the real measurements are not known (no specs shown)
   function p(id, collection, name, shape, colors, stock, size, material, price, isNew, sun) {
     return {
       id: id,
@@ -39,7 +43,7 @@
       colors: colors.map(function (key, i) {
         return { key: key, name: C[key].name, hex: C[key].hex, stock: stock[i] };
       }),
-      size: { lens: size[0], bridge: size[1], temple: size[2] },
+      size: size ? { lens: size[0], bridge: size[1], temple: size[2] } : null,
       material: material,
       price: price,
       isNew: !!isNew,
@@ -47,7 +51,27 @@
     };
   }
 
+  // Real product photos for one colour (the first one is the picture on tiles and in lists);
+  // colours without photos keep the SVG drawing.
+  function withPhotos(product, colorKey, photos) {
+    product.colors.forEach(function (c) {
+      if (c.key === colorKey) c.photos = photos;
+    });
+    return product;
+  }
+
+  function shot(file, view) {
+    return { src: 'img/products/' + file, alt: view };
+  }
+
   var PRODUCTS = [
+    // FILIP 2026-11-28: first real model with photos, shown first. Price is a demo value (D2), measurements unknown.
+    withPhotos(p('mm-2629', 'moloka', 'MM2629', 'round', ['c6'], ['in'], null, 'Acetat / Metall', 59.9, true), 'c6', [
+      shot('mm2629-c6-front.jpg', 'MM2629 C6 – Vorderansicht'),
+      shot('mm2629-c6-links.jpg', 'MM2629 C6 – Ansicht links'),
+      shot('mm2629-c6-rechts.jpg', 'MM2629 C6 – Seitenansicht rechts')
+    ]),
+
     p('mk-101', 'moloka', 'MK 101 Lena', 'panto', ['havana', 'black', 'crystal'], ['in', 'in', 'low'], [49, 20, 145], 'Acetat', 54.9, true),
     p('mk-102', 'moloka', 'MK 102 Ida', 'cateye', ['black', 'burgundy', 'havana'], ['in', 'low', 'in'], [52, 17, 140], 'Acetat', 57.9, true),
     p('mk-103', 'moloka', 'MK 103 Jonas', 'square', ['black', 'havana', 'olive'], ['in', 'in', 'out'], [53, 19, 145], 'Acetat', 54.9),
