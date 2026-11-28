@@ -1,0 +1,2 @@
+# Line endings: LF in the repo and in the working copy (logo SVGs are compared byte for byte in the step verify)
+* text=auto eol=lf
