@@ -1,0 +1,43 @@
+// RWD-1: the phone layout stays the base; wider screens only add rules inside min-width media queries.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const css = fs.readFileSync(path.join(__dirname, '..', 'app', 'css', 'app.css'), 'utf8');
+
+// returns the body of the first "@media (<query>) { ... }" block (brace matched)
+function mediaBlock(query) {
+  const start = css.indexOf('@media (' + query + ') {');
+  assert.ok(start >= 0, '@media (' + query + ') exists');
+  let depth = 0;
+  for (let i = css.indexOf('{', start); i < css.length; i++) {
+    if (css[i] === '{') depth++;
+    else if (css[i] === '}' && --depth === 0) return css.slice(css.indexOf('{', start) + 1, i);
+  }
+  throw new Error('unclosed @media (' + query + ')');
+}
+
+test('phone first: base .app is a 480 px column, every @media is a min-width query', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /\.app \{\s*max-width: 480px;/);
+  const queries = css.match(/@media \([^)]*\)/g);
+  assert.deepEqual(queries, ['@media (min-width: 720px)', '@media (min-width: 1024px)', '@media (min-width: 1240px)']);
+});
+
+test('tablet (720 px+): full width up to 1280 px, 3 columns, product page in two columns', () => {
+  const tablet = mediaBlock('min-width: 720px');
+  assert.match(tablet, /\.app \{ max-width: 1280px; \}/);
+  assert.match(tablet, /\.masonry \{ columns: 3;/);
+  assert.match(tablet, /#view:has\(> \.pdp\) \{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
+  assert.match(tablet, /#view:has\(> \.lines\), #view:has\(> \.account\), #view:has\(> \.empty-state\) \{ max-width: 760px;/);
+  assert.doesNotMatch(tablet, /border-radius: 28px/, 'the old phone-card look on wide screens is gone');
+});
+
+test('computer (1024 px+): tab bar in the top bar, 4 then 5 columns', () => {
+  const desk = mediaBlock('min-width: 1024px');
+  assert.match(desk, /\.tabbar \{[^}]*top: 0;[^}]*height: var\(--topbar-h\);/);
+  assert.match(desk, /\.masonry \{ columns: 4;/);
+  assert.match(mediaBlock('min-width: 1240px'), /\.masonry \{ columns: 5; \}/);
+});
