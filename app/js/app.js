@@ -516,4 +516,11 @@
   function hideSplash() { splash.classList.add('gone'); setTimeout(function () { splash.remove(); }, 600); }
   splash.addEventListener('click', hideSplash);
   setTimeout(hideSplash, 1600);
+
+  // ---------- PWA: offline shell (service workers need http(s), so not when opened as a file) ----------
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* app works without offline cache */ });
+    });
+  }
 })();
