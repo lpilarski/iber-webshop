@@ -3,7 +3,7 @@
 // refreshed in the background (stale-while-revalidate). Bump CACHE_NAME when SHELL changes.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v1';
+var CACHE_NAME = 'iber-shell-v2';
 var SHELL = [
   './',
   'index.html',
@@ -15,7 +15,6 @@ var SHELL = [
   'js/app.js',
   'img/iber-logo.svg',
   'img/iber-logo-white.svg',
-  'img/iber-wordmark.svg',
   'img/icons/icon-192.png',
   'img/icons/icon-512.png',
   'img/icons/icon-maskable-512.png',

@@ -95,12 +95,9 @@
     badge.hidden = n === 0;
   }
 
-  function setTop(title, backHref) {
-    if (title) {
-      $title.innerHTML = '<span class="topbar__page">' + esc(title) + '</span>';
-    } else {
-      $title.innerHTML = '<img class="topbar__logo" src="img/iber-wordmark.svg" alt="iBer">';
-    }
+  // every screen shows the full original logo on top (FILIP 2026-11-28); page names live in the view headings
+  function setTop(backHref) {
+    $title.innerHTML = '<img class="topbar__logo" src="img/iber-logo.svg" alt="iBer Eyewear &amp; Lenses Berlin">';
     $back.hidden = !backHref;
     $back.setAttribute('data-href', backHref || '');
   }
@@ -158,7 +155,7 @@
   // ---------- views ----------
   function viewStart(params) {
     var c = params.c ? collectionOf(params.c) : null;
-    setTop(null, null);
+    setTop(null);
     setTab('start');
     var chips = '<a class="chip' + (!c ? ' on' : '') + '" href="#/start">Alle</a>' +
       D.COLLECTIONS.map(function (col) {
@@ -205,7 +202,7 @@
   }
 
   function viewNeu() {
-    setTop(null, null);
+    setTop(null);
     setTab('neu');
     var list = S.filterProducts(D.PRODUCTS, null, '', true);
     $view.innerHTML =
@@ -217,7 +214,7 @@
     var product = S.findProduct(D.PRODUCTS, id);
     if (!product) { location.hash = '#/start'; return; }
     var collection = collectionOf(product.collection);
-    setTop(collection.name, '#/start?c=' + collection.id);
+    setTop('#/start?c=' + collection.id);
     setTab('');
     var selected = product.colors[0].key;
     var qty = 1;
@@ -275,7 +272,7 @@
   }
 
   function viewFav() {
-    setTop(null, null);
+    setTop(null);
     setTab('fav');
     var list = state.favs.map(function (id) { return S.findProduct(D.PRODUCTS, id); }).filter(Boolean);
     if (!list.length) {
@@ -319,7 +316,7 @@
   }
 
   function viewReorder() {
-    setTop(null, null);
+    setTop(null);
     setTab('nach');
     if (!S.canSeePrices(state.session)) {
       needLogin('Melden Sie sich an, um verkaufte Modelle mit einem Tipp nachzubestellen.');
@@ -373,7 +370,7 @@
   }
 
   function viewCart() {
-    setTop(null, null);
+    setTop(null);
     setTab('cart');
     if (!S.canSeePrices(state.session)) {
       needLogin('Bestellungen und Großhandelspreise sind nur für angemeldete Geschäftskunden sichtbar.');
@@ -423,7 +420,7 @@
   }
 
   function viewThanks(orderId) {
-    setTop('Bestellung', null);
+    setTop(null);
     setTab('');
     $view.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.8 2.8L16.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<h2>Vielen Dank!</h2><p>Ihre Bestellung <strong>' + esc(orderId) + '</strong> ist bei uns eingegangen.<br>(Prototyp – es wurde nichts versendet.)</p>' +
@@ -431,7 +428,7 @@
   }
 
   function viewAccount() {
-    setTop('Konto', null);
+    setTop(null);
     setTab('');
     if (S.canSeePrices(state.session)) {
       $view.innerHTML = '<div class="account"><p class="eyebrow">Angemeldet als</p><h1>' + esc(state.session.company) + '</h1>' +
@@ -446,7 +443,7 @@
       return;
     }
     $view.innerHTML = '<form class="account" id="login">' +
-      '<img class="account__logo" src="img/iber-logo.svg" alt="iBer Eyewear &amp; Lenses Berlin"><h1>Anmelden</h1>' +
+      '<h1>Anmelden</h1>' +
       '<p class="muted">Großhandelspreise und Bestellungen sind nur für registrierte Optiker sichtbar.</p>' +
       '<label class="field"><span>Kundennummer</span><input name="no" inputmode="numeric" value="' + D.DEMO_CUSTOMER.customerNo + '" required></label>' +
       '<label class="field"><span>Passwort</span><input name="pw" type="password" value="demo" required></label>' +
