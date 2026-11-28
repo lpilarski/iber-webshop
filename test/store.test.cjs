@@ -136,12 +136,14 @@ test('product photos: MM2629 C6 is the first product, its photos exist in app/ a
       for (const photo of c.photos) {
         const buf = fs.readFileSync(path.join(__dirname, '..', 'app', photo.src));
         assert.equal(buf.toString('hex', 0, 3), 'ffd8ff', photo.src + ' is a JPEG');
-        assert.ok(photo.alt.startsWith(p.name + ' ' + c.name), photo.src + ' alt');
+        // alt = model name with the colour code once (the name may already carry it, e.g. "SATURA MM2629 C6")
+        const label = p.name.split(' ').includes(c.name) ? p.name : p.name + ' ' + c.name;
+        assert.ok(photo.alt.startsWith(label + ' – '), photo.src + ' alt');
       }
     }
   }
   assert.deepEqual(withPhotos, ['mm-2629/c6']);
-  // name and measurements given by FILIP 2026-11-28 (51-20-140)
-  assert.equal(D.PRODUCTS[0].name, 'MM2629 SATURA');
+  // name and measurements given by FILIP 2026-11-28/29 (P8: "SATURA MM2629 C6", 51-20-140)
+  assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629 C6');
   assert.deepEqual(D.PRODUCTS[0].size, { lens: 51, bridge: 20, temple: 140 });
 });

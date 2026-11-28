@@ -65,11 +65,12 @@
   }
 
   var PRODUCTS = [
-    // FILIP 2026-11-28: first real model with photos, shown first; name (in capitals) and measurements from FILIP. Price is a demo value (D2).
-    withPhotos(p('mm-2629', 'moloka', 'MM2629 SATURA', 'round', ['c6'], ['in'], [51, 20, 140], 'Acetat / Metall', 59.9, true), 'c6', [
-      shot('mm2629-c6-front.jpg', 'MM2629 SATURA C6 – Vorderansicht'),
-      shot('mm2629-c6-links.jpg', 'MM2629 SATURA C6 – Ansicht links'),
-      shot('mm2629-c6-rechts.jpg', 'MM2629 SATURA C6 – Ansicht rechts')
+    // FILIP 2026-11-28/29: first real model with photos, shown first; name written as FILIP chose (P8: "SATURA MM2629 C6",
+    // the colour code C6 is part of the name and also stays under "Farbe"), measurements from FILIP. Price is a demo value (D2).
+    withPhotos(p('mm-2629', 'moloka', 'SATURA MM2629 C6', 'round', ['c6'], ['in'], [51, 20, 140], 'Acetat / Metall', 59.9, true), 'c6', [
+      shot('mm2629-c6-front.jpg', 'SATURA MM2629 C6 – Vorderansicht'),
+      shot('mm2629-c6-links.jpg', 'SATURA MM2629 C6 – Ansicht links'),
+      shot('mm2629-c6-rechts.jpg', 'SATURA MM2629 C6 – Ansicht rechts')
     ]),
 
     p('mk-101', 'moloka', 'MK 101 Lena', 'panto', ['havana', 'black', 'crystal'], ['in', 'in', 'low'], [49, 20, 145], 'Acetat', 54.9, true),
