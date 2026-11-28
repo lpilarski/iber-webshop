@@ -152,6 +152,14 @@
     return '<div class="masonry">' + html + '</div>';
   }
 
+  // Collection title in the hero: the brand logo when the collection has one, otherwise the name as text.
+  function heroTitle(collection) {
+    var logo = collection.logo;
+    if (!logo) return esc(collection.name);
+    return '<img class="hero__logo" src="' + esc(logo.src) + '" width="' + logo.width + '" height="' + logo.height +
+      '" alt="' + esc(collection.name) + '">';
+  }
+
   // ---------- views ----------
   function viewStart(params) {
     var c = params.c ? collectionOf(params.c) : null;
@@ -167,7 +175,7 @@
       '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
       '<nav class="chips">' + chips + '</nav>' +
       (c
-        ? '<section class="hero" style="background:' + c.tone + '"><h1>' + esc(c.name) + '</h1><p>' + esc(c.tagline) + '</p></section>'
+        ? '<section class="hero" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
         : '') +
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';

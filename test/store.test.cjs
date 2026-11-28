@@ -106,3 +106,16 @@ test('frameSvg draws both lenses in the given colour', () => {
   assert.equal((svg.match(/stroke="#123456"/g) || []).length, 2);
   assert.match(svg, /scale\(-1 1\)/);
 });
+
+test('collection logos: the file exists in app/ and width/height match the PNG (no layout jump in the hero)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const withLogo = D.COLLECTIONS.filter((c) => c.logo);
+  assert.deepEqual(withLogo.map((c) => c.id), ['moloka']);
+  for (const c of withLogo) {
+    const buf = fs.readFileSync(path.join(__dirname, '..', 'app', c.logo.src));
+    assert.equal(buf.toString('latin1', 1, 4), 'PNG', c.id + ' logo is a PNG');
+    assert.equal(buf.readUInt32BE(16), c.logo.width, c.id + ' width');
+    assert.equal(buf.readUInt32BE(20), c.logo.height, c.id + ' height');
+  }
+});
