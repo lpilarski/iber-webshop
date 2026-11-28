@@ -1,9 +1,13 @@
 // Service worker: keeps the app shell offline.
-// Pages: network first, cached index.html when offline. Other same-origin files: cached copy first,
-// refreshed in the background (stale-while-revalidate). Bump CACHE_NAME when SHELL changes.
+// Network first for every same-origin GET (pages and files), so a deployed update is picked up on the
+// next start and a new index.html never runs with an old app.js; the cache is only the offline fallback.
+// A page navigation is stored as 'index.html' only when it is an HTML document (not e.g. an opened SVG).
+// The browser's own memory cache can still hand an old app.js to a reloaded page before the service worker
+// sees the request, so index.html loads css/js as file?v=<N>. On EVERY change in app/: bump CACHE_NAME
+// (iber-shell-v<N>) and the same <N> in index.html (test/pwa.test.cjs checks both).
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v2';
+var CACHE_NAME = 'iber-shell-v3';
 var SHELL = [
   './',
   'index.html',
@@ -41,6 +45,16 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+// Only a plain 200 answer is worth keeping: no error page, no 401 from the password prompt,
+// and no redirect (a cached redirected response cannot be served to a navigation).
+function cacheable(res) {
+  return res.ok && res.status === 200 && res.type === 'basic' && !res.redirected;
+}
+
+function isHtml(res) {
+  return /^text\/html\b/i.test(res.headers.get('Content-Type') || '');
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
@@ -49,8 +63,10 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(
       fetch(req)
         .then(function (res) {
-          var copy = res.clone();
-          if (res.ok) caches.open(CACHE_NAME).then(function (c) { c.put('index.html', copy); });
+          if (cacheable(res) && isHtml(res)) {
+            var copy = res.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then(function (c) { return c.put('index.html', copy); }));
+          }
           return res;
         })
         .catch(function () { return caches.match('index.html'); })
@@ -59,20 +75,18 @@ self.addEventListener('fetch', function (event) {
   }
 
   event.respondWith(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.match(req).then(function (cached) {
-        var update = fetch(req)
-          .then(function (res) {
-            if (res.ok) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(function () { return cached || Response.error(); });
-        if (cached) {
-          event.waitUntil(update);
-          return cached;
+    // 'no-cache' = ask the server every time (a cheap 304 when unchanged), never a stale HTTP-cache copy
+    fetch(req, { cache: 'no-cache' })
+      .then(function (res) {
+        if (cacheable(res)) {
+          var copy = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then(function (c) { return c.put(req, copy); }));
         }
-        return update;
-      });
-    })
+        return res;
+      })
+      .catch(function () {
+        // index.html asks for css/js with ?v=<N>; SHELL holds them without it
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) { return cached || Response.error(); });
+      })
   );
 });

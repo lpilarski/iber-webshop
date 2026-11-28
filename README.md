@@ -19,8 +19,7 @@ Der Zustand (Warenkorb, Favoriten, Anmeldung, Bestellungen) liegt im `localStora
 
 - Produktbilder sind SVG-Zeichnungen der Fassungsform (`app/js/frames.js`), bis echte Fotos vorliegen.
 - Modelle, Preise, Maße, Bestand und Slogans in `app/js/data.js` sind erfundene Demodaten.
-- Die Logo-Dateien in `app/img/` sind 1:1 aus `iber EYEWEAR-LENSES-2025.eps` (in Kurven) umgewandelt;
-  `iber-wordmark.svg` ist dieselbe Grafik ohne Unterzeile, für die schmale Kopfleiste.
+- Die Logo-Dateien in `app/img/` sind 1:1 aus `iber EYEWEAR-LENSES-2025.eps` (in Kurven) umgewandelt.
 
 ## Als App installieren (PWA)
 
@@ -33,8 +32,31 @@ Ein Service Worker läuft nur über http(s), nicht beim Öffnen als Datei:
 
 Chrome/Edge bieten dann „App installieren“ an; auf iPhone/iPad in Safari „Teilen → Zum Home-Bildschirm“.
 Auf einem Handy im Netzwerk braucht es HTTPS (Hosting), `localhost` gilt nur auf dem eigenen Rechner.
-Wenn sich Dateien in `app/` ändern: `CACHE_NAME` in `app/sw.js` hochzählen, neue Dateien in `SHELL` eintragen
+
+Der Service Worker holt jede Datei zuerst aus dem Netz (eine neue Version ist beim nächsten Start da) und nimmt
+den Cache nur offline. Neue Dateien in `app/` in `SHELL` eintragen und dann `CACHE_NAME` hochzählen
 (der Test prüft, dass jede Datei aus `app/` dort steht).
+
+## Hosting (app.i-ber.de)
+
+Die App liegt als statische Dateien auf dem Cyberfolks-Hosting von iBer (Subdomain `app.i-ber.de`, HTTPS per
+Let's Encrypt, Ordner per „Passwortgeschützte Verzeichnisse“ im DirectAdmin geschützt). Das Manifest wird mit
+`crossorigin="use-credentials"` geladen, sonst scheitert die Installation hinter dem Passwort.
+
+Zugangsdaten stehen nur lokal in `agents/deploy.env` (nie im Git):
+
+    FTP_HOST=s64.cyber-folks.pl     # FTP-Server aus dem Panel
+    FTP_USER=...                    # FTP-Konto, beschränkt auf den App-Ordner
+    FTP_PASS=...
+    APP_USER=...                    # Login des Passwortschutzes, nur für die Prüfung nach dem Upload
+    APP_PASS=...
+    # optional: APP_URL=https://app.i-ber.de/   FTP_DIR=/   (relativ zum FTP-Login-Ordner)
+
+Hochladen (nur von einem sauberen `main`, per FTPS mit `curl`; Dateien werden nur ersetzt, nie gelöscht):
+
+    node tools/deploy.cjs --dry-run     # zeigt, was hochgeladen würde
+    node tools/deploy.cjs               # lädt hoch und vergleicht danach jede Datei live mit app/
+    node tools/deploy.cjs --check-only  # nur der Vergleich
 
 ## Tests
 
