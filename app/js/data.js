@@ -6,7 +6,7 @@
 
   var COLLECTIONS = [
     // logo: brand artwork from FILIP (pink on transparent), shown on the collection's black hero
-    { id: 'moloka', name: 'Moloka', tagline: 'Moderne Klassik aus Acetat', tone: '#000000',
+    { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#000000',
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 } },
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#33403a' },
     { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#2b3340' },

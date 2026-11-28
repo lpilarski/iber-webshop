@@ -175,7 +175,7 @@
       '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
       '<nav class="chips">' + chips + '</nav>' +
       (c
-        ? '<section class="hero" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
+        ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
         : '') +
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';

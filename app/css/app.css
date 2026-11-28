@@ -148,6 +148,9 @@ svg { display: block; }
 .hero h1 { font-family: var(--display); text-transform: uppercase; letter-spacing: .16em; font-weight: 400; font-size: 28px; margin: 0 0 6px; }
 .hero p { margin: 0; color: rgba(255, 255, 255, .75); }
 .hero__logo { display: block; width: min(72%, 280px); height: auto; margin: 4px 0 14px; }
+/* brand logo hero: logo and tagline centered */
+.hero--logo { text-align: center; }
+.hero--logo .hero__logo { margin: 4px auto 14px; }
 
 /* ---------- Neu strip ---------- */
 .strip { margin-bottom: 18px; }
