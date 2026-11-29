@@ -100,7 +100,8 @@ test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on ever
   assert.ok(specs, 'base .specs rule');
   assert.match(specs[1], /display: flex;/);
   assert.match(specs[1], /flex-wrap: wrap;/);
-  assert.match(specs[1], /border-top: 1px solid var\(--ink\);/);
+  // FILIP 18:45 "even thinner": half a CSS pixel (one device pixel on phones and retina screens), softer grey
+  assert.match(specs[1], /border-top: 0\.5px solid var\(--ink-2\);/);
   assert.doesNotMatch(specs[1], /border-radius|background|grid/, 'no boxed table left');
   assert.doesNotMatch(css, /\.specs div|specs--one/);
   assert.doesNotMatch(css.slice(css.indexOf('@media')), /specs/);
@@ -110,4 +111,8 @@ test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on ever
   // label above value in each column, in this order (FILIP's mockup)
   const order = ['Glasbreite', 'Steg', 'Bügel', 'Material'].map((t) => js.indexOf('<dt>' + t + '</dt>'));
   assert.ok(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1])), 'Glasbreite, Steg, Bügel, Material');
+  // FILIP 18:45: on a wide screen the buy button sits low, its bottom level with the photo's (grid row 2 ends with the photo)
+  const wide = mediaBlock('min-width: 720px');
+  assert.match(wide, /\.buybar \{ grid-column: 2; grid-row: 2; align-self: end;/);
+  assert.match(wide, /\.pdp__img \{ grid-column: 1; grid-row: 1 \/ span 2;/);
 });
