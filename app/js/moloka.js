@@ -4884,8 +4884,8 @@
           }
         ],
         "size": {
-          "lens": 56,
-          "bridge": 17,
+          "lens": 54,
+          "bridge": 18,
           "temple": 140
         },
         "material": "Metall",

@@ -64,7 +64,7 @@
     { "model": "Z01", "frame": 0.921, "why": "MOLOKA-7: site photos are PNG 1536x1024 (3:2), converted to JPEG by import; frame measured on the C1 front (measure.cjs)" },
     { "model": "MM2612", "size": "53-19-140", "why": "MOLOKA-7: the site gives 53-19-140 on the C1 page and 53-16-145 on C3 (1:1); MOLOKA-7a: FILIP 2026-11-29 17:59 (P18) \"53-19-140\"" },
     { "model": "MM2611" },
-    { "model": "MM2610", "size": "56-17-140", "why": "MOLOKA-8: the site gives 54-18-140 on the C1 page and 56-17-140 on C2 and C3; the two pages that agree win until FILIP checks" },
+    { "model": "MM2610", "size": "54-18-140", "why": "MOLOKA-8: the site gives 54-18-140 on the C1 page and 56-17-140 on C2 and C3; FILIP 2026-11-29 23:04 (P24) \"54-18-140\" = the C1 page" },
     { "model": "MM2609" },
     { "model": "MM2607" },
     { "model": "MM2606" },
