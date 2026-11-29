@@ -500,6 +500,366 @@
         "source": "https://molokaeyewear.pl/moloka/moloka-mm2627"
       },
       {
+        "id": "mr-05",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR05",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr05-c1-front.jpg",
+                "alt": "MOLOKA MR05 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr05-c1-links.jpg",
+                "alt": "MOLOKA MR05 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr05-c2-front.jpg",
+                "alt": "MOLOKA MR05 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr05-c2-links.jpg",
+                "alt": "MOLOKA MR05 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr05-c3-front.jpg",
+                "alt": "MOLOKA MR05 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr05-c3-links.jpg",
+                "alt": "MOLOKA MR05 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.905,
+          "aspect": 1.33
+        },
+        "size": {
+          "lens": 55,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr05"
+      },
+      {
+        "id": "mr-06",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR06",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr06-c1-front.jpg",
+                "alt": "MOLOKA MR06 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr06-c1-links.jpg",
+                "alt": "MOLOKA MR06 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr06-c2-front.jpg",
+                "alt": "MOLOKA MR06 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr06-c2-links.jpg",
+                "alt": "MOLOKA MR06 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr06-c3-front.jpg",
+                "alt": "MOLOKA MR06 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr06-c3-links.jpg",
+                "alt": "MOLOKA MR06 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.894,
+          "aspect": 1.33
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr06"
+      },
+      {
+        "id": "mr-04",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR04",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr04-c1-front.jpg",
+                "alt": "MOLOKA MR04 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr04-c1-links.jpg",
+                "alt": "MOLOKA MR04 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr04-c2-front.jpg",
+                "alt": "MOLOKA MR04 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr04-c2-links.jpg",
+                "alt": "MOLOKA MR04 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr04-c3-front.jpg",
+                "alt": "MOLOKA MR04 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr04-c3-links.jpg",
+                "alt": "MOLOKA MR04 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.886,
+          "aspect": 1.33
+        },
+        "size": {
+          "lens": 55,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr04"
+      },
+      {
+        "id": "mr-03",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR03",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr03-c1-front.jpg",
+                "alt": "MOLOKA MR03 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr03-c1-links.jpg",
+                "alt": "MOLOKA MR03 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr03-c2-front.jpg",
+                "alt": "MOLOKA MR03 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr03-c2-links.jpg",
+                "alt": "MOLOKA MR03 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr03-c3-front.jpg",
+                "alt": "MOLOKA MR03 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr03-c3-links.jpg",
+                "alt": "MOLOKA MR03 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.896,
+          "aspect": 1.33
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr03"
+      },
+      {
+        "id": "mr-01",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR01",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr01-c1-front.jpg",
+                "alt": "MOLOKA MR01 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr01-c1-links.jpg",
+                "alt": "MOLOKA MR01 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr01-c2-front.jpg",
+                "alt": "MOLOKA MR01 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr01-c2-links.jpg",
+                "alt": "MOLOKA MR01 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr01-c3-front.jpg",
+                "alt": "MOLOKA MR01 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr01-c3-links.jpg",
+                "alt": "MOLOKA MR01 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.882,
+          "aspect": 1.33
+        },
+        "size": {
+          "lens": 55,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr01"
+      },
+      {
         "id": "mm-2626",
         "collection": "moloka",
         "line": "satura",

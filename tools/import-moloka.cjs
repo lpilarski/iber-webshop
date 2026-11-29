@@ -3,7 +3,8 @@
 //   node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]
 // <photo-folder> = FOTO-1 result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = FOTO-1 page data
 // (type, material, measurements, offer per product page). The selection is tools/moloka-models.json.
-// Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte.
+// Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
+// (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6).
 // Never overwrites a different existing photo; --check writes nothing and fails when the app is not up to date.
 'use strict';
 const fs = require('node:fs');
@@ -61,9 +62,10 @@ function colourNo(code) {
   return Number(/^C(\d+)$/.exec(code)[1]);
 }
 
-// width / height of a JPEG from its SOF marker (no image library on this station)
-function jpegSize(file) {
+// width / height of a JPEG from its SOF marker, of a PNG from IHDR (no image library on this station)
+function imageSize(file) {
   const b = fs.readFileSync(file);
+  if (b.toString('hex', 0, 8) === '89504e470d0a1a0a') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
   let i = 2;
   while (i + 9 < b.length && b[i] === 0xff) {
     const marker = b[i + 1];
@@ -73,7 +75,7 @@ function jpegSize(file) {
     }
     i += 2 + len;
   }
-  fail('no JPEG size in ' + file);
+  fail('no JPEG / PNG size in ' + file);
 }
 
 function viewKey(view) {
@@ -141,6 +143,22 @@ function build(folder, catalogFile) {
     }
     if (!materials.size) fail(entry.model + ': no material on the site');
 
+    // photo sizes; a PNG (converted anyway) in another aspect than most photos of its model gets a white canvas in the
+    // model's aspect (MR06 C2 front 1536x1024 among 1920x1440), so one photoFit fits every photo of the model
+    const ratio = (s) => Math.round((100 * s.w) / s.h) / 100; // 1920x1921 counts as square
+    const sizeOf = new Map(rows.map((r) => [r, imageSize(path.join(folder, r.plik))]));
+    const counts = new Map();
+    for (const s of sizeOf.values()) counts.set(ratio(s), (counts.get(ratio(s)) || 0) + 1);
+    const common = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const model = [...sizeOf.values()].find((s) => ratio(s) === common);
+    const canvasOf = (r) => {
+      const s = sizeOf.get(r);
+      if (!/\.png$/i.test(r.plik) || ratio(s) === common) return null;
+      return ratio(s) > common
+        ? { w: s.w, h: Math.round((s.w * model.h) / model.w) }
+        : { w: Math.round((s.h * model.w) / model.h), h: s.h };
+    };
+
     const colors = codes.map((code) => {
       const shots = rows.filter((r) => r.kolor === code).map((r) => {
         const key = viewKey(r.widok);
@@ -149,7 +167,8 @@ function build(folder, catalogFile) {
       }).sort((a, b) => a.key - b.key);
       const photos = shots.map(({ row }) => {
         const file = (entry.model + '-' + code + '-' + row.widok.replace(' ', '-')).toLowerCase() + '.jpg';
-        copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256 });
+        copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256, convert: /\.png$/i.test(row.plik),
+          canvas: canvasOf(row) });
         const [base, extra] = row.widok.split(' ');
         return { src: 'img/products/' + file, alt: name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '') };
       });
@@ -158,10 +177,7 @@ function build(folder, catalogFile) {
 
     // Most photos are 1920x1920 with the frame across ~89 % of the width; a model shot differently (other aspect,
     // more margin) is scaled in the app to the same frame size (FOTO-2). It needs its measured frame width.
-    const aspect = same(rows.map((r) => {
-      const { w, h } = jpegSize(path.join(folder, r.plik));
-      return Math.round((100 * w) / h) / 100; // 1920x1921 counts as square
-    }), 'photo aspect', entry.model);
+    const aspect = same(rows.map((r) => ratio(canvasOf(r) || sizeOf.get(r))), 'photo aspect', entry.model);
     if (entry.frame !== undefined && !(entry.frame > 0 && entry.frame < 1)) fail(entry.model + ': frame must be a fraction (0..1)');
     if (aspect !== 1 && entry.frame === undefined) {
       fail(entry.model + ': photos are not square (' + aspect + '), set "frame" (frame width / photo width, front view of the cover ' +
@@ -211,17 +227,36 @@ function main() {
   const [folder, catalogFile] = args.filter((a) => a !== '--check');
   if (!folder || !catalogFile) fail('usage: node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]');
   const { js, copies } = build(folder, catalogFile);
+  for (const c of copies) if (sha256(c.from) !== c.sha) fail('source photo changed since FOTO-1: ' + c.from);
+  // PNG photos (MR01-MR06, 1.3 MB each) become JPEGs (tools/png-to-jpg.ps1, one batch): the app gets the converted
+  // file; --check converts again and compares, so a hand-edited photo is still found. JPEGs stay byte for byte.
+  const tmp = copies.some((c) => c.convert) ? fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-moloka-')) : null;
+  if (tmp) {
+    const list = path.join(tmp, 'list.txt');
+    copies.filter((c) => c.convert).forEach((c, i) => { c.made = path.join(tmp, i + '.jpg'); });
+    fs.writeFileSync(list, copies.filter((c) => c.convert).map((c) => c.from + '|' + c.made + (c.canvas ? '|' + c.canvas.w + '|' + c.canvas.h : '')).join('\n') + '\n');
+    const r = require('node:child_process').spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+      path.join(__dirname, 'png-to-jpg.ps1'), list], { encoding: 'utf8', windowsHide: true });
+    if (r.status !== 0) fail('png-to-jpg.ps1 failed: ' + (r.stderr || r.error || r.status));
+  }
   const problems = [];
   let copied = 0;
   for (const c of copies) {
-    if (sha256(c.from) !== c.sha) fail('source photo changed since FOTO-1: ' + c.from);
+    const source = c.made || c.from;
+    const want = c.made ? sha256(c.made) : c.sha;
     if (fs.existsSync(c.to)) {
-      if (sha256(c.to) !== c.sha) problems.push('different photo already in the app: ' + path.relative(ROOT, c.to));
+      if (sha256(c.to) !== want) problems.push('different photo already in the app: ' + path.relative(ROOT, c.to));
       continue;
     }
     if (check) { problems.push('missing photo: ' + path.relative(ROOT, c.to)); continue; }
-    fs.copyFileSync(c.from, c.to, fs.constants.COPYFILE_EXCL);
+    fs.copyFileSync(source, c.to, fs.constants.COPYFILE_EXCL);
     copied++;
+  }
+  if (tmp) {
+    // only the files this run wrote, by name, then the (now empty) folder made by mkdtemp above
+    for (const c of copies) if (c.made) fs.unlinkSync(c.made);
+    fs.unlinkSync(path.join(tmp, 'list.txt'));
+    fs.rmdirSync(tmp);
   }
   const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
   if (current !== js) {
