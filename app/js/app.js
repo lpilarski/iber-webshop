@@ -145,8 +145,10 @@
   }
 
   // ---------- tiles ----------
-  function tile(product, index) {
+  // withColors (FARBEN-1): only the home feed shows the colour count next to the name
+  function tile(product, index, withColors) {
     var fav = state.favs.indexOf(product.id) >= 0;
+    var colors = withColors ? S.colorCountLabel(product) : '';
     return (
       '<article class="tile">' +
       '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + RATIOS[index % RATIOS.length] +
@@ -154,7 +156,8 @@
       (product.isNew ? '<span class="tag">Neu</span>' : '') + '</a>' +
       '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
       '<a class="tile__meta" href="#/p/' + product.id + '">' +
-      '<span class="tile__name">' + esc(product.name) + '</span>' +
+      '<span class="tile__name">' + esc(product.name) +
+      (colors ? ' <span class="tile__colors">- ' + esc(colors) + '</span>' : '') + '</span>' +
       '<span class="tile__sub">' + esc(collectionOf(product.collection).name) + ' · ' + priceHtml(product) + '</span>' +
       '</a></article>'
     );
@@ -188,13 +191,13 @@
     );
   }
 
-  function masonry(products, withMood) {
+  function masonry(products, withMood, withColors) {
     if (!products.length) {
       return '<p class="empty">Keine Fassungen gefunden.</p>';
     }
     var n = masonryCols();
     var moods = withMood ? moodPlanFor(products.length, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
-    var cells = mixMoods(products.map(tile), moods, products.length, n);
+    var cells = mixMoods(products.map(function (p, i) { return tile(p, i, withColors); }), moods, products.length, n);
     return '<div class="masonry' + (moods.length ? ' masonry--mood' : '') + '" data-cols="' + n + '">' + S.toColumns(cells, n).map(function (col) {
       return '<div class="masonry__col">' + col.join('') + '</div>';
     }).join('') + '</div>';
@@ -287,7 +290,7 @@
       document.getElementById('feed').innerHTML =
         (c ? '<h2 class="section-title">' + (line ? esc(c.name) + ' · ' + esc(line.name) : 'Alle Modelle ' + esc(c.name)) +
           ' <span>(' + list.length + ')</span></h2>' : '') +
-        masonry(list, showStrip);
+        masonry(list, showStrip, true);
     }
 
     document.getElementById('search').addEventListener('input', function (e) {

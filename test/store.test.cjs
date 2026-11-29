@@ -407,3 +407,20 @@ test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success a
   assert.deepEqual(rest.map((c) => c.id), ['nce']);
   assert.ok(rest.every((c) => S.moodPhoto(c, 0) === null));
 });
+
+test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, nothing for one', () => {
+  assert.equal(S.colorCountLabel({ colors: [{}, {}, {}] }), '3 Farben');
+  assert.equal(S.colorCountLabel({ colors: [{}, {}] }), '2 Farben');
+  assert.equal(S.colorCountLabel({ colors: [{}] }), '');
+  assert.equal(S.colorCountLabel({}), '');
+  for (const p of D.PRODUCTS) {
+    assert.equal(S.colorCountLabel(p), p.colors.length > 1 ? p.colors.length + ' Farben' : '', p.id);
+  }
+});
+
+test('colour count only on the home feed (FILIP 19:12 "tylko na tej glownej stronie"), not Neu / Favoriten / product page', () => {
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  const calls = app.match(/masonry\([^)]*\)/g).filter((c) => !c.startsWith('masonry(products'));
+  assert.deepEqual(calls, ['masonry(list, showStrip, true)', 'masonry(list, false)', 'masonry(list, false)']);
+  assert.equal((app.match(/colorCountLabel/g) || []).length, 1, 'used once, in the feed tile');
+});

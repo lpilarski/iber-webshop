@@ -116,3 +116,9 @@ test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on ever
   assert.match(wide, /\.buybar \{ grid-column: 2; grid-row: 2; align-self: end;/);
   assert.match(wide, /\.pdp__img \{ grid-column: 1; grid-row: 1 \/ span 2;/);
 });
+
+test('colour count (FARBEN-1): smaller than the name, regular weight, never split over two lines', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /\.tile__colors \{ font-size: 12px; font-weight: 400; white-space: nowrap; \}/);
+  assert.doesNotMatch(css.slice(css.indexOf('@media')), /\.tile__colors/, 'same on every screen');
+});
