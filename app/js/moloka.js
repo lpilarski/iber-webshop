@@ -684,10 +684,10 @@
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2625"
       },
       {
-        "id": "mm-2602",
+        "id": "mm-2624",
         "collection": "moloka",
-        "line": "essence",
-        "name": "ESSENCE MM2602",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2624",
         "shape": null,
         "colors": [
           {
@@ -697,64 +697,20 @@
             "stock": "in",
             "photos": [
               {
-                "src": "img/products/mm2602-c1-front.jpg",
-                "alt": "ESSENCE MM2602 C1 – Vorderansicht"
+                "src": "img/products/mm2624-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2624 C1 – Vorderansicht"
               },
               {
-                "src": "img/products/mm2602-c1-links.jpg",
-                "alt": "ESSENCE MM2602 C1 – Ansicht links"
+                "src": "img/products/mm2624-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2624 C1 – Ansicht links"
               },
               {
-                "src": "img/products/mm2602-c1-rechts.jpg",
-                "alt": "ESSENCE MM2602 C1 – Ansicht rechts"
+                "src": "img/products/mm2624-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2624 C1 – Ansicht rechts"
               },
               {
-                "src": "img/products/mm2602-c1-seite.jpg",
-                "alt": "ESSENCE MM2602 C1 – Seitenansicht"
-              }
-            ]
-          }
-        ],
-        "size": {
-          "lens": 57,
-          "bridge": 17,
-          "temple": 145
-        },
-        "material": "Metall / Acetat",
-        "gender": "Damen",
-        "price": 59.9,
-        "isNew": false,
-        "sun": false,
-        "source": "https://molokaeyewear.pl/moloka/moloka-essence-mm2602"
-      },
-      {
-        "id": "mm-2432",
-        "collection": "moloka",
-        "line": "hypnotize",
-        "name": "HYPNOTIZE MM2432",
-        "shape": null,
-        "colors": [
-          {
-            "key": "c1",
-            "name": "C1",
-            "hex": null,
-            "stock": "in",
-            "photos": [
-              {
-                "src": "img/products/mm2432-c1-front.jpg",
-                "alt": "HYPNOTIZE MM2432 C1 – Vorderansicht"
-              },
-              {
-                "src": "img/products/mm2432-c1-links.jpg",
-                "alt": "HYPNOTIZE MM2432 C1 – Ansicht links"
-              },
-              {
-                "src": "img/products/mm2432-c1-rechts.jpg",
-                "alt": "HYPNOTIZE MM2432 C1 – Ansicht rechts"
-              },
-              {
-                "src": "img/products/mm2432-c1-seite.jpg",
-                "alt": "HYPNOTIZE MM2432 C1 – Seitenansicht"
+                "src": "img/products/mm2624-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2624 C1 – Seitenansicht"
               }
             ]
           },
@@ -765,20 +721,20 @@
             "stock": "in",
             "photos": [
               {
-                "src": "img/products/mm2432-c2-front.jpg",
-                "alt": "HYPNOTIZE MM2432 C2 – Vorderansicht"
+                "src": "img/products/mm2624-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2624 C2 – Vorderansicht"
               },
               {
-                "src": "img/products/mm2432-c2-links.jpg",
-                "alt": "HYPNOTIZE MM2432 C2 – Ansicht links"
+                "src": "img/products/mm2624-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2624 C2 – Ansicht links"
               },
               {
-                "src": "img/products/mm2432-c2-rechts.jpg",
-                "alt": "HYPNOTIZE MM2432 C2 – Ansicht rechts"
+                "src": "img/products/mm2624-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2624 C2 – Ansicht rechts"
               },
               {
-                "src": "img/products/mm2432-c2-seite.jpg",
-                "alt": "HYPNOTIZE MM2432 C2 – Seitenansicht"
+                "src": "img/products/mm2624-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2624 C2 – Seitenansicht"
               }
             ]
           },
@@ -789,39 +745,1555 @@
             "stock": "in",
             "photos": [
               {
-                "src": "img/products/mm2432-c3-front.jpg",
-                "alt": "HYPNOTIZE MM2432 C3 – Vorderansicht"
+                "src": "img/products/mm2624-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2624 C3 – Vorderansicht"
               },
               {
-                "src": "img/products/mm2432-c3-links.jpg",
-                "alt": "HYPNOTIZE MM2432 C3 – Ansicht links"
+                "src": "img/products/mm2624-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2624 C3 – Ansicht links"
               },
               {
-                "src": "img/products/mm2432-c3-rechts.jpg",
-                "alt": "HYPNOTIZE MM2432 C3 – Ansicht rechts"
+                "src": "img/products/mm2624-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2624 C3 – Ansicht rechts"
               },
               {
-                "src": "img/products/mm2432-c3-seite.jpg",
-                "alt": "HYPNOTIZE MM2432 C3 – Seitenansicht"
+                "src": "img/products/mm2624-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2624 C3 – Seitenansicht"
               }
             ]
           }
         ],
-        "photoFit": {
-          "frame": 0.48,
-          "aspect": 1.5
+        "size": {
+          "lens": 58,
+          "bridge": 19,
+          "temple": 145
         },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2624"
+      },
+      {
+        "id": "mm-2623",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2623",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2623-c1-front.jpg",
+                "alt": "SATURA MM2623 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2623-c1-links.jpg",
+                "alt": "SATURA MM2623 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2623-c1-rechts.jpg",
+                "alt": "SATURA MM2623 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2623-c1-seite.jpg",
+                "alt": "SATURA MM2623 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2623-c2-front.jpg",
+                "alt": "SATURA MM2623 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2623-c2-links.jpg",
+                "alt": "SATURA MM2623 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2623-c2-rechts.jpg",
+                "alt": "SATURA MM2623 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2623-c2-seite.jpg",
+                "alt": "SATURA MM2623 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2623-c3-front.jpg",
+                "alt": "SATURA MM2623 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2623-c3-links.jpg",
+                "alt": "SATURA MM2623 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2623-c3-rechts.jpg",
+                "alt": "SATURA MM2623 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2623-c3-seite.jpg",
+                "alt": "SATURA MM2623 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 20,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2623"
+      },
+      {
+        "id": "mm-2622",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2622",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2622-c1-front.jpg",
+                "alt": "SATURA MM2622 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2622-c1-links.jpg",
+                "alt": "SATURA MM2622 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2622-c1-rechts.jpg",
+                "alt": "SATURA MM2622 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2622-c1-seite.jpg",
+                "alt": "SATURA MM2622 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2622-c2-front.jpg",
+                "alt": "SATURA MM2622 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2622-c2-links.jpg",
+                "alt": "SATURA MM2622 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2622-c2-rechts.jpg",
+                "alt": "SATURA MM2622 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2622-c2-seite.jpg",
+                "alt": "SATURA MM2622 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2622-c3-front.jpg",
+                "alt": "SATURA MM2622 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2622-c3-links.jpg",
+                "alt": "SATURA MM2622 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2622-c3-rechts.jpg",
+                "alt": "SATURA MM2622 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2622-c3-seite.jpg",
+                "alt": "SATURA MM2622 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2622"
+      },
+      {
+        "id": "mm-2621",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2621",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2621-c1-front.jpg",
+                "alt": "SATURA MM2621 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2621-c1-links.jpg",
+                "alt": "SATURA MM2621 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2621-c1-rechts.jpg",
+                "alt": "SATURA MM2621 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2621-c1-seite.jpg",
+                "alt": "SATURA MM2621 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2621-c2-front.jpg",
+                "alt": "SATURA MM2621 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2621-c2-links.jpg",
+                "alt": "SATURA MM2621 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2621-c2-rechts.jpg",
+                "alt": "SATURA MM2621 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2621-c2-seite.jpg",
+                "alt": "SATURA MM2621 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2621-c3-front.jpg",
+                "alt": "SATURA MM2621 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2621-c3-links.jpg",
+                "alt": "SATURA MM2621 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2621-c3-rechts.jpg",
+                "alt": "SATURA MM2621 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2621-c3-seite.jpg",
+                "alt": "SATURA MM2621 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2621"
+      },
+      {
+        "id": "mm-2620",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2620",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2620-c1-front.jpg",
+                "alt": "SATURA MM2620 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2620-c1-links.jpg",
+                "alt": "SATURA MM2620 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2620-c1-rechts.jpg",
+                "alt": "SATURA MM2620 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2620-c1-seite.jpg",
+                "alt": "SATURA MM2620 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2620-c2-front.jpg",
+                "alt": "SATURA MM2620 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2620-c2-links.jpg",
+                "alt": "SATURA MM2620 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2620-c2-rechts.jpg",
+                "alt": "SATURA MM2620 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2620-c2-seite.jpg",
+                "alt": "SATURA MM2620 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2620-c3-front.jpg",
+                "alt": "SATURA MM2620 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2620-c3-links.jpg",
+                "alt": "SATURA MM2620 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2620-c3-rechts.jpg",
+                "alt": "SATURA MM2620 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2620-c3-seite.jpg",
+                "alt": "SATURA MM2620 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
         "size": {
           "lens": 54,
           "bridge": 22,
           "temple": 145
         },
-        "material": "Metall / Acetat",
+        "material": "Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
         "sun": false,
-        "source": "https://molokaeyewear.pl/moloka/moloka-hypnotize-mm2432"
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2620"
+      },
+      {
+        "id": "mm-2619",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2619",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2619-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2619 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2619-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2619 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2619-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2619 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2619-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2619 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2619-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2619 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2619-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2619 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2619-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2619 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2619-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2619 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2619-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2619 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2619-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2619 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2619-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2619 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2619-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2619 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 57,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2619"
+      },
+      {
+        "id": "mm-2618",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2618",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2618-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2618 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2618-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2618 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2618-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2618 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2618-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2618 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2618-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2618 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2618-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2618 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2618-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2618 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2618-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2618 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2618"
+      },
+      {
+        "id": "mm-2617",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2617",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2617-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2617 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2617-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2617 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2617-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2617 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2617-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2617 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2617-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2617 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2617-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2617 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2617-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2617 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2617-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2617 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2617-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2617 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2617-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2617 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2617-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2617 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2617-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2617 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 58,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2617"
+      },
+      {
+        "id": "mm-2616",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2616",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2616-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2616 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2616-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2616 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2616-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2616 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2616-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2616 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2616-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2616 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2616-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2616 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2616-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2616 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2616-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2616 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2616-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2616 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2616-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2616 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2616-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2616 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2616-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2616 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 58,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2616"
+      },
+      {
+        "id": "mm-2615",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2615",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C3 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c4-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c4-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C4 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c4-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C4 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c4-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C4 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c5-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c5-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C5 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c5-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C5 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c5-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C5 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2615-c6-front.jpg",
+                "alt": "PREMIUM SIZE MM2615 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2615-c6-links.jpg",
+                "alt": "PREMIUM SIZE MM2615 C6 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2615-c6-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2615 C6 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2615-c6-seite.jpg",
+                "alt": "PREMIUM SIZE MM2615 C6 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 58,
+          "bridge": 20,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2615"
+      },
+      {
+        "id": "mm-2614",
+        "collection": "moloka",
+        "line": "premium-size",
+        "name": "PREMIUM SIZE MM2614",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c1-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c1-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c1-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c1-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c2-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c2-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c2-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c2-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c3-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c3-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c3-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c3-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C3 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c4-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c4-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C4 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c4-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C4 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c4-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C4 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c5-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c5-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C5 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c5-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C5 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c5-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C5 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2614-c6-front.jpg",
+                "alt": "PREMIUM SIZE MM2614 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2614-c6-links.jpg",
+                "alt": "PREMIUM SIZE MM2614 C6 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2614-c6-rechts.jpg",
+                "alt": "PREMIUM SIZE MM2614 C6 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2614-c6-seite.jpg",
+                "alt": "PREMIUM SIZE MM2614 C6 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 21,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2614"
+      },
+      {
+        "id": "mm-2613",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2613",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2613-c1-front.jpg",
+                "alt": "SATURA MM2613 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2613-c1-links.jpg",
+                "alt": "SATURA MM2613 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2613-c1-rechts.jpg",
+                "alt": "SATURA MM2613 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2613-c1-seite.jpg",
+                "alt": "SATURA MM2613 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2613-c2-front.jpg",
+                "alt": "SATURA MM2613 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2613-c2-links.jpg",
+                "alt": "SATURA MM2613 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2613-c2-rechts.jpg",
+                "alt": "SATURA MM2613 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2613-c2-seite.jpg",
+                "alt": "SATURA MM2613 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2613-c3-front.jpg",
+                "alt": "SATURA MM2613 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2613-c3-links.jpg",
+                "alt": "SATURA MM2613 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2613-c3-rechts.jpg",
+                "alt": "SATURA MM2613 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2613-c3-seite.jpg",
+                "alt": "SATURA MM2613 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 22,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2613"
+      },
+      {
+        "id": "mm-2608",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2608",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2608-c1-front.jpg",
+                "alt": "SATURA MM2608 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2608-c1-links.jpg",
+                "alt": "SATURA MM2608 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2608-c1-rechts.jpg",
+                "alt": "SATURA MM2608 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2608-c1-seite.jpg",
+                "alt": "SATURA MM2608 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2608-c2-front.jpg",
+                "alt": "SATURA MM2608 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2608-c2-links.jpg",
+                "alt": "SATURA MM2608 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2608-c2-rechts.jpg",
+                "alt": "SATURA MM2608 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2608-c2-seite.jpg",
+                "alt": "SATURA MM2608 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2608-c3-front.jpg",
+                "alt": "SATURA MM2608 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2608-c3-links.jpg",
+                "alt": "SATURA MM2608 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2608-c3-rechts.jpg",
+                "alt": "SATURA MM2608 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2608-c3-seite.jpg",
+                "alt": "SATURA MM2608 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 17,
+          "temple": 142
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2608"
+      },
+      {
+        "id": "aj-8",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ8",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj8-c2-front.jpg",
+                "alt": "SATURA AJ8 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj8-c2-links.jpg",
+                "alt": "SATURA AJ8 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj8-c2-rechts.jpg",
+                "alt": "SATURA AJ8 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj8-c2-seite.jpg",
+                "alt": "SATURA AJ8 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 18,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj8"
+      },
+      {
+        "id": "ag-18-1",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AG18-1",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ag18-1-c1-front.jpg",
+                "alt": "SATURA AG18-1 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ag18-1-c1-links.jpg",
+                "alt": "SATURA AG18-1 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ag18-1-c1-rechts.jpg",
+                "alt": "SATURA AG18-1 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ag18-1-c1-seite.jpg",
+                "alt": "SATURA AG18-1 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ag18-1-c2-front.jpg",
+                "alt": "SATURA AG18-1 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ag18-1-c2-links.jpg",
+                "alt": "SATURA AG18-1 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/ag18-1-c2-rechts.jpg",
+                "alt": "SATURA AG18-1 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ag18-1-c2-seite.jpg",
+                "alt": "SATURA AG18-1 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ag18-1-c3-front.jpg",
+                "alt": "SATURA AG18-1 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ag18-1-c3-links.jpg",
+                "alt": "SATURA AG18-1 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/ag18-1-c3-rechts.jpg",
+                "alt": "SATURA AG18-1 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ag18-1-c3-seite.jpg",
+                "alt": "SATURA AG18-1 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 57,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-ag18"
+      },
+      {
+        "id": "ap-14-1",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AP14-1",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ap14-1-c1-front.jpg",
+                "alt": "SATURA AP14-1 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap14-1-c1-links.jpg",
+                "alt": "SATURA AP14-1 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap14-1-c1-rechts.jpg",
+                "alt": "SATURA AP14-1 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap14-1-c1-seite.jpg",
+                "alt": "SATURA AP14-1 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ap14-1-c2-front.jpg",
+                "alt": "SATURA AP14-1 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap14-1-c2-links.jpg",
+                "alt": "SATURA AP14-1 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap14-1-c2-rechts.jpg",
+                "alt": "SATURA AP14-1 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap14-1-c2-seite.jpg",
+                "alt": "SATURA AP14-1 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ap14-1-c3-front.jpg",
+                "alt": "SATURA AP14-1 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap14-1-c3-links.jpg",
+                "alt": "SATURA AP14-1 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap14-1-c3-rechts.jpg",
+                "alt": "SATURA AP14-1 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap14-1-c3-seite.jpg",
+                "alt": "SATURA AP14-1 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 19,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap14"
+      },
+      {
+        "id": "ap-5-1",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AP5-1",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ap5-1-c1-front.jpg",
+                "alt": "SATURA AP5-1 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap5-1-c1-links.jpg",
+                "alt": "SATURA AP5-1 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap5-1-c1-rechts.jpg",
+                "alt": "SATURA AP5-1 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap5-1-c1-seite.jpg",
+                "alt": "SATURA AP5-1 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ap5-1-c3-front.jpg",
+                "alt": "SATURA AP5-1 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap5-1-c3-links.jpg",
+                "alt": "SATURA AP5-1 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap5-1-c3-rechts.jpg",
+                "alt": "SATURA AP5-1 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap5-1-c3-seite.jpg",
+                "alt": "SATURA AP5-1 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 20,
+          "temple": 142
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap5"
       },
       {
         "id": "k-2624",
@@ -1008,6 +2480,234 @@
         "source": "https://molokaeyewear.pl/moloka/kanza-k2623"
       },
       {
+        "id": "k-2622",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2622",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2622-c1-front.jpg",
+                "alt": "KANZA K2622 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2622-c1-links.jpg",
+                "alt": "KANZA K2622 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2622-c1-rechts.jpg",
+                "alt": "KANZA K2622 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2622-c1-seite.jpg",
+                "alt": "KANZA K2622 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2622-c3-front.jpg",
+                "alt": "KANZA K2622 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2622-c3-links.jpg",
+                "alt": "KANZA K2622 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2622-c3-rechts.jpg",
+                "alt": "KANZA K2622 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2622-c3-seite.jpg",
+                "alt": "KANZA K2622 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2622"
+      },
+      {
+        "id": "k-2621",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2621",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2621-c1-front.jpg",
+                "alt": "KANZA K2621 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2621-c1-links.jpg",
+                "alt": "KANZA K2621 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2621-c1-rechts.jpg",
+                "alt": "KANZA K2621 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2621-c1-seite.jpg",
+                "alt": "KANZA K2621 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2621-c2-front.jpg",
+                "alt": "KANZA K2621 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2621-c2-links.jpg",
+                "alt": "KANZA K2621 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2621-c2-rechts.jpg",
+                "alt": "KANZA K2621 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2621-c2-seite.jpg",
+                "alt": "KANZA K2621 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2621-c3-front.jpg",
+                "alt": "KANZA K2621 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2621-c3-links.jpg",
+                "alt": "KANZA K2621 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2621-c3-rechts.jpg",
+                "alt": "KANZA K2621 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2621-c3-seite.jpg",
+                "alt": "KANZA K2621 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 50,
+          "bridge": 16,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen & Herren",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2621"
+      },
+      {
+        "id": "k-2620",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2620",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2620-c1-front.jpg",
+                "alt": "KANZA K2620 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2620-c1-links.jpg",
+                "alt": "KANZA K2620 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2620-c1-rechts.jpg",
+                "alt": "KANZA K2620 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2620-c1-seite.jpg",
+                "alt": "KANZA K2620 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2620-c2-front.jpg",
+                "alt": "KANZA K2620 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2620-c2-links.jpg",
+                "alt": "KANZA K2620 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2620-c2-rechts.jpg",
+                "alt": "KANZA K2620 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2620-c2-seite.jpg",
+                "alt": "KANZA K2620 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2620"
+      },
+      {
         "id": "rsd-6018",
         "collection": "moloka",
         "line": "zorella",
@@ -1078,6 +2778,146 @@
         "isNew": false,
         "sun": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6018"
+      },
+      {
+        "id": "mm-2602",
+        "collection": "moloka",
+        "line": "essence",
+        "name": "ESSENCE MM2602",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2602-c1-front.jpg",
+                "alt": "ESSENCE MM2602 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2602-c1-links.jpg",
+                "alt": "ESSENCE MM2602 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2602-c1-rechts.jpg",
+                "alt": "ESSENCE MM2602 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2602-c1-seite.jpg",
+                "alt": "ESSENCE MM2602 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 57,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-essence-mm2602"
+      },
+      {
+        "id": "mm-2432",
+        "collection": "moloka",
+        "line": "hypnotize",
+        "name": "HYPNOTIZE MM2432",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2432-c1-front.jpg",
+                "alt": "HYPNOTIZE MM2432 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2432-c1-links.jpg",
+                "alt": "HYPNOTIZE MM2432 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2432-c1-rechts.jpg",
+                "alt": "HYPNOTIZE MM2432 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2432-c1-seite.jpg",
+                "alt": "HYPNOTIZE MM2432 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2432-c2-front.jpg",
+                "alt": "HYPNOTIZE MM2432 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2432-c2-links.jpg",
+                "alt": "HYPNOTIZE MM2432 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2432-c2-rechts.jpg",
+                "alt": "HYPNOTIZE MM2432 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2432-c2-seite.jpg",
+                "alt": "HYPNOTIZE MM2432 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2432-c3-front.jpg",
+                "alt": "HYPNOTIZE MM2432 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2432-c3-links.jpg",
+                "alt": "HYPNOTIZE MM2432 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2432-c3-rechts.jpg",
+                "alt": "HYPNOTIZE MM2432 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2432-c3-seite.jpg",
+                "alt": "HYPNOTIZE MM2432 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.48,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 22,
+          "temple": 145
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-hypnotize-mm2432"
       }
     ]
   };

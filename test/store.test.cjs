@@ -191,7 +191,13 @@ test('product photos: real Moloka models (MM2629 first, cover C6) have photos in
   }
   // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
-  assert.equal(moloka.length, 10);
+  assert.equal(moloka.length, 30);
+  // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more, newest first = the manufacturer's site order (import-moloka refuses another)
+  assert.deepEqual(moloka.map((p) => p.id), ['mm-2629', 'mm-2628', 'mm-2627', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
+    'mm-2621', 'mm-2620', 'mm-2619', 'mm-2618', 'mm-2617', 'mm-2616', 'mm-2615', 'mm-2614', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1',
+    'ap-14-1', 'ap-5-1', 'k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620', 'rsd-6018', 'mm-2602', 'mm-2432']);
+  // MM2613 C1 has no measurements on the site, C2 and C3 do: the model takes them
+  assert.deepEqual(moloka.find((p) => p.id === 'mm-2613').size, { lens: 55, bridge: 22, temple: 145 });
   assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // his first photos (C6) stay the cover, front first
@@ -213,10 +219,11 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   }
   const ids = (list) => list.map((p) => p.id);
   for (const l of moloka.lines) assert.ok(S.filterProducts(D.PRODUCTS, 'moloka', '', false, l.id).length > 0, l.id + ' has models');
-  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'satura')), ['mm-2629', 'mm-2626']);
-  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623']);
+  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'satura')), ['mm-2629', 'mm-2626', 'mm-2623', 'mm-2622',
+    'mm-2621', 'mm-2620', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1', 'ap-14-1', 'ap-5-1']);
+  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620']);
   // no line = the whole brand, models without a line (MOLOKA MM2628) included
-  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 10);
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 30);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), ['rsd-6018']);
 });
 
@@ -260,5 +267,5 @@ test('photo scale: a model shot with more margin looks as big as the others in e
       }
     }
   }
-  assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mm-2432', 'rsd-6018']);
+  assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['rsd-6018', 'mm-2432']);
 });

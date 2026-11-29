@@ -87,6 +87,12 @@ function build(folder, catalogFile) {
   const index = readIndex(folder);
   const pages = new Map(JSON.parse(fs.readFileSync(catalogFile, 'utf8')).filter((p) => p && p.url).map((p) => [p.url, p]));
   const lineBySource = new Map(config.lines.map((l) => [l.source, l]));
+  // the app shows the models in the manufacturer's order (index.csv = site order, newest first; FILIP 2026-11-29 13:56)
+  const siteOrder = [...new Set(index.map((r) => r.model))];
+  const wanted = config.models.map((m) => m.model);
+  if (new Set(wanted).size !== wanted.length) fail('a model is listed twice in moloka-models.json');
+  const sorted = wanted.slice().sort((a, b) => siteOrder.indexOf(a) - siteOrder.indexOf(b));
+  if (wanted.join() !== sorted.join()) fail('moloka-models.json is not in site order (index.csv), expected: ' + sorted.join(', '));
   const copies = [];
   const products = config.models.map((entry) => {
     const rows = index.filter((r) => r.model === entry.model);
@@ -113,7 +119,10 @@ function build(folder, catalogFile) {
     };
     const colourPages = codes.map(pageOf);
 
-    const size = same(colourPages.map((p) => parseSize(p.text)), 'size', entry.model);
+    // a colour page without measurements (MM2613 C1) is no conflict: the frame is the same in every colour; different
+    // measurements on two pages still fail
+    const sizes = colourPages.map((p) => parseSize(p.text)).filter(Boolean);
+    const size = sizes.length ? same(sizes, 'size', entry.model) : null;
     const materials = new Set();
     const genders = new Set();
     let sun = false;
