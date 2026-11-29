@@ -304,26 +304,38 @@ test('mood cards in "Alle" (NOTO-1): every 4th slot from 1, collections in turn,
   assert.equal(S.moodPhoto(c, -1), 'x');
 });
 
-test('Moloka mood cards in "Alle" (NOTO-1, FILIP 15:31): three Noto photos, each card of the feed a different one', () => {
+// FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10)
+const MOOD_PHOTOS = {
+  moloka: /^img\/mood\/moloka-noto-\d+\.jpg$/,
+  success: /^img\/mood\/success-[123]\.jpg$/,
+  bergman: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/
+};
+
+test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success and Bergman): three photos, each card a different one', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
-  assert.equal(moloka.moodPhotos.length, 3);
-  for (const src of moloka.moodPhotos) {
-    assert.match(src, /^img\/mood\/moloka-noto-\d+\.jpg$/);
-    const b = fs.readFileSync(path.join(__dirname, '..', 'app', src));
-    assert.equal(b.toString('hex', 0, 3), 'ffd8ff', src + ' is a JPEG');
-    // downscaled for the app (FILIP's originals are ~20 MB): a card is at most ~400 px wide on a 2x screen
-    assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
+  for (const id of Object.keys(MOOD_PHOTOS)) {
+    const c = D.COLLECTIONS.find((x) => x.id === id);
+    assert.equal(c.moodPhotos.length, 3, id);
+    assert.equal(new Set(c.moodPhotos).size, 3, id + ' photos differ');
+    for (const src of c.moodPhotos) {
+      assert.match(src, MOOD_PHOTOS[id]);
+      const b = fs.readFileSync(path.join(__dirname, '..', 'app', src));
+      assert.equal(b.toString('hex', 0, 3), 'ffd8ff', src + ' is a JPEG');
+      // downscaled for the app (FILIP's originals are up to ~20 MB): a card is at most ~400 px wide on a 2x screen
+      assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
+    }
+    // the real feed: every card of the brand shows another photo, the first three cover all three
+    const shown = [];
+    for (let i = 0; i < D.PRODUCTS.length; i++) {
+      const m = S.moodSlot(i, D.COLLECTIONS);
+      if (m && m.collection.id === id) shown.push(S.moodPhoto(m.collection, m.k));
+    }
+    assert.ok(shown.length >= 3, 'feed has ' + shown.length + ' ' + id + ' cards');
+    assert.deepEqual(shown.slice(0, 3), c.moodPhotos, id);
   }
-  // the real feed: every Moloka card shows another photo, the first three cover all three
-  const shown = [];
-  for (let i = 0; i < D.PRODUCTS.length; i++) {
-    const m = S.moodSlot(i, D.COLLECTIONS);
-    if (m && m.collection.id === 'moloka') shown.push(S.moodPhoto(m.collection, m.k));
-  }
-  assert.ok(shown.length >= 3, 'feed has ' + shown.length + ' Moloka cards');
-  assert.deepEqual(shown.slice(0, 3), moloka.moodPhotos);
-  // other collections keep their frame card
-  assert.ok(D.COLLECTIONS.filter((c) => c.id !== 'moloka').every((c) => S.moodPhoto(c, 0) === null));
+  // the other collections keep their frame card
+  const rest = D.COLLECTIONS.filter((c) => !MOOD_PHOTOS[c.id]);
+  assert.deepEqual(rest.map((c) => c.id), ['trunique', 'nce']);
+  assert.ok(rest.every((c) => S.moodPhoto(c, 0) === null));
 });

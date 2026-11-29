@@ -9,7 +9,7 @@
 // SHELL again on every version. They are cached by the fetch handler below when a page shows them.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v23';
+var CACHE_NAME = 'iber-shell-v24';
 var SHELL = [
   './',
   'index.html',
@@ -30,6 +30,12 @@ var SHELL = [
   'img/mood/moloka-noto-5448.jpg',
   'img/mood/moloka-noto-6275.jpg',
   'img/mood/moloka-noto-6922.jpg',
+  'img/mood/success-1.jpg',
+  'img/mood/success-2.jpg',
+  'img/mood/success-3.jpg',
+  'img/mood/bergman-1-sun.jpg',
+  'img/mood/bergman-2-korrektion.jpg',
+  'img/mood/bergman-3-man.jpg',
   'img/icons/icon-192.png',
   'img/icons/icon-512.png',
   'img/icons/icon-maskable-512.png',
