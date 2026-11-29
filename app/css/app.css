@@ -148,11 +148,12 @@ svg { display: block; }
 .hero h1 { font-family: var(--display); text-transform: uppercase; letter-spacing: .16em; font-weight: 400; font-size: 28px; margin: 0 0 6px; }
 .hero p { margin: 0; color: rgba(255, 255, 255, .75); }
 .hero__logo { display: block; width: min(72%, 280px); height: auto; margin: 4px 0 14px; }
-/* brand logo hero: logo and tagline centered */
+/* brand logo hero: logo and tagline centered. Every brand logo gets the same 14:5 box and is scaled into it
+   (object-fit: contain), so the hero keeps one height whatever the logo's proportions - no jump between brand tabs */
 .hero--logo { text-align: center; }
-.hero--logo .hero__logo { margin: 4px auto 14px; }
-/* light collection tone (Moloka on white): dark text, hairline edge so the card stays visible on the white page */
-.hero--light { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.hero--logo .hero__logo { margin: 4px auto 14px; aspect-ratio: 14 / 5; object-fit: contain; }
+/* light collection tone (Moloka, Bergman on white): dark text, no edge - the hero melts into the white page (FILIP) */
+.hero--light { color: var(--ink); }
 .hero--light p { color: var(--ink-2); }
 
 /* ---------- Neu strip ---------- */
