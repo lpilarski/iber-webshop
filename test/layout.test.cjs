@@ -100,9 +100,9 @@ test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on ever
   assert.ok(specs, 'base .specs rule');
   assert.match(specs[1], /display: flex;/);
   assert.match(specs[1], /flex-wrap: wrap;/);
-  // FILIP 18:45 "even thinner": half a CSS pixel (one device pixel on phones and retina screens), softer grey
-  assert.match(specs[1], /border-top: 0\.5px solid var\(--ink-2\);/);
-  assert.doesNotMatch(specs[1], /border-radius|background|grid/, 'no boxed table left');
+  // FILIP 18:45 "even thinner": a 0.5 px grey strip on top (a 0.5 px border would be rounded up to 1 px by Chrome)
+  assert.match(specs[1], /background: linear-gradient\(var\(--ink-2\), var\(--ink-2\)\) top left \/ 100% 0\.5px no-repeat;/);
+  assert.doesNotMatch(specs[1], /border|grid/, 'no boxed table left, no border line');
   assert.doesNotMatch(css, /\.specs div|specs--one/);
   assert.doesNotMatch(css.slice(css.indexOf('@media')), /specs/);
   const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
