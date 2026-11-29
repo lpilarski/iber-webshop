@@ -120,6 +120,21 @@ test('collection logos: the file exists in app/ and width/height match the PNG (
   }
 });
 
+test('collection tones: light flag matches a light tone (dark text), Moloka is on white', () => {
+  const luminance = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  };
+  const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
+  assert.equal(moloka.tone, '#ffffff');
+  assert.equal(moloka.light, true);
+  for (const c of D.COLLECTIONS) {
+    assert.match(c.tone, /^#[0-9a-f]{6}$/, c.id + ' tone is #rrggbb');
+    if (c.light) assert.ok(luminance(c.tone) > 0.7, c.id + ' is light, its tone must be light');
+    else assert.ok(luminance(c.tone) < 0.4, c.id + ' has white text, its tone must be dark');
+  }
+});
+
 test('product photos: MM2629 C6 is the first product, its photos exist in app/ as JPEGs, sizes are optional', () => {
   const fs = require('node:fs');
   const path = require('node:path');

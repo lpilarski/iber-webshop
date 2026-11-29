@@ -142,12 +142,12 @@
     );
   }
 
-  // Dark mood card for a collection, mixed into the "Alle" feed.
+  // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed.
   function moodTile(collection) {
     var sample = D.PRODUCTS.filter(function (p) { return p.collection === collection.id; })[0];
     return (
-      '<a class="tile mood" href="#/start?c=' + collection.id + '" style="background:' + collection.tone + '">' +
-      '<span class="mood__frame">' + F.frameSvg(sample.shape, '#f3efe8', { metal: isMetal(sample) }) + '</span>' +
+      '<a class="tile mood' + (collection.light ? ' mood--light' : '') + '" href="#/start?c=' + collection.id + '" style="background:' + collection.tone + '">' +
+      '<span class="mood__frame">' + F.frameSvg(sample.shape, collection.light ? '#0b0b0b' : '#f3efe8', { metal: isMetal(sample) }) + '</span>' +
       '<span class="mood__name">' + esc(collection.name) + '</span>' +
       '<span class="mood__line">' + esc(collection.tagline) + '</span>' +
       '<span class="mood__cta">Kollektion ansehen →</span></a>'
@@ -192,7 +192,7 @@
       '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
       '<nav class="chips">' + chips + '</nav>' +
       (c
-        ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
+        ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + (c.light ? ' hero--light' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
         : '') +
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';

@@ -6,8 +6,9 @@
   'use strict';
 
   var COLLECTIONS = [
-    // logo: brand artwork from FILIP (pink on transparent), shown on the collection's black hero
-    { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#000000',
+    // logo: brand artwork from FILIP (pink on transparent), shown on the collection's hero;
+    // light: the tone is a light colour, so hero and mood card use dark text (Moloka on white, FILIP's photo 2026-11-29)
+    { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 } },
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#33403a' },
     { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#2b3340' },
