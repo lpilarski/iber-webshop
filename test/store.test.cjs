@@ -169,7 +169,7 @@ test('collection tones: light flag matches a light tone (dark text), every colle
   }
 });
 
-test('product photos: real Moloka models (MM2629 first, cover C6) have photos in app/ as JPEGs, sizes are optional', () => {
+test('product photos: real Moloka models (MM2629 first, colours C1-C6) have photos in app/ as JPEGs, sizes are optional', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   assert.equal(D.PRODUCTS[0].id, 'mm-2629');
@@ -200,11 +200,17 @@ test('product photos: real Moloka models (MM2629 first, cover C6) have photos in
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2613').size, { lens: 55, bridge: 22, temple: 145 });
   assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
-  // his first photos (C6) stay the cover, front first
+  // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
   assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629');
   assert.deepEqual(D.PRODUCTS[0].size, { lens: 51, bridge: 20, temple: 140 });
-  assert.deepEqual(D.PRODUCTS[0].colors.map((c) => c.key), ['c6', 'c1', 'c2', 'c3', 'c4', 'c5']);
-  assert.equal(D.PRODUCTS[0].colors[0].photos[0].src, 'img/products/mm2629-c6-front.jpg');
+  assert.deepEqual(D.PRODUCTS[0].colors.map((c) => c.key), ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']);
+  assert.equal(D.PRODUCTS[0].colors[0].photos[0].src, 'img/products/mm2629-c1-front.jpg');
+  // every real model lists its colours in number order (C1, C2, ... C10), none moved to the front
+  const colourNo = (c) => Number(c.name.slice(1));
+  for (const p of moloka) {
+    const nos = p.colors.map(colourNo);
+    assert.deepEqual(nos, nos.slice().sort((a, b) => a - b), p.id + ' colours in number order');
+  }
   for (const p of moloka) for (const c of p.colors) assert.match(c.photos[0].src, /-front.jpg$/, p.id + ' ' + c.key + ' front first');
 });
 

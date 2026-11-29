@@ -11,7 +11,7 @@
     { "id": "zorella", "name": "Zorella", "source": "ZORELLA" }
   ],
   "models": [
-    { "model": "MM2629", "line": "SATURA", "cover": "C6", "why": "FILIP P8 2026-11-29: SATURA MM2629 (the site shows no line); C6 = FILIP's first photos" },
+    { "model": "MM2629", "line": "SATURA", "why": "FILIP P8 2026-11-29: SATURA MM2629 (the site shows no line); colours C1-C6 like every model (FILIP 15:20: C6 was first only because it was uploaded first)" },
     { "model": "MM2628" },
     { "model": "MM2627" },
     { "model": "MR05", "frame": 0.905, "why": "MOLOKA-6: site photos are PNG 1920x1440 (4:3), converted to JPEG by import; frame measured on the C1 front (measure.cjs)" },

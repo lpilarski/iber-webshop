@@ -39,30 +39,6 @@
         "shape": null,
         "colors": [
           {
-            "key": "c6",
-            "name": "C6",
-            "hex": null,
-            "stock": "in",
-            "photos": [
-              {
-                "src": "img/products/mm2629-c6-front.jpg",
-                "alt": "SATURA MM2629 C6 – Vorderansicht"
-              },
-              {
-                "src": "img/products/mm2629-c6-links.jpg",
-                "alt": "SATURA MM2629 C6 – Ansicht links"
-              },
-              {
-                "src": "img/products/mm2629-c6-rechts.jpg",
-                "alt": "SATURA MM2629 C6 – Ansicht rechts"
-              },
-              {
-                "src": "img/products/mm2629-c6-seite.jpg",
-                "alt": "SATURA MM2629 C6 – Seitenansicht"
-              }
-            ]
-          },
-          {
             "key": "c1",
             "name": "C1",
             "hex": null,
@@ -179,6 +155,30 @@
               {
                 "src": "img/products/mm2629-c5-seite.jpg",
                 "alt": "SATURA MM2629 C5 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2629-c6-front.jpg",
+                "alt": "SATURA MM2629 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2629-c6-links.jpg",
+                "alt": "SATURA MM2629 C6 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2629-c6-rechts.jpg",
+                "alt": "SATURA MM2629 C6 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2629-c6-seite.jpg",
+                "alt": "SATURA MM2629 C6 – Seitenansicht"
               }
             ]
           }
