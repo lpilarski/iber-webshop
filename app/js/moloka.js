@@ -188,7 +188,7 @@
           "bridge": 20,
           "temple": 140
         },
-        "material": "Metall / Kunststoff",
+        "material": "Metall / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": true,
@@ -352,7 +352,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Kunststoff",
+        "material": "Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": true,
@@ -720,7 +720,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall / Kunststoff",
+        "material": "Metall / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -812,7 +812,7 @@
           "bridge": 22,
           "temple": 145
         },
-        "material": "Metall / Kunststoff",
+        "material": "Metall / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -904,7 +904,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Kunststoff",
+        "material": "Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -996,7 +996,7 @@
           "bridge": 16,
           "temple": 145
         },
-        "material": "Kunststoff",
+        "material": "Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1064,7 +1064,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Kunststoff",
+        "material": "Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,

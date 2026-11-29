@@ -23,7 +23,8 @@ const VIEW_ALT = {
   perspektive: 'Ansicht von oben',
   detail: 'Detail'
 };
-const MATERIAL = { metal: 'Metall', plastik: 'Kunststoff', tytan: 'Titan' };
+// "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff"
+const MATERIAL = { metal: 'Metall', plastik: 'Acetat', tytan: 'Titan' };
 const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 
 function fail(msg) {

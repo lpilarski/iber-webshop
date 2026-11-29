@@ -219,3 +219,12 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 10);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), ['rsd-6018']);
 });
+
+test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FILIP 2026-11-29)', () => {
+  for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /Kunststoff|Azetat/, p.id + ' material');
+  const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
+  assert.ok(moloka.some((p) => p.material === 'Acetat'), 'a Moloka model in acetate');
+  assert.ok(moloka.some((p) => p.material === 'Metall / Acetat'), 'a Moloka model in metal and acetate');
+  // search finds the new word
+  assert.ok(S.filterProducts(D.PRODUCTS, null, 'acetat', false).some((p) => p.collection === 'moloka'));
+});
