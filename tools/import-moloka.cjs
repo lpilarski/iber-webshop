@@ -123,8 +123,21 @@ function build(folder, catalogFile) {
 
     // a colour page without measurements (MM2613 C1) is no conflict: the frame is the same in every colour; different
     // measurements on two pages still fail
+    // A model whose colour pages disagree (K2617: C1 52-19-140, C2 and C3 52-19-145) needs "size" in moloka-models.json:
+    // it must be one of the sizes on the site, or null (no measurements shown, when no page can be trusted: MM2612 1:1),
+    // and is refused when the pages agree, so it never replaces site data.
     const sizes = colourPages.map((p) => parseSize(p.text)).filter(Boolean);
-    const size = sizes.length ? same(sizes, 'size', entry.model) : null;
+    let size;
+    if (entry.size !== undefined) {
+      const found = [...new Set(sizes.map((s) => JSON.stringify(s)))];
+      if (found.length < 2) fail(entry.model + ': "size" is set but the colour pages agree - remove it');
+      if (entry.size !== null && !/^\d{2}-\d{2}-\d{3}$/.test(entry.size)) fail(entry.model + ': size must look like 52-19-145 or be null');
+      const chosen = entry.size === null ? null : parseSize(entry.size);
+      if (chosen && !found.includes(JSON.stringify(chosen))) fail(entry.model + ': size ' + entry.size + ' is on none of its colour pages');
+      size = chosen;
+    } else {
+      size = sizes.length ? same(sizes, 'size', entry.model) : null;
+    }
     const materials = new Set();
     const genders = new Set();
     let sun = false;

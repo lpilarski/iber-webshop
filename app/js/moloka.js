@@ -3068,6 +3068,626 @@
         "source": "https://molokaeyewear.pl/moloka/kanza-k2620"
       },
       {
+        "id": "k-2619",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2619",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2619-c1-front.jpg",
+                "alt": "KANZA K2619 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2619-c1-links.jpg",
+                "alt": "KANZA K2619 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2619-c1-rechts.jpg",
+                "alt": "KANZA K2619 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2619-c1-seite.jpg",
+                "alt": "KANZA K2619 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2619-c2-front.jpg",
+                "alt": "KANZA K2619 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2619-c2-links.jpg",
+                "alt": "KANZA K2619 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2619-c2-rechts.jpg",
+                "alt": "KANZA K2619 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2619-c2-seite.jpg",
+                "alt": "KANZA K2619 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2619-c3-front.jpg",
+                "alt": "KANZA K2619 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2619-c3-links.jpg",
+                "alt": "KANZA K2619 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2619-c3-rechts.jpg",
+                "alt": "KANZA K2619 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2619-c3-seite.jpg",
+                "alt": "KANZA K2619 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 20,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2619"
+      },
+      {
+        "id": "k-2618",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2618",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2618-c1-front.jpg",
+                "alt": "KANZA K2618 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2618-c1-links.jpg",
+                "alt": "KANZA K2618 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2618-c1-rechts.jpg",
+                "alt": "KANZA K2618 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2618-c1-seite.jpg",
+                "alt": "KANZA K2618 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2618-c2-front.jpg",
+                "alt": "KANZA K2618 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2618-c2-links.jpg",
+                "alt": "KANZA K2618 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2618-c2-rechts.jpg",
+                "alt": "KANZA K2618 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2618-c2-seite.jpg",
+                "alt": "KANZA K2618 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2618-c3-front.jpg",
+                "alt": "KANZA K2618 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2618-c3-links.jpg",
+                "alt": "KANZA K2618 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2618-c3-rechts.jpg",
+                "alt": "KANZA K2618 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2618-c3-seite.jpg",
+                "alt": "KANZA K2618 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2618"
+      },
+      {
+        "id": "k-2617",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2617",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2617-c1-front.jpg",
+                "alt": "KANZA K2617 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2617-c1-links.jpg",
+                "alt": "KANZA K2617 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2617-c1-rechts.jpg",
+                "alt": "KANZA K2617 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2617-c1-seite.jpg",
+                "alt": "KANZA K2617 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2617-c2-front.jpg",
+                "alt": "KANZA K2617 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2617-c2-links.jpg",
+                "alt": "KANZA K2617 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2617-c2-rechts.jpg",
+                "alt": "KANZA K2617 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2617-c2-seite.jpg",
+                "alt": "KANZA K2617 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2617-c3-front.jpg",
+                "alt": "KANZA K2617 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2617-c3-links.jpg",
+                "alt": "KANZA K2617 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2617-c3-rechts.jpg",
+                "alt": "KANZA K2617 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2617-c3-seite.jpg",
+                "alt": "KANZA K2617 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2617"
+      },
+      {
+        "id": "k-2616",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2616",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2616-c1-front.jpg",
+                "alt": "KANZA K2616 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2616-c1-links.jpg",
+                "alt": "KANZA K2616 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2616-c1-rechts.jpg",
+                "alt": "KANZA K2616 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2616-c1-seite.jpg",
+                "alt": "KANZA K2616 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2616-c2-front.jpg",
+                "alt": "KANZA K2616 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2616-c2-links.jpg",
+                "alt": "KANZA K2616 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2616-c2-rechts.jpg",
+                "alt": "KANZA K2616 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2616-c2-seite.jpg",
+                "alt": "KANZA K2616 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2616-c3-front.jpg",
+                "alt": "KANZA K2616 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2616-c3-links.jpg",
+                "alt": "KANZA K2616 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2616-c3-rechts.jpg",
+                "alt": "KANZA K2616 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2616-c3-seite.jpg",
+                "alt": "KANZA K2616 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 50,
+          "bridge": 90,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2616"
+      },
+      {
+        "id": "k-2615",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2615",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2615-c1-front.jpg",
+                "alt": "KANZA K2615 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2615-c1-links.jpg",
+                "alt": "KANZA K2615 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2615-c1-rechts.jpg",
+                "alt": "KANZA K2615 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2615-c1-seite.jpg",
+                "alt": "KANZA K2615 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2615-c2-front.jpg",
+                "alt": "KANZA K2615 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2615-c2-links.jpg",
+                "alt": "KANZA K2615 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2615-c2-rechts.jpg",
+                "alt": "KANZA K2615 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2615-c2-seite.jpg",
+                "alt": "KANZA K2615 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2615-c3-front.jpg",
+                "alt": "KANZA K2615 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2615-c3-links.jpg",
+                "alt": "KANZA K2615 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2615-c3-rechts.jpg",
+                "alt": "KANZA K2615 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2615-c3-seite.jpg",
+                "alt": "KANZA K2615 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2615"
+      },
+      {
+        "id": "k-2626",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2626",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2626-c1-front.jpg",
+                "alt": "KANZA K2626 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2626-c1-links.jpg",
+                "alt": "KANZA K2626 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2626-c1-rechts.jpg",
+                "alt": "KANZA K2626 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2626-c1-seite.jpg",
+                "alt": "KANZA K2626 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2626-c2-front.jpg",
+                "alt": "KANZA K2626 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2626-c2-links.jpg",
+                "alt": "KANZA K2626 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2626-c2-rechts.jpg",
+                "alt": "KANZA K2626 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2626-c2-seite.jpg",
+                "alt": "KANZA K2626 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2626-c3-front.jpg",
+                "alt": "KANZA K2626 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2626-c3-links.jpg",
+                "alt": "KANZA K2626 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2626-c3-rechts.jpg",
+                "alt": "KANZA K2626 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2626-c3-seite.jpg",
+                "alt": "KANZA K2626 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 15,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2626"
+      },
+      {
+        "id": "k-2625",
+        "collection": "moloka",
+        "line": "kanza",
+        "name": "KANZA K2625",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2625-c1-front.jpg",
+                "alt": "KANZA K2625 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2625-c1-links.jpg",
+                "alt": "KANZA K2625 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2625-c1-rechts.jpg",
+                "alt": "KANZA K2625 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2625-c1-seite.jpg",
+                "alt": "KANZA K2625 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/k2625-c3-front.jpg",
+                "alt": "KANZA K2625 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/k2625-c3-links.jpg",
+                "alt": "KANZA K2625 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/k2625-c3-rechts.jpg",
+                "alt": "KANZA K2625 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/k2625-c3-seite.jpg",
+                "alt": "KANZA K2625 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 15,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/kanza-k2025"
+      },
+      {
         "id": "rsd-6018",
         "collection": "moloka",
         "line": "zorella",
@@ -3138,6 +3758,882 @@
         "isNew": false,
         "sun": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6018"
+      },
+      {
+        "id": "rsd-6015",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6015",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6015-c1-front.jpg",
+                "alt": "ZORELLA RSD6015 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6015-c1-links.jpg",
+                "alt": "ZORELLA RSD6015 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6015-c3-front.jpg",
+                "alt": "ZORELLA RSD6015 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6015-c3-links.jpg",
+                "alt": "ZORELLA RSD6015 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6015-c4-front.jpg",
+                "alt": "ZORELLA RSD6015 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6015-c4-links.jpg",
+                "alt": "ZORELLA RSD6015 C4 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.714,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6015"
+      },
+      {
+        "id": "rsd-6014",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6014",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6014-c1-front.jpg",
+                "alt": "ZORELLA RSD6014 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6014-c1-links.jpg",
+                "alt": "ZORELLA RSD6014 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6014-c2-front.jpg",
+                "alt": "ZORELLA RSD6014 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6014-c2-links.jpg",
+                "alt": "ZORELLA RSD6014 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6014-c3-front.jpg",
+                "alt": "ZORELLA RSD6014 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6014-c3-links.jpg",
+                "alt": "ZORELLA RSD6014 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.69,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 53,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6014"
+      },
+      {
+        "id": "rsd-6013",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6013",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6013-c1-front.jpg",
+                "alt": "ZORELLA RSD6013 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6013-c1-links.jpg",
+                "alt": "ZORELLA RSD6013 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6013-c4-front.jpg",
+                "alt": "ZORELLA RSD6013 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6013-c4-links.jpg",
+                "alt": "ZORELLA RSD6013 C4 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.75,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6013"
+      },
+      {
+        "id": "rsd-6012",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6012",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6012-c2-front.jpg",
+                "alt": "ZORELLA RSD6012 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6012-c2-links.jpg",
+                "alt": "ZORELLA RSD6012 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6012-c3-front.jpg",
+                "alt": "ZORELLA RSD6012 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6012-c3-links.jpg",
+                "alt": "ZORELLA RSD6012 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6012-c4-front.jpg",
+                "alt": "ZORELLA RSD6012 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6012-c4-links.jpg",
+                "alt": "ZORELLA RSD6012 C4 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.728,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6012"
+      },
+      {
+        "id": "rsd-6011",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6011",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6011-c2-front.jpg",
+                "alt": "ZORELLA RSD6011 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6011-c2-links.jpg",
+                "alt": "ZORELLA RSD6011 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6011-c3-front.jpg",
+                "alt": "ZORELLA RSD6011 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6011-c3-links.jpg",
+                "alt": "ZORELLA RSD6011 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6011-c4-front.jpg",
+                "alt": "ZORELLA RSD6011 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6011-c4-links.jpg",
+                "alt": "ZORELLA RSD6011 C4 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.722,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 53,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6011"
+      },
+      {
+        "id": "rsd-6010",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA RSD6010",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6010-c1-front.jpg",
+                "alt": "ZORELLA RSD6010 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6010-c1-links.jpg",
+                "alt": "ZORELLA RSD6010 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6010-c3-front.jpg",
+                "alt": "ZORELLA RSD6010 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6010-c3-links.jpg",
+                "alt": "ZORELLA RSD6010 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/rsd6010-c4-front.jpg",
+                "alt": "ZORELLA RSD6010 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/rsd6010-c4-links.jpg",
+                "alt": "ZORELLA RSD6010 C4 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.756,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 55,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-rsd6010"
+      },
+      {
+        "id": "z-06",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA Z06",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z06-c2-front.jpg",
+                "alt": "ZORELLA Z06 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z06-c2-links.jpg",
+                "alt": "ZORELLA Z06 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z06-c3-front.jpg",
+                "alt": "ZORELLA Z06 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z06-c3-links.jpg",
+                "alt": "ZORELLA Z06 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.947,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 16,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-z06"
+      },
+      {
+        "id": "z-05",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA Z05",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z05-c1-front.jpg",
+                "alt": "ZORELLA Z05 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z05-c1-links.jpg",
+                "alt": "ZORELLA Z05 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z05-c2-front.jpg",
+                "alt": "ZORELLA Z05 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z05-c2-links.jpg",
+                "alt": "ZORELLA Z05 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z05-c3-front.jpg",
+                "alt": "ZORELLA Z05 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z05-c3-links.jpg",
+                "alt": "ZORELLA Z05 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.928,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 53,
+          "bridge": 16,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-z05"
+      },
+      {
+        "id": "z-04",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA Z04",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z04-c1-front.jpg",
+                "alt": "ZORELLA Z04 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z04-c1-links.jpg",
+                "alt": "ZORELLA Z04 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z04-c2-front.jpg",
+                "alt": "ZORELLA Z04 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z04-c2-links.jpg",
+                "alt": "ZORELLA Z04 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z04-c3-front.jpg",
+                "alt": "ZORELLA Z04 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z04-c3-links.jpg",
+                "alt": "ZORELLA Z04 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.93,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 52,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-z04"
+      },
+      {
+        "id": "z-02",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA Z02",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z02-c1-front.jpg",
+                "alt": "ZORELLA Z02 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z02-c1-links.jpg",
+                "alt": "ZORELLA Z02 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z02-c3-front.jpg",
+                "alt": "ZORELLA Z02 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z02-c3-links.jpg",
+                "alt": "ZORELLA Z02 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.824,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 16,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-z02"
+      },
+      {
+        "id": "z-01",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA Z01",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z01-c1-front.jpg",
+                "alt": "ZORELLA Z01 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z01-c1-links.jpg",
+                "alt": "ZORELLA Z01 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z01-c2-front.jpg",
+                "alt": "ZORELLA Z01 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z01-c2-links.jpg",
+                "alt": "ZORELLA Z01 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/z01-c3-front.jpg",
+                "alt": "ZORELLA Z01 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/z01-c3-links.jpg",
+                "alt": "ZORELLA Z01 C3 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.921,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 53,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/zorella-z01"
+      },
+      {
+        "id": "mm-2612",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2612",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2612-c1-front.jpg",
+                "alt": "SATURA MM2612 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2612-c1-links.jpg",
+                "alt": "SATURA MM2612 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2612-c1-rechts.jpg",
+                "alt": "SATURA MM2612 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2612-c1-seite.jpg",
+                "alt": "SATURA MM2612 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2612-c3-front.jpg",
+                "alt": "SATURA MM2612 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2612-c3-links.jpg",
+                "alt": "SATURA MM2612 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2612-c3-rechts.jpg",
+                "alt": "SATURA MM2612 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2612-c3-seite.jpg",
+                "alt": "SATURA MM2612 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": null,
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2612"
+      },
+      {
+        "id": "mm-2611",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2611",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2611-c1-front.jpg",
+                "alt": "SATURA MM2611 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2611-c1-links.jpg",
+                "alt": "SATURA MM2611 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2611-c1-rechts.jpg",
+                "alt": "SATURA MM2611 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2611-c1-seite.jpg",
+                "alt": "SATURA MM2611 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2611-c3-front.jpg",
+                "alt": "SATURA MM2611 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2611-c3-links.jpg",
+                "alt": "SATURA MM2611 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2611-c3-rechts.jpg",
+                "alt": "SATURA MM2611 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2611-c3-seite.jpg",
+                "alt": "SATURA MM2611 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 16,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2611"
       },
       {
         "id": "mm-2602",
