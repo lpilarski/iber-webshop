@@ -68,9 +68,11 @@
 
   // style attribute that scales a photo shot with more margin to the frame size of the others (FOTO-2);
   // box = picture box aspect and fit as in app.css (.photo 4:3 cover, .gallery 1:1 contain, .swatch__pic 1:1 contain)
+  // A cover box that would cut the frame off shows the whole photo instead (contain, MOLOKA-9; S.photoCutsFrame).
   function scaleAttr(product, box, cover) {
     var z = S.photoScale(product, box, cover);
-    return Math.abs(z - 1) < 0.01 ? '' : ' style="scale: ' + z + '"';
+    var style = (S.photoCutsFrame(product, box, cover) ? 'object-fit: contain; ' : '') + (Math.abs(z - 1) < 0.01 ? '' : 'scale: ' + z);
+    return style ? ' style="' + style.trim() + '"' : '';
   }
 
   // small copy of a photo for tiles, the Neu strip, swatches and cart lines (MINI-1); the full photo when it has none

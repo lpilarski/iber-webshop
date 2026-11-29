@@ -136,11 +136,22 @@
     var fit = product && product.photoFit;
     if (!fit) return 1;
     // shown photo width / box width
-    function shown(aspect) {
+    function shown(aspect, asCover) {
       var r = aspect / boxAspect;
-      return cover ? Math.max(1, r) : Math.min(1, r);
+      return asCover ? Math.max(1, r) : Math.min(1, r);
     }
-    return Math.round((1000 * (STD_FRAME * shown(1))) / (fit.frame * shown(fit.aspect))) / 1000;
+    // the standard photo keeps the box's fit; a photo whose frame the box would cut off (MOLOKA-9: 2.5:1 photos in a
+    // 4:3 cover box) is shown with contain (app.js scaleAttr), so the whole frame is visible at the standard size
+    var own = cover && !photoCutsFrame(product, boxAspect, cover);
+    return Math.round((1000 * (STD_FRAME * shown(1, cover))) / (fit.frame * shown(fit.aspect, own))) / 1000;
+  }
+
+  // true when object-fit cover in a box of aspect boxAspect would crop the photo narrower than its frame (the frame
+  // is wider than the box): scaling cannot bring the cut part back, so the box shows the photo with contain instead
+  // (MOLOKA-9 MS/MG 2.5:1, frame 96 %; Z01-Z06 3:2, frame ~93 %, lost the temple tips before).
+  function photoCutsFrame(product, boxAspect, cover) {
+    var fit = product && product.photoFit;
+    return !!(fit && cover && fit.frame * Math.max(1, fit.aspect / boxAspect) > 1);
   }
 
   // Masonry feed in n explicit columns: item i goes to column i % n, so reading the rows left to right keeps the list
@@ -336,6 +347,7 @@
     toColumns: toColumns,
     fromColumns: fromColumns,
     photoScale: photoScale,
+    photoCutsFrame: photoCutsFrame,
     formatEUR: formatEUR,
     formatDate: formatDate,
     canSeePrices: canSeePrices,

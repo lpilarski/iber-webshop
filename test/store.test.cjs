@@ -299,15 +299,31 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
     'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
     'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432']);
-  // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; in the 4:3 tile (cover) the photo
-  // is shown 1.875 x box width, so it is scaled to about half, in the square gallery (contain) a little down
+  // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; the 4:3 cover tile would show
+  // only the middle 53 % of the photo (the bridge), so the tile shows it with contain (whole width) and scales it a
+  // little down, like the square gallery
   const ms8480 = S.findProduct(D.PRODUCTS, 'ms-8480');
   assert.deepEqual(ms8480.photoFit, { frame: 0.957, aspect: 2.5 });
-  assert.equal(S.photoScale(ms8480, 4 / 3, true), 0.496);
+  assert.equal(S.photoCutsFrame(ms8480, 4 / 3, true), true);
+  assert.equal(S.photoScale(ms8480, 4 / 3, true), 0.93);
+  assert.equal(S.photoCutsFrame(ms8480, 1, false), false, 'contain never cuts');
   assert.equal(S.photoScale(ms8480, 1, false), 0.93);
   // MOLOKA-7: Z01-Z06 are 3:2 PNGs on the site (JPEG in the app) with little margin, so they are scaled down a little
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'z-05').photoFit, { frame: 0.928, aspect: 1.5 });
   assert.ok(S.photoScale(S.findProduct(D.PRODUCTS, 'z-05'), 1, false) < 1, 'Z05 in a square box');
+  // the 4:3 cover tile shows 1 / 1.125 = 89 % of a 3:2 photo: Z05 (frame 93 %) lost its temple tips before MOLOKA-9, now
+  // contain; RSD6018 (frame 73 %) and MM2432 (48 %) fit and stay cover
+  assert.deepEqual(D.PRODUCTS.filter((p) => S.photoCutsFrame(p, 4 / 3, true)).map((p) => p.id),
+    ['z-06', 'z-05', 'z-04', 'z-01', 'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']);
+  assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'z-05'), 4 / 3, true), 0.959);
+  // in every box the frame of a photo that fits = standard width 0.89 x the standard photo's shown width (frame visible whole)
+  for (const p of D.PRODUCTS.filter((x) => x.photoFit)) {
+    for (const [box, cover] of [[4 / 3, true], [1, false]]) {
+      const own = cover && !S.photoCutsFrame(p, box, cover);
+      const shownW = own ? Math.max(1, p.photoFit.aspect / box) : Math.min(1, p.photoFit.aspect / box);
+      assert.ok(p.photoFit.frame * shownW <= 1, p.id + ': the whole frame is in the box');
+    }
+  }
 });
 
 test('masonry columns (MOLOKA-6): item i in column i % n, rows read in list order; fromColumns undoes it', () => {
