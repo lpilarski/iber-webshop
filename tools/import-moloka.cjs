@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// Imports real Moloka models (FOTO-1 photos from molokaeyewear.pl) into the app (MOLOKA-5).
+//   node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]
+// <photo-folder> = FOTO-1 result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = FOTO-1 page data
+// (type, material, measurements, offer per product page). The selection is tools/moloka-models.json.
+// Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte.
+// Never overwrites a different existing photo; --check writes nothing and fails when the app is not up to date.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT_JS = path.join(ROOT, 'app', 'js', 'moloka.js');
+const OUT_IMG = path.join(ROOT, 'app', 'img', 'products');
+
+// photo order on the product page (the first one is the tile picture) and German alt text per view (FOTO-1 names)
+const VIEWS = ['front', 'links', 'rechts', 'seite', 'perspektive', 'detail'];
+const VIEW_ALT = {
+  front: 'Vorderansicht',
+  links: 'Ansicht links',
+  rechts: 'Ansicht rechts',
+  seite: 'Seitenansicht',
+  perspektive: 'Ansicht von oben',
+  detail: 'Detail'
+};
+const MATERIAL = { metal: 'Metall', plastik: 'Kunststoff', tytan: 'Titan' };
+const GENDER = { damskie: 'Damen', meskie: 'Herren' };
+
+function fail(msg) {
+  console.error('import-moloka: ' + msg);
+  process.exit(1);
+}
+
+function readIndex(folder) {
+  const text = fs.readFileSync(path.join(folder, 'index.csv'), 'utf8').replace(/^﻿/, '');
+  const lines = text.split(/\r?\n/).filter(Boolean);
+  const head = lines[0].split(';');
+  return lines.slice(1).map((line) => {
+    const cells = line.split(';');
+    const row = {};
+    head.forEach((k, i) => { row[k] = cells[i] || ''; });
+    return row;
+  });
+}
+
+// "51-20-140" or "• 54 mm - szerokość soczewki • 22 mm - ... • 145 mm - ..." -> { lens, bridge, temple }
+function parseSize(text) {
+  const m = /(\d{2})\D+(\d{2})\D+(\d{3})/.exec(text || '');
+  return m ? { lens: Number(m[1]), bridge: Number(m[2]), temple: Number(m[3]) } : null;
+}
+
+function same(values, what, model) {
+  const set = [...new Set(values.map((v) => JSON.stringify(v)))];
+  if (set.length !== 1) fail(model + ': ' + what + ' differs between colours: ' + set.join(' | '));
+  return JSON.parse(set[0]);
+}
+
+// "C12" -> 12 (colour codes sort as numbers)
+function colourNo(code) {
+  return Number(/^C(\d+)$/.exec(code)[1]);
+}
+
+function viewKey(view) {
+  const [base, extra] = view.split(' ');
+  if (!VIEWS.includes(base) || (extra && extra !== 'clip') || view.split(' ').length > 2) return null;
+  return VIEWS.indexOf(base) * 2 + (extra ? 1 : 0);
+}
+
+function build(folder, catalogFile) {
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'moloka-models.json'), 'utf8'));
+  const index = readIndex(folder);
+  const pages = new Map(JSON.parse(fs.readFileSync(catalogFile, 'utf8')).filter((p) => p && p.url).map((p) => [p.url, p]));
+  const lineBySource = new Map(config.lines.map((l) => [l.source, l]));
+  const copies = [];
+  const products = config.models.map((entry) => {
+    const rows = index.filter((r) => r.model === entry.model);
+    if (!rows.length) fail(entry.model + ': not in index.csv');
+    const brand = same(rows.map((r) => r.marka), 'brand', entry.model);
+    const source = entry.line || same(rows.map((r) => r.linia), 'line', entry.model) || (brand !== 'MOLOKA' ? brand : '');
+    const line = source ? lineBySource.get(source) : null;
+    if (source && !line) fail(entry.model + ': line "' + source + '" is not in moloka-models.json lines');
+    const name = (line ? source : brand) + ' ' + entry.model;
+
+    const codes = [...new Set(rows.map((r) => r.kolor))];
+    for (const c of codes) if (!/^C\d+$/.test(c)) fail(entry.model + ': unexpected colour code ' + c);
+    codes.sort((a, b) => colourNo(a) - colourNo(b));
+    if (entry.cover) {
+      if (!codes.includes(entry.cover)) fail(entry.model + ': cover ' + entry.cover + ' has no photos');
+      codes.splice(codes.indexOf(entry.cover), 1);
+      codes.unshift(entry.cover);
+    }
+
+    const pageOf = (code) => {
+      const urls = [...new Set(rows.filter((r) => r.kolor === code).map((r) => r.strona))];
+      if (urls.length !== 1 || !pages.has(urls[0])) fail(entry.model + ' ' + code + ': page data missing');
+      return pages.get(urls[0]);
+    };
+    const colourPages = codes.map(pageOf);
+
+    const size = same(colourPages.map((p) => parseSize(p.text)), 'size', entry.model);
+    const materials = new Set();
+    const genders = new Set();
+    let sun = false;
+    let isNew = false;
+    for (const p of colourPages) {
+      for (const word of (p.material || '').split(' ').filter(Boolean)) {
+        if (!MATERIAL[word]) fail(entry.model + ': unknown material "' + word + '"');
+        materials.add(word);
+      }
+      for (const word of (p.type || '').split(' ').filter(Boolean)) {
+        if (word === 'przeciwsloneczne') sun = true;
+        else if (GENDER[word]) genders.add(word);
+        else fail(entry.model + ': unknown type "' + word + '"');
+      }
+      if (/\bnew\b/.test(p.offer || '')) isNew = true;
+    }
+    if (!materials.size) fail(entry.model + ': no material on the site');
+
+    const colors = codes.map((code) => {
+      const shots = rows.filter((r) => r.kolor === code).map((r) => {
+        const key = viewKey(r.widok);
+        if (key === null) fail(entry.model + ' ' + code + ': unknown view "' + r.widok + '"');
+        return { row: r, key };
+      }).sort((a, b) => a.key - b.key);
+      const photos = shots.map(({ row }) => {
+        const file = (entry.model + '-' + code + '-' + row.widok.replace(' ', '-')).toLowerCase() + '.jpg';
+        copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256 });
+        const [base, extra] = row.widok.split(' ');
+        return { src: 'img/products/' + file, alt: name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '') };
+      });
+      return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
+    });
+
+    return {
+      id: entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase(),
+      collection: config.collection,
+      line: line ? line.id : null,
+      name,
+      shape: null,
+      colors,
+      size,
+      material: ['metal', 'tytan', 'plastik'].filter((w) => materials.has(w)).map((w) => MATERIAL[w]).join(' / '),
+      gender: ['damskie', 'meskie'].filter((w) => genders.has(w)).map((w) => GENDER[w]).join(' & ') || null,
+      price: config.demoPrice,
+      isNew,
+      sun,
+      source: rows[0].strona.replace(/-c\d+$/i, '')
+    };
+  });
+
+  const usedLines = config.lines.filter((l) => products.some((p) => p.line === l.id)).map((l) => ({ id: l.id, name: l.name }));
+  const js =
+    '/* GENERATED by tools/import-moloka.cjs from tools/moloka-models.json - do not edit by hand, run the tool again.\n' +
+    ' * Real Moloka models with the manufacturer\'s photos and data (molokaeyewear.pl, FOTO-1 2026-11-29);\n' +
+    ' * price and stock are demo values until the backend (D2). lines = sub-collections of Moloka. */\n' +
+    '(function (root) {\n' +
+    '  \'use strict\';\n' +
+    '  var api = ' + JSON.stringify({ lines: usedLines, products }, null, 2).replace(/\n/g, '\n  ') + ';\n' +
+    '  if (typeof module !== \'undefined\' && module.exports) module.exports = api;\n' +
+    '  else root.IberMoloka = api;\n' +
+    '})(this);\n';
+  return { js, copies };
+}
+
+function sha256(file) {
+  return require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const check = args.includes('--check');
+  const [folder, catalogFile] = args.filter((a) => a !== '--check');
+  if (!folder || !catalogFile) fail('usage: node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]');
+  const { js, copies } = build(folder, catalogFile);
+  const problems = [];
+  let copied = 0;
+  for (const c of copies) {
+    if (sha256(c.from) !== c.sha) fail('source photo changed since FOTO-1: ' + c.from);
+    if (fs.existsSync(c.to)) {
+      if (sha256(c.to) !== c.sha) problems.push('different photo already in the app: ' + path.relative(ROOT, c.to));
+      continue;
+    }
+    if (check) { problems.push('missing photo: ' + path.relative(ROOT, c.to)); continue; }
+    fs.copyFileSync(c.from, c.to, fs.constants.COPYFILE_EXCL);
+    copied++;
+  }
+  const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
+  if (current !== js) {
+    if (check) problems.push('app/js/moloka.js is not what the tool generates');
+    else fs.writeFileSync(OUT_JS, js);
+  }
+  if (problems.length) fail(problems.join('\n'));
+  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), app/js/moloka.js ' +
+    (current === js ? 'unchanged' : 'written'));
+}
+
+main();

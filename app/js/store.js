@@ -112,10 +112,12 @@
     return hit;
   }
 
-  function filterProducts(products, collectionId, query, onlyNew) {
+  // lineId: one line (sub-collection) of the collection, e.g. Moloka / Satura; omitted = the whole collection
+  function filterProducts(products, collectionId, query, onlyNew, lineId) {
     var q = (query || '').trim().toLowerCase();
     return products.filter(function (product) {
       if (collectionId && product.collection !== collectionId) return false;
+      if (lineId && product.line !== lineId) return false;
       if (onlyNew && !product.isNew) return false;
       if (!q) return true;
       var haystack = (product.name + ' ' + product.collection + ' ' + product.material + ' ' +

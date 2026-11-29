@@ -87,7 +87,9 @@ test('demo data: the five collections, consistent products and seed orders', () 
     assert.ok(!ids.has(p.id), 'duplicate id ' + p.id);
     ids.add(p.id);
     assert.ok(D.COLLECTIONS.some((c) => c.id === p.collection), p.id + ' collection');
-    assert.ok(F.SHAPES.includes(p.shape), p.id + ' shape');
+    // a drawn shape, or none for a real model whose every colour has photos (the drawing is never shown)
+    if (p.shape === null) assert.ok(p.colors.every((c) => c.photos && c.photos.length), p.id + ' without shape needs photos');
+    else assert.ok(F.SHAPES.includes(p.shape), p.id + ' shape');
     assert.ok(p.price > 0);
     for (const c of p.colors) assert.ok(['in', 'low', 'out'].includes(c.stock), p.id + ' stock');
   }
@@ -167,7 +169,7 @@ test('collection tones: light flag matches a light tone (dark text), every colle
   }
 });
 
-test('product photos: MM2629 C6 is the first product, its photos exist in app/ as JPEGs, sizes are optional', () => {
+test('product photos: real Moloka models (MM2629 first, cover C6) have photos in app/ as JPEGs, sizes are optional', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   assert.equal(D.PRODUCTS[0].id, 'mm-2629');
@@ -183,14 +185,37 @@ test('product photos: MM2629 C6 is the first product, its photos exist in app/ a
       for (const photo of c.photos) {
         const buf = fs.readFileSync(path.join(__dirname, '..', 'app', photo.src));
         assert.equal(buf.toString('hex', 0, 3), 'ffd8ff', photo.src + ' is a JPEG');
-        // alt = model name with the colour code once (the name may already carry it, e.g. "SATURA MM2629 C6")
-        const label = p.name.split(' ').includes(c.name) ? p.name : p.name + ' ' + c.name;
-        assert.ok(photo.alt.startsWith(label + ' – '), photo.src + ' alt');
+        assert.ok(photo.alt.startsWith(p.name + ' ' + c.name + ' – '), photo.src + ' alt');
       }
     }
   }
-  assert.deepEqual(withPhotos, ['mm-2629/c6']);
-  // name and measurements given by FILIP 2026-11-28/29 (P8: "SATURA MM2629 C6", 51-20-140)
-  assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629 C6');
+  // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
+  const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
+  assert.equal(moloka.length, 10);
+  assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
+  // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
+  // his first photos (C6) stay the cover, front first
+  assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629');
   assert.deepEqual(D.PRODUCTS[0].size, { lens: 51, bridge: 20, temple: 140 });
+  assert.deepEqual(D.PRODUCTS[0].colors.map((c) => c.key), ['c6', 'c1', 'c2', 'c3', 'c4', 'c5']);
+  assert.equal(D.PRODUCTS[0].colors[0].photos[0].src, 'img/products/mm2629-c6-front.jpg');
+  for (const p of moloka) for (const c of p.colors) assert.match(c.photos[0].src, /-front.jpg$/, p.id + ' ' + c.key + ' front first');
+});
+
+test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has models and filters its feed', () => {
+  const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
+  assert.deepEqual(moloka.lines.map((l) => l.name), ['Satura', 'Premium Size', 'Essence', 'Hypnotize', 'Kanza', 'Zorella']);
+  for (const c of D.COLLECTIONS) if (c.id !== 'moloka') assert.equal(c.lines, undefined, c.id + ' has no lines yet');
+  for (const p of D.PRODUCTS) {
+    if (p.line == null) continue;
+    const c = D.COLLECTIONS.find((x) => x.id === p.collection);
+    assert.ok(c.lines && c.lines.some((l) => l.id === p.line), p.id + ' line belongs to its collection');
+  }
+  const ids = (list) => list.map((p) => p.id);
+  for (const l of moloka.lines) assert.ok(S.filterProducts(D.PRODUCTS, 'moloka', '', false, l.id).length > 0, l.id + ' has models');
+  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'satura')), ['mm-2629', 'mm-2626']);
+  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623']);
+  // no line = the whole brand, models without a line (MOLOKA MM2628) included
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 10);
+  assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), ['rsd-6018']);
 });

@@ -64,13 +64,16 @@ test('index.html links the manifest and the icons', () => {
   }
 });
 
-test('service worker caches every app file (except itself) and nothing that is missing', () => {
+test('service worker caches every app file (except itself and the product photos) and nothing that is missing', () => {
   const sw = loadServiceWorker();
   assert.match(sw.CACHE_NAME, /^iber-shell-v\d+$/);
   assert.deepEqual(sw.events.sort(), ['activate', 'fetch', 'install']);
   const files = sw.SHELL.filter((p) => p !== './');
   assert.equal(new Set(files).size, files.length, 'duplicates in SHELL');
-  assert.deepEqual(files.slice().sort(), listFiles(APP).filter((f) => f !== 'sw.js').sort());
+  // product photos (MOLOKA-5): fetched and cached when shown, not on install - hundreds of them in a real catalogue
+  const photos = listFiles(APP).filter((f) => f.startsWith('img/products/'));
+  assert.ok(photos.length > 0 && photos.every((f) => f.endsWith('.jpg')), 'product photos are JPEGs in img/products/');
+  assert.deepEqual(files.slice().sort(), listFiles(APP).filter((f) => f !== 'sw.js' && !f.startsWith('img/products/')).sort());
 });
 
 test('service worker is registered only over http(s)', () => {
@@ -82,6 +85,6 @@ test('service worker is registered only over http(s)', () => {
 test('index.html loads css/js as file?v=<N> with N = the CACHE_NAME number, so an update never mixes versions', () => {
   const n = loadServiceWorker().CACHE_NAME.replace('iber-shell-v', '');
   const refs = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(refs, ['css/app.css', 'js/data.js', 'js/store.js', 'js/frames.js', 'js/app.js'].map((f) => f + '?v=' + n));
+  assert.deepEqual(refs, ['css/app.css', 'js/moloka.js', 'js/data.js', 'js/store.js', 'js/frames.js', 'js/app.js'].map((f) => f + '?v=' + n));
   for (const r of refs) assert.ok(fs.existsSync(path.join(APP, r.split('?')[0])), r);
 });

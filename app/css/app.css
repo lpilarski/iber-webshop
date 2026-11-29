@@ -134,6 +134,9 @@ svg { display: block; }
   white-space: nowrap;
 }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* lines (sub-collections) of a brand, under its hero */
+.chips--lines { margin-top: -6px; }
+.chips--lines .chip { padding: 7px 14px; font-size: 13px; }
 
 /* ---------- section titles, hero ---------- */
 .section-title { font-family: var(--display); text-transform: uppercase; letter-spacing: .16em; font-size: 13px; font-weight: 600; margin: 0 16px 12px; }
@@ -292,7 +295,7 @@ svg { display: block; }
 .pdp__price small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
 .pdp h3 { font-size: 14px; font-weight: 500; margin: 0 0 10px; }
 .pdp h3 span { font-weight: 400; color: var(--ink-2); }
-.swatches { display: flex; gap: 12px; margin-bottom: 14px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .swatch {
   width: 34px;
   height: 34px;
@@ -303,6 +306,23 @@ svg { display: block; }
   outline-offset: 3px;
 }
 .swatch.on { outline-color: var(--ink); }
+/* real colour: small front photo + colour code (no colour value from the manufacturer) */
+.swatch--photo {
+  width: 72px;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.swatch--photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; display: block; }
+.swatch--photo.on { color: var(--ink); }
 .stock { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 20px; }
 .stock i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .stock--ok { color: var(--ok); }

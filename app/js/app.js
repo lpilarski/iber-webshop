@@ -1,5 +1,5 @@
 /* iBer Eyewear B2B prototype - views, routing and local persistence.
- * Routes (hash): #/start[?c=<collection>], #/neu, #/p/<id>, #/fav, #/nach, #/cart, #/konto, #/danke/<orderId> */
+ * Routes (hash): #/start[?c=<collection>[&l=<line>]], #/neu, #/p/<id>, #/fav, #/nach, #/cart, #/konto, #/danke/<orderId> */
 (function () {
   'use strict';
 
@@ -50,6 +50,13 @@
 
   function collectionOf(id) {
     for (var i = 0; i < D.COLLECTIONS.length; i++) if (D.COLLECTIONS[i].id === id) return D.COLLECTIONS[i];
+    return null;
+  }
+
+  // line (sub-collection) of a collection, e.g. Moloka / Satura; null when the collection has no such line
+  function lineOf(collection, id) {
+    var lines = (collection && collection.lines) || [];
+    for (var i = 0; i < lines.length; i++) if (lines[i].id === id) return lines[i];
     return null;
   }
 
@@ -142,12 +149,16 @@
     );
   }
 
-  // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed.
+  // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed: a drawn frame from
+  // the collection, or the first product's photo when its models are real ones without a drawing (Moloka).
   function moodTile(collection) {
-    var sample = D.PRODUCTS.filter(function (p) { return p.collection === collection.id; })[0];
+    var own = D.PRODUCTS.filter(function (p) { return p.collection === collection.id; });
+    var drawn = own.filter(function (p) { return p.shape; })[0];
     return (
       '<a class="tile mood' + (collection.light ? ' mood--light' : '') + '" href="#/start?c=' + collection.id + '" style="background:' + collection.tone + '">' +
-      '<span class="mood__frame">' + F.frameSvg(sample.shape, collection.light ? '#0b0b0b' : '#f3efe8', { metal: isMetal(sample) }) + '</span>' +
+      '<span class="mood__frame">' + (drawn
+        ? F.frameSvg(drawn.shape, collection.light ? '#0b0b0b' : '#f3efe8', { metal: isMetal(drawn) })
+        : picture(own[0])) + '</span>' +
       '<span class="mood__name">' + esc(collection.name) + '</span>' +
       '<span class="mood__line">' + esc(collection.tagline) + '</span>' +
       '<span class="mood__cta">Kollektion ansehen →</span></a>'
@@ -180,6 +191,7 @@
   // ---------- views ----------
   function viewStart(params) {
     var c = params.c ? collectionOf(params.c) : null;
+    var line = lineOf(c, params.l);
     setTop(null);
     setTab('start');
     var chips = '<a class="chip' + (!c ? ' on' : '') + '" href="#/start">Alle</a>' +
@@ -192,17 +204,19 @@
       '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
       '<nav class="chips">' + chips + '</nav>' +
       (c
-        ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + (c.light ? ' hero--light' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>'
+        ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + (c.light ? ' hero--light' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>' +
+          lineChips(c, line)
         : '') +
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';
 
     function renderFeed() {
-      var list = S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false);
+      var list = S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false, line ? line.id : null);
       var showStrip = !c && !state.query.trim();
       document.getElementById('neu-strip').innerHTML = showStrip ? neuStrip() : '';
       document.getElementById('feed').innerHTML =
-        (c ? '<h2 class="section-title">Alle Modelle ' + esc(c.name) + ' <span>(' + list.length + ')</span></h2>' : '') +
+        (c ? '<h2 class="section-title">' + (line ? esc(c.name) + ' · ' + esc(line.name) : 'Alle Modelle ' + esc(c.name)) +
+          ' <span>(' + list.length + ')</span></h2>' : '') +
         masonry(list, showStrip);
     }
 
@@ -211,6 +225,17 @@
       renderFeed();
     });
     renderFeed();
+  }
+
+  // Second chip row under a brand's hero: the brand's lines (sub-collections), each one with its own feed.
+  function lineChips(collection, line) {
+    if (!collection.lines || !collection.lines.length) return '';
+    var base = '#/start?c=' + collection.id;
+    return '<nav class="chips chips--lines" aria-label="Linien ' + esc(collection.name) + '">' +
+      '<a class="chip' + (!line ? ' on' : '') + '" href="' + base + '">Alle ' + esc(collection.name) + '</a>' +
+      collection.lines.map(function (l) {
+        return '<a class="chip' + (line && line.id === l.id ? ' on' : '') + '" href="' + base + '&l=' + l.id + '">' + esc(l.name) + '</a>';
+      }).join('') + '</nav>';
   }
 
   function neuStrip() {
@@ -239,7 +264,8 @@
     var product = S.findProduct(D.PRODUCTS, id);
     if (!product) { location.hash = '#/start'; return; }
     var collection = collectionOf(product.collection);
-    setTop('#/start?c=' + collection.id);
+    var line = lineOf(collection, product.line);
+    setTop('#/start?c=' + collection.id + (line ? '&l=' + line.id : ''));
     setTab('');
     var selected = product.colors[0].key;
     var shotIndex = 0; // gallery photo shown; kept when only the quantity changes
@@ -257,11 +283,17 @@
         '<button class="fav fav--lg' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
         (product.isNew ? '<span class="tag">Neu</span>' : '') + '</div>' +
         '<div class="pdp__body">' +
-        '<p class="eyebrow">' + esc(collection.name) + (product.sun ? ' · Sonnenbrille' : '') + '</p>' +
+        '<p class="eyebrow">' + esc(collection.name) + (line ? ' · ' + esc(line.name) : '') +
+          (product.gender ? ' · ' + esc(product.gender) : '') + (product.sun ? ' · Sonnenbrille' : '') + '</p>' +
         '<h1>' + esc(product.name) + '</h1>' +
         '<div class="pdp__price">' + priceHtml(product) + (priced ? '<small>Großhandelspreis, netto zzgl. MwSt.</small>' : '') + '</div>' +
         '<h3>Farbe: <span>' + esc(color.name) + '</span></h3>' +
         '<div class="swatches">' + product.colors.map(function (c) {
+          // a real colour shows its front photo (no colour value from the manufacturer), a demo colour its hex dot
+          if (c.photos) {
+            return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
+              '<img src="' + esc(c.photos[0].src) + '" alt="" loading="lazy" decoding="async"><span>' + esc(c.name) + '</span></button>';
+          }
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
         }).join('') + '</div>' +
         '<p class="stock stock--' + stock.cls + '"><i></i>' + stock.label + '</p>' +
@@ -361,7 +393,7 @@
     return (
       '<li class="line"><a class="line__img" href="#/p/' + p.id + '">' + picture(p, color.key) + '</a>' +
       '<div class="line__body"><a href="#/p/' + p.id + '" class="line__name">' + esc(p.name) + '</a>' +
-      '<span class="line__sub"><i class="dot" style="background:' + color.hex + '"></i>' + esc(color.name) + ' · ' + esc(collectionOf(p.collection).name) + '</span>' +
+      '<span class="line__sub">' + (color.hex ? '<i class="dot" style="background:' + color.hex + '"></i>' : '') + esc(color.name) + ' · ' + esc(collectionOf(p.collection).name) + '</span>' +
       actionHtml(p, color) + '</div></li>'
     );
   }

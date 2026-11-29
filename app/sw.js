@@ -5,14 +5,17 @@
 // The browser's own memory cache can still hand an old app.js to a reloaded page before the service worker
 // sees the request, so index.html loads css/js as file?v=<N>. On EVERY change in app/: bump CACHE_NAME
 // (iber-shell-v<N>) and the same <N> in index.html (test/pwa.test.cjs checks both).
+// Product photos (img/products/) are NOT in SHELL: a real catalogue has hundreds of them, and install fetches
+// SHELL again on every version. They are cached by the fetch handler below when a page shows them.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v14';
+var CACHE_NAME = 'iber-shell-v15';
 var SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
+  'js/moloka.js',
   'js/data.js',
   'js/store.js',
   'js/frames.js',
@@ -24,9 +27,6 @@ var SHELL = [
   'img/success-logo.png',
   'img/trunique-logo.svg',
   'img/nce-logo.svg',
-  'img/products/mm2629-c6-front.jpg',
-  'img/products/mm2629-c6-links.jpg',
-  'img/products/mm2629-c6-rechts.jpg',
   'img/icons/icon-192.png',
   'img/icons/icon-512.png',
   'img/icons/icon-maskable-512.png',

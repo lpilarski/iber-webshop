@@ -1,0 +1,25 @@
+{
+  "comment": "Real Moloka models imported by tools/import-moloka.cjs (MOLOKA-5). Order = order in the app. lines = sub-collections of Moloka (FILIP 2026-11-29: Moloka is the brand, Satura, Kanza, Zorella... are its lines); a line is taken from the manufacturer's site (line in index.csv, or the brand folder for KANZA / ZORELLA) unless the model sets line itself. cover = colour shown first (tile picture). price and stock are demo values until the backend (D2).",
+  "collection": "moloka",
+  "demoPrice": 59.9,
+  "lines": [
+    { "id": "satura", "name": "Satura", "source": "SATURA" },
+    { "id": "premium-size", "name": "Premium Size", "source": "PREMIUM SIZE" },
+    { "id": "essence", "name": "Essence", "source": "ESSENCE" },
+    { "id": "hypnotize", "name": "Hypnotize", "source": "HYPNOTIZE" },
+    { "id": "kanza", "name": "Kanza", "source": "KANZA" },
+    { "id": "zorella", "name": "Zorella", "source": "ZORELLA" }
+  ],
+  "models": [
+    { "model": "MM2629", "line": "SATURA", "cover": "C6", "why": "FILIP P8 2026-11-29: SATURA MM2629 (the site shows no line); C6 = FILIP's first photos" },
+    { "model": "MM2628" },
+    { "model": "MM2627" },
+    { "model": "MM2626" },
+    { "model": "MM2625" },
+    { "model": "MM2602" },
+    { "model": "MM2432" },
+    { "model": "K2624" },
+    { "model": "K2623" },
+    { "model": "RSD6018" }
+  ]
+}
