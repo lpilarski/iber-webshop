@@ -287,3 +287,43 @@ test('masonry columns (MOLOKA-6): item i in column i % n, rows read in list orde
   assert.deepEqual(S.toColumns([], 2), [[], []]);
   assert.deepEqual(S.toColumns(list, 0), [list]);
 });
+
+test('mood cards in "Alle" (NOTO-1): every 4th slot from 1, collections in turn, k counts the cards of a collection', () => {
+  const cols = [{ id: 'a' }, { id: 'b' }];
+  const slots = [];
+  for (let i = 0; i < 20; i++) {
+    const m = S.moodSlot(i, cols);
+    if (m) slots.push(i + ':' + m.collection.id + m.k);
+  }
+  assert.deepEqual(slots, ['1:a0', '5:b0', '9:a1', '13:b1', '17:a2']);
+  assert.equal(S.moodSlot(1, []), null);
+  // photos in turn; none = null (the card shows a frame)
+  const c = { moodPhotos: ['x', 'y', 'z'] };
+  assert.deepEqual([0, 1, 2, 3, 4].map((k) => S.moodPhoto(c, k)), ['x', 'y', 'z', 'x', 'y']);
+  assert.equal(S.moodPhoto({ id: 'nce' }, 0), null);
+  assert.equal(S.moodPhoto(c, -1), 'x');
+});
+
+test('Moloka mood cards in "Alle" (NOTO-1, FILIP 15:31): three Noto photos, each card of the feed a different one', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
+  assert.equal(moloka.moodPhotos.length, 3);
+  for (const src of moloka.moodPhotos) {
+    assert.match(src, /^img\/mood\/moloka-noto-\d+\.jpg$/);
+    const b = fs.readFileSync(path.join(__dirname, '..', 'app', src));
+    assert.equal(b.toString('hex', 0, 3), 'ffd8ff', src + ' is a JPEG');
+    // downscaled for the app (FILIP's originals are ~20 MB): a card is at most ~400 px wide on a 2x screen
+    assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
+  }
+  // the real feed: every Moloka card shows another photo, the first three cover all three
+  const shown = [];
+  for (let i = 0; i < D.PRODUCTS.length; i++) {
+    const m = S.moodSlot(i, D.COLLECTIONS);
+    if (m && m.collection.id === 'moloka') shown.push(S.moodPhoto(m.collection, m.k));
+  }
+  assert.ok(shown.length >= 3, 'feed has ' + shown.length + ' Moloka cards');
+  assert.deepEqual(shown.slice(0, 3), moloka.moodPhotos);
+  // other collections keep their frame card
+  assert.ok(D.COLLECTIONS.filter((c) => c.id !== 'moloka').every((c) => S.moodPhoto(c, 0) === null));
+});

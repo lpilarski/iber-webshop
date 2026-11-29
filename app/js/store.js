@@ -163,7 +163,26 @@
     return items;
   }
 
+  // Background photo of the k-th mood card of a collection in the feed (0 = first): the collection's moodPhotos in
+  // turn, so every card shows another photo (NOTO-1); null = no photos, the card shows a frame.
+  function moodPhoto(collection, k) {
+    var list = (collection && collection.moodPhotos) || [];
+    if (!list.length) return null;
+    k = Math.max(0, Math.floor(k) || 0);
+    return list[k % list.length];
+  }
+
+  // Mood card before product i of the "Alle" feed (every 4th from i = 1, collections in turn), or null:
+  // { collection, k } with k = how many cards of that collection came before (0 = its first card).
+  function moodSlot(i, collections) {
+    if (i % 4 !== 1 || !collections.length) return null;
+    var slot = Math.floor(i / 4);
+    return { collection: collections[slot % collections.length], k: Math.floor(slot / collections.length) };
+  }
+
   var api = {
+    moodSlot: moodSlot,
+    moodPhoto: moodPhoto,
     toColumns: toColumns,
     fromColumns: fromColumns,
     photoScale: photoScale,

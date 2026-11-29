@@ -15,8 +15,12 @@
     // light: the tone is a light colour, so hero and mood card use dark text (Moloka on white, FILIP's photo 2026-11-29;
     // every brand logo so far is dark or coloured artwork on white, so every collection with a logo is light)
     // lines: sub-collections of the brand (FILIP 2026-11-29: Moloka is the brand, Satura, Kanza, Zorella... its lines)
+    // moodPhotos: campaign photos as the mood card's background in "Alle" instead of a frame (FILIP 2026-11-29 15:31,
+    // Moloka Noto from oprawy/Moloka/Photos 2026, downscaled by tools/resize-jpg.ps1); each card of the collection
+    // in the feed shows the next photo
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
-      logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines },
+      logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines,
+      moodPhotos: ['img/mood/moloka-noto-5448.jpg', 'img/mood/moloka-noto-6275.jpg', 'img/mood/moloka-noto-6922.jpg'] },
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
       logo: { src: 'img/success-logo.png', width: 2172, height: 724 } },
     { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#ffffff', light: true,

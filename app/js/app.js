@@ -161,8 +161,20 @@
   }
 
   // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed: a drawn frame from
-  // the collection, or the first product's photo when its models are real ones without a drawing (Moloka).
-  function moodTile(collection) {
+  // the collection, or the first product's photo when its models are real ones without a drawing.
+  // A collection with moodPhotos (Moloka, NOTO-1) shows a campaign photo as the whole card's background instead,
+  // white text over a dark fade at the bottom; k = which card of this collection in the feed (next photo each time).
+  function moodTile(collection, k) {
+    var photo = S.moodPhoto(collection, k);
+    if (photo) {
+      return (
+        '<a class="tile mood mood--photo" href="#/start?c=' + collection.id + '">' +
+        '<img class="mood__photo" src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' +
+        '<span class="mood__name">' + esc(collection.name) + '</span>' +
+        '<span class="mood__line">' + esc(collection.tagline) + '</span>' +
+        '<span class="mood__cta">Kollektion ansehen →</span></a>'
+      );
+    }
     var own = D.PRODUCTS.filter(function (p) { return p.collection === collection.id; });
     var drawn = own.filter(function (p) { return p.shape; })[0];
     return (
@@ -182,10 +194,8 @@
     }
     var cells = [];
     products.forEach(function (product, i) {
-      if (withMood && i % 4 === 1) {
-        var c = D.COLLECTIONS[Math.floor(i / 4) % D.COLLECTIONS.length];
-        cells.push(moodTile(c));
-      }
+      var mood = withMood && S.moodSlot(i, D.COLLECTIONS);
+      if (mood) cells.push(moodTile(mood.collection, mood.k));
       cells.push(tile(product, i));
     });
     var n = masonryCols();
