@@ -42,10 +42,12 @@ test('computer (1024 px+): tab bar in the top bar, 4 then 5 columns', () => {
   assert.match(mediaBlock('min-width: 1240px'), /\.masonry \{ columns: 5; \}/);
 });
 
-test('brand logo hero: every logo in the same 14:5 box (contain), light hero without an edge (BERGMAN-2)', () => {
+test('brand logo hero: every logo in the same 14:5 box (contain), light hero and light mood card with the same edge (BERGMAN-3)', () => {
   const base = css.slice(0, css.indexOf('@media'));
   assert.match(base, /\.hero--logo \.hero__logo \{[^}]*aspect-ratio: 14 \/ 5;[^}]*object-fit: contain;/);
-  assert.match(base, /\.hero--light \{ color: var\(--ink\); \}/);
+  const edge = 'color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }';
+  assert.ok(base.includes('.hero--light { ' + edge), 'light hero keeps the hairline edge');
+  assert.ok(base.includes('.mood--light { ' + edge), 'light mood card in "Alle" keeps the hairline edge');
   // no media query sets a logo height or aspect ratio of its own: the box only scales with the width
   assert.doesNotMatch(css, /\.hero__logo \{[^}]*(height: \d|aspect-ratio: (?!14 \/ 5))/);
 });
