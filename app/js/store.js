@@ -221,10 +221,10 @@
     return plan;
   }
 
-  // FARBEN-1 (FILIP 19:12 mockup): "3 Farben" next to the name on the home feed tile; a one-colour frame shows nothing
+  // FARBEN-1 (FILIP 19:12 mockup): "3 Farben" next to the name on the home feed tile; one colour = "1 Farbe" (P19, FILIP 19:14)
   function colorCountLabel(product) {
     var n = (product && product.colors) ? product.colors.length : 0;
-    return n > 1 ? n + ' Farben' : '';
+    return n > 1 ? n + ' Farben' : n === 1 ? '1 Farbe' : '';
   }
 
   var api = {

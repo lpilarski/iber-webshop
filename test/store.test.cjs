@@ -408,13 +408,15 @@ test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success a
   assert.ok(rest.every((c) => S.moodPhoto(c, 0) === null));
 });
 
-test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, nothing for one', () => {
+test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, "1 Farbe" for one (P19)', () => {
   assert.equal(S.colorCountLabel({ colors: [{}, {}, {}] }), '3 Farben');
   assert.equal(S.colorCountLabel({ colors: [{}, {}] }), '2 Farben');
-  assert.equal(S.colorCountLabel({ colors: [{}] }), '');
+  assert.equal(S.colorCountLabel({ colors: [{}] }), '1 Farbe');
+  assert.equal(S.colorCountLabel({ colors: [] }), '');
   assert.equal(S.colorCountLabel({}), '');
   for (const p of D.PRODUCTS) {
-    assert.equal(S.colorCountLabel(p), p.colors.length > 1 ? p.colors.length + ' Farben' : '', p.id);
+    assert.ok(p.colors.length >= 1, p.id);
+    assert.equal(S.colorCountLabel(p), p.colors.length > 1 ? p.colors.length + ' Farben' : '1 Farbe', p.id);
   }
 });
 
