@@ -100,8 +100,8 @@ test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on ever
   assert.ok(specs, 'base .specs rule');
   assert.match(specs[1], /display: flex;/);
   assert.match(specs[1], /flex-wrap: wrap;/);
-  // FILIP 18:45 "even thinner": a 0.5 px grey strip on top (a 0.5 px border would be rounded up to 1 px by Chrome)
-  assert.match(specs[1], /background: linear-gradient\(var\(--ink-2\), var\(--ink-2\)\) top left \/ 100% 0\.5px no-repeat;/);
+  // FILIP 18:45 "even thinner": a 0.5 px strip on top (a 0.5 px border would be rounded up to 1 px by Chrome)
+  assert.match(specs[1], /background: linear-gradient\(var\(--ink\), var\(--ink\)\) top left \/ 100% 0\.5px no-repeat;/);
   assert.doesNotMatch(specs[1], /border|grid/, 'no boxed table left, no border line');
   assert.doesNotMatch(css, /\.specs div|specs--one/);
   assert.doesNotMatch(css.slice(css.indexOf('@media')), /specs/);
