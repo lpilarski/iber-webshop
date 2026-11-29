@@ -1,6 +1,6 @@
 # Converts manufacturer PNG photos to JPEG for the app (MOLOKA-6: Moloka MR01-MR06 are PNG on the site, 1.3 MB each).
 # Same pixel size; transparency flattened onto white (the app shows photos with mix-blend-mode multiply, white = tile tone);
-# JPEG quality 90. Deterministic for the same input on this station: tools/import-moloka.cjs --check converts again and
+# white point 250 (off-white background -> 255, see below); JPEG quality 90. Deterministic for the same input on this station: tools/import-moloka.cjs --check converts again and
 # compares the sha with the file in the app.
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools/png-to-jpg.ps1 <list.txt>
 #   list.txt: one "<source.png>|<target.jpg>[|<width>|<height>]" per line (UTF-8); an existing target is overwritten.
@@ -25,7 +25,17 @@ foreach ($line in [System.IO.File]::ReadAllLines($List, [System.Text.Encoding]::
     $bmp.SetResolution(72, 72)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.Clear([System.Drawing.Color]::White)
-    $g.DrawImage($img, [int](($w - $img.Width) / 2), [int](($h - $img.Height) / 2), $img.Width, $img.Height)
+    # white point: the site's PNGs have an off-white studio background (~252) - in the app (multiply over the tile
+    # tone) it showed as a darker band around a 4:3 photo in a square box. Colours x 255/250: background -> pure
+    # white like every JPEG from the site, the frame ~2 % lighter.
+    $k = [single](255.0 / 250.0)
+    $cm = New-Object System.Drawing.Imaging.ColorMatrix
+    $cm.Matrix00 = $k; $cm.Matrix11 = $k; $cm.Matrix22 = $k
+    $attr = New-Object System.Drawing.Imaging.ImageAttributes
+    $attr.SetColorMatrix($cm)
+    $x = [int](($w - $img.Width) / 2); $y = [int](($h - $img.Height) / 2)
+    $g.DrawImage($img, (New-Object System.Drawing.Rectangle $x, $y, $img.Width, $img.Height), 0, 0, $img.Width, $img.Height, ([System.Drawing.GraphicsUnit]::Pixel), $attr)
+    $attr.Dispose()
     $g.Dispose()
     $bmp.Save($dst, $codec, $params)
     $bmp.Dispose()
