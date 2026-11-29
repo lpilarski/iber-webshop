@@ -29,7 +29,7 @@ test('phone first: base .app is a 480 px column, every @media is a min-width que
 test('tablet (720 px+): full width up to 1280 px, 3 columns, product page in two columns', () => {
   const tablet = mediaBlock('min-width: 720px');
   assert.match(tablet, /\.app \{ max-width: 1280px; \}/);
-  assert.match(tablet, /\.masonry \{ columns: 3;/);
+  assert.match(tablet, /:root \{ --cols: 3; \}/);
   assert.match(tablet, /#view:has\(> \.pdp\) \{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
   assert.match(tablet, /#view:has\(> \.lines\), #view:has\(> \.account\), #view:has\(> \.empty-state\) \{ max-width: 760px;/);
   assert.doesNotMatch(tablet, /border-radius: 28px/, 'the old phone-card look on wide screens is gone');
@@ -38,8 +38,16 @@ test('tablet (720 px+): full width up to 1280 px, 3 columns, product page in two
 test('computer (1024 px+): tab bar in the top bar, 4 then 5 columns', () => {
   const desk = mediaBlock('min-width: 1024px');
   assert.match(desk, /\.tabbar \{[^}]*top: 0;[^}]*height: var\(--topbar-h\);/);
-  assert.match(desk, /\.masonry \{ columns: 4;/);
-  assert.match(mediaBlock('min-width: 1240px'), /\.masonry \{ columns: 5; \}/);
+  assert.match(desk, /:root \{ --cols: 4; \}/);
+  assert.match(mediaBlock('min-width: 1240px'), /:root \{ --cols: 5; \}/);
+});
+
+test('masonry (MOLOKA-6): explicit flex columns, 2 on a phone, no CSS multi-column left (it filled column by column)', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /:root \{ --cols: 2; \}/);
+  assert.match(base, /\.masonry \{ display: flex; align-items: flex-start; gap: 10px; padding: 0 12px; \}/);
+  assert.match(base, /\.masonry__col \{ flex: 1 1 0; min-width: 0; \}/);
+  assert.doesNotMatch(css, /[\s;{]columns: \d/);
 });
 
 test('brand logo hero: every logo in the same 14:5 box (contain), light hero and light mood card with the same edge (BERGMAN-3)', () => {

@@ -171,7 +171,11 @@ svg { display: block; }
 .strip__img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; padding: 14px; margin-bottom: 6px; }
 
 /* ---------- masonry (Pinterest-like) ---------- */
-.masonry { columns: 2; column-gap: 10px; padding: 0 12px; }
+/* MOLOKA-6: explicit columns built in app.js (item i in column i % --cols), so rows read in list order (newest
+   first); CSS columns filled top to bottom. --cols is set on :root here and in the wide-screen media queries. */
+:root { --cols: 2; }
+.masonry { display: flex; align-items: flex-start; gap: 10px; padding: 0 12px; }
+.masonry__col { flex: 1 1 0; min-width: 0; }
 .tile { break-inside: avoid; margin: 0 0 14px; position: relative; display: block; }
 .tile__img {
   display: grid;
@@ -460,7 +464,8 @@ svg { display: block; }
   body { background: var(--paper); }
   .app { max-width: 1280px; }
   .tabbar { max-width: 1280px; }
-  .masonry { columns: 3; column-gap: 14px; }
+  :root { --cols: 3; }
+  .masonry { gap: 14px; }
 
   /* product page: photos left (stay in view while scrolling), details and buy bar right */
   #view:has(> .pdp) {
@@ -483,7 +488,8 @@ svg { display: block; }
 
 @media (min-width: 1024px) {
   .app { padding-bottom: 32px; }
-  .masonry { columns: 4; column-gap: 16px; padding: 0 24px; }
+  :root { --cols: 4; }
+  .masonry { gap: 16px; padding: 0 24px; }
   .tile { margin-bottom: 20px; }
 
   /* back button only takes space when shown, so the logo lines up with the content below */
@@ -526,5 +532,5 @@ svg { display: block; }
 }
 
 @media (min-width: 1240px) {
-  .masonry { columns: 5; }
+  :root { --cols: 5; }
 }

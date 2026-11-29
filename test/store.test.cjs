@@ -269,3 +269,16 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   }
   assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['rsd-6018', 'mm-2432']);
 });
+
+test('masonry columns (MOLOKA-6): item i in column i % n, rows read in list order; fromColumns undoes it', () => {
+  const list = ['mm-2629', 'mm-2628', 'mm-2627', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623'];
+  assert.deepEqual(S.toColumns(list, 2), [['mm-2629', 'mm-2627', 'mm-2625', 'mm-2623'], ['mm-2628', 'mm-2626', 'mm-2624']]);
+  assert.deepEqual(S.toColumns(list, 3), [['mm-2629', 'mm-2626', 'mm-2623'], ['mm-2628', 'mm-2625'], ['mm-2627', 'mm-2624']]);
+  // top row = the first n items, in order
+  for (const n of [2, 3, 4, 5]) assert.deepEqual(S.toColumns(list, n).map((c) => c[0]), list.slice(0, n));
+  for (const n of [1, 2, 3, 4, 5, 9]) assert.deepEqual(S.fromColumns(S.toColumns(list, n)), list, 'round trip n=' + n);
+  // another column count from an existing layout (resize across a breakpoint)
+  assert.deepEqual(S.toColumns(S.fromColumns(S.toColumns(list, 2)), 3), S.toColumns(list, 3));
+  assert.deepEqual(S.toColumns([], 2), [[], []]);
+  assert.deepEqual(S.toColumns(list, 0), [list]);
+});

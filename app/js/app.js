@@ -180,15 +180,42 @@
     if (!products.length) {
       return '<p class="empty">Keine Fassungen gefunden.</p>';
     }
-    var html = '';
+    var cells = [];
     products.forEach(function (product, i) {
       if (withMood && i % 4 === 1) {
         var c = D.COLLECTIONS[Math.floor(i / 4) % D.COLLECTIONS.length];
-        html += moodTile(c);
+        cells.push(moodTile(c));
       }
-      html += tile(product, i);
+      cells.push(tile(product, i));
     });
-    return '<div class="masonry">' + html + '</div>';
+    var n = masonryCols();
+    return '<div class="masonry" data-cols="' + n + '">' + S.toColumns(cells, n).map(function (col) {
+      return '<div class="masonry__col">' + col.join('') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  // column count of the feed = --cols in app.css (2 on a phone, 3 / 4 / 5 on wider screens, same breakpoints as before)
+  function masonryCols() {
+    var n = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'), 10);
+    return n > 0 ? n : 2;
+  }
+
+  // a resize across a breakpoint lays the same tile elements out in the new column count (no re-render: search
+  // field, scroll position and loaded photos stay)
+  function relayoutMasonry() {
+    var n = masonryCols();
+    [].forEach.call(document.querySelectorAll('.masonry'), function (m) {
+      if (Number(m.getAttribute('data-cols')) === n) return;
+      var cells = S.fromColumns([].map.call(m.children, function (col) { return [].slice.call(col.children); }));
+      m.textContent = '';
+      S.toColumns(cells, n).forEach(function (list) {
+        var col = document.createElement('div');
+        col.className = 'masonry__col';
+        list.forEach(function (el) { col.appendChild(el); });
+        m.appendChild(col);
+      });
+      m.setAttribute('data-cols', String(n));
+    });
   }
 
   // Collection title in the hero: the brand logo when the collection has one, otherwise the name as text.
@@ -600,6 +627,7 @@
   }
 
   window.addEventListener('hashchange', route);
+  window.addEventListener('resize', relayoutMasonry);
   updateBadges();
   route();
 

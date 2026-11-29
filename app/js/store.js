@@ -143,7 +143,29 @@
     return Math.round((1000 * (STD_FRAME * shown(1))) / (fit.frame * shown(fit.aspect))) / 1000;
   }
 
+  // Masonry feed in n explicit columns: item i goes to column i % n, so reading the rows left to right keeps the list
+  // order (newest first: 1, 2 in the top row on a phone). CSS columns filled column by column (1 next to 16) before.
+  function toColumns(items, n) {
+    n = Math.max(1, Math.floor(n) || 1);
+    var cols = [];
+    for (var k = 0; k < n; k++) cols.push([]);
+    items.forEach(function (item, i) { cols[i % n].push(item); });
+    return cols;
+  }
+
+  // the list back from its columns (inverse of toColumns), to lay the same tiles out again for another column count
+  function fromColumns(cols) {
+    var items = [];
+    var rows = cols.reduce(function (m, c) { return Math.max(m, c.length); }, 0);
+    for (var r = 0; r < rows; r++) {
+      for (var k = 0; k < cols.length; k++) if (r < cols[k].length) items.push(cols[k][r]);
+    }
+    return items;
+  }
+
   var api = {
+    toColumns: toColumns,
+    fromColumns: fromColumns,
     photoScale: photoScale,
     formatEUR: formatEUR,
     formatDate: formatDate,
