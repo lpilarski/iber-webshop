@@ -79,8 +79,8 @@ test('search (SZUKAJ-1): on a computer the brand chips and the search share one 
 test('colour tiles (KOLORY-1): real colours as 4 square photo tiles per row, bar under the chosen one; demo dots unchanged', () => {
   const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
   assert.match(js, /'<div class="swatches' \+ \(product\.colors\[0\]\.photos \? ' swatches--photo' : ''\) \+ '">'/);
-  // the photo sits in its own square box and is scaled for that box (FOTO-2), no 2:1 box left
-  assert.match(js, /'<span class="swatch__pic"><img src="' \+ esc\(c\.photos\[0\]\.src\) \+ '" alt=""' \+ scaleAttr\(product, 1, false\)/);
+  // the photo (its thumbnail, MINI-1) sits in its own square box and is scaled for that box (FOTO-2), no 2:1 box left
+  assert.match(js, /'<span class="swatch__pic"><img src="' \+ esc\(thumbSrc\(c\.photos\[0\]\)\) \+ '" alt=""' \+ scaleAttr\(product, 1, false\)/);
   assert.doesNotMatch(js, /scaleAttr\(product, 2,/);
   const base = css.slice(0, css.indexOf('@media'));
   assert.match(base, /\.swatches--photo \{ display: grid; grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);[^}]*\}/);

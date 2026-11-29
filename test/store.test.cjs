@@ -470,3 +470,51 @@ test('colour count only on the home feed (FILIP 19:12 "tylko na tej glownej stro
   assert.deepEqual(calls, ['masonry(list, showStrip, true)', 'masonry(list, false)', 'masonry(list, false)']);
   assert.equal((app.match(/colorCountLabel/g) || []).length, 1, 'used once, in the feed tile');
 });
+
+// JPEG width / height from its SOF marker (no image library on this station)
+function jpegSize(buf) {
+  let i = 2;
+  while (i + 9 < buf.length && buf[i] === 0xff) {
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
+
+test('thumbnails (MINI-1, D19a): every product photo has a smaller JPEG copy, long side 600 px, and no thumbnail is left over', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const APP = path.join(__dirname, '..', 'app');
+  const photos = D.PRODUCTS.flatMap((p) => p.colors.flatMap((c) => c.photos || []));
+  assert.ok(photos.length > 500, 'the real models have photos');
+  for (const photo of photos) {
+    assert.equal(photo.thumb, photo.src.replace('img/products/', 'img/products/thumbs/'), photo.src + ': thumbnail next to it');
+    const full = fs.readFileSync(path.join(APP, photo.src));
+    const small = fs.readFileSync(path.join(APP, photo.thumb));
+    const fs1 = jpegSize(full);
+    const fs2 = jpegSize(small);
+    assert.ok(fs2, photo.thumb + ' is a JPEG');
+    assert.equal(Math.max(fs2.w, fs2.h), Math.min(600, Math.max(fs1.w, fs1.h)), photo.thumb + ' long side');
+    // same shape as the full photo (photoFit / FOTO-2 scales both the same way)
+    assert.ok(Math.abs(fs2.w / fs2.h - fs1.w / fs1.h) < 0.01, photo.thumb + ' aspect');
+    assert.ok(small.length < full.length, photo.thumb + ' smaller than the photo');
+  }
+  const wanted = new Set(photos.map((p) => path.basename(p.thumb)));
+  assert.deepEqual(fs.readdirSync(path.join(APP, 'img', 'products', 'thumbs')).filter((f) => !wanted.has(f)), []);
+});
+
+test('thumbnails are used by tiles, the Neu strip, swatches and cart lines; the product gallery shows the full photo', () => {
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  // product photo URLs only through thumbSrc() or the explicit full photo (gallery, product page with one photo)
+  assert.deepEqual(app.match(/\bphotos?(\[0\])?\.(src|thumb)\b/g), ['photo.thumb', 'photo.src', 'photo.src', 'photo.src']);
+  assert.match(app, /src="' \+ esc\(full \? photo\.src : thumbSrc\(photo\)\)/);
+  assert.match(app, /if \(photos\.length < 2\) return picture\(product, color\.key, true\);/);
+  assert.match(app, /<div class="gallery__shot"><img src="' \+ esc\(photo\.src\)/);
+  assert.match(app, /swatch__pic"><img src="' \+ esc\(thumbSrc\(c\.photos\[0\]\)\)/);
+  // every other picture() call (feed tile, mood card, Neu strip, cart line) takes the thumbnail
+  assert.deepEqual(app.match(/picture\([^)]*\)/g), ['picture(product, colorKey, full)', 'picture(product, color.key, true)',
+    'picture(product)', 'picture(own[0])', 'picture(p)', 'picture(p, color.key)']);
+});

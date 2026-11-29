@@ -73,12 +73,16 @@
     return Math.abs(z - 1) < 0.01 ? '' : ' style="scale: ' + z + '"';
   }
 
-  // Tile/list picture: the colour's first real photo when it has one, otherwise the SVG drawing.
-  function picture(product, colorKey) {
+  // small copy of a photo for tiles, the Neu strip, swatches and cart lines (MINI-1); the full photo when it has none
+  function thumbSrc(photo) { return photo.thumb || photo.src; }
+
+  // Tile/list picture: the colour's first real photo when it has one (its thumbnail; full = the full photo, product page),
+  // otherwise the SVG drawing.
+  function picture(product, colorKey, full) {
     var color = S.findColor(product, colorKey) || product.colors[0];
     if (color.photos && color.photos.length) {
       var photo = color.photos[0];
-      return '<img class="frame photo" src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '"' + scaleAttr(product, 4 / 3, true) +
+      return '<img class="frame photo" src="' + esc(full ? photo.src : thumbSrc(photo)) + '" alt="' + esc(photo.alt) + '"' + scaleAttr(product, 4 / 3, true) +
         ' loading="lazy" decoding="async">';
     }
     return F.frameSvg(product.shape, color.hex, { metal: isMetal(product), sun: product.sun });
@@ -87,7 +91,7 @@
   // Product page: swipeable gallery with dots when the colour has photos, otherwise the drawing.
   function gallery(product, color) {
     var photos = color.photos || [];
-    if (photos.length < 2) return picture(product, color.key);
+    if (photos.length < 2) return picture(product, color.key, true);
     var scale = scaleAttr(product, 1, false);
     // each photo in its own clipping box: a scaled photo must not widen the scroll area
     return '<div class="gallery" id="gallery">' + photos.map(function (photo) {
@@ -366,7 +370,7 @@
           // there is no colour value from the manufacturer; a demo colour shows its hex dot
           if (c.photos) {
             return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
-              '<span class="swatch__pic"><img src="' + esc(c.photos[0].src) + '" alt=""' + scaleAttr(product, 1, false) +
+              '<span class="swatch__pic"><img src="' + esc(thumbSrc(c.photos[0])) + '" alt=""' + scaleAttr(product, 1, false) +
               ' loading="lazy" decoding="async"></span><span>' + esc(c.name) + '</span></button>';
           }
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';

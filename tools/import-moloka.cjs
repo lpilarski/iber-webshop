@@ -5,7 +5,11 @@
 // (type, material, measurements, offer per product page). The selection is tools/moloka-models.json.
 // Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
 // (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6).
-// Never overwrites a different existing photo; --check writes nothing and fails when the app is not up to date.
+// Every photo also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1, D19a): long side THUMB px, made by
+// tools/resize-jpg.ps1 from the app photo; tiles, the Neu strip, colour swatches and cart lines load it, the product
+// gallery loads the full photo.
+// Never overwrites a different existing photo or thumbnail; --check writes nothing and fails when the app is not up to
+// date (also for a missing thumbnail or a file in thumbs/ that no photo has).
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,6 +17,9 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT_JS = path.join(ROOT, 'app', 'js', 'moloka.js');
 const OUT_IMG = path.join(ROOT, 'app', 'img', 'products');
+const OUT_THUMB = path.join(OUT_IMG, 'thumbs');
+// a phone tile is ~200 CSS px wide at 3 device pixels per CSS pixel; on a computer ~250 px at 2x
+const THUMB = 600;
 
 // photo order on the product page (the first one is the tile picture) and German alt text per view (FOTO-1 names)
 const VIEWS = ['front', 'links', 'rechts', 'seite', 'perspektive', 'detail'];
@@ -184,7 +191,7 @@ function build(folder, catalogFile) {
         copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256, convert: /\.png$/i.test(row.plik),
           canvas: canvasOf(row) });
         const [base, extra] = row.widok.split(' ');
-        return { src: 'img/products/' + file, alt: name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '') };
+        return { src: 'img/products/' + file, thumb: 'img/products/thumbs/' + file, alt: name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '') };
       });
       return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
     });
@@ -244,41 +251,64 @@ function main() {
   for (const c of copies) if (sha256(c.from) !== c.sha) fail('source photo changed since FOTO-1: ' + c.from);
   // PNG photos (MR01-MR06, 1.3 MB each) become JPEGs (tools/png-to-jpg.ps1, one batch): the app gets the converted
   // file; --check converts again and compares, so a hand-edited photo is still found. JPEGs stay byte for byte.
-  const tmp = copies.some((c) => c.convert) ? fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-moloka-')) : null;
-  if (tmp) {
-    const list = path.join(tmp, 'list.txt');
-    copies.filter((c) => c.convert).forEach((c, i) => { c.made = path.join(tmp, i + '.jpg'); });
-    fs.writeFileSync(list, copies.filter((c) => c.convert).map((c) => c.from + '|' + c.made + (c.canvas ? '|' + c.canvas.w + '|' + c.canvas.h : '')).join('\n') + '\n');
+  // Thumbnails (resize-jpg.ps1, one batch) are made again on every run and compared the same way.
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-moloka-'));
+  const ps = (script, list) => {
     const r = require('node:child_process').spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-      path.join(__dirname, 'png-to-jpg.ps1'), list], { encoding: 'utf8', windowsHide: true });
-    if (r.status !== 0) fail('png-to-jpg.ps1 failed: ' + (r.stderr || r.error || r.status));
+      path.join(__dirname, script), list], { encoding: 'utf8', windowsHide: true });
+    if (r.status !== 0) fail(script + ' failed: ' + (r.stderr || r.error || r.status));
+  };
+  const pngList = path.join(tmp, 'png.txt');
+  const thumbList = path.join(tmp, 'thumbs.txt');
+  copies.forEach((c, i) => {
+    if (c.convert) c.made = path.join(tmp, i + '.jpg');
+    c.thumbTo = path.join(OUT_THUMB, path.basename(c.to));
+    c.thumbMade = path.join(tmp, i + '-thumb.jpg');
+  });
+  if (copies.some((c) => c.convert)) {
+    fs.writeFileSync(pngList, copies.filter((c) => c.convert).map((c) => c.from + '|' + c.made + (c.canvas ? '|' + c.canvas.w + '|' + c.canvas.h : '')).join('\n') + '\n');
+    ps('png-to-jpg.ps1', pngList);
   }
+  // the thumbnail is made from the photo the app gets (the converted JPEG for a PNG, the manufacturer's JPEG otherwise)
+  fs.writeFileSync(thumbList, copies.map((c) => (c.made || c.from) + '|' + c.thumbMade + '|' + THUMB).join('\n') + '\n');
+  ps('resize-jpg.ps1', thumbList);
   const problems = [];
   let copied = 0;
-  for (const c of copies) {
-    const source = c.made || c.from;
-    const want = c.made ? sha256(c.made) : c.sha;
-    if (fs.existsSync(c.to)) {
-      if (sha256(c.to) !== want) problems.push('different photo already in the app: ' + path.relative(ROOT, c.to));
-      continue;
+  let thumbs = 0;
+  const place = (source, to, want, what) => {
+    if (fs.existsSync(to)) {
+      if (sha256(to) !== want) problems.push('different ' + what + ' already in the app: ' + path.relative(ROOT, to));
+      return 0;
     }
-    if (check) { problems.push('missing photo: ' + path.relative(ROOT, c.to)); continue; }
-    fs.copyFileSync(source, c.to, fs.constants.COPYFILE_EXCL);
-    copied++;
+    if (check) { problems.push('missing ' + what + ': ' + path.relative(ROOT, to)); return 0; }
+    fs.copyFileSync(source, to, fs.constants.COPYFILE_EXCL);
+    return 1;
+  };
+  if (!check && !fs.existsSync(OUT_THUMB)) fs.mkdirSync(OUT_THUMB);
+  for (const c of copies) {
+    copied += place(c.made || c.from, c.to, c.made ? sha256(c.made) : c.sha, 'photo');
+    thumbs += place(c.thumbMade, c.thumbTo, sha256(c.thumbMade), 'thumbnail');
   }
-  if (tmp) {
-    // only the files this run wrote, by name, then the (now empty) folder made by mkdtemp above
-    for (const c of copies) if (c.made) fs.unlinkSync(c.made);
-    fs.unlinkSync(path.join(tmp, 'list.txt'));
-    fs.rmdirSync(tmp);
+  // a thumbnail without a photo (model taken out of the list, renamed view) is reported, never removed by the tool
+  const wantedThumbs = new Set(copies.map((c) => path.basename(c.thumbTo)));
+  for (const f of fs.existsSync(OUT_THUMB) ? fs.readdirSync(OUT_THUMB) : []) {
+    if (!wantedThumbs.has(f)) problems.push('thumbnail without a photo: ' + path.relative(ROOT, path.join(OUT_THUMB, f)));
   }
+  // only the files this run wrote, by name, then the (now empty) folder made by mkdtemp above
+  for (const c of copies) {
+    if (c.made) fs.unlinkSync(c.made);
+    fs.unlinkSync(c.thumbMade);
+  }
+  if (fs.existsSync(pngList)) fs.unlinkSync(pngList);
+  fs.unlinkSync(thumbList);
+  fs.rmdirSync(tmp);
   const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
   if (current !== js) {
     if (check) problems.push('app/js/moloka.js is not what the tool generates');
     else fs.writeFileSync(OUT_JS, js);
   }
   if (problems.length) fail(problems.join('\n'));
-  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), app/js/moloka.js ' +
+  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + copies.length + ' thumbnails (' + thumbs + ' written), app/js/moloka.js ' +
     (current === js ? 'unchanged' : 'written'));
 }
 
