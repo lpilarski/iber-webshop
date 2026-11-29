@@ -7,7 +7,7 @@
 // (iber-shell-v<N>) and the same <N> in index.html (test/pwa.test.cjs checks both).
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v13';
+var CACHE_NAME = 'iber-shell-v14';
 var SHELL = [
   './',
   'index.html',
@@ -21,6 +21,9 @@ var SHELL = [
   'img/iber-logo-white.svg',
   'img/moloka-logo.png',
   'img/bergman-logo.svg',
+  'img/success-logo.png',
+  'img/trunique-logo.svg',
+  'img/nce-logo.svg',
   'img/products/mm2629-c6-front.jpg',
   'img/products/mm2629-c6-links.jpg',
   'img/products/mm2629-c6-rechts.jpg',

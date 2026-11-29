@@ -6,16 +6,21 @@
   'use strict';
 
   var COLLECTIONS = [
-    // logo: brand artwork from FILIP, shown on the collection's hero (Moloka: PNG as delivered; Bergman: SVG
-    // converted 1:1 from bergman_logo_black.eps, width/height = viewBox x 10, only the aspect ratio matters);
-    // light: the tone is a light colour, so hero and mood card use dark text (Moloka on white, FILIP's photo 2026-11-29)
+    // logo: brand artwork from FILIP, shown on the collection's hero (Moloka, Success: PNG as delivered; Bergman: SVG
+    // converted 1:1 from bergman_logo_black.eps; NCE, Trunique: SVG converted 1:1 from FILIP's PDFs, 2026-11-29;
+    // SVG width/height = viewBox x 10, only the aspect ratio matters);
+    // light: the tone is a light colour, so hero and mood card use dark text (Moloka on white, FILIP's photo 2026-11-29;
+    // every brand logo so far is dark or coloured artwork on white, so every collection with a logo is light)
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 } },
-    { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#33403a' },
+    { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
+      logo: { src: 'img/success-logo.png', width: 2172, height: 724 } },
     { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#ffffff', light: true,
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 } },
-    { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#3d2a2c' },
-    { id: 'nce', name: 'NCE', tagline: 'Titan und Leichtigkeit', tone: '#1d1d1f' }
+    { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#ffffff', light: true,
+      logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 } },
+    { id: 'nce', name: 'NCE', tagline: 'Titan und Leichtigkeit', tone: '#ffffff', light: true,
+      logo: { src: 'img/nce-logo.svg', width: 5372, height: 882 } }
   ];
 
   var C = {

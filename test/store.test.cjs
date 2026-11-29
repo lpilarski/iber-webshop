@@ -111,7 +111,7 @@ test('collection logos: the file exists in app/ and width/height match the PNG o
   const fs = require('node:fs');
   const path = require('node:path');
   const withLogo = D.COLLECTIONS.filter((c) => c.logo);
-  assert.deepEqual(withLogo.map((c) => c.id), ['moloka', 'bergman']);
+  assert.deepEqual(withLogo.map((c) => c.id), ['moloka', 'success', 'bergman', 'trunique', 'nce']);
   for (const c of withLogo) {
     const buf = fs.readFileSync(path.join(__dirname, '..', 'app', c.logo.src));
     if (c.logo.src.endsWith('.png')) {
@@ -138,13 +138,25 @@ test('Bergman logo: black artwork only (one path, black fill), so it needs the l
   assert.doesNotMatch(svg, /<(image|script|style)/);
 });
 
-test('collection tones: light flag matches a light tone (dark text), Moloka and Bergman are on white', () => {
+test('NCE and Trunique logos: vector paths from the PDFs only, in the PDF colours (dark / red on the light hero)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const read = (f) => fs.readFileSync(path.join(__dirname, '..', 'app', 'img', f), 'utf8');
+  const colours = (svg) => [...new Set(svg.match(/(fill|stroke)="#[0-9a-f]{6}"/g))].sort();
+  const nce = read('nce-logo.svg');
+  const trunique = read('trunique-logo.svg');
+  assert.deepEqual(colours(nce), ['fill="#231f20"', 'fill="#bcbec0"', 'fill="#ed1c24"', 'stroke="#231f20"']);
+  assert.deepEqual(colours(trunique), ['fill="#000000"']);
+  for (const svg of [nce, trunique]) assert.doesNotMatch(svg, /<(image|script|style|text)/);
+});
+
+test('collection tones: light flag matches a light tone (dark text), every collection with a logo is on white', () => {
   const luminance = (hex) => {
     const n = parseInt(hex.slice(1), 16);
     return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
   };
-  for (const id of ['moloka', 'bergman']) {
-    const c = D.COLLECTIONS.find((x) => x.id === id);
+  for (const c of D.COLLECTIONS.filter((x) => x.logo)) {
+    const id = c.id;
     assert.equal(c.tone, '#ffffff', id);
     assert.equal(c.light, true, id);
   }

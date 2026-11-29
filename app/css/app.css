@@ -152,7 +152,7 @@ svg { display: block; }
    (object-fit: contain), so the hero keeps one height whatever the logo's proportions - no jump between brand tabs */
 .hero--logo { text-align: center; }
 .hero--logo .hero__logo { margin: 4px auto 14px; aspect-ratio: 14 / 5; object-fit: contain; }
-/* light collection tone (Moloka, Bergman on white): dark text, hairline edge like the mood cards in "Alle" (FILIP) */
+/* light collection tone (brand logos on white): dark text, hairline edge like the mood cards in "Alle" (FILIP) */
 .hero--light { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .hero--light p { color: var(--ink-2); }
 
