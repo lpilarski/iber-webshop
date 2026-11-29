@@ -107,27 +107,47 @@ test('frameSvg draws both lenses in the given colour', () => {
   assert.match(svg, /scale\(-1 1\)/);
 });
 
-test('collection logos: the file exists in app/ and width/height match the PNG (no layout jump in the hero)', () => {
+test('collection logos: the file exists in app/ and width/height match the PNG or SVG (no layout jump in the hero)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const withLogo = D.COLLECTIONS.filter((c) => c.logo);
-  assert.deepEqual(withLogo.map((c) => c.id), ['moloka']);
+  assert.deepEqual(withLogo.map((c) => c.id), ['moloka', 'bergman']);
   for (const c of withLogo) {
     const buf = fs.readFileSync(path.join(__dirname, '..', 'app', c.logo.src));
-    assert.equal(buf.toString('latin1', 1, 4), 'PNG', c.id + ' logo is a PNG');
-    assert.equal(buf.readUInt32BE(16), c.logo.width, c.id + ' width');
-    assert.equal(buf.readUInt32BE(20), c.logo.height, c.id + ' height');
+    if (c.logo.src.endsWith('.png')) {
+      assert.equal(buf.toString('latin1', 1, 4), 'PNG', c.id + ' logo is a PNG');
+      assert.equal(buf.readUInt32BE(16), c.logo.width, c.id + ' width');
+      assert.equal(buf.readUInt32BE(20), c.logo.height, c.id + ' height');
+    } else {
+      // SVG: width/height only carry the aspect ratio of the viewBox (within 0.1 %)
+      assert.ok(c.logo.src.endsWith('.svg'), c.id + ' logo is a PNG or SVG');
+      const vb = /^<svg [^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(buf.toString('utf8'));
+      assert.ok(vb, c.id + ' logo has a viewBox');
+      const ratio = (c.logo.width / c.logo.height) / (vb[1] / vb[2]);
+      assert.ok(Math.abs(ratio - 1) < 0.001, c.id + ' width/height ratio = viewBox ratio');
+    }
   }
 });
 
-test('collection tones: light flag matches a light tone (dark text), Moloka is on white', () => {
+test('Bergman logo: black artwork only (one path, black fill), so it needs the light hero', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const svg = fs.readFileSync(path.join(__dirname, '..', 'app', 'img', 'bergman-logo.svg'), 'utf8');
+  assert.equal((svg.match(/<path /g) || []).length, 1);
+  assert.deepEqual(svg.match(/fill="[^"]*"/g), ['fill="#000"']);
+  assert.doesNotMatch(svg, /<(image|script|style)/);
+});
+
+test('collection tones: light flag matches a light tone (dark text), Moloka and Bergman are on white', () => {
   const luminance = (hex) => {
     const n = parseInt(hex.slice(1), 16);
     return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
   };
-  const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
-  assert.equal(moloka.tone, '#ffffff');
-  assert.equal(moloka.light, true);
+  for (const id of ['moloka', 'bergman']) {
+    const c = D.COLLECTIONS.find((x) => x.id === id);
+    assert.equal(c.tone, '#ffffff', id);
+    assert.equal(c.light, true, id);
+  }
   for (const c of D.COLLECTIONS) {
     assert.match(c.tone, /^#[0-9a-f]{6}$/, c.id + ' tone is #rrggbb');
     if (c.light) assert.ok(luminance(c.tone) > 0.7, c.id + ' is light, its tone must be light');
