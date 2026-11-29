@@ -201,9 +201,10 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
     'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01', 'mm-2612', 'mm-2611', 'mm-2602', 'mm-2432']);
   // MM2613 C1 has no measurements on the site, C2 and C3 do: the model takes them
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2613').size, { lens: 55, bridge: 22, temple: 145 });
-  // MOLOKA-7: colour pages that disagree are settled in moloka-models.json - K2617 two pages of three, MM2612 (1:1) none shown
+  // MOLOKA-7: colour pages that disagree are settled in moloka-models.json - K2617 two pages of three,
+  // MM2612 (1:1, C1 53-19-140, C3 53-16-145) = the C1 page, FILIP 2026-11-29 17:59 (P18, MOLOKA-7a)
   assert.deepEqual(moloka.find((p) => p.id === 'k-2617').size, { lens: 52, bridge: 19, temple: 145 });
-  assert.equal(moloka.find((p) => p.id === 'mm-2612').size, null);
+  assert.deepEqual(moloka.find((p) => p.id === 'mm-2612').size, { lens: 53, bridge: 19, temple: 140 });
   assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first

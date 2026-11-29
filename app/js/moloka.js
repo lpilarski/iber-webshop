@@ -4559,7 +4559,11 @@
             ]
           }
         ],
-        "size": null,
+        "size": {
+          "lens": 53,
+          "bridge": 19,
+          "temple": 140
+        },
         "material": "Metall",
         "gender": "Damen",
         "price": 59.9,
