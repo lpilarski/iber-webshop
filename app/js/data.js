@@ -20,7 +20,8 @@
     // Bergman from Bergman-Prostaf- Kollektion/Fotos 2025 i starsze; NOTO-3, FILIP 16:27: Trunique 1-3 from his chat upload;
     // all downscaled by tools/resize-jpg.ps1, list in tools/mood-photos.txt); each card of the collection in the feed
     // shows the next photo. NCE-1, FILIP 20:14: NCE's one photo "Nce Unsere Klassiker.jpg" from oprawy/NCE- Fassungen Dirk/Fotos
-    // (wide 3543x1475, so a larger long side: the card crops its middle) and the tagline "Unsere Klassiker" instead of
+    // (a wide 3543x1475 banner with the words on its left: the list crops the red and grey frames as a portrait card, the words
+    // are the card's tagline instead) and the tagline "Unsere Klassiker" instead of
     // "Titan und Leichtigkeit"
     // moodMax: at most this many mood cards of the collection in "Alle" (NCE-1, FILIP 20:14 "only twice"); none = no limit
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
