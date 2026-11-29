@@ -5,9 +5,10 @@
 // (type, material, measurements, offer per product page). The selection is tools/moloka-models.json.
 // Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
 // (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6).
-// Every photo also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1, D19a): long side THUMB px, made by
-// tools/resize-jpg.ps1 from the app photo; tiles, the Neu strip, colour swatches and cart lines load it, the product
-// gallery loads the full photo.
+// The first photo of every colour (the front view) also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1,
+// D19a): long side THUMB px, made by tools/resize-jpg.ps1 from the app photo; tiles, the Neu strip, colour swatches and
+// cart lines load it and only ever show a colour's first photo, the product gallery loads the full photos (D26: the
+// other views get no thumbnail, nothing would load it).
 // Never overwrites a different existing photo or thumbnail; --check writes nothing and fails when the app is not up to
 // date (also for a missing thumbnail or a file in thumbs/ that no photo has).
 'use strict';
@@ -186,12 +187,17 @@ function build(folder, catalogFile) {
         if (key === null) fail(entry.model + ' ' + code + ': unknown view "' + r.widok + '"');
         return { row: r, key };
       }).sort((a, b) => a.key - b.key);
-      const photos = shots.map(({ row }) => {
+      const photos = shots.map(({ row }, n) => {
         const file = (entry.model + '-' + code + '-' + row.widok.replace(' ', '-')).toLowerCase() + '.jpg';
+        // only a colour's first photo gets a thumbnail (D26): it is the only one tiles, Neu, swatches and cart show
+        const thumb = n === 0;
         copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256, convert: /\.png$/i.test(row.plik),
-          canvas: canvasOf(row) });
+          canvas: canvasOf(row), thumb });
         const [base, extra] = row.widok.split(' ');
-        return { src: 'img/products/' + file, thumb: 'img/products/thumbs/' + file, alt: name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '') };
+        const photo = { src: 'img/products/' + file };
+        if (thumb) photo.thumb = 'img/products/thumbs/' + file;
+        photo.alt = name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '');
+        return photo;
       });
       return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
     });
@@ -262,15 +268,17 @@ function main() {
   const thumbList = path.join(tmp, 'thumbs.txt');
   copies.forEach((c, i) => {
     if (c.convert) c.made = path.join(tmp, i + '.jpg');
+    if (!c.thumb) return;
     c.thumbTo = path.join(OUT_THUMB, path.basename(c.to));
     c.thumbMade = path.join(tmp, i + '-thumb.jpg');
   });
+  const withThumb = copies.filter((c) => c.thumb);
   if (copies.some((c) => c.convert)) {
     fs.writeFileSync(pngList, copies.filter((c) => c.convert).map((c) => c.from + '|' + c.made + (c.canvas ? '|' + c.canvas.w + '|' + c.canvas.h : '')).join('\n') + '\n');
     ps('png-to-jpg.ps1', pngList);
   }
   // the thumbnail is made from the photo the app gets (the converted JPEG for a PNG, the manufacturer's JPEG otherwise)
-  fs.writeFileSync(thumbList, copies.map((c) => (c.made || c.from) + '|' + c.thumbMade + '|' + THUMB).join('\n') + '\n');
+  fs.writeFileSync(thumbList, withThumb.map((c) => (c.made || c.from) + '|' + c.thumbMade + '|' + THUMB).join('\n') + '\n');
   ps('resize-jpg.ps1', thumbList);
   const problems = [];
   let copied = 0;
@@ -287,17 +295,18 @@ function main() {
   if (!check && !fs.existsSync(OUT_THUMB)) fs.mkdirSync(OUT_THUMB);
   for (const c of copies) {
     copied += place(c.made || c.from, c.to, c.made ? sha256(c.made) : c.sha, 'photo');
-    thumbs += place(c.thumbMade, c.thumbTo, sha256(c.thumbMade), 'thumbnail');
+    if (c.thumb) thumbs += place(c.thumbMade, c.thumbTo, sha256(c.thumbMade), 'thumbnail');
   }
-  // a thumbnail without a photo (model taken out of the list, renamed view) is reported, never removed by the tool
-  const wantedThumbs = new Set(copies.map((c) => path.basename(c.thumbTo)));
+  // a thumbnail nothing loads (model taken out of the list, renamed view, a view that is not a colour's first photo)
+  // is reported, never removed by the tool
+  const wantedThumbs = new Set(withThumb.map((c) => path.basename(c.thumbTo)));
   for (const f of fs.existsSync(OUT_THUMB) ? fs.readdirSync(OUT_THUMB) : []) {
-    if (!wantedThumbs.has(f)) problems.push('thumbnail without a photo: ' + path.relative(ROOT, path.join(OUT_THUMB, f)));
+    if (!wantedThumbs.has(f)) problems.push('thumbnail nothing loads: ' + path.relative(ROOT, path.join(OUT_THUMB, f)));
   }
   // only the files this run wrote, by name, then the (now empty) folder made by mkdtemp above
   for (const c of copies) {
     if (c.made) fs.unlinkSync(c.made);
-    fs.unlinkSync(c.thumbMade);
+    if (c.thumb) fs.unlinkSync(c.thumbMade);
   }
   if (fs.existsSync(pngList)) fs.unlinkSync(pngList);
   fs.unlinkSync(thumbList);
@@ -308,7 +317,7 @@ function main() {
     else fs.writeFileSync(OUT_JS, js);
   }
   if (problems.length) fail(problems.join('\n'));
-  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + copies.length + ' thumbnails (' + thumbs + ' written), app/js/moloka.js ' +
+  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + withThumb.length + ' thumbnails (' + thumbs + ' written), app/js/moloka.js ' +
     (current === js ? 'unchanged' : 'written'));
 }
 

@@ -191,20 +191,27 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   }
   // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
-  assert.equal(moloka.length, 55);
+  assert.equal(moloka.length, 75);
   // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more + MR01-MR06 (P14 "Tak dodaj", PNG converted), newest first = the manufacturer's site order (import-moloka refuses another)
   assert.deepEqual(moloka.map((p) => p.id), ['mm-2629', 'mm-2628', 'mm-2627', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
     'mm-2621', 'mm-2620', 'mm-2619', 'mm-2618', 'mm-2617', 'mm-2616', 'mm-2615', 'mm-2614', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1',
     'ap-14-1', 'ap-5-1', 'k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',
     // MOLOKA-7 (FILIP 2026-11-29 17:15, P16 "kolejne 20 wg strony"): the next 20 not yet in the app, in site order
     'k-2619', 'k-2618', 'k-2617', 'k-2616', 'k-2615', 'k-2626', 'k-2625', 'rsd-6018', 'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012',
-    'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01', 'mm-2612', 'mm-2611', 'mm-2602', 'mm-2432']);
+    'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01', 'mm-2612', 'mm-2611',
+    // MOLOKA-8 (FILIP 2026-11-29 21:13 "20 teraz"): the next 20 in site order, all Satura
+    'mm-2610', 'mm-2609', 'mm-2607', 'mm-2606', 'aj-23', 'aj-22', 'mm-2604', 'aj-21', 'mm-2603', 'aj-20', 'mc-2625', 'mc-2624',
+    'aj-17', 'mc-2623', 'mc-2622', 'aj-11', 'mc-2621', 'aj-15', 'cp-11', 'aj-9',
+    'mm-2602', 'mm-2432']);
   // MM2613 C1 has no measurements on the site, C2 and C3 do: the model takes them
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2613').size, { lens: 55, bridge: 22, temple: 145 });
   // MOLOKA-7: colour pages that disagree are settled in moloka-models.json - K2617 two pages of three,
   // MM2612 (1:1, C1 53-19-140, C3 53-16-145) = the C1 page, FILIP 2026-11-29 17:59 (P18, MOLOKA-7a)
   assert.deepEqual(moloka.find((p) => p.id === 'k-2617').size, { lens: 52, bridge: 19, temple: 145 });
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2612').size, { lens: 53, bridge: 19, temple: 140 });
+  // MOLOKA-8: MM2610 C1 54-18-140, C2 and C3 56-17-140 -> two pages of three like K2617; CP11 has no measurements on the site
+  assert.deepEqual(moloka.find((p) => p.id === 'mm-2610').size, { lens: 56, bridge: 17, temple: 140 });
+  assert.equal(moloka.find((p) => p.id === 'cp-11').size, null);
   assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
@@ -233,11 +240,13 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   const ids = (list) => list.map((p) => p.id);
   for (const l of moloka.lines) assert.ok(S.filterProducts(D.PRODUCTS, 'moloka', '', false, l.id).length > 0, l.id + ' has models');
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'satura')), ['mm-2629', 'mm-2626', 'mm-2623', 'mm-2622',
-    'mm-2621', 'mm-2620', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1', 'ap-14-1', 'ap-5-1', 'mm-2612', 'mm-2611']);
+    'mm-2621', 'mm-2620', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1', 'ap-14-1', 'ap-5-1', 'mm-2612', 'mm-2611',
+    'mm-2610', 'mm-2609', 'mm-2607', 'mm-2606', 'aj-23', 'aj-22', 'mm-2604', 'aj-21', 'mm-2603', 'aj-20', 'mc-2625', 'mc-2624',
+    'aj-17', 'mc-2623', 'mc-2622', 'aj-11', 'mc-2621', 'aj-15', 'cp-11', 'aj-9']);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',
     'k-2619', 'k-2618', 'k-2617', 'k-2616', 'k-2615', 'k-2626', 'k-2625']);
   // no line = the whole brand, models without a line (MOLOKA MM2628) included
-  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 55);
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 75);
   const zorella = ['rsd-6018', 'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01'];
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), zorella);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'zorella')), zorella);
@@ -552,12 +561,15 @@ function jpegSize(buf) {
   return null;
 }
 
-test('thumbnails (MINI-1, D19a): every product photo has a smaller JPEG copy, long side 600 px, and no thumbnail is left over', () => {
+test('thumbnails (MINI-1, D19a, D26): the first photo of every colour has a smaller JPEG copy, long side 600 px, the other views none, and no thumbnail is left over', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const APP = path.join(__dirname, '..', 'app');
-  const photos = D.PRODUCTS.flatMap((p) => p.colors.flatMap((c) => c.photos || []));
-  assert.ok(photos.length > 500, 'the real models have photos');
+  const colours = D.PRODUCTS.flatMap((p) => p.colors.filter((c) => c.photos));
+  assert.ok(colours.length > 200, 'the real models have photos');
+  // D26: tiles, Neu, swatches and cart lines only show photos[0]; the gallery loads the full photos, so other views get no thumbnail
+  for (const c of colours) for (const photo of c.photos.slice(1)) assert.equal(photo.thumb, undefined, photo.src + ': no thumbnail');
+  const photos = colours.map((c) => c.photos[0]);
   for (const photo of photos) {
     assert.equal(photo.thumb, photo.src.replace('img/products/', 'img/products/thumbs/'), photo.src + ': thumbnail next to it');
     const full = fs.readFileSync(path.join(APP, photo.src));

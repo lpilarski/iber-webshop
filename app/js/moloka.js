@@ -51,17 +51,14 @@
               },
               {
                 "src": "img/products/mm2629-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c1-links.jpg",
                 "alt": "SATURA MM2629 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c1-rechts.jpg",
                 "alt": "SATURA MM2629 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c1-seite.jpg",
                 "alt": "SATURA MM2629 C1 – Seitenansicht"
               }
             ]
@@ -79,17 +76,14 @@
               },
               {
                 "src": "img/products/mm2629-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c2-links.jpg",
                 "alt": "SATURA MM2629 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c2-rechts.jpg",
                 "alt": "SATURA MM2629 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c2-seite.jpg",
                 "alt": "SATURA MM2629 C2 – Seitenansicht"
               }
             ]
@@ -107,17 +101,14 @@
               },
               {
                 "src": "img/products/mm2629-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c3-links.jpg",
                 "alt": "SATURA MM2629 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c3-rechts.jpg",
                 "alt": "SATURA MM2629 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c3-seite.jpg",
                 "alt": "SATURA MM2629 C3 – Seitenansicht"
               }
             ]
@@ -135,17 +126,14 @@
               },
               {
                 "src": "img/products/mm2629-c4-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c4-links.jpg",
                 "alt": "SATURA MM2629 C4 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c4-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c4-rechts.jpg",
                 "alt": "SATURA MM2629 C4 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c4-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c4-seite.jpg",
                 "alt": "SATURA MM2629 C4 – Seitenansicht"
               }
             ]
@@ -163,17 +151,14 @@
               },
               {
                 "src": "img/products/mm2629-c5-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c5-links.jpg",
                 "alt": "SATURA MM2629 C5 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c5-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c5-rechts.jpg",
                 "alt": "SATURA MM2629 C5 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c5-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c5-seite.jpg",
                 "alt": "SATURA MM2629 C5 – Seitenansicht"
               }
             ]
@@ -191,17 +176,14 @@
               },
               {
                 "src": "img/products/mm2629-c6-links.jpg",
-                "thumb": "img/products/thumbs/mm2629-c6-links.jpg",
                 "alt": "SATURA MM2629 C6 – Ansicht links"
               },
               {
                 "src": "img/products/mm2629-c6-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2629-c6-rechts.jpg",
                 "alt": "SATURA MM2629 C6 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2629-c6-seite.jpg",
-                "thumb": "img/products/thumbs/mm2629-c6-seite.jpg",
                 "alt": "SATURA MM2629 C6 – Seitenansicht"
               }
             ]
@@ -239,17 +221,14 @@
               },
               {
                 "src": "img/products/mm2628-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c1-links.jpg",
                 "alt": "MOLOKA MM2628 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c1-rechts.jpg",
                 "alt": "MOLOKA MM2628 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c1-seite.jpg",
                 "alt": "MOLOKA MM2628 C1 – Seitenansicht"
               }
             ]
@@ -267,17 +246,14 @@
               },
               {
                 "src": "img/products/mm2628-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c2-links.jpg",
                 "alt": "MOLOKA MM2628 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c2-rechts.jpg",
                 "alt": "MOLOKA MM2628 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c2-seite.jpg",
                 "alt": "MOLOKA MM2628 C2 – Seitenansicht"
               }
             ]
@@ -295,17 +271,14 @@
               },
               {
                 "src": "img/products/mm2628-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c3-links.jpg",
                 "alt": "MOLOKA MM2628 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c3-rechts.jpg",
                 "alt": "MOLOKA MM2628 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c3-seite.jpg",
                 "alt": "MOLOKA MM2628 C3 – Seitenansicht"
               }
             ]
@@ -323,17 +296,14 @@
               },
               {
                 "src": "img/products/mm2628-c4-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c4-links.jpg",
                 "alt": "MOLOKA MM2628 C4 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c4-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c4-rechts.jpg",
                 "alt": "MOLOKA MM2628 C4 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c4-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c4-seite.jpg",
                 "alt": "MOLOKA MM2628 C4 – Seitenansicht"
               }
             ]
@@ -351,17 +321,14 @@
               },
               {
                 "src": "img/products/mm2628-c5-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c5-links.jpg",
                 "alt": "MOLOKA MM2628 C5 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c5-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c5-rechts.jpg",
                 "alt": "MOLOKA MM2628 C5 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c5-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c5-seite.jpg",
                 "alt": "MOLOKA MM2628 C5 – Seitenansicht"
               }
             ]
@@ -379,17 +346,14 @@
               },
               {
                 "src": "img/products/mm2628-c6-links.jpg",
-                "thumb": "img/products/thumbs/mm2628-c6-links.jpg",
                 "alt": "MOLOKA MM2628 C6 – Ansicht links"
               },
               {
                 "src": "img/products/mm2628-c6-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2628-c6-rechts.jpg",
                 "alt": "MOLOKA MM2628 C6 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2628-c6-seite.jpg",
-                "thumb": "img/products/thumbs/mm2628-c6-seite.jpg",
                 "alt": "MOLOKA MM2628 C6 – Seitenansicht"
               }
             ]
@@ -427,17 +391,14 @@
               },
               {
                 "src": "img/products/mm2627-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2627-c1-links.jpg",
                 "alt": "MOLOKA MM2627 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2627-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2627-c1-rechts.jpg",
                 "alt": "MOLOKA MM2627 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2627-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2627-c1-seite.jpg",
                 "alt": "MOLOKA MM2627 C1 – Seitenansicht"
               }
             ]
@@ -455,17 +416,14 @@
               },
               {
                 "src": "img/products/mm2627-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2627-c2-links.jpg",
                 "alt": "MOLOKA MM2627 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2627-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2627-c2-rechts.jpg",
                 "alt": "MOLOKA MM2627 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2627-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2627-c2-seite.jpg",
                 "alt": "MOLOKA MM2627 C2 – Seitenansicht"
               }
             ]
@@ -483,17 +441,14 @@
               },
               {
                 "src": "img/products/mm2627-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2627-c3-links.jpg",
                 "alt": "MOLOKA MM2627 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2627-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2627-c3-rechts.jpg",
                 "alt": "MOLOKA MM2627 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2627-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2627-c3-seite.jpg",
                 "alt": "MOLOKA MM2627 C3 – Seitenansicht"
               }
             ]
@@ -511,17 +466,14 @@
               },
               {
                 "src": "img/products/mm2627-c4-links.jpg",
-                "thumb": "img/products/thumbs/mm2627-c4-links.jpg",
                 "alt": "MOLOKA MM2627 C4 – Ansicht links"
               },
               {
                 "src": "img/products/mm2627-c4-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2627-c4-rechts.jpg",
                 "alt": "MOLOKA MM2627 C4 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2627-c4-seite.jpg",
-                "thumb": "img/products/thumbs/mm2627-c4-seite.jpg",
                 "alt": "MOLOKA MM2627 C4 – Seitenansicht"
               }
             ]
@@ -539,17 +491,14 @@
               },
               {
                 "src": "img/products/mm2627-c6-links.jpg",
-                "thumb": "img/products/thumbs/mm2627-c6-links.jpg",
                 "alt": "MOLOKA MM2627 C6 – Ansicht links"
               },
               {
                 "src": "img/products/mm2627-c6-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2627-c6-rechts.jpg",
                 "alt": "MOLOKA MM2627 C6 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2627-c6-seite.jpg",
-                "thumb": "img/products/thumbs/mm2627-c6-seite.jpg",
                 "alt": "MOLOKA MM2627 C6 – Seitenansicht"
               }
             ]
@@ -587,7 +536,6 @@
               },
               {
                 "src": "img/products/mr05-c1-links.jpg",
-                "thumb": "img/products/thumbs/mr05-c1-links.jpg",
                 "alt": "MOLOKA MR05 C1 – Ansicht links"
               }
             ]
@@ -605,7 +553,6 @@
               },
               {
                 "src": "img/products/mr05-c2-links.jpg",
-                "thumb": "img/products/thumbs/mr05-c2-links.jpg",
                 "alt": "MOLOKA MR05 C2 – Ansicht links"
               }
             ]
@@ -623,7 +570,6 @@
               },
               {
                 "src": "img/products/mr05-c3-links.jpg",
-                "thumb": "img/products/thumbs/mr05-c3-links.jpg",
                 "alt": "MOLOKA MR05 C3 – Ansicht links"
               }
             ]
@@ -665,7 +611,6 @@
               },
               {
                 "src": "img/products/mr06-c1-links.jpg",
-                "thumb": "img/products/thumbs/mr06-c1-links.jpg",
                 "alt": "MOLOKA MR06 C1 – Ansicht links"
               }
             ]
@@ -683,7 +628,6 @@
               },
               {
                 "src": "img/products/mr06-c2-links.jpg",
-                "thumb": "img/products/thumbs/mr06-c2-links.jpg",
                 "alt": "MOLOKA MR06 C2 – Ansicht links"
               }
             ]
@@ -701,7 +645,6 @@
               },
               {
                 "src": "img/products/mr06-c3-links.jpg",
-                "thumb": "img/products/thumbs/mr06-c3-links.jpg",
                 "alt": "MOLOKA MR06 C3 – Ansicht links"
               }
             ]
@@ -743,7 +686,6 @@
               },
               {
                 "src": "img/products/mr04-c1-links.jpg",
-                "thumb": "img/products/thumbs/mr04-c1-links.jpg",
                 "alt": "MOLOKA MR04 C1 – Ansicht links"
               }
             ]
@@ -761,7 +703,6 @@
               },
               {
                 "src": "img/products/mr04-c2-links.jpg",
-                "thumb": "img/products/thumbs/mr04-c2-links.jpg",
                 "alt": "MOLOKA MR04 C2 – Ansicht links"
               }
             ]
@@ -779,7 +720,6 @@
               },
               {
                 "src": "img/products/mr04-c3-links.jpg",
-                "thumb": "img/products/thumbs/mr04-c3-links.jpg",
                 "alt": "MOLOKA MR04 C3 – Ansicht links"
               }
             ]
@@ -821,7 +761,6 @@
               },
               {
                 "src": "img/products/mr03-c1-links.jpg",
-                "thumb": "img/products/thumbs/mr03-c1-links.jpg",
                 "alt": "MOLOKA MR03 C1 – Ansicht links"
               }
             ]
@@ -839,7 +778,6 @@
               },
               {
                 "src": "img/products/mr03-c2-links.jpg",
-                "thumb": "img/products/thumbs/mr03-c2-links.jpg",
                 "alt": "MOLOKA MR03 C2 – Ansicht links"
               }
             ]
@@ -857,7 +795,6 @@
               },
               {
                 "src": "img/products/mr03-c3-links.jpg",
-                "thumb": "img/products/thumbs/mr03-c3-links.jpg",
                 "alt": "MOLOKA MR03 C3 – Ansicht links"
               }
             ]
@@ -899,7 +836,6 @@
               },
               {
                 "src": "img/products/mr01-c1-links.jpg",
-                "thumb": "img/products/thumbs/mr01-c1-links.jpg",
                 "alt": "MOLOKA MR01 C1 – Ansicht links"
               }
             ]
@@ -917,7 +853,6 @@
               },
               {
                 "src": "img/products/mr01-c2-links.jpg",
-                "thumb": "img/products/thumbs/mr01-c2-links.jpg",
                 "alt": "MOLOKA MR01 C2 – Ansicht links"
               }
             ]
@@ -935,7 +870,6 @@
               },
               {
                 "src": "img/products/mr01-c3-links.jpg",
-                "thumb": "img/products/thumbs/mr01-c3-links.jpg",
                 "alt": "MOLOKA MR01 C3 – Ansicht links"
               }
             ]
@@ -977,17 +911,14 @@
               },
               {
                 "src": "img/products/mm2626-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2626-c1-links.jpg",
                 "alt": "SATURA MM2626 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2626-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2626-c1-rechts.jpg",
                 "alt": "SATURA MM2626 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2626-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2626-c1-seite.jpg",
                 "alt": "SATURA MM2626 C1 – Seitenansicht"
               }
             ]
@@ -1005,17 +936,14 @@
               },
               {
                 "src": "img/products/mm2626-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2626-c2-links.jpg",
                 "alt": "SATURA MM2626 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2626-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2626-c2-rechts.jpg",
                 "alt": "SATURA MM2626 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2626-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2626-c2-seite.jpg",
                 "alt": "SATURA MM2626 C2 – Seitenansicht"
               }
             ]
@@ -1033,17 +961,14 @@
               },
               {
                 "src": "img/products/mm2626-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2626-c3-links.jpg",
                 "alt": "SATURA MM2626 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2626-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2626-c3-rechts.jpg",
                 "alt": "SATURA MM2626 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2626-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2626-c3-seite.jpg",
                 "alt": "SATURA MM2626 C3 – Seitenansicht"
               }
             ]
@@ -1081,17 +1006,14 @@
               },
               {
                 "src": "img/products/mm2625-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2625-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2625 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2625-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2625-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2625 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2625-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2625-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2625 C1 – Seitenansicht"
               }
             ]
@@ -1109,17 +1031,14 @@
               },
               {
                 "src": "img/products/mm2625-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2625-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2625 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2625-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2625-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2625 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2625-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2625-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2625 C2 – Seitenansicht"
               }
             ]
@@ -1137,17 +1056,14 @@
               },
               {
                 "src": "img/products/mm2625-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2625-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2625 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2625-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2625-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2625 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2625-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2625-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2625 C3 – Seitenansicht"
               }
             ]
@@ -1185,17 +1101,14 @@
               },
               {
                 "src": "img/products/mm2624-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2624-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2624 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2624-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2624-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2624 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2624-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2624-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2624 C1 – Seitenansicht"
               }
             ]
@@ -1213,17 +1126,14 @@
               },
               {
                 "src": "img/products/mm2624-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2624-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2624 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2624-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2624-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2624 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2624-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2624-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2624 C2 – Seitenansicht"
               }
             ]
@@ -1241,17 +1151,14 @@
               },
               {
                 "src": "img/products/mm2624-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2624-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2624 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2624-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2624-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2624 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2624-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2624-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2624 C3 – Seitenansicht"
               }
             ]
@@ -1289,17 +1196,14 @@
               },
               {
                 "src": "img/products/mm2623-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2623-c1-links.jpg",
                 "alt": "SATURA MM2623 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2623-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2623-c1-rechts.jpg",
                 "alt": "SATURA MM2623 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2623-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2623-c1-seite.jpg",
                 "alt": "SATURA MM2623 C1 – Seitenansicht"
               }
             ]
@@ -1317,17 +1221,14 @@
               },
               {
                 "src": "img/products/mm2623-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2623-c2-links.jpg",
                 "alt": "SATURA MM2623 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2623-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2623-c2-rechts.jpg",
                 "alt": "SATURA MM2623 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2623-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2623-c2-seite.jpg",
                 "alt": "SATURA MM2623 C2 – Seitenansicht"
               }
             ]
@@ -1345,17 +1246,14 @@
               },
               {
                 "src": "img/products/mm2623-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2623-c3-links.jpg",
                 "alt": "SATURA MM2623 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2623-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2623-c3-rechts.jpg",
                 "alt": "SATURA MM2623 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2623-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2623-c3-seite.jpg",
                 "alt": "SATURA MM2623 C3 – Seitenansicht"
               }
             ]
@@ -1393,17 +1291,14 @@
               },
               {
                 "src": "img/products/mm2622-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2622-c1-links.jpg",
                 "alt": "SATURA MM2622 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2622-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2622-c1-rechts.jpg",
                 "alt": "SATURA MM2622 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2622-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2622-c1-seite.jpg",
                 "alt": "SATURA MM2622 C1 – Seitenansicht"
               }
             ]
@@ -1421,17 +1316,14 @@
               },
               {
                 "src": "img/products/mm2622-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2622-c2-links.jpg",
                 "alt": "SATURA MM2622 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2622-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2622-c2-rechts.jpg",
                 "alt": "SATURA MM2622 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2622-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2622-c2-seite.jpg",
                 "alt": "SATURA MM2622 C2 – Seitenansicht"
               }
             ]
@@ -1449,17 +1341,14 @@
               },
               {
                 "src": "img/products/mm2622-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2622-c3-links.jpg",
                 "alt": "SATURA MM2622 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2622-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2622-c3-rechts.jpg",
                 "alt": "SATURA MM2622 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2622-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2622-c3-seite.jpg",
                 "alt": "SATURA MM2622 C3 – Seitenansicht"
               }
             ]
@@ -1497,17 +1386,14 @@
               },
               {
                 "src": "img/products/mm2621-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2621-c1-links.jpg",
                 "alt": "SATURA MM2621 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2621-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2621-c1-rechts.jpg",
                 "alt": "SATURA MM2621 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2621-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2621-c1-seite.jpg",
                 "alt": "SATURA MM2621 C1 – Seitenansicht"
               }
             ]
@@ -1525,17 +1411,14 @@
               },
               {
                 "src": "img/products/mm2621-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2621-c2-links.jpg",
                 "alt": "SATURA MM2621 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2621-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2621-c2-rechts.jpg",
                 "alt": "SATURA MM2621 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2621-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2621-c2-seite.jpg",
                 "alt": "SATURA MM2621 C2 – Seitenansicht"
               }
             ]
@@ -1553,17 +1436,14 @@
               },
               {
                 "src": "img/products/mm2621-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2621-c3-links.jpg",
                 "alt": "SATURA MM2621 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2621-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2621-c3-rechts.jpg",
                 "alt": "SATURA MM2621 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2621-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2621-c3-seite.jpg",
                 "alt": "SATURA MM2621 C3 – Seitenansicht"
               }
             ]
@@ -1601,17 +1481,14 @@
               },
               {
                 "src": "img/products/mm2620-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2620-c1-links.jpg",
                 "alt": "SATURA MM2620 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2620-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2620-c1-rechts.jpg",
                 "alt": "SATURA MM2620 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2620-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2620-c1-seite.jpg",
                 "alt": "SATURA MM2620 C1 – Seitenansicht"
               }
             ]
@@ -1629,17 +1506,14 @@
               },
               {
                 "src": "img/products/mm2620-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2620-c2-links.jpg",
                 "alt": "SATURA MM2620 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2620-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2620-c2-rechts.jpg",
                 "alt": "SATURA MM2620 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2620-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2620-c2-seite.jpg",
                 "alt": "SATURA MM2620 C2 – Seitenansicht"
               }
             ]
@@ -1657,17 +1531,14 @@
               },
               {
                 "src": "img/products/mm2620-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2620-c3-links.jpg",
                 "alt": "SATURA MM2620 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2620-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2620-c3-rechts.jpg",
                 "alt": "SATURA MM2620 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2620-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2620-c3-seite.jpg",
                 "alt": "SATURA MM2620 C3 – Seitenansicht"
               }
             ]
@@ -1705,17 +1576,14 @@
               },
               {
                 "src": "img/products/mm2619-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2619-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2619 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2619-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2619-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2619 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2619-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2619-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2619 C1 – Seitenansicht"
               }
             ]
@@ -1733,17 +1601,14 @@
               },
               {
                 "src": "img/products/mm2619-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2619-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2619 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2619-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2619-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2619 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2619-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2619-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2619 C2 – Seitenansicht"
               }
             ]
@@ -1761,17 +1626,14 @@
               },
               {
                 "src": "img/products/mm2619-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2619-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2619 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2619-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2619-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2619 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2619-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2619-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2619 C3 – Seitenansicht"
               }
             ]
@@ -1809,17 +1671,14 @@
               },
               {
                 "src": "img/products/mm2618-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2618-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2618 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2618-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2618-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2618 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2618-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2618-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2618 C1 – Seitenansicht"
               }
             ]
@@ -1837,17 +1696,14 @@
               },
               {
                 "src": "img/products/mm2618-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2618-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2618 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2618-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2618-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2618 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2618-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2618-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2618 C3 – Seitenansicht"
               }
             ]
@@ -1885,17 +1741,14 @@
               },
               {
                 "src": "img/products/mm2617-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2617-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2617 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2617-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2617-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2617 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2617-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2617-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2617 C1 – Seitenansicht"
               }
             ]
@@ -1913,17 +1766,14 @@
               },
               {
                 "src": "img/products/mm2617-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2617-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2617 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2617-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2617-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2617 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2617-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2617-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2617 C2 – Seitenansicht"
               }
             ]
@@ -1941,17 +1791,14 @@
               },
               {
                 "src": "img/products/mm2617-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2617-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2617 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2617-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2617-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2617 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2617-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2617-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2617 C3 – Seitenansicht"
               }
             ]
@@ -1989,17 +1836,14 @@
               },
               {
                 "src": "img/products/mm2616-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2616-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2616 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2616-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2616-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2616 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2616-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2616-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2616 C1 – Seitenansicht"
               }
             ]
@@ -2017,17 +1861,14 @@
               },
               {
                 "src": "img/products/mm2616-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2616-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2616 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2616-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2616-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2616 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2616-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2616-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2616 C2 – Seitenansicht"
               }
             ]
@@ -2045,17 +1886,14 @@
               },
               {
                 "src": "img/products/mm2616-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2616-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2616 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2616-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2616-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2616 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2616-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2616-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2616 C3 – Seitenansicht"
               }
             ]
@@ -2093,17 +1931,14 @@
               },
               {
                 "src": "img/products/mm2615-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C1 – Seitenansicht"
               }
             ]
@@ -2121,17 +1956,14 @@
               },
               {
                 "src": "img/products/mm2615-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C2 – Seitenansicht"
               }
             ]
@@ -2149,17 +1981,14 @@
               },
               {
                 "src": "img/products/mm2615-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C3 – Seitenansicht"
               }
             ]
@@ -2177,17 +2006,14 @@
               },
               {
                 "src": "img/products/mm2615-c4-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c4-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C4 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c4-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c4-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C4 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c4-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c4-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C4 – Seitenansicht"
               }
             ]
@@ -2205,17 +2031,14 @@
               },
               {
                 "src": "img/products/mm2615-c5-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c5-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C5 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c5-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c5-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C5 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c5-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c5-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C5 – Seitenansicht"
               }
             ]
@@ -2233,17 +2056,14 @@
               },
               {
                 "src": "img/products/mm2615-c6-links.jpg",
-                "thumb": "img/products/thumbs/mm2615-c6-links.jpg",
                 "alt": "PREMIUM SIZE MM2615 C6 – Ansicht links"
               },
               {
                 "src": "img/products/mm2615-c6-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2615-c6-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2615 C6 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2615-c6-seite.jpg",
-                "thumb": "img/products/thumbs/mm2615-c6-seite.jpg",
                 "alt": "PREMIUM SIZE MM2615 C6 – Seitenansicht"
               }
             ]
@@ -2281,17 +2101,14 @@
               },
               {
                 "src": "img/products/mm2614-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c1-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c1-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c1-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C1 – Seitenansicht"
               }
             ]
@@ -2309,17 +2126,14 @@
               },
               {
                 "src": "img/products/mm2614-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c2-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c2-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c2-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C2 – Seitenansicht"
               }
             ]
@@ -2337,17 +2151,14 @@
               },
               {
                 "src": "img/products/mm2614-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c3-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c3-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c3-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C3 – Seitenansicht"
               }
             ]
@@ -2365,17 +2176,14 @@
               },
               {
                 "src": "img/products/mm2614-c4-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c4-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C4 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c4-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c4-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C4 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c4-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c4-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C4 – Seitenansicht"
               }
             ]
@@ -2393,17 +2201,14 @@
               },
               {
                 "src": "img/products/mm2614-c5-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c5-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C5 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c5-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c5-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C5 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c5-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c5-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C5 – Seitenansicht"
               }
             ]
@@ -2421,17 +2226,14 @@
               },
               {
                 "src": "img/products/mm2614-c6-links.jpg",
-                "thumb": "img/products/thumbs/mm2614-c6-links.jpg",
                 "alt": "PREMIUM SIZE MM2614 C6 – Ansicht links"
               },
               {
                 "src": "img/products/mm2614-c6-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2614-c6-rechts.jpg",
                 "alt": "PREMIUM SIZE MM2614 C6 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2614-c6-seite.jpg",
-                "thumb": "img/products/thumbs/mm2614-c6-seite.jpg",
                 "alt": "PREMIUM SIZE MM2614 C6 – Seitenansicht"
               }
             ]
@@ -2469,17 +2271,14 @@
               },
               {
                 "src": "img/products/mm2613-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2613-c1-links.jpg",
                 "alt": "SATURA MM2613 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2613-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2613-c1-rechts.jpg",
                 "alt": "SATURA MM2613 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2613-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2613-c1-seite.jpg",
                 "alt": "SATURA MM2613 C1 – Seitenansicht"
               }
             ]
@@ -2497,17 +2296,14 @@
               },
               {
                 "src": "img/products/mm2613-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2613-c2-links.jpg",
                 "alt": "SATURA MM2613 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2613-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2613-c2-rechts.jpg",
                 "alt": "SATURA MM2613 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2613-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2613-c2-seite.jpg",
                 "alt": "SATURA MM2613 C2 – Seitenansicht"
               }
             ]
@@ -2525,17 +2321,14 @@
               },
               {
                 "src": "img/products/mm2613-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2613-c3-links.jpg",
                 "alt": "SATURA MM2613 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2613-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2613-c3-rechts.jpg",
                 "alt": "SATURA MM2613 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2613-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2613-c3-seite.jpg",
                 "alt": "SATURA MM2613 C3 – Seitenansicht"
               }
             ]
@@ -2573,17 +2366,14 @@
               },
               {
                 "src": "img/products/mm2608-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2608-c1-links.jpg",
                 "alt": "SATURA MM2608 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2608-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2608-c1-rechts.jpg",
                 "alt": "SATURA MM2608 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2608-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2608-c1-seite.jpg",
                 "alt": "SATURA MM2608 C1 – Seitenansicht"
               }
             ]
@@ -2601,17 +2391,14 @@
               },
               {
                 "src": "img/products/mm2608-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2608-c2-links.jpg",
                 "alt": "SATURA MM2608 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2608-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2608-c2-rechts.jpg",
                 "alt": "SATURA MM2608 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2608-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2608-c2-seite.jpg",
                 "alt": "SATURA MM2608 C2 – Seitenansicht"
               }
             ]
@@ -2629,17 +2416,14 @@
               },
               {
                 "src": "img/products/mm2608-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2608-c3-links.jpg",
                 "alt": "SATURA MM2608 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2608-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2608-c3-rechts.jpg",
                 "alt": "SATURA MM2608 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2608-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2608-c3-seite.jpg",
                 "alt": "SATURA MM2608 C3 – Seitenansicht"
               }
             ]
@@ -2677,17 +2461,14 @@
               },
               {
                 "src": "img/products/aj8-c2-links.jpg",
-                "thumb": "img/products/thumbs/aj8-c2-links.jpg",
                 "alt": "SATURA AJ8 C2 – Ansicht links"
               },
               {
                 "src": "img/products/aj8-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/aj8-c2-rechts.jpg",
                 "alt": "SATURA AJ8 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/aj8-c2-seite.jpg",
-                "thumb": "img/products/thumbs/aj8-c2-seite.jpg",
                 "alt": "SATURA AJ8 C2 – Seitenansicht"
               }
             ]
@@ -2725,17 +2506,14 @@
               },
               {
                 "src": "img/products/ag18-1-c1-links.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c1-links.jpg",
                 "alt": "SATURA AG18-1 C1 – Ansicht links"
               },
               {
                 "src": "img/products/ag18-1-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c1-rechts.jpg",
                 "alt": "SATURA AG18-1 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/ag18-1-c1-seite.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c1-seite.jpg",
                 "alt": "SATURA AG18-1 C1 – Seitenansicht"
               }
             ]
@@ -2753,17 +2531,14 @@
               },
               {
                 "src": "img/products/ag18-1-c2-links.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c2-links.jpg",
                 "alt": "SATURA AG18-1 C2 – Ansicht links"
               },
               {
                 "src": "img/products/ag18-1-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c2-rechts.jpg",
                 "alt": "SATURA AG18-1 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/ag18-1-c2-seite.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c2-seite.jpg",
                 "alt": "SATURA AG18-1 C2 – Seitenansicht"
               }
             ]
@@ -2781,17 +2556,14 @@
               },
               {
                 "src": "img/products/ag18-1-c3-links.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c3-links.jpg",
                 "alt": "SATURA AG18-1 C3 – Ansicht links"
               },
               {
                 "src": "img/products/ag18-1-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c3-rechts.jpg",
                 "alt": "SATURA AG18-1 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/ag18-1-c3-seite.jpg",
-                "thumb": "img/products/thumbs/ag18-1-c3-seite.jpg",
                 "alt": "SATURA AG18-1 C3 – Seitenansicht"
               }
             ]
@@ -2829,17 +2601,14 @@
               },
               {
                 "src": "img/products/ap14-1-c1-links.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c1-links.jpg",
                 "alt": "SATURA AP14-1 C1 – Ansicht links"
               },
               {
                 "src": "img/products/ap14-1-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c1-rechts.jpg",
                 "alt": "SATURA AP14-1 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/ap14-1-c1-seite.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c1-seite.jpg",
                 "alt": "SATURA AP14-1 C1 – Seitenansicht"
               }
             ]
@@ -2857,17 +2626,14 @@
               },
               {
                 "src": "img/products/ap14-1-c2-links.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c2-links.jpg",
                 "alt": "SATURA AP14-1 C2 – Ansicht links"
               },
               {
                 "src": "img/products/ap14-1-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c2-rechts.jpg",
                 "alt": "SATURA AP14-1 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/ap14-1-c2-seite.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c2-seite.jpg",
                 "alt": "SATURA AP14-1 C2 – Seitenansicht"
               }
             ]
@@ -2885,17 +2651,14 @@
               },
               {
                 "src": "img/products/ap14-1-c3-links.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c3-links.jpg",
                 "alt": "SATURA AP14-1 C3 – Ansicht links"
               },
               {
                 "src": "img/products/ap14-1-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c3-rechts.jpg",
                 "alt": "SATURA AP14-1 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/ap14-1-c3-seite.jpg",
-                "thumb": "img/products/thumbs/ap14-1-c3-seite.jpg",
                 "alt": "SATURA AP14-1 C3 – Seitenansicht"
               }
             ]
@@ -2933,17 +2696,14 @@
               },
               {
                 "src": "img/products/ap5-1-c1-links.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c1-links.jpg",
                 "alt": "SATURA AP5-1 C1 – Ansicht links"
               },
               {
                 "src": "img/products/ap5-1-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c1-rechts.jpg",
                 "alt": "SATURA AP5-1 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/ap5-1-c1-seite.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c1-seite.jpg",
                 "alt": "SATURA AP5-1 C1 – Seitenansicht"
               }
             ]
@@ -2961,17 +2721,14 @@
               },
               {
                 "src": "img/products/ap5-1-c3-links.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c3-links.jpg",
                 "alt": "SATURA AP5-1 C3 – Ansicht links"
               },
               {
                 "src": "img/products/ap5-1-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c3-rechts.jpg",
                 "alt": "SATURA AP5-1 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/ap5-1-c3-seite.jpg",
-                "thumb": "img/products/thumbs/ap5-1-c3-seite.jpg",
                 "alt": "SATURA AP5-1 C3 – Seitenansicht"
               }
             ]
@@ -3009,17 +2766,14 @@
               },
               {
                 "src": "img/products/k2624-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2624-c1-links.jpg",
                 "alt": "KANZA K2624 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2624-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2624-c1-rechts.jpg",
                 "alt": "KANZA K2624 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2624-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2624-c1-seite.jpg",
                 "alt": "KANZA K2624 C1 – Seitenansicht"
               }
             ]
@@ -3037,17 +2791,14 @@
               },
               {
                 "src": "img/products/k2624-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2624-c2-links.jpg",
                 "alt": "KANZA K2624 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2624-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2624-c2-rechts.jpg",
                 "alt": "KANZA K2624 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2624-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2624-c2-seite.jpg",
                 "alt": "KANZA K2624 C2 – Seitenansicht"
               }
             ]
@@ -3065,17 +2816,14 @@
               },
               {
                 "src": "img/products/k2624-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2624-c3-links.jpg",
                 "alt": "KANZA K2624 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2624-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2624-c3-rechts.jpg",
                 "alt": "KANZA K2624 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2624-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2624-c3-seite.jpg",
                 "alt": "KANZA K2624 C3 – Seitenansicht"
               }
             ]
@@ -3113,17 +2861,14 @@
               },
               {
                 "src": "img/products/k2623-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2623-c1-links.jpg",
                 "alt": "KANZA K2623 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2623-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2623-c1-rechts.jpg",
                 "alt": "KANZA K2623 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2623-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2623-c1-seite.jpg",
                 "alt": "KANZA K2623 C1 – Seitenansicht"
               }
             ]
@@ -3141,17 +2886,14 @@
               },
               {
                 "src": "img/products/k2623-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2623-c2-links.jpg",
                 "alt": "KANZA K2623 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2623-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2623-c2-rechts.jpg",
                 "alt": "KANZA K2623 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2623-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2623-c2-seite.jpg",
                 "alt": "KANZA K2623 C2 – Seitenansicht"
               }
             ]
@@ -3169,17 +2911,14 @@
               },
               {
                 "src": "img/products/k2623-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2623-c3-links.jpg",
                 "alt": "KANZA K2623 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2623-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2623-c3-rechts.jpg",
                 "alt": "KANZA K2623 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2623-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2623-c3-seite.jpg",
                 "alt": "KANZA K2623 C3 – Seitenansicht"
               }
             ]
@@ -3217,17 +2956,14 @@
               },
               {
                 "src": "img/products/k2622-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2622-c1-links.jpg",
                 "alt": "KANZA K2622 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2622-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2622-c1-rechts.jpg",
                 "alt": "KANZA K2622 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2622-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2622-c1-seite.jpg",
                 "alt": "KANZA K2622 C1 – Seitenansicht"
               }
             ]
@@ -3245,17 +2981,14 @@
               },
               {
                 "src": "img/products/k2622-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2622-c3-links.jpg",
                 "alt": "KANZA K2622 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2622-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2622-c3-rechts.jpg",
                 "alt": "KANZA K2622 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2622-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2622-c3-seite.jpg",
                 "alt": "KANZA K2622 C3 – Seitenansicht"
               }
             ]
@@ -3293,17 +3026,14 @@
               },
               {
                 "src": "img/products/k2621-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2621-c1-links.jpg",
                 "alt": "KANZA K2621 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2621-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2621-c1-rechts.jpg",
                 "alt": "KANZA K2621 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2621-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2621-c1-seite.jpg",
                 "alt": "KANZA K2621 C1 – Seitenansicht"
               }
             ]
@@ -3321,17 +3051,14 @@
               },
               {
                 "src": "img/products/k2621-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2621-c2-links.jpg",
                 "alt": "KANZA K2621 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2621-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2621-c2-rechts.jpg",
                 "alt": "KANZA K2621 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2621-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2621-c2-seite.jpg",
                 "alt": "KANZA K2621 C2 – Seitenansicht"
               }
             ]
@@ -3349,17 +3076,14 @@
               },
               {
                 "src": "img/products/k2621-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2621-c3-links.jpg",
                 "alt": "KANZA K2621 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2621-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2621-c3-rechts.jpg",
                 "alt": "KANZA K2621 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2621-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2621-c3-seite.jpg",
                 "alt": "KANZA K2621 C3 – Seitenansicht"
               }
             ]
@@ -3397,17 +3121,14 @@
               },
               {
                 "src": "img/products/k2620-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2620-c1-links.jpg",
                 "alt": "KANZA K2620 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2620-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2620-c1-rechts.jpg",
                 "alt": "KANZA K2620 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2620-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2620-c1-seite.jpg",
                 "alt": "KANZA K2620 C1 – Seitenansicht"
               }
             ]
@@ -3425,17 +3146,14 @@
               },
               {
                 "src": "img/products/k2620-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2620-c2-links.jpg",
                 "alt": "KANZA K2620 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2620-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2620-c2-rechts.jpg",
                 "alt": "KANZA K2620 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2620-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2620-c2-seite.jpg",
                 "alt": "KANZA K2620 C2 – Seitenansicht"
               }
             ]
@@ -3473,17 +3191,14 @@
               },
               {
                 "src": "img/products/k2619-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2619-c1-links.jpg",
                 "alt": "KANZA K2619 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2619-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2619-c1-rechts.jpg",
                 "alt": "KANZA K2619 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2619-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2619-c1-seite.jpg",
                 "alt": "KANZA K2619 C1 – Seitenansicht"
               }
             ]
@@ -3501,17 +3216,14 @@
               },
               {
                 "src": "img/products/k2619-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2619-c2-links.jpg",
                 "alt": "KANZA K2619 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2619-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2619-c2-rechts.jpg",
                 "alt": "KANZA K2619 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2619-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2619-c2-seite.jpg",
                 "alt": "KANZA K2619 C2 – Seitenansicht"
               }
             ]
@@ -3529,17 +3241,14 @@
               },
               {
                 "src": "img/products/k2619-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2619-c3-links.jpg",
                 "alt": "KANZA K2619 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2619-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2619-c3-rechts.jpg",
                 "alt": "KANZA K2619 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2619-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2619-c3-seite.jpg",
                 "alt": "KANZA K2619 C3 – Seitenansicht"
               }
             ]
@@ -3577,17 +3286,14 @@
               },
               {
                 "src": "img/products/k2618-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2618-c1-links.jpg",
                 "alt": "KANZA K2618 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2618-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2618-c1-rechts.jpg",
                 "alt": "KANZA K2618 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2618-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2618-c1-seite.jpg",
                 "alt": "KANZA K2618 C1 – Seitenansicht"
               }
             ]
@@ -3605,17 +3311,14 @@
               },
               {
                 "src": "img/products/k2618-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2618-c2-links.jpg",
                 "alt": "KANZA K2618 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2618-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2618-c2-rechts.jpg",
                 "alt": "KANZA K2618 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2618-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2618-c2-seite.jpg",
                 "alt": "KANZA K2618 C2 – Seitenansicht"
               }
             ]
@@ -3633,17 +3336,14 @@
               },
               {
                 "src": "img/products/k2618-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2618-c3-links.jpg",
                 "alt": "KANZA K2618 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2618-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2618-c3-rechts.jpg",
                 "alt": "KANZA K2618 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2618-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2618-c3-seite.jpg",
                 "alt": "KANZA K2618 C3 – Seitenansicht"
               }
             ]
@@ -3681,17 +3381,14 @@
               },
               {
                 "src": "img/products/k2617-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2617-c1-links.jpg",
                 "alt": "KANZA K2617 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2617-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2617-c1-rechts.jpg",
                 "alt": "KANZA K2617 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2617-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2617-c1-seite.jpg",
                 "alt": "KANZA K2617 C1 – Seitenansicht"
               }
             ]
@@ -3709,17 +3406,14 @@
               },
               {
                 "src": "img/products/k2617-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2617-c2-links.jpg",
                 "alt": "KANZA K2617 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2617-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2617-c2-rechts.jpg",
                 "alt": "KANZA K2617 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2617-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2617-c2-seite.jpg",
                 "alt": "KANZA K2617 C2 – Seitenansicht"
               }
             ]
@@ -3737,17 +3431,14 @@
               },
               {
                 "src": "img/products/k2617-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2617-c3-links.jpg",
                 "alt": "KANZA K2617 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2617-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2617-c3-rechts.jpg",
                 "alt": "KANZA K2617 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2617-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2617-c3-seite.jpg",
                 "alt": "KANZA K2617 C3 – Seitenansicht"
               }
             ]
@@ -3785,17 +3476,14 @@
               },
               {
                 "src": "img/products/k2616-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2616-c1-links.jpg",
                 "alt": "KANZA K2616 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2616-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2616-c1-rechts.jpg",
                 "alt": "KANZA K2616 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2616-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2616-c1-seite.jpg",
                 "alt": "KANZA K2616 C1 – Seitenansicht"
               }
             ]
@@ -3813,17 +3501,14 @@
               },
               {
                 "src": "img/products/k2616-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2616-c2-links.jpg",
                 "alt": "KANZA K2616 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2616-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2616-c2-rechts.jpg",
                 "alt": "KANZA K2616 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2616-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2616-c2-seite.jpg",
                 "alt": "KANZA K2616 C2 – Seitenansicht"
               }
             ]
@@ -3841,17 +3526,14 @@
               },
               {
                 "src": "img/products/k2616-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2616-c3-links.jpg",
                 "alt": "KANZA K2616 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2616-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2616-c3-rechts.jpg",
                 "alt": "KANZA K2616 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2616-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2616-c3-seite.jpg",
                 "alt": "KANZA K2616 C3 – Seitenansicht"
               }
             ]
@@ -3889,17 +3571,14 @@
               },
               {
                 "src": "img/products/k2615-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2615-c1-links.jpg",
                 "alt": "KANZA K2615 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2615-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2615-c1-rechts.jpg",
                 "alt": "KANZA K2615 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2615-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2615-c1-seite.jpg",
                 "alt": "KANZA K2615 C1 – Seitenansicht"
               }
             ]
@@ -3917,17 +3596,14 @@
               },
               {
                 "src": "img/products/k2615-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2615-c2-links.jpg",
                 "alt": "KANZA K2615 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2615-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2615-c2-rechts.jpg",
                 "alt": "KANZA K2615 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2615-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2615-c2-seite.jpg",
                 "alt": "KANZA K2615 C2 – Seitenansicht"
               }
             ]
@@ -3945,17 +3621,14 @@
               },
               {
                 "src": "img/products/k2615-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2615-c3-links.jpg",
                 "alt": "KANZA K2615 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2615-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2615-c3-rechts.jpg",
                 "alt": "KANZA K2615 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2615-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2615-c3-seite.jpg",
                 "alt": "KANZA K2615 C3 – Seitenansicht"
               }
             ]
@@ -3993,17 +3666,14 @@
               },
               {
                 "src": "img/products/k2626-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2626-c1-links.jpg",
                 "alt": "KANZA K2626 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2626-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2626-c1-rechts.jpg",
                 "alt": "KANZA K2626 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2626-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2626-c1-seite.jpg",
                 "alt": "KANZA K2626 C1 – Seitenansicht"
               }
             ]
@@ -4021,17 +3691,14 @@
               },
               {
                 "src": "img/products/k2626-c2-links.jpg",
-                "thumb": "img/products/thumbs/k2626-c2-links.jpg",
                 "alt": "KANZA K2626 C2 – Ansicht links"
               },
               {
                 "src": "img/products/k2626-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/k2626-c2-rechts.jpg",
                 "alt": "KANZA K2626 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2626-c2-seite.jpg",
-                "thumb": "img/products/thumbs/k2626-c2-seite.jpg",
                 "alt": "KANZA K2626 C2 – Seitenansicht"
               }
             ]
@@ -4049,17 +3716,14 @@
               },
               {
                 "src": "img/products/k2626-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2626-c3-links.jpg",
                 "alt": "KANZA K2626 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2626-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2626-c3-rechts.jpg",
                 "alt": "KANZA K2626 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2626-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2626-c3-seite.jpg",
                 "alt": "KANZA K2626 C3 – Seitenansicht"
               }
             ]
@@ -4097,17 +3761,14 @@
               },
               {
                 "src": "img/products/k2625-c1-links.jpg",
-                "thumb": "img/products/thumbs/k2625-c1-links.jpg",
                 "alt": "KANZA K2625 C1 – Ansicht links"
               },
               {
                 "src": "img/products/k2625-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/k2625-c1-rechts.jpg",
                 "alt": "KANZA K2625 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2625-c1-seite.jpg",
-                "thumb": "img/products/thumbs/k2625-c1-seite.jpg",
                 "alt": "KANZA K2625 C1 – Seitenansicht"
               }
             ]
@@ -4125,17 +3786,14 @@
               },
               {
                 "src": "img/products/k2625-c3-links.jpg",
-                "thumb": "img/products/thumbs/k2625-c3-links.jpg",
                 "alt": "KANZA K2625 C3 – Ansicht links"
               },
               {
                 "src": "img/products/k2625-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/k2625-c3-rechts.jpg",
                 "alt": "KANZA K2625 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/k2625-c3-seite.jpg",
-                "thumb": "img/products/thumbs/k2625-c3-seite.jpg",
                 "alt": "KANZA K2625 C3 – Seitenansicht"
               }
             ]
@@ -4173,7 +3831,6 @@
               },
               {
                 "src": "img/products/rsd6018-c1-links.jpg",
-                "thumb": "img/products/thumbs/rsd6018-c1-links.jpg",
                 "alt": "ZORELLA RSD6018 C1 – Ansicht links"
               }
             ]
@@ -4191,7 +3848,6 @@
               },
               {
                 "src": "img/products/rsd6018-c2-links.jpg",
-                "thumb": "img/products/thumbs/rsd6018-c2-links.jpg",
                 "alt": "ZORELLA RSD6018 C2 – Ansicht links"
               }
             ]
@@ -4209,7 +3865,6 @@
               },
               {
                 "src": "img/products/rsd6018-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6018-c3-links.jpg",
                 "alt": "ZORELLA RSD6018 C3 – Ansicht links"
               }
             ]
@@ -4251,7 +3906,6 @@
               },
               {
                 "src": "img/products/rsd6015-c1-links.jpg",
-                "thumb": "img/products/thumbs/rsd6015-c1-links.jpg",
                 "alt": "ZORELLA RSD6015 C1 – Ansicht links"
               }
             ]
@@ -4269,7 +3923,6 @@
               },
               {
                 "src": "img/products/rsd6015-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6015-c3-links.jpg",
                 "alt": "ZORELLA RSD6015 C3 – Ansicht links"
               }
             ]
@@ -4287,7 +3940,6 @@
               },
               {
                 "src": "img/products/rsd6015-c4-links.jpg",
-                "thumb": "img/products/thumbs/rsd6015-c4-links.jpg",
                 "alt": "ZORELLA RSD6015 C4 – Ansicht links"
               }
             ]
@@ -4329,7 +3981,6 @@
               },
               {
                 "src": "img/products/rsd6014-c1-links.jpg",
-                "thumb": "img/products/thumbs/rsd6014-c1-links.jpg",
                 "alt": "ZORELLA RSD6014 C1 – Ansicht links"
               }
             ]
@@ -4347,7 +3998,6 @@
               },
               {
                 "src": "img/products/rsd6014-c2-links.jpg",
-                "thumb": "img/products/thumbs/rsd6014-c2-links.jpg",
                 "alt": "ZORELLA RSD6014 C2 – Ansicht links"
               }
             ]
@@ -4365,7 +4015,6 @@
               },
               {
                 "src": "img/products/rsd6014-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6014-c3-links.jpg",
                 "alt": "ZORELLA RSD6014 C3 – Ansicht links"
               }
             ]
@@ -4407,7 +4056,6 @@
               },
               {
                 "src": "img/products/rsd6013-c1-links.jpg",
-                "thumb": "img/products/thumbs/rsd6013-c1-links.jpg",
                 "alt": "ZORELLA RSD6013 C1 – Ansicht links"
               }
             ]
@@ -4425,7 +4073,6 @@
               },
               {
                 "src": "img/products/rsd6013-c4-links.jpg",
-                "thumb": "img/products/thumbs/rsd6013-c4-links.jpg",
                 "alt": "ZORELLA RSD6013 C4 – Ansicht links"
               }
             ]
@@ -4467,7 +4114,6 @@
               },
               {
                 "src": "img/products/rsd6012-c2-links.jpg",
-                "thumb": "img/products/thumbs/rsd6012-c2-links.jpg",
                 "alt": "ZORELLA RSD6012 C2 – Ansicht links"
               }
             ]
@@ -4485,7 +4131,6 @@
               },
               {
                 "src": "img/products/rsd6012-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6012-c3-links.jpg",
                 "alt": "ZORELLA RSD6012 C3 – Ansicht links"
               }
             ]
@@ -4503,7 +4148,6 @@
               },
               {
                 "src": "img/products/rsd6012-c4-links.jpg",
-                "thumb": "img/products/thumbs/rsd6012-c4-links.jpg",
                 "alt": "ZORELLA RSD6012 C4 – Ansicht links"
               }
             ]
@@ -4545,7 +4189,6 @@
               },
               {
                 "src": "img/products/rsd6011-c2-links.jpg",
-                "thumb": "img/products/thumbs/rsd6011-c2-links.jpg",
                 "alt": "ZORELLA RSD6011 C2 – Ansicht links"
               }
             ]
@@ -4563,7 +4206,6 @@
               },
               {
                 "src": "img/products/rsd6011-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6011-c3-links.jpg",
                 "alt": "ZORELLA RSD6011 C3 – Ansicht links"
               }
             ]
@@ -4581,7 +4223,6 @@
               },
               {
                 "src": "img/products/rsd6011-c4-links.jpg",
-                "thumb": "img/products/thumbs/rsd6011-c4-links.jpg",
                 "alt": "ZORELLA RSD6011 C4 – Ansicht links"
               }
             ]
@@ -4623,7 +4264,6 @@
               },
               {
                 "src": "img/products/rsd6010-c1-links.jpg",
-                "thumb": "img/products/thumbs/rsd6010-c1-links.jpg",
                 "alt": "ZORELLA RSD6010 C1 – Ansicht links"
               }
             ]
@@ -4641,7 +4281,6 @@
               },
               {
                 "src": "img/products/rsd6010-c3-links.jpg",
-                "thumb": "img/products/thumbs/rsd6010-c3-links.jpg",
                 "alt": "ZORELLA RSD6010 C3 – Ansicht links"
               }
             ]
@@ -4659,7 +4298,6 @@
               },
               {
                 "src": "img/products/rsd6010-c4-links.jpg",
-                "thumb": "img/products/thumbs/rsd6010-c4-links.jpg",
                 "alt": "ZORELLA RSD6010 C4 – Ansicht links"
               }
             ]
@@ -4701,7 +4339,6 @@
               },
               {
                 "src": "img/products/z06-c2-links.jpg",
-                "thumb": "img/products/thumbs/z06-c2-links.jpg",
                 "alt": "ZORELLA Z06 C2 – Ansicht links"
               }
             ]
@@ -4719,7 +4356,6 @@
               },
               {
                 "src": "img/products/z06-c3-links.jpg",
-                "thumb": "img/products/thumbs/z06-c3-links.jpg",
                 "alt": "ZORELLA Z06 C3 – Ansicht links"
               }
             ]
@@ -4761,7 +4397,6 @@
               },
               {
                 "src": "img/products/z05-c1-links.jpg",
-                "thumb": "img/products/thumbs/z05-c1-links.jpg",
                 "alt": "ZORELLA Z05 C1 – Ansicht links"
               }
             ]
@@ -4779,7 +4414,6 @@
               },
               {
                 "src": "img/products/z05-c2-links.jpg",
-                "thumb": "img/products/thumbs/z05-c2-links.jpg",
                 "alt": "ZORELLA Z05 C2 – Ansicht links"
               }
             ]
@@ -4797,7 +4431,6 @@
               },
               {
                 "src": "img/products/z05-c3-links.jpg",
-                "thumb": "img/products/thumbs/z05-c3-links.jpg",
                 "alt": "ZORELLA Z05 C3 – Ansicht links"
               }
             ]
@@ -4839,7 +4472,6 @@
               },
               {
                 "src": "img/products/z04-c1-links.jpg",
-                "thumb": "img/products/thumbs/z04-c1-links.jpg",
                 "alt": "ZORELLA Z04 C1 – Ansicht links"
               }
             ]
@@ -4857,7 +4489,6 @@
               },
               {
                 "src": "img/products/z04-c2-links.jpg",
-                "thumb": "img/products/thumbs/z04-c2-links.jpg",
                 "alt": "ZORELLA Z04 C2 – Ansicht links"
               }
             ]
@@ -4875,7 +4506,6 @@
               },
               {
                 "src": "img/products/z04-c3-links.jpg",
-                "thumb": "img/products/thumbs/z04-c3-links.jpg",
                 "alt": "ZORELLA Z04 C3 – Ansicht links"
               }
             ]
@@ -4917,7 +4547,6 @@
               },
               {
                 "src": "img/products/z02-c1-links.jpg",
-                "thumb": "img/products/thumbs/z02-c1-links.jpg",
                 "alt": "ZORELLA Z02 C1 – Ansicht links"
               }
             ]
@@ -4935,7 +4564,6 @@
               },
               {
                 "src": "img/products/z02-c3-links.jpg",
-                "thumb": "img/products/thumbs/z02-c3-links.jpg",
                 "alt": "ZORELLA Z02 C3 – Ansicht links"
               }
             ]
@@ -4977,7 +4605,6 @@
               },
               {
                 "src": "img/products/z01-c1-links.jpg",
-                "thumb": "img/products/thumbs/z01-c1-links.jpg",
                 "alt": "ZORELLA Z01 C1 – Ansicht links"
               }
             ]
@@ -4995,7 +4622,6 @@
               },
               {
                 "src": "img/products/z01-c2-links.jpg",
-                "thumb": "img/products/thumbs/z01-c2-links.jpg",
                 "alt": "ZORELLA Z01 C2 – Ansicht links"
               }
             ]
@@ -5013,7 +4639,6 @@
               },
               {
                 "src": "img/products/z01-c3-links.jpg",
-                "thumb": "img/products/thumbs/z01-c3-links.jpg",
                 "alt": "ZORELLA Z01 C3 – Ansicht links"
               }
             ]
@@ -5055,17 +4680,14 @@
               },
               {
                 "src": "img/products/mm2612-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2612-c1-links.jpg",
                 "alt": "SATURA MM2612 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2612-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2612-c1-rechts.jpg",
                 "alt": "SATURA MM2612 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2612-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2612-c1-seite.jpg",
                 "alt": "SATURA MM2612 C1 – Seitenansicht"
               }
             ]
@@ -5083,17 +4705,14 @@
               },
               {
                 "src": "img/products/mm2612-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2612-c3-links.jpg",
                 "alt": "SATURA MM2612 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2612-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2612-c3-rechts.jpg",
                 "alt": "SATURA MM2612 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2612-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2612-c3-seite.jpg",
                 "alt": "SATURA MM2612 C3 – Seitenansicht"
               }
             ]
@@ -5131,17 +4750,14 @@
               },
               {
                 "src": "img/products/mm2611-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2611-c1-links.jpg",
                 "alt": "SATURA MM2611 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2611-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2611-c1-rechts.jpg",
                 "alt": "SATURA MM2611 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2611-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2611-c1-seite.jpg",
                 "alt": "SATURA MM2611 C1 – Seitenansicht"
               }
             ]
@@ -5159,17 +4775,14 @@
               },
               {
                 "src": "img/products/mm2611-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2611-c3-links.jpg",
                 "alt": "SATURA MM2611 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2611-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2611-c3-rechts.jpg",
                 "alt": "SATURA MM2611 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2611-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2611-c3-seite.jpg",
                 "alt": "SATURA MM2611 C3 – Seitenansicht"
               }
             ]
@@ -5186,6 +4799,1532 @@
         "isNew": false,
         "sun": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2611"
+      },
+      {
+        "id": "mm-2610",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2610",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2610-c1-front.jpg",
+                "thumb": "img/products/thumbs/mm2610-c1-front.jpg",
+                "alt": "SATURA MM2610 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2610-c1-links.jpg",
+                "alt": "SATURA MM2610 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2610-c1-rechts.jpg",
+                "alt": "SATURA MM2610 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2610-c1-seite.jpg",
+                "alt": "SATURA MM2610 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2610-c2-front.jpg",
+                "thumb": "img/products/thumbs/mm2610-c2-front.jpg",
+                "alt": "SATURA MM2610 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2610-c2-links.jpg",
+                "alt": "SATURA MM2610 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2610-c2-rechts.jpg",
+                "alt": "SATURA MM2610 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2610-c2-seite.jpg",
+                "alt": "SATURA MM2610 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2610-c3-front.jpg",
+                "thumb": "img/products/thumbs/mm2610-c3-front.jpg",
+                "alt": "SATURA MM2610 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2610-c3-links.jpg",
+                "alt": "SATURA MM2610 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2610-c3-rechts.jpg",
+                "alt": "SATURA MM2610 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2610-c3-seite.jpg",
+                "alt": "SATURA MM2610 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2610"
+      },
+      {
+        "id": "mm-2609",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2609",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2609-c1-front.jpg",
+                "thumb": "img/products/thumbs/mm2609-c1-front.jpg",
+                "alt": "SATURA MM2609 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2609-c1-links.jpg",
+                "alt": "SATURA MM2609 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2609-c1-rechts.jpg",
+                "alt": "SATURA MM2609 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2609-c1-seite.jpg",
+                "alt": "SATURA MM2609 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2609-c2-front.jpg",
+                "thumb": "img/products/thumbs/mm2609-c2-front.jpg",
+                "alt": "SATURA MM2609 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2609-c2-links.jpg",
+                "alt": "SATURA MM2609 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2609-c2-rechts.jpg",
+                "alt": "SATURA MM2609 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2609-c2-seite.jpg",
+                "alt": "SATURA MM2609 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2609-c3-front.jpg",
+                "thumb": "img/products/thumbs/mm2609-c3-front.jpg",
+                "alt": "SATURA MM2609 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2609-c3-links.jpg",
+                "alt": "SATURA MM2609 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2609-c3-rechts.jpg",
+                "alt": "SATURA MM2609 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2609-c3-seite.jpg",
+                "alt": "SATURA MM2609 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2609"
+      },
+      {
+        "id": "mm-2607",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2607",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2607-c1-front.jpg",
+                "thumb": "img/products/thumbs/mm2607-c1-front.jpg",
+                "alt": "SATURA MM2607 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2607-c1-links.jpg",
+                "alt": "SATURA MM2607 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2607-c1-rechts.jpg",
+                "alt": "SATURA MM2607 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2607-c1-seite.jpg",
+                "alt": "SATURA MM2607 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2607-c2-front.jpg",
+                "thumb": "img/products/thumbs/mm2607-c2-front.jpg",
+                "alt": "SATURA MM2607 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2607-c2-links.jpg",
+                "alt": "SATURA MM2607 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2607-c2-rechts.jpg",
+                "alt": "SATURA MM2607 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2607-c2-seite.jpg",
+                "alt": "SATURA MM2607 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2607-c3-front.jpg",
+                "thumb": "img/products/thumbs/mm2607-c3-front.jpg",
+                "alt": "SATURA MM2607 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2607-c3-links.jpg",
+                "alt": "SATURA MM2607 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2607-c3-rechts.jpg",
+                "alt": "SATURA MM2607 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2607-c3-seite.jpg",
+                "alt": "SATURA MM2607 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2607"
+      },
+      {
+        "id": "mm-2606",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2606",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2606-c1-front.jpg",
+                "thumb": "img/products/thumbs/mm2606-c1-front.jpg",
+                "alt": "SATURA MM2606 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2606-c1-links.jpg",
+                "alt": "SATURA MM2606 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2606-c1-rechts.jpg",
+                "alt": "SATURA MM2606 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2606-c1-seite.jpg",
+                "alt": "SATURA MM2606 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 142
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2606"
+      },
+      {
+        "id": "aj-23",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ23",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj23-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj23-c1-front.jpg",
+                "alt": "SATURA AJ23 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj23-c1-links.jpg",
+                "alt": "SATURA AJ23 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj23-c1-rechts.jpg",
+                "alt": "SATURA AJ23 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj23-c1-seite.jpg",
+                "alt": "SATURA AJ23 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj23-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj23-c2-front.jpg",
+                "alt": "SATURA AJ23 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj23-c2-links.jpg",
+                "alt": "SATURA AJ23 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj23-c2-rechts.jpg",
+                "alt": "SATURA AJ23 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj23-c2-seite.jpg",
+                "alt": "SATURA AJ23 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 17,
+          "temple": 142
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj23"
+      },
+      {
+        "id": "aj-22",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ22",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj22-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj22-c1-front.jpg",
+                "alt": "SATURA AJ22 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj22-c1-links.jpg",
+                "alt": "SATURA AJ22 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj22-c1-rechts.jpg",
+                "alt": "SATURA AJ22 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj22-c1-seite.jpg",
+                "alt": "SATURA AJ22 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 51,
+          "bridge": 18,
+          "temple": 140
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj22"
+      },
+      {
+        "id": "mm-2604",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2604",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2604-c2-front.jpg",
+                "thumb": "img/products/thumbs/mm2604-c2-front.jpg",
+                "alt": "SATURA MM2604 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2604-c2-links.jpg",
+                "alt": "SATURA MM2604 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2604-c2-rechts.jpg",
+                "alt": "SATURA MM2604 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2604-c2-seite.jpg",
+                "alt": "SATURA MM2604 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2604-c3-front.jpg",
+                "thumb": "img/products/thumbs/mm2604-c3-front.jpg",
+                "alt": "SATURA MM2604 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2604-c3-links.jpg",
+                "alt": "SATURA MM2604 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2604-c3-rechts.jpg",
+                "alt": "SATURA MM2604 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2604-c3-seite.jpg",
+                "alt": "SATURA MM2604 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 20,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2604"
+      },
+      {
+        "id": "aj-21",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ21",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj21-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj21-c3-front.jpg",
+                "alt": "SATURA AJ21 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj21-c3-links.jpg",
+                "alt": "SATURA AJ21 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj21-c3-rechts.jpg",
+                "alt": "SATURA AJ21 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj21-c3-seite.jpg",
+                "alt": "SATURA AJ21 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 50,
+          "bridge": 20,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj21"
+      },
+      {
+        "id": "mm-2603",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MM2603",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2603-c1-front.jpg",
+                "thumb": "img/products/thumbs/mm2603-c1-front.jpg",
+                "alt": "SATURA MM2603 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2603-c1-links.jpg",
+                "alt": "SATURA MM2603 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2603-c1-rechts.jpg",
+                "alt": "SATURA MM2603 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2603-c1-seite.jpg",
+                "alt": "SATURA MM2603 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2603-c3-front.jpg",
+                "thumb": "img/products/thumbs/mm2603-c3-front.jpg",
+                "alt": "SATURA MM2603 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2603-c3-links.jpg",
+                "alt": "SATURA MM2603 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2603-c3-rechts.jpg",
+                "alt": "SATURA MM2603 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2603-c3-seite.jpg",
+                "alt": "SATURA MM2603 C3 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2603-c4-front.jpg",
+                "thumb": "img/products/thumbs/mm2603-c4-front.jpg",
+                "alt": "SATURA MM2603 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2603-c4-links.jpg",
+                "alt": "SATURA MM2603 C4 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2603-c4-rechts.jpg",
+                "alt": "SATURA MM2603 C4 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2603-c4-seite.jpg",
+                "alt": "SATURA MM2603 C4 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mm2603-c5-front.jpg",
+                "thumb": "img/products/thumbs/mm2603-c5-front.jpg",
+                "alt": "SATURA MM2603 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mm2603-c5-links.jpg",
+                "alt": "SATURA MM2603 C5 – Ansicht links"
+              },
+              {
+                "src": "img/products/mm2603-c5-rechts.jpg",
+                "alt": "SATURA MM2603 C5 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mm2603-c5-seite.jpg",
+                "alt": "SATURA MM2603 C5 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 48,
+          "bridge": 21,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2603"
+      },
+      {
+        "id": "aj-20",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ20",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj20-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj20-c1-front.jpg",
+                "alt": "SATURA AJ20 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj20-c1-links.jpg",
+                "alt": "SATURA AJ20 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj20-c1-rechts.jpg",
+                "alt": "SATURA AJ20 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj20-c1-seite.jpg",
+                "alt": "SATURA AJ20 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj20-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj20-c2-front.jpg",
+                "alt": "SATURA AJ20 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj20-c2-links.jpg",
+                "alt": "SATURA AJ20 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj20-c2-rechts.jpg",
+                "alt": "SATURA AJ20 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj20-c2-seite.jpg",
+                "alt": "SATURA AJ20 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj20-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj20-c3-front.jpg",
+                "alt": "SATURA AJ20 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj20-c3-links.jpg",
+                "alt": "SATURA AJ20 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj20-c3-rechts.jpg",
+                "alt": "SATURA AJ20 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj20-c3-seite.jpg",
+                "alt": "SATURA AJ20 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Metall / Acetat",
+        "gender": "Herren",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj20"
+      },
+      {
+        "id": "mc-2625",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MC2625",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2625-c2-front.jpg",
+                "thumb": "img/products/thumbs/mc2625-c2-front.jpg",
+                "alt": "SATURA MC2625 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2625-c2-front-clip.jpg",
+                "alt": "SATURA MC2625 C2 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2625-c2-links.jpg",
+                "alt": "SATURA MC2625 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2625-c2-links-clip.jpg",
+                "alt": "SATURA MC2625 C2 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2625-c2-rechts.jpg",
+                "alt": "SATURA MC2625 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2625-c2-seite.jpg",
+                "alt": "SATURA MC2625 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 51,
+          "bridge": 20,
+          "temple": 140
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2625"
+      },
+      {
+        "id": "mc-2624",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MC2624",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2624-c1-front.jpg",
+                "thumb": "img/products/thumbs/mc2624-c1-front.jpg",
+                "alt": "SATURA MC2624 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2624-c1-front-clip.jpg",
+                "alt": "SATURA MC2624 C1 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2624-c1-links.jpg",
+                "alt": "SATURA MC2624 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2624-c1-links-clip.jpg",
+                "alt": "SATURA MC2624 C1 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2624-c1-rechts.jpg",
+                "alt": "SATURA MC2624 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2624-c1-seite.jpg",
+                "alt": "SATURA MC2624 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2624-c3-front.jpg",
+                "thumb": "img/products/thumbs/mc2624-c3-front.jpg",
+                "alt": "SATURA MC2624 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2624-c3-front-clip.jpg",
+                "alt": "SATURA MC2624 C3 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2624-c3-links.jpg",
+                "alt": "SATURA MC2624 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2624-c3-links-clip.jpg",
+                "alt": "SATURA MC2624 C3 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2624-c3-rechts.jpg",
+                "alt": "SATURA MC2624 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2624-c3-seite.jpg",
+                "alt": "SATURA MC2624 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 59,
+          "bridge": 15,
+          "temple": 145
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2624"
+      },
+      {
+        "id": "aj-17",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ17",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj17-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj17-c1-front.jpg",
+                "alt": "SATURA AJ17 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj17-c1-links.jpg",
+                "alt": "SATURA AJ17 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj17-c1-rechts.jpg",
+                "alt": "SATURA AJ17 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj17-c1-seite.jpg",
+                "alt": "SATURA AJ17 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj17-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj17-c2-front.jpg",
+                "alt": "SATURA AJ17 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj17-c2-links.jpg",
+                "alt": "SATURA AJ17 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj17-c2-rechts.jpg",
+                "alt": "SATURA AJ17 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj17-c2-seite.jpg",
+                "alt": "SATURA AJ17 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj17-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj17-c3-front.jpg",
+                "alt": "SATURA AJ17 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj17-c3-links.jpg",
+                "alt": "SATURA AJ17 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj17-c3-rechts.jpg",
+                "alt": "SATURA AJ17 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj17-c3-seite.jpg",
+                "alt": "SATURA AJ17 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj17"
+      },
+      {
+        "id": "mc-2623",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MC2623",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2623-c2-front.jpg",
+                "thumb": "img/products/thumbs/mc2623-c2-front.jpg",
+                "alt": "SATURA MC2623 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2623-c2-front-clip.jpg",
+                "alt": "SATURA MC2623 C2 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2623-c2-links.jpg",
+                "alt": "SATURA MC2623 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2623-c2-links-clip.jpg",
+                "alt": "SATURA MC2623 C2 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2623-c2-rechts.jpg",
+                "alt": "SATURA MC2623 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2623-c2-seite.jpg",
+                "alt": "SATURA MC2623 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2623-c3-front.jpg",
+                "thumb": "img/products/thumbs/mc2623-c3-front.jpg",
+                "alt": "SATURA MC2623 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2623-c3-front-clip.jpg",
+                "alt": "SATURA MC2623 C3 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2623-c3-links.jpg",
+                "alt": "SATURA MC2623 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2623-c3-links-clip.jpg",
+                "alt": "SATURA MC2623 C3 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2623-c3-rechts.jpg",
+                "alt": "SATURA MC2623 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2623-c3-seite.jpg",
+                "alt": "SATURA MC2623 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 17,
+          "temple": 140
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2623"
+      },
+      {
+        "id": "mc-2622",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MC2622",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2622-c1-front.jpg",
+                "thumb": "img/products/thumbs/mc2622-c1-front.jpg",
+                "alt": "SATURA MC2622 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2622-c1-front-clip.jpg",
+                "alt": "SATURA MC2622 C1 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c1-links.jpg",
+                "alt": "SATURA MC2622 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2622-c1-links-clip.jpg",
+                "alt": "SATURA MC2622 C1 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c1-rechts.jpg",
+                "alt": "SATURA MC2622 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2622-c1-seite.jpg",
+                "alt": "SATURA MC2622 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2622-c2-front.jpg",
+                "thumb": "img/products/thumbs/mc2622-c2-front.jpg",
+                "alt": "SATURA MC2622 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2622-c2-front-clip.jpg",
+                "alt": "SATURA MC2622 C2 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c2-links.jpg",
+                "alt": "SATURA MC2622 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2622-c2-links-clip.jpg",
+                "alt": "SATURA MC2622 C2 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c2-rechts.jpg",
+                "alt": "SATURA MC2622 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2622-c2-seite.jpg",
+                "alt": "SATURA MC2622 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2622-c3-front.jpg",
+                "thumb": "img/products/thumbs/mc2622-c3-front.jpg",
+                "alt": "SATURA MC2622 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2622-c3-front-clip.jpg",
+                "alt": "SATURA MC2622 C3 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c3-links.jpg",
+                "alt": "SATURA MC2622 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2622-c3-links-clip.jpg",
+                "alt": "SATURA MC2622 C3 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2622-c3-rechts.jpg",
+                "alt": "SATURA MC2622 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2622-c3-seite.jpg",
+                "alt": "SATURA MC2622 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 50,
+          "bridge": 20,
+          "temple": 140
+        },
+        "material": "Metall / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2622"
+      },
+      {
+        "id": "aj-11",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ11",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj11-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj11-c1-front.jpg",
+                "alt": "SATURA AJ11 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj11-c1-links.jpg",
+                "alt": "SATURA AJ11 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj11-c1-rechts.jpg",
+                "alt": "SATURA AJ11 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj11-c1-seite.jpg",
+                "alt": "SATURA AJ11 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj11-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj11-c2-front.jpg",
+                "alt": "SATURA AJ11 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj11-c2-links.jpg",
+                "alt": "SATURA AJ11 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj11-c2-rechts.jpg",
+                "alt": "SATURA AJ11 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj11-c2-seite.jpg",
+                "alt": "SATURA AJ11 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj11-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj11-c3-front.jpg",
+                "alt": "SATURA AJ11 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj11-c3-links.jpg",
+                "alt": "SATURA AJ11 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj11-c3-rechts.jpg",
+                "alt": "SATURA AJ11 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj11-c3-seite.jpg",
+                "alt": "SATURA AJ11 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 47,
+          "bridge": 22,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj11"
+      },
+      {
+        "id": "mc-2621",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA MC2621",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mc2621-c2-front.jpg",
+                "thumb": "img/products/thumbs/mc2621-c2-front.jpg",
+                "alt": "SATURA MC2621 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mc2621-c2-front-clip.jpg",
+                "alt": "SATURA MC2621 C2 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2621-c2-links.jpg",
+                "alt": "SATURA MC2621 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/mc2621-c2-links-clip.jpg",
+                "alt": "SATURA MC2621 C2 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/mc2621-c2-rechts.jpg",
+                "alt": "SATURA MC2621 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mc2621-c2-seite.jpg",
+                "alt": "SATURA MC2621 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2621"
+      },
+      {
+        "id": "aj-15",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ15",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj15-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj15-c3-front.jpg",
+                "alt": "SATURA AJ15 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj15-c3-links.jpg",
+                "alt": "SATURA AJ15 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj15-c3-rechts.jpg",
+                "alt": "SATURA AJ15 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj15-c3-seite.jpg",
+                "alt": "SATURA AJ15 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 17,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj15"
+      },
+      {
+        "id": "cp-11",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA CP11",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/cp11-c3-front.jpg",
+                "thumb": "img/products/thumbs/cp11-c3-front.jpg",
+                "alt": "SATURA CP11 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cp11-c3-front-clip.jpg",
+                "alt": "SATURA CP11 C3 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/cp11-c3-links.jpg",
+                "alt": "SATURA CP11 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/cp11-c3-links-clip.jpg",
+                "alt": "SATURA CP11 C3 – Ansicht links mit Sonnenclip"
+              },
+              {
+                "src": "img/products/cp11-c3-rechts.jpg",
+                "alt": "SATURA CP11 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/cp11-c3-seite.jpg",
+                "alt": "SATURA CP11 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": null,
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-cp11"
+      },
+      {
+        "id": "aj-9",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ9",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj9-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj9-c1-front.jpg",
+                "alt": "SATURA AJ9 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj9-c1-links.jpg",
+                "alt": "SATURA AJ9 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj9-c1-rechts.jpg",
+                "alt": "SATURA AJ9 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj9-c1-seite.jpg",
+                "alt": "SATURA AJ9 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj9-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj9-c3-front.jpg",
+                "alt": "SATURA AJ9 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj9-c3-links.jpg",
+                "alt": "SATURA AJ9 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj9-c3-rechts.jpg",
+                "alt": "SATURA AJ9 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj9-c3-seite.jpg",
+                "alt": "SATURA AJ9 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 17,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj9"
       },
       {
         "id": "mm-2602",
@@ -5207,17 +6346,14 @@
               },
               {
                 "src": "img/products/mm2602-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2602-c1-links.jpg",
                 "alt": "ESSENCE MM2602 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2602-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2602-c1-rechts.jpg",
                 "alt": "ESSENCE MM2602 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2602-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2602-c1-seite.jpg",
                 "alt": "ESSENCE MM2602 C1 – Seitenansicht"
               }
             ]
@@ -5255,17 +6391,14 @@
               },
               {
                 "src": "img/products/mm2432-c1-links.jpg",
-                "thumb": "img/products/thumbs/mm2432-c1-links.jpg",
                 "alt": "HYPNOTIZE MM2432 C1 – Ansicht links"
               },
               {
                 "src": "img/products/mm2432-c1-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2432-c1-rechts.jpg",
                 "alt": "HYPNOTIZE MM2432 C1 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2432-c1-seite.jpg",
-                "thumb": "img/products/thumbs/mm2432-c1-seite.jpg",
                 "alt": "HYPNOTIZE MM2432 C1 – Seitenansicht"
               }
             ]
@@ -5283,17 +6416,14 @@
               },
               {
                 "src": "img/products/mm2432-c2-links.jpg",
-                "thumb": "img/products/thumbs/mm2432-c2-links.jpg",
                 "alt": "HYPNOTIZE MM2432 C2 – Ansicht links"
               },
               {
                 "src": "img/products/mm2432-c2-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2432-c2-rechts.jpg",
                 "alt": "HYPNOTIZE MM2432 C2 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2432-c2-seite.jpg",
-                "thumb": "img/products/thumbs/mm2432-c2-seite.jpg",
                 "alt": "HYPNOTIZE MM2432 C2 – Seitenansicht"
               }
             ]
@@ -5311,17 +6441,14 @@
               },
               {
                 "src": "img/products/mm2432-c3-links.jpg",
-                "thumb": "img/products/thumbs/mm2432-c3-links.jpg",
                 "alt": "HYPNOTIZE MM2432 C3 – Ansicht links"
               },
               {
                 "src": "img/products/mm2432-c3-rechts.jpg",
-                "thumb": "img/products/thumbs/mm2432-c3-rechts.jpg",
                 "alt": "HYPNOTIZE MM2432 C3 – Ansicht rechts"
               },
               {
                 "src": "img/products/mm2432-c3-seite.jpg",
-                "thumb": "img/products/thumbs/mm2432-c3-seite.jpg",
                 "alt": "HYPNOTIZE MM2432 C3 – Seitenansicht"
               }
             ]
