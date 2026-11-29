@@ -195,14 +195,16 @@
     );
   }
 
-  function masonry(products, withMood, withColors) {
+  // mood = { total, page } in "Alle" (brand cards of that page of the whole feed, STRONA-1), otherwise falsy = no cards
+  function masonry(products, mood, withColors) {
     if (!products.length) {
       return '<p class="empty">Keine Fassungen gefunden.</p>';
     }
     var n = masonryCols();
-    var moods = withMood ? moodPlanFor(products.length, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
-    var cells = mixMoods(products.map(function (p, i) { return tile(p, i, withColors); }), moods, products.length, n);
-    return '<div class="masonry' + (moods.length ? ' masonry--mood' : '') + '" data-cols="' + n + '">' + S.toColumns(cells, n).map(function (col) {
+    var moods = mood ? moodPlanFor(mood, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
+    var cells = mixMoods(products.map(function (p, i) { return tile(p, i, withColors); }), moods, mood, n);
+    return '<div class="masonry' + (moods.length ? ' masonry--mood' : '') + '" data-cols="' + n + '"' +
+      (moods.length ? ' data-mood="' + mood.total + ',' + mood.page + '"' : '') + '>' + S.toColumns(cells, n).map(function (col) {
       return '<div class="masonry__col">' + col.join('') + '</div>';
     }).join('') + '</div>';
   }
@@ -214,17 +216,17 @@
   }
 
   // Brand cards of "Alle" at random places (LOSOWO-1): one seed per page load, so a reload shuffles them and going
-  // back to "Alle" or a resize keeps the same cards (the plan is made again for the new column count).
+  // back to "Alle", to a page seen before or a resize keeps the same cards (the plan is made again for the new column count).
   var moodSeed = Math.floor(Math.random() * 4294967296);
-  function moodPlanFor(count, n) {
-    return S.moodPlan(count, D.COLLECTIONS, n, S.seededRandom(moodSeed));
+  function moodPlanFor(mood, n) {
+    return S.moodPagePlan(mood.total, mood.page, D.COLLECTIONS, n, moodSeed, D.FEED);
   }
 
   // products in order with the mood cards (moods[b] = card b of the plan) before their products
-  function mixMoods(products, moods, count, n) {
+  function mixMoods(products, moods, mood, n) {
     if (!moods.length) return products;
     var at = {};
-    moodPlanFor(count, n).forEach(function (m, b) { at[m.before] = moods[b]; });
+    moodPlanFor(mood, n).forEach(function (m, b) { at[m.before] = moods[b]; });
     var cells = [];
     products.forEach(function (p, i) {
       if (at[i]) cells.push(at[i]);
@@ -243,7 +245,8 @@
       if (m.classList.contains('masonry--mood')) {
         var isMood = function (el) { return el.classList.contains('mood'); };
         var products = cells.filter(function (el) { return !isMood(el); });
-        cells = mixMoods(products, cells.filter(isMood), products.length, n);
+        var at = m.getAttribute('data-mood').split(',');
+        cells = mixMoods(products, cells.filter(isMood), { total: Number(at[0]), page: Number(at[1]) }, n);
       }
       m.textContent = '';
       S.toColumns(cells, n).forEach(function (list) {
@@ -287,21 +290,53 @@
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';
 
+    // STRONA-1: D.FEED.perPage products a page, page number in the address (p, Wstecz goes back a page); brand cards
+    // only in "Alle" without a search, on the pages 1 .. D.FEED.moodPages
+    var base = '#/start' + (c ? '?c=' + c.id + (line ? '&l=' + line.id : '') : '');
+    function feedList() {
+      return S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false, line ? line.id : null);
+    }
+    var page = S.pageOf(params.p, S.pageCount(feedList().length, D.FEED.perPage));
     function renderFeed() {
-      var list = S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false, line ? line.id : null);
+      var list = feedList();
       var showStrip = !c && !state.query.trim();
+      var pages = S.pageCount(list.length, D.FEED.perPage);
+      var shown = S.pageSlice(list, page, D.FEED.perPage);
+      var mood = showStrip && { total: list.length, page: page };
       document.getElementById('neu-strip').innerHTML = showStrip ? neuStrip() : '';
       document.getElementById('feed').innerHTML =
         (c ? '<h2 class="section-title">' + (line ? esc(c.name) + ' · ' + esc(line.name) : 'Alle Modelle ' + esc(c.name)) +
           ' <span>(' + list.length + ')</span></h2>' : '') +
-        masonry(list, showStrip, true);
+        masonry(shown, mood, true) + pager(page, pages, base);
     }
 
     document.getElementById('search').addEventListener('input', function (e) {
       state.query = e.target.value;
+      // another search = page 1 (address without p, no re-render of the view: the field keeps its focus)
+      if (page !== 1) { page = 1; history.replaceState(null, '', base); }
       renderFeed();
     });
     renderFeed();
+  }
+
+  // "Zurück 1 2 3 … Weiter" under the grid, centred (FILIP 21:19); nothing with one page. base = the feed's address
+  // without p, page 1 = base itself.
+  function pageHref(base, p) {
+    return p > 1 ? base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + p : base;
+  }
+  function pager(page, pages, base) {
+    if (pages < 2) return '';
+    function step(p, text, cls) {
+      return p >= 1 && p <= pages
+        ? '<a class="pager__step ' + cls + '" href="' + pageHref(base, p) + '" data-pager>' + text + '</a>'
+        : '<span class="pager__step ' + cls + ' off" aria-disabled="true">' + text + '</span>';
+    }
+    return '<nav class="pager" aria-label="Seiten">' + step(page - 1, 'Zurück', 'pager__prev') +
+      S.pageLinks(page, pages).map(function (p) {
+        if (p === null) return '<span class="pager__gap">…</span>';
+        if (p === page) return '<span class="pager__num on" aria-current="page">' + p + '</span>';
+        return '<a class="pager__num" href="' + pageHref(base, p) + '" data-pager>' + p + '</a>';
+      }).join('') + step(page + 1, 'Weiter', 'pager__next') + '</nav>';
   }
 
   // Second chip row under a brand's hero: the brand's lines (sub-collections), each one with its own feed.
@@ -673,8 +708,17 @@
       case 'danke': viewThanks(parts[1] || ''); break;
       default: viewStart(params);
     }
-    window.scrollTo(0, 0);
+    // a page link under the grid goes to the top of the grid (STRONA-1), every other change to the top of the page
+    var feed = toFeed && document.getElementById('feed');
+    toFeed = false;
+    if (feed) feed.scrollIntoView();
+    else window.scrollTo(0, 0);
   }
+
+  var toFeed = false;
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-pager]')) toFeed = true;
+  }, true);
 
   window.addEventListener('hashchange', route);
   window.addEventListener('resize', relayoutMasonry);

@@ -312,55 +312,135 @@ test('seededRandom: same seed = same numbers in [0, 1), another seed = other num
 // the plan laid out as the feed: cell of a card = its product index + cards before it (as mixMoods in app.js)
 function moodCells(plan) { return plan.map((m, b) => m.before + b); }
 
-test('mood cards in "Alle" (LOSOWO-1, FILIP 17:11): random places per seed, never in one line, one card per 4 products', () => {
-  const cols = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }, { id: 'e' }];
-  const layouts = new Set();
-  const orders = new Set();
-  for (const count of [2, 5, 20, 51, 52, 53, 54, 120]) {
+test('pages of the feed (STRONA-1, FILIP 21:15 "48"): page count, slices, p from the address', () => {
+  assert.deepEqual(D.FEED, { perPage: 48, moodPages: 2 });
+  assert.equal(S.pageCount(0, 48), 1);
+  assert.equal(S.pageCount(1, 48), 1);
+  assert.equal(S.pageCount(48, 48), 1);
+  assert.equal(S.pageCount(49, 48), 2);
+  assert.equal(S.pageCount(96, 48), 2);
+  assert.equal(S.pageCount(97, 48), 3);
+  // p from the address: garbage, 0 or negative = page 1, past the end = the last page
+  for (const [p, want] of [[undefined, 1], ['', 1], ['abc', 1], ['0', 1], ['-3', 1], ['1', 1], ['2', 2], ['3', 3], ['4', 3], ['99', 3], ['2x', 2]]) {
+    assert.equal(S.pageOf(p, 3), want, 'p=' + p);
+  }
+  assert.equal(S.pageOf('5', 1), 1);
+  // slices: every product exactly once, in order, at most 48 a page
+  const list = Array.from({ length: 71 }, (_, i) => i);
+  const pages = [1, 2].map((p) => S.pageSlice(list, p, 48));
+  assert.deepEqual(pages.map((x) => x.length), [48, 23]);
+  assert.deepEqual([].concat(...pages), list);
+  assert.deepEqual(S.pageSlice(list, 3, 48), []);
+  // the real feed today: 71 frames = 2 pages
+  assert.equal(S.pageCount(D.PRODUCTS.length, D.FEED.perPage), Math.ceil(D.PRODUCTS.length / 48));
+});
+
+test('page numbers (STRONA-1): all up to 7 pages, otherwise first, last, current with neighbours and "…" gaps', () => {
+  assert.deepEqual(S.pageLinks(1, 1), [1]);
+  assert.deepEqual(S.pageLinks(1, 2), [1, 2]);
+  assert.deepEqual(S.pageLinks(4, 7), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(S.pageLinks(1, 10), [1, 2, 3, 4, 5, null, 10]);
+  assert.deepEqual(S.pageLinks(4, 10), [1, 2, 3, 4, 5, null, 10]);
+  assert.deepEqual(S.pageLinks(5, 10), [1, null, 4, 5, 6, null, 10]);
+  assert.deepEqual(S.pageLinks(7, 10), [1, null, 6, 7, 8, 9, 10]);
+  assert.deepEqual(S.pageLinks(10, 10), [1, null, 6, 7, 8, 9, 10]);
+  for (let pages = 1; pages <= 30; pages++) {
+    for (let page = 1; page <= pages; page++) {
+      const links = S.pageLinks(page, pages);
+      const nums = links.filter((x) => x !== null);
+      const where = page + '/' + pages;
+      // the current page, the first, the last and both neighbours are always there, in order, each once
+      for (const want of [1, pages, page, Math.max(1, page - 1), Math.min(pages, page + 1)]) assert.ok(nums.includes(want), where + ' ' + want);
+      assert.deepEqual(nums, [...nums].sort((a, b) => a - b), where);
+      assert.equal(new Set(nums).size, nums.length, where);
+      // a gap only where pages are left out (never a "…" for one page), at most 7 entries
+      links.forEach((x, i) => { if (x === null) assert.ok(links[i + 1] - links[i - 1] > 2, where + ' gap'); });
+      assert.ok(links.length <= 7, where + ' ' + links.length);
+    }
+  }
+});
+
+// fake collections as in data.js: 'a' 2 a page (Moloka), the others 1, 'e' at most 2 in the whole feed (NCE)
+const PAGE_COLS = [{ id: 'a', moodPerPage: 2 }, { id: 'b', moodPerPage: 1 }, { id: 'c', moodPerPage: 1 }, { id: 'd', moodPerPage: 1 },
+  { id: 'e', moodPerPage: 1, moodMax: 2 }];
+const FEED2 = { perPage: 48, moodPages: 2 };
+
+test('brand cards on a page (STRONA-1, FILIP 21:18/21:19): 2 a + 1 each other = 6 on pages 1 and 2, none from page 3', () => {
+  const count = (plan) => plan.reduce((m, x) => { m[x.collection.id] = (m[x.collection.id] || 0) + 1; return m; }, {});
+  for (const total of [12, 16, 20, 21, 30, 48, 49, 60, 69, 71, 91, 96, 97, 150, 300]) {
+    const pages = S.pageCount(total, 48);
     for (const n of [2, 3, 4, 5]) {
-      for (let seed = 1; seed <= 300; seed++) {
-        const plan = S.moodPlan(count, cols, n, S.seededRandom(seed));
-        const where = 'count ' + count + ' n ' + n + ' seed ' + seed;
-        // as many cards as the fixed layout before (product 1, 5, 9 ...), each one inside its block of 4
-        assert.equal(plan.length, Math.floor((count - 2) / 4) + 1, where);
-        plan.forEach((m, b) => {
-          assert.ok(m.before >= 4 * b + 1 && m.before <= 4 * b + 4 && m.before < count, where + ' card ' + b);
-        });
-        // collections in turn after a random order: card b = order[b % 5], k-th card of a collection = k
-        plan.forEach((m, b) => {
-          assert.equal(m.collection, plan[b % cols.length].collection, where);
-          assert.equal(m.k, Math.floor(b / cols.length), where);
-        });
-        assert.equal(new Set(plan.slice(0, cols.length).map((m) => m.collection)).size, Math.min(plan.length, cols.length), where);
-        // never next to each other and never in the same column or row as the card before
-        // (only a short last block may not allow it: then fewer than 4 products follow the card before)
-        const cells = moodCells(plan);
-        for (let b = 1; b < plan.length; b++) {
-          if (4 * b + 4 >= count) continue;
-          assert.ok(plan[b].before - plan[b - 1].before >= 2, where + ' gap ' + b);
-          assert.notEqual(cells[b] % n, cells[b - 1] % n, where + ' column ' + b);
-          assert.notEqual(Math.floor(cells[b] / n), Math.floor(cells[b - 1] / n), where + ' row ' + b);
+      for (let seed = 1; seed <= 60; seed++) {
+        const seen = {};
+        for (let page = 1; page <= pages + 1; page++) {
+          const plan = S.moodPagePlan(total, page, PAGE_COLS, n, seed, FEED2);
+          const len = Math.min(48, Math.max(0, total - (page - 1) * 48));
+          const where = 'total ' + total + ' page ' + page + ' n ' + n + ' seed ' + seed;
+          if (page > 2 || page > pages) { assert.deepEqual(plan, [], where + ': no cards from page 3'); continue; }
+          // the composition of every page with cards, the short last one too
+          if (len >= 12) assert.deepEqual(count(plan), { a: 2, b: 1, c: 1, d: 1, e: 1 }, where);
+          else assert.equal(plan.length, Math.min(6, Math.floor(len / 2)), where + ' short page');
+          // same seed = same page (going to page 2 and back); collections do not depend on the column count
+          assert.deepEqual(S.moodPagePlan(total, page, PAGE_COLS, n, seed, FEED2), plan, where);
+          assert.deepEqual(S.moodPagePlan(total, page, PAGE_COLS, 2, seed, FEED2).map((m) => m.collection), plan.map((m) => m.collection), where);
+          // cards inside the page, in order, never before the first product; the same collection never twice in a row
+          plan.forEach((m, b) => {
+            assert.ok(m.before >= 1 && m.before < len, where + ' card ' + b + ' at ' + m.before);
+            if (b) assert.ok(m.before > plan[b - 1].before, where + ' order');
+            if (b) assert.notEqual(m.collection.id, plan[b - 1].collection.id, where + ' twice in a row');
+          });
+          // the LOSOWO-1 rule on every page: never next to each other, never in the same column or row as the card before
+          // (from 21 products a page some layout always allows it, below that only the gap of 2 is sure)
+          const cells = moodCells(plan);
+          for (let b = 1; b < plan.length && len >= 12; b++) {
+            assert.ok(plan[b].before - plan[b - 1].before >= 2, where + ' gap ' + b);
+            if (len < 21) continue;
+            assert.notEqual(cells[b] % n, cells[b - 1] % n, where + ' column ' + b);
+            assert.notEqual(Math.floor(cells[b] / n), Math.floor(cells[b - 1] / n), where + ' row ' + b);
+          }
+          // k = the k-th card of the collection over the whole feed (page 2 goes on where page 1 stopped)
+          for (const m of plan) {
+            assert.equal(m.k, seen[m.collection.id] || 0, where + ' k ' + m.collection.id);
+            seen[m.collection.id] = m.k + 1;
+          }
         }
-        // same seed = same plan; order of the collections does not depend on the column count (resize keeps card b)
-        assert.deepEqual(S.moodPlan(count, cols, n, S.seededRandom(seed)), plan, where);
-        assert.deepEqual(S.moodPlan(count, cols, 2, S.seededRandom(seed)).map((m) => m.collection), plan.map((m) => m.collection), where);
-        if (count === 51 && n === 5) {
-          layouts.add(plan.map((m) => m.before).join());
-          orders.add(plan.slice(0, 5).map((m) => m.collection.id).join(''));
-        }
+        // 'e' (NCE, moodMax 2) twice in the whole feed when there are 2 full pages with cards
+        if (total >= 60) assert.equal(seen.e, 2, 'total ' + total + ' seed ' + seed);
       }
     }
   }
-  // a reload really changes the feed: many different layouts and brand orders over 300 seeds
+  // moodMax over the whole feed: with 1 at most, the second page goes without it
+  const capped = PAGE_COLS.map((c) => (c.id === 'e' ? { ...c, moodMax: 1 } : c));
+  assert.equal(S.moodPagePlan(96, 1, capped, 3, 9, FEED2).filter((m) => m.collection.id === 'e').length, 1);
+  assert.equal(S.moodPagePlan(96, 2, capped, 3, 9, FEED2).filter((m) => m.collection.id === 'e').length, 0);
+  // moodPages from the data: 3 = cards on page 3 too, 0 = never
+  assert.equal(S.moodPagePlan(150, 3, PAGE_COLS, 3, 9, { perPage: 48, moodPages: 3 }).length, 5, 'page 3: e is full');
+  assert.deepEqual(S.moodPagePlan(150, 1, PAGE_COLS, 3, 9, { perPage: 48, moodPages: 0 }), []);
+  assert.deepEqual(S.moodPagePlan(71, 1, [], 3, 9, FEED2), []);
+  assert.deepEqual(S.moodPagePlan(1, 1, PAGE_COLS, 3, 9, FEED2), []);
+  assert.deepEqual(S.moodPagePlan(71, 0, PAGE_COLS, 3, 9, FEED2), []);
+});
+
+test('brand cards are random per page load (LOSOWO-1 on every page): many layouts and orders, page 2 not a copy of page 1', () => {
+  const layouts = new Set();
+  const orders = new Set();
+  let same = 0;
+  let narrow = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const p1 = S.moodPagePlan(96, 1, PAGE_COLS, 5, seed, FEED2);
+    const p2 = S.moodPagePlan(96, 2, PAGE_COLS, 5, seed, FEED2);
+    layouts.add(p1.map((m) => m.before).join());
+    orders.add(p1.map((m) => m.collection.id).join(''));
+    if (p1.map((m) => m.before).join() === p2.map((m) => m.before).join()) same++;
+    // the old fixed layout put every card in one column: now the cards spread over the columns (6 cards: mostly 3 or more)
+    const columns = new Set(moodCells(p1).map((c) => c % 5)).size;
+    assert.ok(columns >= 2, 'seed ' + seed + ' columns');
+    if (columns < 3) narrow++;
+  }
+  assert.ok(narrow < 30, narrow + ' seeds with the cards in 2 columns');
   assert.ok(layouts.size > 250, layouts.size + ' layouts');
   assert.ok(orders.size > 60, orders.size + ' brand orders');
-  // the old fixed layout put every card in one column at 5 columns (cells 1, 6, 11 ...): now no seed does
-  for (let seed = 1; seed <= 300; seed++) {
-    const cells = moodCells(S.moodPlan(51, cols, 5, S.seededRandom(seed)));
-    assert.ok(new Set(cells.map((c) => c % 5)).size >= 3, 'seed ' + seed + ' columns');
-  }
-  assert.deepEqual(S.moodPlan(51, [], 5, Math.random), []);
-  assert.deepEqual(S.moodPlan(1, cols, 5, Math.random), []);
+  assert.ok(same < 10, same + ' seeds with page 2 = page 1');
 });
 
 test('mood photos (NOTO-1): k-th card of a collection = its k-th photo, in turn', () => {
@@ -371,61 +451,31 @@ test('mood photos (NOTO-1): k-th card of a collection = its k-th photo, in turn'
   assert.equal(S.moodPhoto(c, -1), 'x');
 });
 
-test('moodMax (NCE-1, FILIP 20:14 "only twice"): a capped collection gets at most that many cards, the others take its turns', () => {
-  const cols = [{ id: 'a' }, { id: 'b' }, { id: 'c', moodMax: 2 }, { id: 'd' }, { id: 'e' }];
-  for (const count of [2, 20, 51, 71, 120]) {
-    for (const n of [2, 3, 5]) {
-      for (let seed = 1; seed <= 200; seed++) {
-        const plan = S.moodPlan(count, cols, n, S.seededRandom(seed));
-        const where = 'count ' + count + ' n ' + n + ' seed ' + seed;
-        // still one card per block of 4 products
-        assert.equal(plan.length, Math.floor((count - 2) / 4) + 1, where);
-        const capped = plan.filter((m) => m.collection.id === 'c');
-        assert.ok(capped.length <= 2, where + ': ' + capped.length + ' capped cards');
-        // a long feed shows the capped collection exactly twice, in its first two turns
-        if (plan.length >= 10) assert.equal(capped.length, 2, where);
-        // k = the k-th card of its collection (so the k-th photo), counted per collection
-        const seen = {};
-        for (const m of plan) {
-          assert.equal(m.k, seen[m.collection.id] || 0, where);
-          seen[m.collection.id] = m.k + 1;
-        }
-        // the first 5 cards are still the 5 collections in a random order; the rest go round without the full one
-        assert.equal(new Set(plan.slice(0, 5).map((m) => m.collection.id)).size, Math.min(plan.length, 5), where);
-        const others = Object.keys(seen).filter((id) => id !== 'c').map((id) => seen[id]);
-        assert.ok(Math.max(...others) - Math.min(...others) <= 1, where + ' others in turn ' + others);
-        // the resize rule holds: the collections of the cards do not depend on the column count
-        assert.deepEqual(S.moodPlan(count, cols, 2, S.seededRandom(seed)).map((m) => m.collection), plan.map((m) => m.collection), where);
-      }
-    }
-  }
-  // every collection full: no more cards after them
-  const full = [{ id: 'x', moodMax: 1 }, { id: 'y', moodMax: 2 }];
-  assert.equal(S.moodPlan(71, full, 3, S.seededRandom(5)).length, 3);
-  assert.deepEqual(S.moodPlan(71, [{ id: 'z', moodMax: 0 }], 3, S.seededRandom(5)), []);
-});
-
 // FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10), Trunique (NOTO-3, 16:27),
-// NCE "Unsere Klassiker" (NCE-1, 20:14: one photo, only 2 cards in the feed)
+// NCE "Unsere Klassiker" (NCE-1, 20:14: one photo, only 2 cards in the feed); cards a page = STRONA-1 (FILIP 21:18)
 const MOOD_PHOTOS = {
-  moloka: { photos: 3, src: /^img\/mood\/moloka-noto-\d+\.jpg$/ },
-  success: { photos: 3, src: /^img\/mood\/success-[123]\.jpg$/ },
-  bergman: { photos: 3, src: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/ },
-  trunique: { photos: 3, src: /^img\/mood\/trunique-[123]\.jpg$/ },
-  nce: { photos: 1, src: /^img\/mood\/nce-unsere-klassiker\.jpg$/, max: 2 }
+  moloka: { photos: 3, src: /^img\/mood\/moloka-noto-\d+\.jpg$/, perPage: 2 },
+  success: { photos: 3, src: /^img\/mood\/success-[123]\.jpg$/, perPage: 1 },
+  bergman: { photos: 3, src: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/, perPage: 1 },
+  trunique: { photos: 3, src: /^img\/mood\/trunique-[123]\.jpg$/, perPage: 1 },
+  nce: { photos: 1, src: /^img\/mood\/nce-unsere-klassiker\.jpg$/, max: 2, perPage: 1 }
 };
 
-test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1): every brand, each card of a brand the next photo', () => {
+test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1, STRONA-1): every brand, each card of a brand the next photo', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   // every collection has campaign photos now (NCE-1): no frame card left in the feed
   assert.deepEqual(D.COLLECTIONS.map((c) => c.id).sort(), Object.keys(MOOD_PHOTOS).sort());
+  const total = D.PRODUCTS.length;
+  const pages = S.pageCount(total, D.FEED.perPage);
+  assert.ok(pages >= 2, 'the real feed has 2 pages or more');
   for (const id of Object.keys(MOOD_PHOTOS)) {
     const want = MOOD_PHOTOS[id];
     const c = D.COLLECTIONS.find((x) => x.id === id);
     assert.equal(c.moodPhotos.length, want.photos, id);
     assert.equal(new Set(c.moodPhotos).size, want.photos, id + ' photos differ');
     assert.equal(c.moodMax, want.max, id + ' moodMax');
+    assert.equal(c.moodPerPage, want.perPage, id + ' moodPerPage');
     for (const src of c.moodPhotos) {
       assert.match(src, want.src);
       const b = fs.readFileSync(path.join(__dirname, '..', 'app', src));
@@ -433,17 +483,35 @@ test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1): every brand,
       // downscaled for the app (FILIP's originals are up to ~20 MB): a card is at most ~400 px wide on a 2x screen
       assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
     }
-    // the real feed (71 products = 18 mood cards, 5 brands in a random order, LOSOWO-1): the brand's cards show its
-    // photos in order, each one another photo while it has more; NCE exactly 2 cards, the 4 others 4 each
+    // the real feed, all its pages (cards only on 1 and 2): the brand's cards show its photos in order, page 2 goes on
+    // with the next ones; Moloka 2 a page, the others 1, NCE exactly 2 in the whole feed
     for (let seed = 1; seed <= 50; seed++) {
-      const shown = S.moodPlan(D.PRODUCTS.length, D.COLLECTIONS, 5, S.seededRandom(seed))
-        .filter((m) => m.collection.id === id).map((m) => S.moodPhoto(m.collection, m.k));
+      const perPage = [];
+      for (let page = 1; page <= pages; page++) {
+        perPage.push(S.moodPagePlan(total, page, D.COLLECTIONS, 5, seed, D.FEED).filter((m) => m.collection.id === id));
+      }
+      assert.deepEqual(perPage.map((x) => x.length), perPage.map((_, i) => (i < 2 ? want.perPage : 0)), id + ' seed ' + seed);
+      const shown = [].concat(...perPage).map((m) => S.moodPhoto(m.collection, m.k));
       if (want.max) assert.equal(shown.length, want.max, id + ' seed ' + seed);
-      else assert.ok(shown.length >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
       const n = Math.min(shown.length, want.photos);
       assert.deepEqual(shown.slice(0, n), c.moodPhotos.slice(0, n), id + ' seed ' + seed);
     }
   }
+});
+
+test('pages in the app (STRONA-1): the feed shows one page, "Zurück 1 2 … Weiter" under it, p in the address', () => {
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.match(app, /var shown = S\.pageSlice\(list, page, D\.FEED\.perPage\);/);
+  assert.match(app, /var mood = showStrip && \{ total: list\.length, page: page \};/);
+  assert.match(app, /masonry\(shown, mood, true\) \+ pager\(page, pages, base\)/);
+  assert.match(app, /var page = S\.pageOf\(params\.p, /);
+  // another search goes back to page 1; a page link scrolls to the top of the grid
+  assert.match(app, /if \(page !== 1\) \{ page = 1; history\.replaceState\(null, '', base\); \}/);
+  assert.match(app, /if \(feed\) feed\.scrollIntoView\(\);/);
+  assert.match(app, /'Zurück'/);
+  assert.match(app, /'Weiter'/);
+  // the brand cards come only from the page plan
+  assert.deepEqual(app.match(/S\.mood\w+\(/g), ['S.moodPhoto(', 'S.moodPagePlan(']);
 });
 
 test('NCE tagline (NCE-1, FILIP 20:14): "Unsere Klassiker" instead of "Titan und Leichtigkeit"', () => {
@@ -467,7 +535,7 @@ test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, 
 test('colour count only on the home feed (FILIP 19:12 "tylko na tej glownej stronie"), not Neu / Favoriten / product page', () => {
   const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
   const calls = app.match(/masonry\([^)]*\)/g).filter((c) => !c.startsWith('masonry(products'));
-  assert.deepEqual(calls, ['masonry(list, showStrip, true)', 'masonry(list, false)', 'masonry(list, false)']);
+  assert.deepEqual(calls, ['masonry(shown, mood, true)', 'masonry(list, false)', 'masonry(list, false)']);
   assert.equal((app.match(/colorCountLabel/g) || []).length, 1, 'used once, in the feed tile');
 });
 

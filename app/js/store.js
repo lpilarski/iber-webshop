@@ -185,51 +185,137 @@
     };
   }
 
-  // Mood cards of the "Alle" feed with `count` products laid out in n columns (FILIP 17:11: random on every reload,
-  // never in one line). As many cards as before (one per block of 4 products, from product 1); card b goes before a
-  // random product of its block 4b+1 .. 4b+4. The next card is at least 2 products further and never in the same
-  // column or the same row as the card before it (cell = product index + cards before it, column = cell % n, as
-  // toColumns). Collections in a random order, then in turn, so k (the k-th card of a collection) shows its k-th
-  // photo. The order of the collections comes first from rand, so card b is the same card for every n (resize).
-  // A collection with moodMax (NCE-1, FILIP 20:14 "only twice") gets at most that many cards: once it has them, its
-  // turn goes to the next collection, so the feed keeps one card per block; when every collection is full, no more cards.
-  // Returns [{ before, collection, k }] in feed order; rand() in [0, 1) (Math.random or seededRandom).
-  function moodPlan(count, collections, n, rand) {
-    if (!collections.length || count < 2) return [];
-    n = Math.max(1, Math.floor(n) || 1);
-    var order = collections.slice();
-    for (var s = order.length - 1; s > 0; s--) {
-      var j = Math.floor(rand() * (s + 1));
-      var t = order[s]; order[s] = order[j]; order[j] = t;
+  // ---------- pages of the home feed (STRONA-1, FILIP 21:13-21:19) ----------
+  // number of pages for `total` products, perPage on a page; an empty list is still one (empty) page
+  function pageCount(total, perPage) {
+    return Math.max(1, Math.ceil(total / perPage));
+  }
+
+  // page number from the address (#/start?...&p=2): not a number or below 1 = page 1, past the end = the last page
+  function pageOf(value, pages) {
+    var p = parseInt(value, 10);
+    if (!(p >= 1)) return 1;
+    return Math.min(p, Math.max(1, pages));
+  }
+
+  // the products of one page (page 1 = the first perPage)
+  function pageSlice(list, page, perPage) {
+    return list.slice((page - 1) * perPage, page * perPage);
+  }
+
+  // Page numbers under the grid: every page up to 7, otherwise the first, the last and the current one with its
+  // neighbours (5 in a row near either end); null = a gap shown as "…". A gap of one page shows that page instead.
+  function pageLinks(page, pages) {
+    var all = [];
+    var p;
+    if (pages <= 7) {
+      for (p = 1; p <= pages; p++) all.push(p);
+      return all;
     }
-    var blocks = Math.floor((count - 2) / 4) + 1;
-    var plan = [];
-    var prev = null; // { before, cell } of the card before
-    var shown = order.map(function () { return 0; }); // cards per collection so far (index in order)
-    var turn = 0; // next collection in turn (index in order)
-    for (var b = 0; b < blocks; b++) {
-      var o = -1;
-      for (var tries = 0; tries < order.length && o < 0; tries++, turn++) {
-        var at = turn % order.length;
-        var max = order[at].moodMax;
-        if (!(max >= 0) || shown[at] < max) o = at;
+    var from = Math.max(1, Math.min(page - 1, pages - 4));
+    var to = Math.min(pages, Math.max(page + 1, 5));
+    var want = [1, pages];
+    for (p = from; p <= to; p++) want.push(p);
+    want = want.filter(function (x, i) { return want.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
+    want.forEach(function (x, i) {
+      var before = want[i - 1];
+      if (i && x - before === 2) all.push(x - 1);
+      else if (i && x - before > 2) all.push(null);
+      all.push(x);
+    });
+    return all;
+  }
+
+  // own generator for every page from the one seed of the page load, so a page seen before looks the same again
+  function pageRandom(seed, page) {
+    return seededRandom((seed ^ Math.imul(page, 0x9e3779b9)) >>> 0);
+  }
+
+  // Brand cards of one page (STRONA-1): moodPerPage cards of every collection (data: Moloka 2, the others 1 = 6, FILIP
+  // 21:18), at most moodMax over the whole feed (NCE 2); used = cards of each collection on the pages before. Random
+  // order, no collection twice in a row (shuffled again until so, at most 30 times); at most one card per 2 products of the page.
+  function pageCards(collections, used, rand, count) {
+    var list = [];
+    collections.forEach(function (c, i) {
+      var max = c.moodMax >= 0 ? c.moodMax : Infinity;
+      var take = Math.max(0, Math.min(c.moodPerPage || 0, max - used[i]));
+      for (var t = 0; t < take; t++) list.push(i);
+    });
+    function twice() {
+      for (var a = 1; a < list.length; a++) if (list[a] === list[a - 1]) return true;
+      return false;
+    }
+    for (var tries = 0; tries < 30 && (!tries || twice()); tries++) {
+      for (var s = list.length - 1; s > 0; s--) {
+        var j = Math.floor(rand() * (s + 1));
+        var x = list[s]; list[s] = list[j]; list[j] = x;
       }
-      if (o < 0) break;
-      var all = [];
-      for (var i = 4 * b + 1; i <= 4 * b + 4 && i < count; i++) all.push(i);
-      var spaced = all.filter(function (i) { return !prev || i - prev.before >= 2; });
-      var apart = spaced.filter(function (i) {
-        if (!prev) return true;
-        var cell = i + b;
-        return n < 2 || (cell % n !== prev.cell % n && Math.floor(cell / n) !== Math.floor(prev.cell / n));
-      });
-      // a short block at the end of the feed may leave no candidate: then the nearest rule that still fits
-      var pick = apart.length ? apart : spaced.length ? spaced : all;
-      var before = pick[Math.floor(rand() * pick.length)];
-      plan.push({ before: before, collection: order[o], k: shown[o]++ });
-      prev = { before: before, cell: before + b };
     }
-    return plan;
+    return list.slice(0, Math.floor(count / 2));
+  }
+
+  // Places m cards in a page of count products in n columns: card b before a product of its block (block = count / m,
+  // from product 1), the candidates of every block in a random order. The next card is at least 2 products further and
+  // never in the same column or the same row as the card before it (cell = product index + cards before it, column =
+  // cell % n, as toColumns) - the LOSOWO-1 rule. A search goes back to an earlier card when a later block has no place
+  // left, so the rule holds whenever some layout allows it; only a page too short for it keeps just the gap of 2
+  // (or nothing). Returns the product index of every card.
+  function placeCards(count, m, n, rand) {
+    var size = count / m;
+    var blocks = [];
+    for (var b = 0; b < m; b++) {
+      var list = [];
+      for (var i = Math.floor(b * size) + 1; i <= Math.floor((b + 1) * size) && i < count; i++) list.push(i);
+      for (var s = list.length - 1; s > 0; s--) {
+        var j = Math.floor(rand() * (s + 1));
+        var x = list[s]; list[s] = list[j]; list[j] = x;
+      }
+      blocks.push(list);
+    }
+    function apart(i, b, prev, rows) {
+      if (i - prev < 2) return false;
+      if (!rows || n < 2) return true;
+      var cell = i + b;
+      var before = prev + b - 1;
+      return cell % n !== before % n && Math.floor(cell / n) !== Math.floor(before / n);
+    }
+    function search(b, prev, rows) {
+      if (b === m) return [];
+      for (var c = 0; c < blocks[b].length; c++) {
+        var i = blocks[b][c];
+        if (b && !apart(i, b, prev, rows)) continue;
+        var rest = search(b + 1, i, rows);
+        if (rest) return [i].concat(rest);
+      }
+      return null;
+    }
+    return search(0, 0, true) || search(0, 0, false) || blocks.map(function (list) { return list[0]; });
+  }
+
+  // Brand cards of page `page` of "Alle" with `total` products in n columns. feed = { perPage, moodPages } (data.js):
+  // only pages 1 .. moodPages have cards (FILIP 21:19 "od 3 same oprawy"), placed by placeCards (LOSOWO-1 on every
+  // page). The collections come first from the page's generator, so card b is the same card for every n (resize).
+  // k = the k-th card of its collection over the whole feed (its k-th photo), so page 2 goes on with the next photos.
+  // Returns [{ before, collection, k }] in page order.
+  function moodPagePlan(total, page, collections, n, seed, feed) {
+    n = Math.max(1, Math.floor(n) || 1);
+    var pages = pageCount(total, feed.perPage);
+    if (!collections.length || page < 1 || page > Math.min(pages, feed.moodPages)) return [];
+    var used = collections.map(function () { return 0; });
+    for (var q = 1; q <= page; q++) {
+      var count = Math.min(feed.perPage, total - (q - 1) * feed.perPage);
+      var rand = pageRandom(seed, q);
+      var cards = pageCards(collections, used, rand, count);
+      if (q < page) {
+        cards.forEach(function (i) { used[i]++; });
+        continue;
+      }
+      var at = placeCards(count, cards.length, n, rand);
+      return cards.map(function (o, b) {
+        return { before: at[b], collection: collections[o], k: used[o]++ };
+      });
+    }
+    return [];
   }
 
   // FARBEN-1 (FILIP 19:12 mockup): "3 Farben" next to the name on the home feed tile; one colour = "1 Farbe" (P19, FILIP 19:14)
@@ -241,7 +327,11 @@
   var api = {
     colorCountLabel: colorCountLabel,
     seededRandom: seededRandom,
-    moodPlan: moodPlan,
+    pageCount: pageCount,
+    pageOf: pageOf,
+    pageSlice: pageSlice,
+    pageLinks: pageLinks,
+    moodPagePlan: moodPagePlan,
     moodPhoto: moodPhoto,
     toColumns: toColumns,
     fromColumns: fromColumns,

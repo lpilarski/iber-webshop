@@ -178,6 +178,16 @@ svg { display: block; }
 :root { --cols: 2; }
 .masonry { display: flex; align-items: flex-start; gap: 10px; padding: 0 12px; }
 .masonry__col { flex: 1 1 0; min-width: 0; }
+/* STRONA-1: pages of the feed, "Zurück 1 2 3 … Weiter" centred under the grid on every width (FILIP 21:19);
+   a page link scrolls to the top of the grid, below the sticky top bar */
+#feed { scroll-margin-top: calc(var(--topbar-h) + 8px); }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 10px 12px 28px; }
+.pager__num, .pager__step, .pager__gap { min-width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 999px; font-size: 14px; }
+.pager__num { border: 1px solid var(--line); }
+.pager__num.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pager__step { padding: 0 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pager__step.off { color: var(--ink-3); text-decoration: none; }
+.pager__gap { min-width: 20px; color: var(--ink-3); }
 .tile { break-inside: avoid; margin: 0 0 14px; position: relative; display: block; }
 .tile__img {
   display: grid;

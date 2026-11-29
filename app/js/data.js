@@ -24,21 +24,23 @@
     // are the card's tagline instead) and the tagline "Unsere Klassiker" instead of
     // "Titan und Leichtigkeit"
     // moodMax: at most this many mood cards of the collection in "Alle" (NCE-1, FILIP 20:14 "only twice"); none = no limit
+    // moodPerPage: mood cards of the collection on every page of "Alle" that has them (STRONA-1, FILIP 21:18: 2 Moloka,
+    // 1 each Bergman, Success, Trunique, NCE = 6 a page); 0 or none = no cards
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
-      logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines,
+      logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines, moodPerPage: 2,
       moodPhotos: ['img/mood/moloka-noto-5448.jpg', 'img/mood/moloka-noto-6275.jpg', 'img/mood/moloka-noto-6922.jpg'] },
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
       logo: { src: 'img/success-logo.png', width: 2172, height: 724 },
-      moodPhotos: ['img/mood/success-1.jpg', 'img/mood/success-2.jpg', 'img/mood/success-3.jpg'] },
+      moodPhotos: ['img/mood/success-1.jpg', 'img/mood/success-2.jpg', 'img/mood/success-3.jpg'], moodPerPage: 1 },
     { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#ffffff', light: true,
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 },
-      moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'] },
+      moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'], moodPerPage: 1 },
     { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#ffffff', light: true,
       logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 },
-      moodPhotos: ['img/mood/trunique-1.jpg', 'img/mood/trunique-2.jpg', 'img/mood/trunique-3.jpg'] },
+      moodPhotos: ['img/mood/trunique-1.jpg', 'img/mood/trunique-2.jpg', 'img/mood/trunique-3.jpg'], moodPerPage: 1 },
     { id: 'nce', name: 'NCE', tagline: 'Unsere Klassiker', tone: '#ffffff', light: true,
       logo: { src: 'img/nce-logo.svg', width: 5372, height: 882 },
-      moodPhotos: ['img/mood/nce-unsere-klassiker.jpg'], moodMax: 2 }
+      moodPhotos: ['img/mood/nce-unsere-klassiker.jpg'], moodMax: 2, moodPerPage: 1 }
   ];
 
   var C = {
@@ -120,9 +122,13 @@
     }
   ];
 
+  // Pages of the home feed (STRONA-1): perPage products a page (FILIP 21:15 "48", P22), brand cards only on
+  // pages 1 .. moodPages (FILIP 21:19 "na stronie 1 i 2, od 3 same oprawy"); brand cards do not count towards perPage.
+  var FEED = { perPage: 48, moodPages: 2 };
+
   var DEMO_CUSTOMER = { company: 'Optik Muster GmbH (Demo)', customerNo: '10042', city: 'Berlin' };
 
-  var api = { COLLECTIONS: COLLECTIONS, PRODUCTS: PRODUCTS, SEED_ORDERS: SEED_ORDERS, DEMO_CUSTOMER: DEMO_CUSTOMER };
+  var api = { COLLECTIONS: COLLECTIONS, PRODUCTS: PRODUCTS, SEED_ORDERS: SEED_ORDERS, DEMO_CUSTOMER: DEMO_CUSTOMER, FEED: FEED };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.IberData = api;
 })(this);
