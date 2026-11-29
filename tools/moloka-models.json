@@ -84,6 +84,16 @@
     { "model": "AJ15" },
     { "model": "CP11" },
     { "model": "AJ9" },
+    { "model": "AJ12" },
+    { "model": "AJ7" },
+    { "model": "AJ6" },
+    { "model": "AJ5" },
+    { "model": "AJ4" },
+    { "model": "AJ1" },
+    { "model": "MS8480", "frame": 0.957, "why": "MOLOKA-9: site photos are 1920x768 (2.5:1), frame across almost the whole width; measured on the C1 front (measure.cjs)" },
+    { "model": "MS8471B", "frame": 0.955, "why": "as MS8480" },
+    { "model": "MG6993A", "frame": 0.958, "why": "as MS8480" },
+    { "model": "MG6988A", "frame": 0.957, "why": "as MS8480" },
     { "model": "MM2602" },
     { "model": "MM2432", "frame": 0.48, "why": "FOTO-2: 1920x1280 photos with the frame across 47-49 % of the width (others ~89 %); FILIP 2026-11-29 13:14: enlarge to the size of the others" }
   ]

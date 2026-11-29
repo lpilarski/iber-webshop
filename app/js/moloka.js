@@ -6327,6 +6327,618 @@
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj9"
       },
       {
+        "id": "aj-12",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ12",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj12-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj12-c1-front.jpg",
+                "alt": "SATURA AJ12 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj12-c1-links.jpg",
+                "alt": "SATURA AJ12 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj12-c1-rechts.jpg",
+                "alt": "SATURA AJ12 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj12-c1-seite.jpg",
+                "alt": "SATURA AJ12 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj12-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj12-c2-front.jpg",
+                "alt": "SATURA AJ12 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj12-c2-links.jpg",
+                "alt": "SATURA AJ12 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj12-c2-rechts.jpg",
+                "alt": "SATURA AJ12 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj12-c2-seite.jpg",
+                "alt": "SATURA AJ12 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj12-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj12-c3-front.jpg",
+                "alt": "SATURA AJ12 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj12-c3-links.jpg",
+                "alt": "SATURA AJ12 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj12-c3-rechts.jpg",
+                "alt": "SATURA AJ12 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj12-c3-seite.jpg",
+                "alt": "SATURA AJ12 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 50,
+          "bridge": 22,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj12"
+      },
+      {
+        "id": "aj-7",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ7",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj7-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj7-c2-front.jpg",
+                "alt": "SATURA AJ7 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj7-c2-links.jpg",
+                "alt": "SATURA AJ7 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj7-c2-rechts.jpg",
+                "alt": "SATURA AJ7 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj7-c2-seite.jpg",
+                "alt": "SATURA AJ7 C2 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj7-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj7-c3-front.jpg",
+                "alt": "SATURA AJ7 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj7-c3-links.jpg",
+                "alt": "SATURA AJ7 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj7-c3-rechts.jpg",
+                "alt": "SATURA AJ7 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj7-c3-seite.jpg",
+                "alt": "SATURA AJ7 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj7"
+      },
+      {
+        "id": "aj-6",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ6",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj6-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj6-c1-front.jpg",
+                "alt": "SATURA AJ6 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj6-c1-links.jpg",
+                "alt": "SATURA AJ6 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj6-c1-rechts.jpg",
+                "alt": "SATURA AJ6 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj6-c1-seite.jpg",
+                "alt": "SATURA AJ6 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj6-c3-front.jpg",
+                "thumb": "img/products/thumbs/aj6-c3-front.jpg",
+                "alt": "SATURA AJ6 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj6-c3-links.jpg",
+                "alt": "SATURA AJ6 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj6-c3-rechts.jpg",
+                "alt": "SATURA AJ6 C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj6-c3-seite.jpg",
+                "alt": "SATURA AJ6 C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 21,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj6"
+      },
+      {
+        "id": "aj-5",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ5",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj5-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj5-c1-front.jpg",
+                "alt": "SATURA AJ5 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj5-c1-links.jpg",
+                "alt": "SATURA AJ5 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj5-c1-rechts.jpg",
+                "alt": "SATURA AJ5 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj5-c1-seite.jpg",
+                "alt": "SATURA AJ5 C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj5-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj5-c2-front.jpg",
+                "alt": "SATURA AJ5 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj5-c2-links.jpg",
+                "alt": "SATURA AJ5 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj5-c2-rechts.jpg",
+                "alt": "SATURA AJ5 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj5-c2-seite.jpg",
+                "alt": "SATURA AJ5 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 57,
+          "bridge": 17,
+          "temple": 145
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj5"
+      },
+      {
+        "id": "aj-4",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ4",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj4-c2-front.jpg",
+                "thumb": "img/products/thumbs/aj4-c2-front.jpg",
+                "alt": "SATURA AJ4 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj4-c2-links.jpg",
+                "alt": "SATURA AJ4 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj4-c2-rechts.jpg",
+                "alt": "SATURA AJ4 C2 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj4-c2-seite.jpg",
+                "alt": "SATURA AJ4 C2 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 19,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj4"
+      },
+      {
+        "id": "aj-1",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AJ1",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/aj1-c1-front.jpg",
+                "thumb": "img/products/thumbs/aj1-c1-front.jpg",
+                "alt": "SATURA AJ1 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/aj1-c1-links.jpg",
+                "alt": "SATURA AJ1 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/aj1-c1-rechts.jpg",
+                "alt": "SATURA AJ1 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/aj1-c1-seite.jpg",
+                "alt": "SATURA AJ1 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 52,
+          "bridge": 20,
+          "temple": 140
+        },
+        "material": "Metall",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj1"
+      },
+      {
+        "id": "ms-8480",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MS8480",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ms8480-c1-front.jpg",
+                "thumb": "img/products/thumbs/ms8480-c1-front.jpg",
+                "alt": "MOLOKA MS8480 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ms8480-c1-links.jpg",
+                "alt": "MOLOKA MS8480 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ms8480-c1-rechts.jpg",
+                "alt": "MOLOKA MS8480 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ms8480-c1-seite.jpg",
+                "alt": "MOLOKA MS8480 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.957,
+          "aspect": 2.5
+        },
+        "size": {
+          "lens": 51,
+          "bridge": 19,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-ms8480"
+      },
+      {
+        "id": "ms-8471b",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MS8471B",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ms8471b-c1-front.jpg",
+                "thumb": "img/products/thumbs/ms8471b-c1-front.jpg",
+                "alt": "MOLOKA MS8471B C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ms8471b-c1-links.jpg",
+                "alt": "MOLOKA MS8471B C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ms8471b-c1-rechts.jpg",
+                "alt": "MOLOKA MS8471B C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ms8471b-c1-seite.jpg",
+                "alt": "MOLOKA MS8471B C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.955,
+          "aspect": 2.5
+        },
+        "size": null,
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-ms8471b"
+      },
+      {
+        "id": "mg-6993a",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MG6993A",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mg6993a-c1-front.jpg",
+                "thumb": "img/products/thumbs/mg6993a-c1-front.jpg",
+                "alt": "MOLOKA MG6993A C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mg6993a-c1-links.jpg",
+                "alt": "MOLOKA MG6993A C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mg6993a-c1-rechts.jpg",
+                "alt": "MOLOKA MG6993A C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mg6993a-c1-seite.jpg",
+                "alt": "MOLOKA MG6993A C1 – Seitenansicht"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mg6993a-c5-front.jpg",
+                "thumb": "img/products/thumbs/mg6993a-c5-front.jpg",
+                "alt": "MOLOKA MG6993A C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mg6993a-c5-links.jpg",
+                "alt": "MOLOKA MG6993A C5 – Ansicht links"
+              },
+              {
+                "src": "img/products/mg6993a-c5-rechts.jpg",
+                "alt": "MOLOKA MG6993A C5 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mg6993a-c5-seite.jpg",
+                "alt": "MOLOKA MG6993A C5 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.958,
+          "aspect": 2.5
+        },
+        "size": {
+          "lens": 55,
+          "bridge": 18,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mg6993a"
+      },
+      {
+        "id": "mg-6988a",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MG6988A",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mg6988a-c1-front.jpg",
+                "thumb": "img/products/thumbs/mg6988a-c1-front.jpg",
+                "alt": "MOLOKA MG6988A C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mg6988a-c1-links.jpg",
+                "alt": "MOLOKA MG6988A C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mg6988a-c1-rechts.jpg",
+                "alt": "MOLOKA MG6988A C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mg6988a-c1-seite.jpg",
+                "alt": "MOLOKA MG6988A C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.957,
+          "aspect": 2.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 16,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mg6988a"
+      },
+      {
         "id": "mm-2602",
         "collection": "moloka",
         "line": "essence",

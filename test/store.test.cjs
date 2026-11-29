@@ -191,7 +191,7 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   }
   // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
-  assert.equal(moloka.length, 75);
+  assert.equal(moloka.length, 85);
   // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more + MR01-MR06 (P14 "Tak dodaj", PNG converted), newest first = the manufacturer's site order (import-moloka refuses another)
   assert.deepEqual(moloka.map((p) => p.id), ['mm-2629', 'mm-2628', 'mm-2627', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
     'mm-2621', 'mm-2620', 'mm-2619', 'mm-2618', 'mm-2617', 'mm-2616', 'mm-2615', 'mm-2614', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1',
@@ -202,6 +202,8 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
     // MOLOKA-8 (FILIP 2026-11-29 21:13 "20 teraz"): the next 20 in site order, all Satura
     'mm-2610', 'mm-2609', 'mm-2607', 'mm-2606', 'aj-23', 'aj-22', 'mm-2604', 'aj-21', 'mm-2603', 'aj-20', 'mc-2625', 'mc-2624',
     'aj-17', 'mc-2623', 'mc-2622', 'aj-11', 'mc-2621', 'aj-15', 'cp-11', 'aj-9',
+    // MOLOKA-9 (FILIP 2026-11-29 23:31 "jeszcze 10"): the next 10 in site order, AJ12-AJ1 Satura, MS/MG without a line (2.5:1 photos)
+    'aj-12', 'aj-7', 'aj-6', 'aj-5', 'aj-4', 'aj-1', 'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a',
     'mm-2602', 'mm-2432']);
   // MM2613 C1 has no measurements on the site, C2 and C3 do: the model takes them
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2613').size, { lens: 55, bridge: 22, temple: 145 });
@@ -212,6 +214,9 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   // MOLOKA-8: MM2610 C1 54-18-140, C2 and C3 56-17-140 -> the C1 page, FILIP 2026-11-29 23:04 (P24); CP11 has no measurements on the site
   assert.deepEqual(moloka.find((p) => p.id === 'mm-2610').size, { lens: 54, bridge: 18, temple: 140 });
   assert.equal(moloka.find((p) => p.id === 'cp-11').size, null);
+  // MOLOKA-9: MS8471B has no measurements on the site; MS/MG photos are 1920x768, scaled by photoFit like RSD6018
+  assert.equal(moloka.find((p) => p.id === 'ms-8471b').size, null);
+  for (const id of ['ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']) assert.equal(moloka.find((p) => p.id === id).photoFit.aspect, 2.5, id);
   assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
@@ -242,11 +247,11 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'satura')), ['mm-2629', 'mm-2626', 'mm-2623', 'mm-2622',
     'mm-2621', 'mm-2620', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1', 'ap-14-1', 'ap-5-1', 'mm-2612', 'mm-2611',
     'mm-2610', 'mm-2609', 'mm-2607', 'mm-2606', 'aj-23', 'aj-22', 'mm-2604', 'aj-21', 'mm-2603', 'aj-20', 'mc-2625', 'mc-2624',
-    'aj-17', 'mc-2623', 'mc-2622', 'aj-11', 'mc-2621', 'aj-15', 'cp-11', 'aj-9']);
+    'aj-17', 'mc-2623', 'mc-2622', 'aj-11', 'mc-2621', 'aj-15', 'cp-11', 'aj-9', 'aj-12', 'aj-7', 'aj-6', 'aj-5', 'aj-4', 'aj-1']);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',
     'k-2619', 'k-2618', 'k-2617', 'k-2616', 'k-2615', 'k-2626', 'k-2625']);
   // no line = the whole brand, models without a line (MOLOKA MM2628) included
-  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 75);
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 85);
   const zorella = ['rsd-6018', 'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01'];
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), zorella);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'zorella')), zorella);
@@ -292,7 +297,14 @@ test('photo scale: a model shot with more margin looks as big as the others in e
     }
   }
   assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
-    'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01', 'mm-2432']);
+    'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
+    'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432']);
+  // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; in the 4:3 tile (cover) the photo
+  // is shown 1.875 x box width, so it is scaled to about half, in the square gallery (contain) a little down
+  const ms8480 = S.findProduct(D.PRODUCTS, 'ms-8480');
+  assert.deepEqual(ms8480.photoFit, { frame: 0.957, aspect: 2.5 });
+  assert.equal(S.photoScale(ms8480, 4 / 3, true), 0.496);
+  assert.equal(S.photoScale(ms8480, 1, false), 0.93);
   // MOLOKA-7: Z01-Z06 are 3:2 PNGs on the site (JPEG in the app) with little margin, so they are scaled down a little
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'z-05').photoFit, { frame: 0.928, aspect: 1.5 });
   assert.ok(S.photoScale(S.findProduct(D.PRODUCTS, 'z-05'), 1, false) < 1, 'Z05 in a square box');
