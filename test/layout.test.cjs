@@ -93,3 +93,21 @@ test('colour tiles (KOLORY-1): real colours as 4 square photo tiles per row, bar
   // demo colours keep their 34 px dot
   assert.match(base, /\.swatch \{\s*width: 34px;\s*height: 34px;\s*border-radius: 50%;/);
 });
+
+test('sizes (TABELKA-1): one row under a thin line, no boxed table, same on every screen', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  const specs = base.match(/\.specs \{([^}]*)\}/);
+  assert.ok(specs, 'base .specs rule');
+  assert.match(specs[1], /display: flex;/);
+  assert.match(specs[1], /flex-wrap: wrap;/);
+  assert.match(specs[1], /border-top: 1px solid var\(--ink\);/);
+  assert.doesNotMatch(specs[1], /border-radius|background|grid/, 'no boxed table left');
+  assert.doesNotMatch(css, /\.specs div|specs--one/);
+  assert.doesNotMatch(css.slice(css.indexOf('@media')), /specs/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.match(js, /'<dl class="specs">' \+/);
+  assert.doesNotMatch(js, /specs--one/);
+  // label above value in each column, in this order (FILIP's mockup)
+  const order = ['Glasbreite', 'Steg', 'Bügel', 'Material'].map((t) => js.indexOf('<dt>' + t + '</dt>'));
+  assert.ok(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1])), 'Glasbreite, Steg, Bügel, Material');
+});

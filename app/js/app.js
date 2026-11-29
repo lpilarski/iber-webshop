@@ -369,7 +369,7 @@
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
         }).join('') + '</div>' +
         '<p class="stock stock--' + stock.cls + '"><i></i>' + stock.label + '</p>' +
-        '<dl class="specs' + (product.size ? '' : ' specs--one') + '">' +
+        '<dl class="specs">' +
         (product.size
           ? '<div><dt>Glasbreite</dt><dd>' + product.size.lens + ' mm</dd></div>' +
             '<div><dt>Steg</dt><dd>' + product.size.bridge + ' mm</dd></div>' +
