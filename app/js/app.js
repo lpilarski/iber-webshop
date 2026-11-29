@@ -62,7 +62,8 @@
 
   function isMetal(product) { return /Edelstahl|Titan/.test(product.material); }
 
-  var TONES = ['#efece7', '#e8e4dd', '#f4f2ee', '#e2ddd4', '#eceae6'];
+  // tile backgrounds: soft warm tones, kept light (JASNO-1: FILIP 13:39, each tone halfway to white, same hue)
+  var TONES = ['#f7f6f3', '#f4f2ee', '#faf9f7', '#f1eeea', '#f6f5f3'];
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
   // style attribute that scales a photo shot with more margin to the frame size of the others (FOTO-2);
