@@ -517,8 +517,11 @@ svg { display: block; }
   .badge { position: static; margin-left: -2px; }
   .toast { bottom: 40px; }
 
-  .searchbar { max-width: 560px; margin: 16px 24px 14px; }
   .chips { padding: 0 24px 18px; flex-wrap: wrap; }
+  /* SZUKAJ-1 (FILIP 14:46): brand chips left, search on the right in the same row */
+  .finder { display: flex; align-items: center; gap: 24px; padding: 16px 24px 18px; }
+  .finder .chips { order: 1; flex: 1 1 auto; min-width: 0; padding: 0; }
+  .finder .searchbar { order: 2; flex: 0 1 380px; margin: 0; }
   .section-title { margin: 0 24px 14px; }
   .hero { margin: 0 24px 28px; padding: 56px 48px; }
   .hero h1 { font-size: 36px; }

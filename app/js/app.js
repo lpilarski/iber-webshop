@@ -237,10 +237,11 @@
         return '<a class="chip' + (c && c.id === col.id ? ' on' : '') + '" href="#/start?c=' + col.id + '">' + esc(col.name) + '</a>';
       }).join('');
 
+    // search + brand chips in one .finder box: stacked on a phone, one row on a computer (SZUKAJ-1)
     $view.innerHTML =
-      '<div class="searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+      '<div class="finder"><div class="searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
       '<input id="search" type="search" placeholder="Fassungen suchen …" value="' + esc(state.query) + '" autocomplete="off"></div>' +
-      '<nav class="chips">' + chips + '</nav>' +
+      '<nav class="chips">' + chips + '</nav></div>' +
       (c
         ? '<section class="hero' + (c.logo ? ' hero--logo' : '') + (c.light ? ' hero--light' : '') + '" style="background:' + c.tone + '"><h1>' + heroTitle(c) + '</h1><p>' + esc(c.tagline) + '</p></section>' +
           lineChips(c, line)

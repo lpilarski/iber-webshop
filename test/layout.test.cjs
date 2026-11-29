@@ -59,3 +59,19 @@ test('brand logo hero: every logo in the same 14:5 box (contain), light hero and
   // no media query sets a logo height or aspect ratio of its own: the box only scales with the width
   assert.doesNotMatch(css, /\.hero__logo \{[^}]*(height: \d|aspect-ratio: (?!14 \/ 5))/);
 });
+
+test('search (SZUKAJ-1): on a computer the brand chips and the search share one row, search on the right; phone unchanged', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  // the search bar and the brand chips sit together in one .finder box (search first in the markup)
+  assert.match(js, /'<div class="finder"><div class="searchbar">[^\n]*\n[^\n]*\n\s*'<nav class="chips">' \+ chips \+ '<\/nav><\/div>' \+/);
+  // phone: no .finder rule at all, so search and chips stay stacked as before
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.doesNotMatch(base, /\.finder/);
+  assert.doesNotMatch(mediaBlock('min-width: 720px'), /\.finder/);
+  const desk = mediaBlock('min-width: 1024px');
+  assert.match(desk, /\.finder \{ display: flex; align-items: center;[^}]*\}/);
+  assert.match(desk, /\.finder \.chips \{ order: 1; flex: 1 1 auto;[^}]*\}/);
+  assert.match(desk, /\.finder \.searchbar \{ order: 2; flex: 0 1 380px; margin: 0; \}/);
+  // the old full-width search row above the chips is gone
+  assert.doesNotMatch(desk, /\.searchbar \{ max-width: 560px/);
+});
