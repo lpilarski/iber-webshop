@@ -316,25 +316,29 @@ svg { display: block; }
   outline-offset: 3px;
 }
 .swatch.on { outline-color: var(--ink); }
-/* real colour: small front photo + colour code (no colour value from the manufacturer) */
+/* real colour (KOLORY-1, FILIP 15:05 as woodyseyewear.com): 4 square photo tiles per row over the full width,
+   colour code under the tile, a bar under the chosen one (no colour value from the manufacturer) */
+.swatches--photo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
 .swatch--photo {
-  width: 72px;
+  width: auto;
   height: auto;
-  border-radius: 10px;
-  background: #fff;
-  padding: 4px 4px 3px;
+  min-width: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  outline: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1px;
+  gap: 6px;
   font: inherit;
   font-size: 11px;
   color: var(--ink-2);
 }
-.swatch--photo { overflow: hidden; }
-/* multiply: a scaled photo's white margin (FOTO-2) must not cover the colour code under it */
-.swatch--photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; display: block; mix-blend-mode: multiply; }
-.swatch--photo.on { color: var(--ink); }
+/* own clipping box: a scaled photo (FOTO-2) stays inside its tile */
+.swatch__pic { display: block; aspect-ratio: 1 / 1; background: var(--paper-2); overflow: hidden; border-bottom: 3px solid transparent; }
+.swatch__pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+.swatch--photo.on { color: var(--ink); font-weight: 500; }
+.swatch--photo.on .swatch__pic { border-bottom-color: var(--ink); }
 .stock { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 20px; }
 .stock i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .stock--ok { color: var(--ok); }

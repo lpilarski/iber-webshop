@@ -9,7 +9,7 @@
 // SHELL again on every version. They are cached by the fetch handler below when a page shows them.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v20';
+var CACHE_NAME = 'iber-shell-v21';
 var SHELL = [
   './',
   'index.html',

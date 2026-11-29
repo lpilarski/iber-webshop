@@ -75,3 +75,21 @@ test('search (SZUKAJ-1): on a computer the brand chips and the search share one 
   // the old full-width search row above the chips is gone
   assert.doesNotMatch(desk, /\.searchbar \{ max-width: 560px/);
 });
+
+test('colour tiles (KOLORY-1): real colours as 4 square photo tiles per row, bar under the chosen one; demo dots unchanged', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.match(js, /'<div class="swatches' \+ \(product\.colors\[0\]\.photos \? ' swatches--photo' : ''\) \+ '">'/);
+  // the photo sits in its own square box and is scaled for that box (FOTO-2), no 2:1 box left
+  assert.match(js, /'<span class="swatch__pic"><img src="' \+ esc\(c\.photos\[0\]\.src\) \+ '" alt=""' \+ scaleAttr\(product, 1, false\)/);
+  assert.doesNotMatch(js, /scaleAttr\(product, 2,/);
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /\.swatches--photo \{ display: grid; grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);[^}]*\}/);
+  assert.match(base, /\.swatch__pic \{[^}]*aspect-ratio: 1 \/ 1;[^}]*overflow: hidden;[^}]*\}/);
+  assert.match(base, /\.swatch__pic img \{[^}]*object-fit: contain;[^}]*mix-blend-mode: multiply;[^}]*\}/);
+  assert.match(base, /\.swatch--photo\.on \.swatch__pic \{ border-bottom-color: var\(--ink\); \}/);
+  assert.doesNotMatch(css, /aspect-ratio: 2 \/ 1/);
+  // no media query resizes the tiles: 4 per row on every screen
+  assert.doesNotMatch(css.slice(css.indexOf('@media')), /swatch/);
+  // demo colours keep their 34 px dot
+  assert.match(base, /\.swatch \{\s*width: 34px;\s*height: 34px;\s*border-radius: 50%;/);
+});

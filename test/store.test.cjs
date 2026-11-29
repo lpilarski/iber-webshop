@@ -253,9 +253,8 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   const mm2432 = S.findProduct(D.PRODUCTS, 'mm-2432');
   assert.deepEqual(mm2432.photoFit, { frame: 0.48, aspect: 1.5 });
   assert.equal(S.photoScale(mm2432, 4 / 3, true), 1.648); // tile: 4:3 cover, 3:2 photo shown 1.125 x box width
-  assert.equal(S.photoScale(mm2432, 1, false), 1.854); // product gallery: square box, contain
-  assert.equal(S.photoScale(mm2432, 2, false), 1.236); // colour swatch: 2:1 box, contain (square photo only half wide)
-  for (const [box, cover] of [[4 / 3, true], [1, false], [2, false]]) assert.equal(S.photoScale(std, box, cover), 1);
+  assert.equal(S.photoScale(mm2432, 1, false), 1.854); // product gallery and colour tile (KOLORY-1): square box, contain
+  for (const [box, cover] of [[4 / 3, true], [1, false]]) assert.equal(S.photoScale(std, box, cover), 1);
   assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'mm-2629'), 1, false), 1, 'square photos are not scaled');
   assert.equal(S.photoScale(D.PRODUCTS.find((p) => !p.colors[0].photos), 1, false), 1, 'drawn demo model');
   // every model with photos that are not square has photoFit, and its aspect is the real one

@@ -67,7 +67,7 @@
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
   // style attribute that scales a photo shot with more margin to the frame size of the others (FOTO-2);
-  // box = picture box aspect and fit as in app.css (.photo 4:3 cover, .gallery 1:1 contain, .swatch--photo 2:1 contain)
+  // box = picture box aspect and fit as in app.css (.photo 4:3 cover, .gallery 1:1 contain, .swatch__pic 1:1 contain)
   function scaleAttr(product, box, cover) {
     var z = S.photoScale(product, box, cover);
     return Math.abs(z - 1) < 0.01 ? '' : ' style="scale: ' + z + '"';
@@ -327,12 +327,13 @@
         '<h1>' + esc(product.name) + '</h1>' +
         '<div class="pdp__price">' + priceHtml(product) + (priced ? '<small>Großhandelspreis, netto zzgl. MwSt.</small>' : '') + '</div>' +
         '<h3>Farbe: <span>' + esc(color.name) + '</span></h3>' +
-        '<div class="swatches">' + product.colors.map(function (c) {
-          // a real colour shows its front photo (no colour value from the manufacturer), a demo colour its hex dot
+        '<div class="swatches' + (product.colors[0].photos ? ' swatches--photo' : '') + '">' + product.colors.map(function (c) {
+          // a real colour shows its front photo in a square box (KOLORY-1, as woodyseyewear.com: FILIP 15:05),
+          // there is no colour value from the manufacturer; a demo colour shows its hex dot
           if (c.photos) {
             return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
-              '<img src="' + esc(c.photos[0].src) + '" alt=""' + scaleAttr(product, 2, false) + ' loading="lazy" decoding="async"><span>' +
-              esc(c.name) + '</span></button>';
+              '<span class="swatch__pic"><img src="' + esc(c.photos[0].src) + '" alt=""' + scaleAttr(product, 1, false) +
+              ' loading="lazy" decoding="async"></span><span>' + esc(c.name) + '</span></button>';
           }
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
         }).join('') + '</div>' +
