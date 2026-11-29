@@ -126,7 +126,25 @@
     });
   }
 
+  // Standard product photo: square, frame across 89 % of the width (median of the Moloka front photos, FOTO-2).
+  var STD_FRAME = 0.89;
+
+  // Scale for a product's photos in a picture box of aspect boxAspect (width / height) drawn with object-fit cover
+  // (cover true) or contain, so the frame looks as big as on a standard photo in the same box. 1 = no scaling.
+  // product.photoFit = { frame: frame width / photo width, aspect: photo width / height } (tools/import-moloka.cjs).
+  function photoScale(product, boxAspect, cover) {
+    var fit = product && product.photoFit;
+    if (!fit) return 1;
+    // shown photo width / box width
+    function shown(aspect) {
+      var r = aspect / boxAspect;
+      return cover ? Math.max(1, r) : Math.min(1, r);
+    }
+    return Math.round((1000 * (STD_FRAME * shown(1))) / (fit.frame * shown(fit.aspect))) / 1000;
+  }
+
   var api = {
+    photoScale: photoScale,
     formatEUR: formatEUR,
     formatDate: formatDate,
     canSeePrices: canSeePrices,

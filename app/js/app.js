@@ -65,12 +65,20 @@
   var TONES = ['#efece7', '#e8e4dd', '#f4f2ee', '#e2ddd4', '#eceae6'];
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
+  // style attribute that scales a photo shot with more margin to the frame size of the others (FOTO-2);
+  // box = picture box aspect and fit as in app.css (.photo 4:3 cover, .gallery 1:1 contain, .swatch--photo 2:1 contain)
+  function scaleAttr(product, box, cover) {
+    var z = S.photoScale(product, box, cover);
+    return Math.abs(z - 1) < 0.01 ? '' : ' style="scale: ' + z + '"';
+  }
+
   // Tile/list picture: the colour's first real photo when it has one, otherwise the SVG drawing.
   function picture(product, colorKey) {
     var color = S.findColor(product, colorKey) || product.colors[0];
     if (color.photos && color.photos.length) {
       var photo = color.photos[0];
-      return '<img class="frame photo" src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" loading="lazy" decoding="async">';
+      return '<img class="frame photo" src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '"' + scaleAttr(product, 4 / 3, true) +
+        ' loading="lazy" decoding="async">';
     }
     return F.frameSvg(product.shape, color.hex, { metal: isMetal(product), sun: product.sun });
   }
@@ -79,8 +87,10 @@
   function gallery(product, color) {
     var photos = color.photos || [];
     if (photos.length < 2) return picture(product, color.key);
+    var scale = scaleAttr(product, 1, false);
+    // each photo in its own clipping box: a scaled photo must not widen the scroll area
     return '<div class="gallery" id="gallery">' + photos.map(function (photo) {
-      return '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" decoding="async">';
+      return '<div class="gallery__shot"><img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '"' + scale + ' decoding="async"></div>';
     }).join('') + '</div>' +
       '<div class="gallery__dots">' + photos.map(function (photo, i) {
         return '<button data-shot="' + i + '" aria-label="Bild ' + (i + 1) + ' von ' + photos.length + '"></button>';
@@ -292,7 +302,8 @@
           // a real colour shows its front photo (no colour value from the manufacturer), a demo colour its hex dot
           if (c.photos) {
             return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
-              '<img src="' + esc(c.photos[0].src) + '" alt="" loading="lazy" decoding="async"><span>' + esc(c.name) + '</span></button>';
+              '<img src="' + esc(c.photos[0].src) + '" alt=""' + scaleAttr(product, 2, false) + ' loading="lazy" decoding="async"><span>' +
+              esc(c.name) + '</span></button>';
           }
           return '<button class="swatch' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" style="--c:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
         }).join('') + '</div>' +

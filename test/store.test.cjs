@@ -228,3 +228,37 @@ test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FIL
   // search finds the new word
   assert.ok(S.filterProducts(D.PRODUCTS, null, 'acetat', false).some((p) => p.collection === 'moloka'));
 });
+
+test('photo scale: a model shot with more margin looks as big as the others in every picture box (FILIP 2026-11-29)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  // width / height from the JPEG SOF marker
+  function jpegAspect(file) {
+    const b = fs.readFileSync(file);
+    for (let i = 2; i + 9 < b.length && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) {
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5);
+    }
+    throw new Error('no JPEG size in ' + file);
+  }
+  const std = { photoFit: { frame: 0.89, aspect: 1 } };
+  // frame width in the box = frame * shown photo width * scale: the same as a standard photo's 0.89 in every box
+  const mm2432 = S.findProduct(D.PRODUCTS, 'mm-2432');
+  assert.deepEqual(mm2432.photoFit, { frame: 0.48, aspect: 1.5 });
+  assert.equal(S.photoScale(mm2432, 4 / 3, true), 1.648); // tile: 4:3 cover, 3:2 photo shown 1.125 x box width
+  assert.equal(S.photoScale(mm2432, 1, false), 1.854); // product gallery: square box, contain
+  assert.equal(S.photoScale(mm2432, 2, false), 1.236); // colour swatch: 2:1 box, contain (square photo only half wide)
+  for (const [box, cover] of [[4 / 3, true], [1, false], [2, false]]) assert.equal(S.photoScale(std, box, cover), 1);
+  assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'mm-2629'), 1, false), 1, 'square photos are not scaled');
+  assert.equal(S.photoScale(D.PRODUCTS.find((p) => !p.colors[0].photos), 1, false), 1, 'drawn demo model');
+  // every model with photos that are not square has photoFit, and its aspect is the real one
+  for (const p of D.PRODUCTS) {
+    for (const c of p.colors) {
+      for (const photo of c.photos || []) {
+        const a = Math.round(100 * jpegAspect(path.join(__dirname, '..', 'app', photo.src))) / 100;
+        if (a !== 1 || p.photoFit) assert.equal(p.photoFit && p.photoFit.aspect, a, photo.src + ' aspect ' + a + ' needs photoFit');
+      }
+    }
+  }
+  assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mm-2432', 'rsd-6018']);
+});

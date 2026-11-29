@@ -61,6 +61,21 @@ function colourNo(code) {
   return Number(/^C(\d+)$/.exec(code)[1]);
 }
 
+// width / height of a JPEG from its SOF marker (no image library on this station)
+function jpegSize(file) {
+  const b = fs.readFileSync(file);
+  let i = 2;
+  while (i + 9 < b.length && b[i] === 0xff) {
+    const marker = b[i + 1];
+    const len = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+    }
+    i += 2 + len;
+  }
+  fail('no JPEG size in ' + file);
+}
+
 function viewKey(view) {
   const [base, extra] = view.split(' ');
   if (!VIEWS.includes(base) || (extra && extra !== 'clip') || view.split(' ').length > 2) return null;
@@ -132,6 +147,19 @@ function build(folder, catalogFile) {
       return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
     });
 
+    // Most photos are 1920x1920 with the frame across ~89 % of the width; a model shot differently (other aspect,
+    // more margin) is scaled in the app to the same frame size (FOTO-2). It needs its measured frame width.
+    const aspect = same(rows.map((r) => {
+      const { w, h } = jpegSize(path.join(folder, r.plik));
+      return Math.round((100 * w) / h) / 100; // 1920x1921 counts as square
+    }), 'photo aspect', entry.model);
+    if (entry.frame !== undefined && !(entry.frame > 0 && entry.frame < 1)) fail(entry.model + ': frame must be a fraction (0..1)');
+    if (aspect !== 1 && entry.frame === undefined) {
+      fail(entry.model + ': photos are not square (' + aspect + '), set "frame" (frame width / photo width, front view of the cover ' +
+        'colour) in moloka-models.json so the app can scale them to the size of the others');
+    }
+    const photoFit = entry.frame !== undefined ? { frame: entry.frame, aspect } : undefined;
+
     return {
       id: entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase(),
       collection: config.collection,
@@ -139,6 +167,7 @@ function build(folder, catalogFile) {
       name,
       shape: null,
       colors,
+      photoFit,
       size,
       material: ['metal', 'tytan', 'plastik'].filter((w) => materials.has(w)).map((w) => MATERIAL[w]).join(' / '),
       gender: ['damskie', 'meskie'].filter((w) => genders.has(w)).map((w) => GENDER[w]).join(' & ') || null,

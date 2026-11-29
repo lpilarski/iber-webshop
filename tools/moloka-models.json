@@ -1,5 +1,5 @@
 {
-  "comment": "Real Moloka models imported by tools/import-moloka.cjs (MOLOKA-5). Order = order in the app. lines = sub-collections of Moloka (FILIP 2026-11-29: Moloka is the brand, Satura, Kanza, Zorella... are its lines); a line is taken from the manufacturer's site (line in index.csv, or the brand folder for KANZA / ZORELLA) unless the model sets line itself. cover = colour shown first (tile picture). price and stock are demo values until the backend (D2).",
+  "comment": "Real Moloka models imported by tools/import-moloka.cjs (MOLOKA-5). Order = order in the app. lines = sub-collections of Moloka (FILIP 2026-11-29: Moloka is the brand, Satura, Kanza, Zorella... are its lines); a line is taken from the manufacturer's site (line in index.csv, or the brand folder for KANZA / ZORELLA) unless the model sets line itself. cover = colour shown first (tile picture). price and stock are demo values until the backend (D2). frame = frame width / photo width on the cover colour's front photo, required for photos that are not square (FOTO-2): the app scales them to the size of the others.",
   "collection": "moloka",
   "demoPrice": 59.9,
   "lines": [
@@ -17,9 +17,9 @@
     { "model": "MM2626" },
     { "model": "MM2625" },
     { "model": "MM2602" },
-    { "model": "MM2432" },
+    { "model": "MM2432", "frame": 0.48, "why": "FOTO-2: 1920x1280 photos with the frame across 47-49 % of the width (others ~89 %); FILIP 2026-11-29 13:14: enlarge to the size of the others" },
     { "model": "K2624" },
     { "model": "K2623" },
-    { "model": "RSD6018" }
+    { "model": "RSD6018", "frame": 0.73, "why": "FOTO-2: 1920x1281 photos with the frame across 73-75 % of the width (others ~89 %), scaled like MM2432" }
   ]
 }

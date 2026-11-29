@@ -807,6 +807,10 @@
             ]
           }
         ],
+        "photoFit": {
+          "frame": 0.48,
+          "aspect": 1.5
+        },
         "size": {
           "lens": 54,
           "bridge": 22,
@@ -1059,6 +1063,10 @@
             ]
           }
         ],
+        "photoFit": {
+          "frame": 0.73,
+          "aspect": 1.5
+        },
         "size": {
           "lens": 53,
           "bridge": 19,

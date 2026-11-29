@@ -279,10 +279,14 @@ svg { display: block; }
 .photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; mix-blend-mode: multiply; }
 /* a 1920 px photo must not widen the picture boxes' single grid column */
 .tile__img, .strip__img, .line__img { grid-template-columns: minmax(0, 1fr); }
+/* a scaled photo (FOTO-2) stays inside its picture box */
+.strip__img, .line__img { overflow: hidden; }
 .pdp__img--photos { padding: 0; overflow: hidden; }
 .gallery { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gallery::-webkit-scrollbar { display: none; }
-.gallery img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; mix-blend-mode: multiply; }
+/* one clipping box per photo: a scaled photo (FOTO-2, style="scale: ...") must not widen the scroll area */
+.gallery__shot { flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: center; }
+.gallery__shot img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .gallery__dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; }
 .gallery__dots button { width: 24px; height: 24px; padding: 0; background: none; display: grid; place-items: center; }
 .gallery__dots button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, .2); }
@@ -321,7 +325,9 @@ svg { display: block; }
   font-size: 11px;
   color: var(--ink-2);
 }
-.swatch--photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; display: block; }
+.swatch--photo { overflow: hidden; }
+/* multiply: a scaled photo's white margin (FOTO-2) must not cover the colour code under it */
+.swatch--photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; display: block; mix-blend-mode: multiply; }
 .swatch--photo.on { color: var(--ink); }
 .stock { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 20px; }
 .stock i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
