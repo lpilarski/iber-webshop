@@ -122,3 +122,28 @@ test('colour count (FARBEN-1): smaller than the name, light weight (FILIP 19:19 
   assert.match(base, /\.tile__colors \{ font-size: 12px; font-weight: 300; white-space: nowrap; \}/);
   assert.doesNotMatch(css.slice(css.indexOf('@media')), /\.tile__colors/, 'same on every screen');
 });
+
+test('Sale % tab (SALE-1, FILIP 20:50): between Nachbestellen and Warenkorb, the only red tab, its own page', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  const nav = html.slice(html.indexOf('<nav class="tabbar">'), html.indexOf('</nav>'));
+  const tabs = [...nav.matchAll(/<a href="#\/(\w+)" data-tab="(\w+)"([^>]*)>/g)];
+  assert.deepEqual(tabs.map((t) => t[2]), ['start', 'neu', 'fav', 'nach', 'sale', 'cart']);
+  assert.deepEqual(tabs.map((t) => t[1]), tabs.map((t) => t[2]), 'each tab links to its own route');
+  // only the Sale tab carries the red class, and its label is FILIP's name
+  assert.deepEqual(tabs.filter((t) => /tabbar__sale/.test(t[3])).map((t) => t[2]), ['sale']);
+  assert.match(nav, /data-tab="sale" class="tabbar__sale">[\s\S]*?<span>Sale %<\/span>/);
+  // red = one variable, used only by the Sale tab and its page
+  assert.match(css, /--sale: #d71920;/);
+  const uses = css.match(/[^\n]*var\(--sale\)[^\n]*/g).map((l) => l.trim());
+  assert.deepEqual(uses, [
+    '.tabbar a.tabbar__sale { color: var(--sale); }',
+    '.empty-state--sale > svg { color: var(--sale); }',
+    '.tabbar a.tabbar__sale, .tabbar a.tabbar__sale:hover { color: var(--sale); }',
+    '.tabbar a.tabbar__sale.active { box-shadow: inset 0 -2px 0 var(--sale); }'
+  ]);
+  // phone tab bar has one column per tab
+  assert.match(css.slice(0, css.indexOf('@media')), /\.tabbar \{[^}]*grid-template-columns: repeat\(6, 1fr\);/);
+  assert.match(js, /case 'sale': viewSale\(\); break;/);
+  assert.match(js, /function viewSale\(\) \{\s*setTop\(null\);\s*setTab\('sale'\);/);
+});

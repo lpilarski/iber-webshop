@@ -1,5 +1,5 @@
 /* iBer Eyewear B2B prototype - views, routing and local persistence.
- * Routes (hash): #/start[?c=<collection>[&l=<line>]], #/neu, #/p/<id>, #/fav, #/nach, #/cart, #/konto, #/danke/<orderId> */
+ * Routes (hash): #/start[?c=<collection>[&l=<line>]], #/neu, #/p/<id>, #/fav, #/nach, #/sale, #/cart, #/konto, #/danke/<orderId> */
 (function () {
   'use strict';
 
@@ -527,6 +527,15 @@
     };
   }
 
+  // SALE-1 (FILIP 2026-11-29 20:50): the only red tab; discounted offers come later, until then an empty page
+  function viewSale() {
+    setTop(null);
+    setTab('sale');
+    $view.innerHTML = '<div class="empty-state empty-state--sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 12.6V4.8a1 1 0 011-1h7.8l7.6 7.6a1 1 0 010 1.4l-7.8 7.8a1 1 0 01-1.4 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.5" fill="currentColor"/></svg>' +
+      '<h2>Sale %</h2><p>Hier finden Sie bald rabattierte Angebote.</p>' +
+      '<a class="btn btn--primary" href="#/start">Fassungen entdecken</a></div>';
+  }
+
   function viewCart() {
     setTop(null);
     setTab('cart');
@@ -654,6 +663,7 @@
       case 'p': viewProduct(parts[1]); break;
       case 'fav': viewFav(); break;
       case 'nach': viewReorder(); break;
+      case 'sale': viewSale(); break;
       case 'cart': viewCart(); break;
       case 'konto': viewAccount(); break;
       case 'danke': viewThanks(parts[1] || ''); break;
