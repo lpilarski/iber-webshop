@@ -10,3 +10,4 @@ C:/Lukas/iber Gmbh 11.02.2026/oprawy/Bergman-Prostaf- Kollektion/Fotos 2025 i st
 C:/Lukas/iber Gmbh 11.02.2026/Fotos/Herbst 2022/Trunique_1.jpg|app/img/mood/trunique-1.jpg|1000
 C:/Lukas/iber Gmbh 11.02.2026/Fotos/Frühling 2021/SS 2021 JPG/Trunique_2.jpg|app/img/mood/trunique-2.jpg|1000
 C:/Lukas/iber Gmbh 11.02.2026/Fotos/Herbst 2023/Trunique_3.jpg|app/img/mood/trunique-3.jpg|1000
+C:/Lukas/iber Gmbh 11.02.2026/oprawy/NCE- Fassungen Dirk/Fotos/Nce Unsere Klassiker.jpg|app/img/mood/nce-unsere-klassiker.jpg|1800

@@ -370,42 +370,85 @@ test('mood photos (NOTO-1): k-th card of a collection = its k-th photo, in turn'
   assert.equal(S.moodPhoto(c, -1), 'x');
 });
 
-// FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10), Trunique (NOTO-3, 16:27)
+test('moodMax (NCE-1, FILIP 20:14 "only twice"): a capped collection gets at most that many cards, the others take its turns', () => {
+  const cols = [{ id: 'a' }, { id: 'b' }, { id: 'c', moodMax: 2 }, { id: 'd' }, { id: 'e' }];
+  for (const count of [2, 20, 51, 71, 120]) {
+    for (const n of [2, 3, 5]) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const plan = S.moodPlan(count, cols, n, S.seededRandom(seed));
+        const where = 'count ' + count + ' n ' + n + ' seed ' + seed;
+        // still one card per block of 4 products
+        assert.equal(plan.length, Math.floor((count - 2) / 4) + 1, where);
+        const capped = plan.filter((m) => m.collection.id === 'c');
+        assert.ok(capped.length <= 2, where + ': ' + capped.length + ' capped cards');
+        // a long feed shows the capped collection exactly twice, in its first two turns
+        if (plan.length >= 10) assert.equal(capped.length, 2, where);
+        // k = the k-th card of its collection (so the k-th photo), counted per collection
+        const seen = {};
+        for (const m of plan) {
+          assert.equal(m.k, seen[m.collection.id] || 0, where);
+          seen[m.collection.id] = m.k + 1;
+        }
+        // the first 5 cards are still the 5 collections in a random order; the rest go round without the full one
+        assert.equal(new Set(plan.slice(0, 5).map((m) => m.collection.id)).size, Math.min(plan.length, 5), where);
+        const others = Object.keys(seen).filter((id) => id !== 'c').map((id) => seen[id]);
+        assert.ok(Math.max(...others) - Math.min(...others) <= 1, where + ' others in turn ' + others);
+        // the resize rule holds: the collections of the cards do not depend on the column count
+        assert.deepEqual(S.moodPlan(count, cols, 2, S.seededRandom(seed)).map((m) => m.collection), plan.map((m) => m.collection), where);
+      }
+    }
+  }
+  // every collection full: no more cards after them
+  const full = [{ id: 'x', moodMax: 1 }, { id: 'y', moodMax: 2 }];
+  assert.equal(S.moodPlan(71, full, 3, S.seededRandom(5)).length, 3);
+  assert.deepEqual(S.moodPlan(71, [{ id: 'z', moodMax: 0 }], 3, S.seededRandom(5)), []);
+});
+
+// FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10), Trunique (NOTO-3, 16:27),
+// NCE "Unsere Klassiker" (NCE-1, 20:14: one photo, only 2 cards in the feed)
 const MOOD_PHOTOS = {
-  moloka: /^img\/mood\/moloka-noto-\d+\.jpg$/,
-  success: /^img\/mood\/success-[123]\.jpg$/,
-  bergman: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/,
-  trunique: /^img\/mood\/trunique-[123]\.jpg$/
+  moloka: { photos: 3, src: /^img\/mood\/moloka-noto-\d+\.jpg$/ },
+  success: { photos: 3, src: /^img\/mood\/success-[123]\.jpg$/ },
+  bergman: { photos: 3, src: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/ },
+  trunique: { photos: 3, src: /^img\/mood\/trunique-[123]\.jpg$/ },
+  nce: { photos: 1, src: /^img\/mood\/nce-unsere-klassiker\.jpg$/, max: 2 }
 };
 
-test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success and Bergman, NOTO-3 Trunique): three photos, each card a different one', () => {
+test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1): every brand, each card of a brand the next photo', () => {
   const fs = require('node:fs');
   const path = require('node:path');
+  // every collection has campaign photos now (NCE-1): no frame card left in the feed
+  assert.deepEqual(D.COLLECTIONS.map((c) => c.id).sort(), Object.keys(MOOD_PHOTOS).sort());
   for (const id of Object.keys(MOOD_PHOTOS)) {
+    const want = MOOD_PHOTOS[id];
     const c = D.COLLECTIONS.find((x) => x.id === id);
-    assert.equal(c.moodPhotos.length, 3, id);
-    assert.equal(new Set(c.moodPhotos).size, 3, id + ' photos differ');
+    assert.equal(c.moodPhotos.length, want.photos, id);
+    assert.equal(new Set(c.moodPhotos).size, want.photos, id + ' photos differ');
+    assert.equal(c.moodMax, want.max, id + ' moodMax');
     for (const src of c.moodPhotos) {
-      assert.match(src, MOOD_PHOTOS[id]);
+      assert.match(src, want.src);
       const b = fs.readFileSync(path.join(__dirname, '..', 'app', src));
       assert.equal(b.toString('hex', 0, 3), 'ffd8ff', src + ' is a JPEG');
       // downscaled for the app (FILIP's originals are up to ~20 MB): a card is at most ~400 px wide on a 2x screen
       assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
     }
-    // the real feed: the brand's cards show its photos in order, each one another photo. With 51 products the feed
-    // has 13 mood cards (5 brands in a random order, LOSOWO-1), so a brand gets 2 or 3 cards: 1 and 2, sometimes 3 (NOTO-3).
+    // the real feed (71 products = 18 mood cards, 5 brands in a random order, LOSOWO-1): the brand's cards show its
+    // photos in order, each one another photo while it has more; NCE exactly 2 cards, the 4 others 4 each
     for (let seed = 1; seed <= 50; seed++) {
       const shown = S.moodPlan(D.PRODUCTS.length, D.COLLECTIONS, 5, S.seededRandom(seed))
         .filter((m) => m.collection.id === id).map((m) => S.moodPhoto(m.collection, m.k));
-      const n = Math.min(shown.length, 3);
-      assert.ok(n >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
+      if (want.max) assert.equal(shown.length, want.max, id + ' seed ' + seed);
+      else assert.ok(shown.length >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
+      const n = Math.min(shown.length, want.photos);
       assert.deepEqual(shown.slice(0, n), c.moodPhotos.slice(0, n), id + ' seed ' + seed);
     }
   }
-  // the other collection keeps its frame card
-  const rest = D.COLLECTIONS.filter((c) => !MOOD_PHOTOS[c.id]);
-  assert.deepEqual(rest.map((c) => c.id), ['nce']);
-  assert.ok(rest.every((c) => S.moodPhoto(c, 0) === null));
+});
+
+test('NCE tagline (NCE-1, FILIP 20:14): "Unsere Klassiker" instead of "Titan und Leichtigkeit"', () => {
+  const nce = D.COLLECTIONS.find((c) => c.id === 'nce');
+  assert.equal(nce.tagline, 'Unsere Klassiker');
+  assert.ok(D.COLLECTIONS.every((c) => !/Leichtigkeit/.test(c.tagline)));
 });
 
 test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, "1 Farbe" for one (P19)', () => {

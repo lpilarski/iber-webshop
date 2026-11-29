@@ -19,7 +19,10 @@
     // Moloka Noto from oprawy/Moloka/Photos 2026; NOTO-2, FILIP 16:10: Success from Oko Optical/Fotos 2026 neu/Success,
     // Bergman from Bergman-Prostaf- Kollektion/Fotos 2025 i starsze; NOTO-3, FILIP 16:27: Trunique 1-3 from his chat upload;
     // all downscaled by tools/resize-jpg.ps1, list in tools/mood-photos.txt); each card of the collection in the feed
-    // shows the next photo
+    // shows the next photo. NCE-1, FILIP 20:14: NCE's one photo "Nce Unsere Klassiker.jpg" from oprawy/NCE- Fassungen Dirk/Fotos
+    // (wide 3543x1475, so a larger long side: the card crops its middle) and the tagline "Unsere Klassiker" instead of
+    // "Titan und Leichtigkeit"
+    // moodMax: at most this many mood cards of the collection in "Alle" (NCE-1, FILIP 20:14 "only twice"); none = no limit
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines,
       moodPhotos: ['img/mood/moloka-noto-5448.jpg', 'img/mood/moloka-noto-6275.jpg', 'img/mood/moloka-noto-6922.jpg'] },
@@ -32,8 +35,9 @@
     { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#ffffff', light: true,
       logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 },
       moodPhotos: ['img/mood/trunique-1.jpg', 'img/mood/trunique-2.jpg', 'img/mood/trunique-3.jpg'] },
-    { id: 'nce', name: 'NCE', tagline: 'Titan und Leichtigkeit', tone: '#ffffff', light: true,
-      logo: { src: 'img/nce-logo.svg', width: 5372, height: 882 } }
+    { id: 'nce', name: 'NCE', tagline: 'Unsere Klassiker', tone: '#ffffff', light: true,
+      logo: { src: 'img/nce-logo.svg', width: 5372, height: 882 },
+      moodPhotos: ['img/mood/nce-unsere-klassiker.jpg'], moodMax: 2 }
   ];
 
   var C = {

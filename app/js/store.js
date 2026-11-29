@@ -191,6 +191,8 @@
   // column or the same row as the card before it (cell = product index + cards before it, column = cell % n, as
   // toColumns). Collections in a random order, then in turn, so k (the k-th card of a collection) shows its k-th
   // photo. The order of the collections comes first from rand, so card b is the same card for every n (resize).
+  // A collection with moodMax (NCE-1, FILIP 20:14 "only twice") gets at most that many cards: once it has them, its
+  // turn goes to the next collection, so the feed keeps one card per block; when every collection is full, no more cards.
   // Returns [{ before, collection, k }] in feed order; rand() in [0, 1) (Math.random or seededRandom).
   function moodPlan(count, collections, n, rand) {
     if (!collections.length || count < 2) return [];
@@ -203,7 +205,16 @@
     var blocks = Math.floor((count - 2) / 4) + 1;
     var plan = [];
     var prev = null; // { before, cell } of the card before
+    var shown = order.map(function () { return 0; }); // cards per collection so far (index in order)
+    var turn = 0; // next collection in turn (index in order)
     for (var b = 0; b < blocks; b++) {
+      var o = -1;
+      for (var tries = 0; tries < order.length && o < 0; tries++, turn++) {
+        var at = turn % order.length;
+        var max = order[at].moodMax;
+        if (!(max >= 0) || shown[at] < max) o = at;
+      }
+      if (o < 0) break;
       var all = [];
       for (var i = 4 * b + 1; i <= 4 * b + 4 && i < count; i++) all.push(i);
       var spaced = all.filter(function (i) { return !prev || i - prev.before >= 2; });
@@ -215,7 +226,7 @@
       // a short block at the end of the feed may leave no candidate: then the nearest rule that still fits
       var pick = apart.length ? apart : spaced.length ? spaced : all;
       var before = pick[Math.floor(rand() * pick.length)];
-      plan.push({ before: before, collection: order[b % order.length], k: Math.floor(b / order.length) });
+      plan.push({ before: before, collection: order[o], k: shown[o]++ });
       prev = { before: before, cell: before + b };
     }
     return plan;
