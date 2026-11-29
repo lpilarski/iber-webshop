@@ -304,14 +304,15 @@ test('mood cards in "Alle" (NOTO-1): every 4th slot from 1, collections in turn,
   assert.equal(S.moodPhoto(c, -1), 'x');
 });
 
-// FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10)
+// FILIP's campaign photos per brand: Moloka Noto (NOTO-1, 15:31), Success and Bergman (NOTO-2, 16:10), Trunique (NOTO-3, 16:27)
 const MOOD_PHOTOS = {
   moloka: /^img\/mood\/moloka-noto-\d+\.jpg$/,
   success: /^img\/mood\/success-[123]\.jpg$/,
-  bergman: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/
+  bergman: /^img\/mood\/bergman-[123]-[a-z]+\.jpg$/,
+  trunique: /^img\/mood\/trunique-[123]\.jpg$/
 };
 
-test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success and Bergman): three photos, each card a different one', () => {
+test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success and Bergman, NOTO-3 Trunique): three photos, each card a different one', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   for (const id of Object.keys(MOOD_PHOTOS)) {
@@ -325,17 +326,19 @@ test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success a
       // downscaled for the app (FILIP's originals are up to ~20 MB): a card is at most ~400 px wide on a 2x screen
       assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
     }
-    // the real feed: every card of the brand shows another photo, the first three cover all three
+    // the real feed: the brand's cards show its photos in order, each one another photo. With 51 products the feed
+    // has 13 mood cards (5 brands in turn), so Trunique gets only 2 and its 3rd photo waits for a longer feed (NOTO-3).
     const shown = [];
     for (let i = 0; i < D.PRODUCTS.length; i++) {
       const m = S.moodSlot(i, D.COLLECTIONS);
       if (m && m.collection.id === id) shown.push(S.moodPhoto(m.collection, m.k));
     }
-    assert.ok(shown.length >= 3, 'feed has ' + shown.length + ' ' + id + ' cards');
-    assert.deepEqual(shown.slice(0, 3), c.moodPhotos, id);
+    const n = Math.min(shown.length, 3);
+    assert.ok(n >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
+    assert.deepEqual(shown.slice(0, n), c.moodPhotos.slice(0, n), id);
   }
-  // the other collections keep their frame card
+  // the other collection keeps its frame card
   const rest = D.COLLECTIONS.filter((c) => !MOOD_PHOTOS[c.id]);
-  assert.deepEqual(rest.map((c) => c.id), ['trunique', 'nce']);
+  assert.deepEqual(rest.map((c) => c.id), ['nce']);
   assert.ok(rest.every((c) => S.moodPhoto(c, 0) === null));
 });

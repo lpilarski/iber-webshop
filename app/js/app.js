@@ -162,7 +162,7 @@
 
   // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed: a drawn frame from
   // the collection, or the first product's photo when its models are real ones without a drawing.
-  // A collection with moodPhotos (Moloka NOTO-1, Success and Bergman NOTO-2) shows a campaign photo as the whole card's background instead,
+  // A collection with moodPhotos (Moloka NOTO-1, Success and Bergman NOTO-2, Trunique NOTO-3) shows a campaign photo as the whole card's background instead,
   // white text over a dark fade at the bottom; k = which card of this collection in the feed (next photo each time).
   function moodTile(collection, k) {
     var photo = S.moodPhoto(collection, k);

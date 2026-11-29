@@ -7,3 +7,6 @@ C:/Lukas/iber Gmbh 11.02.2026/oprawy/Oko Optical/Fotos 2026 neu/Success/Succes_3
 C:/Lukas/iber Gmbh 11.02.2026/oprawy/Bergman-Prostaf- Kollektion/Fotos 2025 i starsze/Berman1 _sun.jpg|app/img/mood/bergman-1-sun.jpg|1000
 C:/Lukas/iber Gmbh 11.02.2026/oprawy/Bergman-Prostaf- Kollektion/Fotos 2025 i starsze/Bergman2_korrektion.jpg|app/img/mood/bergman-2-korrektion.jpg|1000
 C:/Lukas/iber Gmbh 11.02.2026/oprawy/Bergman-Prostaf- Kollektion/Fotos 2025 i starsze/Bergman3_Man.jpg|app/img/mood/bergman-3-man.jpg|1000
+C:/Lukas/iber Gmbh 11.02.2026/Fotos/Herbst 2022/Trunique_1.jpg|app/img/mood/trunique-1.jpg|1000
+C:/Lukas/iber Gmbh 11.02.2026/Fotos/Frühling 2021/SS 2021 JPG/Trunique_2.jpg|app/img/mood/trunique-2.jpg|1000
+C:/Lukas/iber Gmbh 11.02.2026/Fotos/Herbst 2023/Trunique_3.jpg|app/img/mood/trunique-3.jpg|1000

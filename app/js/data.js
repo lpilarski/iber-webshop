@@ -17,8 +17,9 @@
     // lines: sub-collections of the brand (FILIP 2026-11-29: Moloka is the brand, Satura, Kanza, Zorella... its lines)
     // moodPhotos: campaign photos as the mood card's background in "Alle" instead of a frame (FILIP 2026-11-29 15:31,
     // Moloka Noto from oprawy/Moloka/Photos 2026; NOTO-2, FILIP 16:10: Success from Oko Optical/Fotos 2026 neu/Success,
-    // Bergman from Bergman-Prostaf- Kollektion/Fotos 2025 i starsze; all downscaled by tools/resize-jpg.ps1, list in
-    // tools/mood-photos.txt); each card of the collection in the feed shows the next photo
+    // Bergman from Bergman-Prostaf- Kollektion/Fotos 2025 i starsze; NOTO-3, FILIP 16:27: Trunique 1-3 from his chat upload;
+    // all downscaled by tools/resize-jpg.ps1, list in tools/mood-photos.txt); each card of the collection in the feed
+    // shows the next photo
     { id: 'moloka', name: 'Moloka', tagline: 'Wir treiben es bunt!', tone: '#ffffff', light: true,
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines,
       moodPhotos: ['img/mood/moloka-noto-5448.jpg', 'img/mood/moloka-noto-6275.jpg', 'img/mood/moloka-noto-6922.jpg'] },
@@ -29,7 +30,8 @@
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 },
       moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'] },
     { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#ffffff', light: true,
-      logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 } },
+      logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 },
+      moodPhotos: ['img/mood/trunique-1.jpg', 'img/mood/trunique-2.jpg', 'img/mood/trunique-3.jpg'] },
     { id: 'nce', name: 'NCE', tagline: 'Titan und Leichtigkeit', tone: '#ffffff', light: true,
       logo: { src: 'img/nce-logo.svg', width: 5372, height: 882 } }
   ];
