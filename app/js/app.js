@@ -192,14 +192,10 @@
     if (!products.length) {
       return '<p class="empty">Keine Fassungen gefunden.</p>';
     }
-    var cells = [];
-    products.forEach(function (product, i) {
-      var mood = withMood && S.moodSlot(i, D.COLLECTIONS);
-      if (mood) cells.push(moodTile(mood.collection, mood.k));
-      cells.push(tile(product, i));
-    });
     var n = masonryCols();
-    return '<div class="masonry" data-cols="' + n + '">' + S.toColumns(cells, n).map(function (col) {
+    var moods = withMood ? moodPlanFor(products.length, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
+    var cells = mixMoods(products.map(tile), moods, products.length, n);
+    return '<div class="masonry' + (moods.length ? ' masonry--mood' : '') + '" data-cols="' + n + '">' + S.toColumns(cells, n).map(function (col) {
       return '<div class="masonry__col">' + col.join('') + '</div>';
     }).join('') + '</div>';
   }
@@ -210,13 +206,38 @@
     return n > 0 ? n : 2;
   }
 
+  // Brand cards of "Alle" at random places (LOSOWO-1): one seed per page load, so a reload shuffles them and going
+  // back to "Alle" or a resize keeps the same cards (the plan is made again for the new column count).
+  var moodSeed = Math.floor(Math.random() * 4294967296);
+  function moodPlanFor(count, n) {
+    return S.moodPlan(count, D.COLLECTIONS, n, S.seededRandom(moodSeed));
+  }
+
+  // products in order with the mood cards (moods[b] = card b of the plan) before their products
+  function mixMoods(products, moods, count, n) {
+    if (!moods.length) return products;
+    var at = {};
+    moodPlanFor(count, n).forEach(function (m, b) { at[m.before] = moods[b]; });
+    var cells = [];
+    products.forEach(function (p, i) {
+      if (at[i]) cells.push(at[i]);
+      cells.push(p);
+    });
+    return cells;
+  }
+
   // a resize across a breakpoint lays the same tile elements out in the new column count (no re-render: search
-  // field, scroll position and loaded photos stay)
+  // field, scroll position and loaded photos stay); in "Alle" the brand cards move to the plan for that count
   function relayoutMasonry() {
     var n = masonryCols();
     [].forEach.call(document.querySelectorAll('.masonry'), function (m) {
       if (Number(m.getAttribute('data-cols')) === n) return;
       var cells = S.fromColumns([].map.call(m.children, function (col) { return [].slice.call(col.children); }));
+      if (m.classList.contains('masonry--mood')) {
+        var isMood = function (el) { return el.classList.contains('mood'); };
+        var products = cells.filter(function (el) { return !isMood(el); });
+        cells = mixMoods(products, cells.filter(isMood), products.length, n);
+      }
       m.textContent = '';
       S.toColumns(cells, n).forEach(function (list) {
         var col = document.createElement('div');

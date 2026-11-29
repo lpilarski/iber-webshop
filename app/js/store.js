@@ -172,16 +172,58 @@
     return list[k % list.length];
   }
 
-  // Mood card before product i of the "Alle" feed (every 4th from i = 1, collections in turn), or null:
-  // { collection, k } with k = how many cards of that collection came before (0 = its first card).
-  function moodSlot(i, collections) {
-    if (i % 4 !== 1 || !collections.length) return null;
-    var slot = Math.floor(i / 4);
-    return { collection: collections[slot % collections.length], k: Math.floor(slot / collections.length) };
+  // Small seeded random generator (mulberry32): the same seed gives the same numbers in [0, 1), so one page load
+  // keeps one feed layout (back to "Alle", resize) and a reload gets a new one (LOSOWO-1).
+  function seededRandom(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Mood cards of the "Alle" feed with `count` products laid out in n columns (FILIP 17:11: random on every reload,
+  // never in one line). As many cards as before (one per block of 4 products, from product 1); card b goes before a
+  // random product of its block 4b+1 .. 4b+4. The next card is at least 2 products further and never in the same
+  // column or the same row as the card before it (cell = product index + cards before it, column = cell % n, as
+  // toColumns). Collections in a random order, then in turn, so k (the k-th card of a collection) shows its k-th
+  // photo. The order of the collections comes first from rand, so card b is the same card for every n (resize).
+  // Returns [{ before, collection, k }] in feed order; rand() in [0, 1) (Math.random or seededRandom).
+  function moodPlan(count, collections, n, rand) {
+    if (!collections.length || count < 2) return [];
+    n = Math.max(1, Math.floor(n) || 1);
+    var order = collections.slice();
+    for (var s = order.length - 1; s > 0; s--) {
+      var j = Math.floor(rand() * (s + 1));
+      var t = order[s]; order[s] = order[j]; order[j] = t;
+    }
+    var blocks = Math.floor((count - 2) / 4) + 1;
+    var plan = [];
+    var prev = null; // { before, cell } of the card before
+    for (var b = 0; b < blocks; b++) {
+      var all = [];
+      for (var i = 4 * b + 1; i <= 4 * b + 4 && i < count; i++) all.push(i);
+      var spaced = all.filter(function (i) { return !prev || i - prev.before >= 2; });
+      var apart = spaced.filter(function (i) {
+        if (!prev) return true;
+        var cell = i + b;
+        return n < 2 || (cell % n !== prev.cell % n && Math.floor(cell / n) !== Math.floor(prev.cell / n));
+      });
+      // a short block at the end of the feed may leave no candidate: then the nearest rule that still fits
+      var pick = apart.length ? apart : spaced.length ? spaced : all;
+      var before = pick[Math.floor(rand() * pick.length)];
+      plan.push({ before: before, collection: order[b % order.length], k: Math.floor(b / order.length) });
+      prev = { before: before, cell: before + b };
+    }
+    return plan;
   }
 
   var api = {
-    moodSlot: moodSlot,
+    seededRandom: seededRandom,
+    moodPlan: moodPlan,
     moodPhoto: moodPhoto,
     toColumns: toColumns,
     fromColumns: fromColumns,

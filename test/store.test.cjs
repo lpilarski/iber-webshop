@@ -288,15 +288,68 @@ test('masonry columns (MOLOKA-6): item i in column i % n, rows read in list orde
   assert.deepEqual(S.toColumns(list, 0), [list]);
 });
 
-test('mood cards in "Alle" (NOTO-1): every 4th slot from 1, collections in turn, k counts the cards of a collection', () => {
-  const cols = [{ id: 'a' }, { id: 'b' }];
-  const slots = [];
-  for (let i = 0; i < 20; i++) {
-    const m = S.moodSlot(i, cols);
-    if (m) slots.push(i + ':' + m.collection.id + m.k);
+test('seededRandom: same seed = same numbers in [0, 1), another seed = other numbers', () => {
+  const take = (seed) => { const r = S.seededRandom(seed); return Array.from({ length: 50 }, r); };
+  assert.deepEqual(take(7), take(7));
+  assert.notDeepEqual(take(7), take(8));
+  assert.ok(take(4294967295).every((x) => x >= 0 && x < 1));
+});
+
+// the plan laid out as the feed: cell of a card = its product index + cards before it (as mixMoods in app.js)
+function moodCells(plan) { return plan.map((m, b) => m.before + b); }
+
+test('mood cards in "Alle" (LOSOWO-1, FILIP 17:11): random places per seed, never in one line, one card per 4 products', () => {
+  const cols = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }, { id: 'e' }];
+  const layouts = new Set();
+  const orders = new Set();
+  for (const count of [2, 5, 20, 51, 52, 53, 54, 120]) {
+    for (const n of [2, 3, 4, 5]) {
+      for (let seed = 1; seed <= 300; seed++) {
+        const plan = S.moodPlan(count, cols, n, S.seededRandom(seed));
+        const where = 'count ' + count + ' n ' + n + ' seed ' + seed;
+        // as many cards as the fixed layout before (product 1, 5, 9 ...), each one inside its block of 4
+        assert.equal(plan.length, Math.floor((count - 2) / 4) + 1, where);
+        plan.forEach((m, b) => {
+          assert.ok(m.before >= 4 * b + 1 && m.before <= 4 * b + 4 && m.before < count, where + ' card ' + b);
+        });
+        // collections in turn after a random order: card b = order[b % 5], k-th card of a collection = k
+        plan.forEach((m, b) => {
+          assert.equal(m.collection, plan[b % cols.length].collection, where);
+          assert.equal(m.k, Math.floor(b / cols.length), where);
+        });
+        assert.equal(new Set(plan.slice(0, cols.length).map((m) => m.collection)).size, Math.min(plan.length, cols.length), where);
+        // never next to each other and never in the same column or row as the card before
+        // (only a short last block may not allow it: then fewer than 4 products follow the card before)
+        const cells = moodCells(plan);
+        for (let b = 1; b < plan.length; b++) {
+          if (4 * b + 4 >= count) continue;
+          assert.ok(plan[b].before - plan[b - 1].before >= 2, where + ' gap ' + b);
+          assert.notEqual(cells[b] % n, cells[b - 1] % n, where + ' column ' + b);
+          assert.notEqual(Math.floor(cells[b] / n), Math.floor(cells[b - 1] / n), where + ' row ' + b);
+        }
+        // same seed = same plan; order of the collections does not depend on the column count (resize keeps card b)
+        assert.deepEqual(S.moodPlan(count, cols, n, S.seededRandom(seed)), plan, where);
+        assert.deepEqual(S.moodPlan(count, cols, 2, S.seededRandom(seed)).map((m) => m.collection), plan.map((m) => m.collection), where);
+        if (count === 51 && n === 5) {
+          layouts.add(plan.map((m) => m.before).join());
+          orders.add(plan.slice(0, 5).map((m) => m.collection.id).join(''));
+        }
+      }
+    }
   }
-  assert.deepEqual(slots, ['1:a0', '5:b0', '9:a1', '13:b1', '17:a2']);
-  assert.equal(S.moodSlot(1, []), null);
+  // a reload really changes the feed: many different layouts and brand orders over 300 seeds
+  assert.ok(layouts.size > 250, layouts.size + ' layouts');
+  assert.ok(orders.size > 60, orders.size + ' brand orders');
+  // the old fixed layout put every card in one column at 5 columns (cells 1, 6, 11 ...): now no seed does
+  for (let seed = 1; seed <= 300; seed++) {
+    const cells = moodCells(S.moodPlan(51, cols, 5, S.seededRandom(seed)));
+    assert.ok(new Set(cells.map((c) => c % 5)).size >= 3, 'seed ' + seed + ' columns');
+  }
+  assert.deepEqual(S.moodPlan(51, [], 5, Math.random), []);
+  assert.deepEqual(S.moodPlan(1, cols, 5, Math.random), []);
+});
+
+test('mood photos (NOTO-1): k-th card of a collection = its k-th photo, in turn', () => {
   // photos in turn; none = null (the card shows a frame)
   const c = { moodPhotos: ['x', 'y', 'z'] };
   assert.deepEqual([0, 1, 2, 3, 4].map((k) => S.moodPhoto(c, k)), ['x', 'y', 'z', 'x', 'y']);
@@ -327,15 +380,14 @@ test('mood cards in "Alle" with campaign photos (NOTO-1 Moloka, NOTO-2 Success a
       assert.ok(b.length < 150 * 1024, src + ' ' + b.length + ' bytes');
     }
     // the real feed: the brand's cards show its photos in order, each one another photo. With 51 products the feed
-    // has 13 mood cards (5 brands in turn), so Trunique gets only 2 and its 3rd photo waits for a longer feed (NOTO-3).
-    const shown = [];
-    for (let i = 0; i < D.PRODUCTS.length; i++) {
-      const m = S.moodSlot(i, D.COLLECTIONS);
-      if (m && m.collection.id === id) shown.push(S.moodPhoto(m.collection, m.k));
+    // has 13 mood cards (5 brands in a random order, LOSOWO-1), so a brand gets 2 or 3 cards: 1 and 2, sometimes 3 (NOTO-3).
+    for (let seed = 1; seed <= 50; seed++) {
+      const shown = S.moodPlan(D.PRODUCTS.length, D.COLLECTIONS, 5, S.seededRandom(seed))
+        .filter((m) => m.collection.id === id).map((m) => S.moodPhoto(m.collection, m.k));
+      const n = Math.min(shown.length, 3);
+      assert.ok(n >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
+      assert.deepEqual(shown.slice(0, n), c.moodPhotos.slice(0, n), id + ' seed ' + seed);
     }
-    const n = Math.min(shown.length, 3);
-    assert.ok(n >= 2, 'feed has ' + shown.length + ' ' + id + ' cards');
-    assert.deepEqual(shown.slice(0, n), c.moodPhotos.slice(0, n), id);
   }
   // the other collection keeps its frame card
   const rest = D.COLLECTIONS.filter((c) => !MOOD_PHOTOS[c.id]);
