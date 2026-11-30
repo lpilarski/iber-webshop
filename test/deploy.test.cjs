@@ -155,3 +155,63 @@ test('writeZip writes HEAD:app as a zip and refuses an existing file, a non-.zip
   assert.throws(() => d.writeZip(path.join(os.tmpdir(), 'x.tar')), /must end with \.zip/);
   assert.throws(() => d.writeZip(path.resolve(__dirname, '../app/x.zip')), /not inside app/);
 });
+
+// D29 / DEPLOY-1: arguments are checked first; only an explicit --upload sends files to the live site
+test('parseArgs: each mode flag alone, with the options', () => {
+  const env = path.resolve('x.env');
+  assert.equal(d.parseArgs(['--check-only']).mode, 'check-only');
+  assert.equal(d.parseArgs(['--dry-run']).mode, 'dry-run');
+  assert.equal(d.parseArgs(['--upload']).mode, 'upload');
+  assert.deepEqual(d.parseArgs(['--zip', 'a.zip']), { help: false, mode: 'zip', zip: 'a.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false });
+  assert.deepEqual(d.parseArgs(['--any-branch', '--upload', '--env', 'x.env']), { help: false, mode: 'upload', zip: null, env, anyBranch: true });
+  assert.equal(d.parseArgs(['--help']).help, true);
+  assert.equal(d.parseArgs(['-h']).help, true);
+});
+
+test('parseArgs refuses no mode, two modes, unknown, repeated and value-less arguments', () => {
+  const bad = [
+    [[], /no mode given/],
+    [['--any-branch'], /no mode given/],
+    [['--env', 'x.env'], /no mode given/],
+    [['--check-onyl'], /unknown argument: --check-onyl/],
+    [['--uplaod'], /unknown argument: --uplaod/],
+    [['upload'], /unknown argument: upload/],
+    [['--check-only', 'extra'], /unknown argument: extra/],
+    [['--check-only', '--check-only'], /--check-only given twice/],
+    [['--dry-run', '--upload'], /only one mode: --dry-run and --upload/],
+    [['--zip', 'a.zip', '--upload'], /only one mode: --zip and --upload/],
+    [['--zip'], /--zip needs a file name/],
+    [['--zip', '--upload'], /--zip needs a file name/],
+    [['--upload', '--env'], /--env needs a file name/],
+  ];
+  for (const [argv, re] of bad) assert.throws(() => d.parseArgs(argv), re, argv.join(' ') || '(none)');
+});
+
+test('main: a bad argument or --help returns 2 before the settings file is read; a good one goes on to read it', async () => {
+  const missing = path.join(os.tmpdir(), 'deploy-test-missing-' + process.pid + '.env');
+  const err = console.error;
+  const said = [];
+  console.error = (s) => said.push(String(s));
+  try {
+    for (const argv of [['--help'], ['--check-onyl'], [], ['--dry-run', '--upload'], ['--upload', '-h']]) {
+      said.length = 0;
+      assert.equal(await d.main([...argv, '--env', missing]), 2, argv.join(' '));
+      assert.match(said.join('\n'), /^(deploy: .*\n)?Usage: node tools\/deploy\.cjs <mode>/, argv.join(' '));
+    }
+  } finally {
+    console.error = err;
+  }
+  // control: a valid mode reaches the settings file (= the step before git and the network)
+  await assert.rejects(d.main(['--check-only', '--env', missing]), /missing .*deploy-test-missing-/);
+});
+
+test('the command line: "--help" (the D29 incident), a typo and no flag print the usage, exit 2, start nothing', () => {
+  const cli = path.resolve(__dirname, '../tools/deploy.cjs');
+  for (const argv of [['--help'], ['--check-onyl'], []]) {
+    const r = spawnSync(process.execPath, [cli, ...argv], { encoding: 'utf8' });
+    assert.equal(r.status, 2, argv.join(' '));
+    assert.equal(r.stdout, '', 'no "deploy <branch> <sha>" line: ' + argv.join(' '));
+    assert.match(r.stderr, /Usage: node tools\/deploy\.cjs <mode>/);
+    assert.match(r.stderr, /--upload +run the checks, upload app\/ over FTPS to the LIVE site/);
+  }
+});

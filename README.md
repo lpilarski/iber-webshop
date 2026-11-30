@@ -55,9 +55,12 @@ Zugangsdaten stehen nur lokal in `agents/deploy.env` (nie im Git):
 Hochladen (nur von einem sauberen `main`, per FTPS mit `curl`; Dateien werden nur ersetzt, nie gelöscht):
 
     node tools/deploy.cjs --dry-run     # prüft und zeigt, was hochgeladen würde
-    node tools/deploy.cjs               # prüft, lädt hoch und vergleicht danach jede Datei live mit app/
+    node tools/deploy.cjs --upload      # prüft, lädt hoch und vergleicht danach jede Datei live mit app/
     node tools/deploy.cjs --zip app.zip # prüft und schreibt app/ als Zip zum Hochladen im Dateimanager
     node tools/deploy.cjs --check-only  # nur der Vergleich
+
+Genau ein Modus ist Pflicht. Ohne Modus, mit unbekanntem Argument oder `--help` zeigt das Werkzeug nur die
+Hilfe und endet mit Code 2, ohne etwas zu lesen oder zu senden (früher startete jeder Tippfehler den Upload).
 
 Vor dem Hochladen (auch bei `--dry-run` und `--zip`) wird nichts gesendet, wenn die Seite ohne Login nicht
 mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/main`) oder Dateien sich von der

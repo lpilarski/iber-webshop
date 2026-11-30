@@ -6,12 +6,8 @@
 // (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
 // CACHE_NAME in sw.js is not the live one (a forgotten version bump would leave phones on old files).
 //
-// Usage: node tools/deploy.cjs [--dry-run] [--check-only] [--zip <file.zip>] [--any-branch] [--env <file>]
-//   --dry-run     run the checks and print what would be uploaded, upload nothing
-//   --check-only  skip the upload, only compare the live site with app/
-//   --zip <file>  run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual
-//                 upload in the host's file manager (FTP from abroad is cut, D10b); then --check-only
-//   --any-branch  allow a branch other than main (test uploads only)
+// Usage: see USAGE below. Exactly one mode flag is required; no flag, an unknown argument or --help prints
+// the usage and exits 2 before anything is read or sent (D29: "--help" used to start a live FTP upload).
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -23,6 +19,51 @@ const APP = path.join(REPO, 'app');
 const DEFAULT_ENV = path.join(REPO, 'agents', 'deploy.env');
 const DEFAULT_URL = 'https://app.i-ber.de/';
 const PLACEHOLDER = /^wpisz-tu-/;
+
+const USAGE = [
+  'Usage: node tools/deploy.cjs <mode> [--any-branch] [--env <file>]',
+  'Modes (exactly one):',
+  '  --check-only    only compare the live site with app/ (nothing sent)',
+  '  --zip <file>    run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual',
+  '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
+  '  --dry-run       run the checks and print what would be uploaded, upload nothing',
+  '  --upload        run the checks, upload app/ over FTPS to the LIVE site, then compare every file',
+  'Options:',
+  '  --any-branch    allow a branch other than main (test uploads only)',
+  '  --env <file>    settings file (default agents/deploy.env)',
+  'No mode, an unknown argument or --help: this text, exit 2, nothing read or sent.',
+].join('\n');
+
+const MODES = ['--check-only', '--zip', '--dry-run', '--upload'];
+const OPTIONS = ['--any-branch', '--env'];
+const TAKES_VALUE = ['--zip', '--env'];
+
+// argv -> { help } or { mode: 'check-only' | 'zip' | 'dry-run' | 'upload', zip, env, anyBranch };
+// throws on an unknown or repeated argument, a missing value, no mode or two modes
+function parseArgs(argv) {
+  const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false };
+  const seen = new Set();
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--help' || a === '-h') { out.help = true; continue; }
+    if (!MODES.includes(a) && !OPTIONS.includes(a)) throw new Error('unknown argument: ' + a);
+    if (seen.has(a)) throw new Error(a + ' given twice');
+    seen.add(a);
+    if (TAKES_VALUE.includes(a)) {
+      const v = argv[++i];
+      if (!v || v.startsWith('-')) throw new Error(a + ' needs a file name');
+      if (a === '--zip') out.zip = v;
+      else out.env = path.resolve(v);
+    }
+    if (a === '--any-branch') out.anyBranch = true;
+    if (MODES.includes(a)) {
+      if (out.mode) throw new Error('only one mode: --' + out.mode + ' and ' + a);
+      out.mode = a.slice(2);
+    }
+  }
+  if (!out.help && !out.mode) throw new Error('no mode given - one of ' + MODES.join(', '));
+  return out;
+}
 
 // KEY=value lines; '#' starts a comment line; values are taken literally (no quotes, no escapes)
 function parseEnv(text) {
@@ -197,20 +238,27 @@ async function preflight(cfg, repo, files) {
 }
 
 async function main(argv) {
-  const flag = (f) => argv.includes(f);
-  const envAt = argv.indexOf('--env');
-  const envFile = envAt >= 0 ? path.resolve(argv[envAt + 1] || '') : DEFAULT_ENV;
-  if (!fs.existsSync(envFile)) throw new Error('missing ' + envFile + ' (template: README.md, "Hosting")');
-  const cfg = settings(parseEnv(fs.readFileSync(envFile, 'utf8')));
-  const zipAt = argv.indexOf('--zip');
-  const zipOut = zipAt >= 0 ? argv[zipAt + 1] || '' : null;
-  if (zipOut === '' || (zipOut && zipOut.startsWith('--'))) throw new Error('--zip needs a file name');
-  const repo = checkRepo(flag('--any-branch'));
+  // first, before the settings file, git or the network: a typo must never reach the live site (D29)
+  let opts;
+  try {
+    opts = parseArgs(argv);
+  } catch (err) {
+    console.error('deploy: ' + err.message + '\n' + USAGE);
+    return 2;
+  }
+  if (opts.help) {
+    console.error(USAGE);
+    return 2;
+  }
+  if (!fs.existsSync(opts.env)) throw new Error('missing ' + opts.env + ' (template: README.md, "Hosting")');
+  const cfg = settings(parseEnv(fs.readFileSync(opts.env, 'utf8')));
+  const zipOut = opts.zip;
+  const repo = checkRepo(opts.anyBranch);
   const files = uploadOrder(appFiles());
 
   const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
   console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
-  if (!flag('--check-only')) {
+  if (opts.mode !== 'check-only') {
     const pre = await preflight(cfg, repo, files);
     for (const f of pre.changed) console.log('  changed ' + f);
     if (pre.refused.length) {
@@ -222,15 +270,16 @@ async function main(argv) {
       console.log('nothing to deploy: ' + cfg.url + ' already = app/ at ' + repo.sha);
       return 0;
     }
-    if (flag('--dry-run')) {
+    if (opts.mode === 'dry-run') {
       for (const f of files) console.log('  would upload ' + f);
       return 0;
     }
-    if (zipOut) {
+    if (opts.mode === 'zip') {
       const abs = writeZip(zipOut);
       console.log('zip written: ' + abs + ' (' + files.length + ' files, ' + repo.sha + ') - upload by hand, then --check-only');
       return 0;
     }
+    if (opts.mode !== 'upload') throw new Error('mode ' + opts.mode + ': nothing to do');
     for (const f of files) {
       upload(cfg, f);
       console.log('  uploaded ' + f);
@@ -249,4 +298,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, fetchLive, changedFiles, writeZip };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, fetchLive, changedFiles, writeZip };
