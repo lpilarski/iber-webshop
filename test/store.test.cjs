@@ -218,8 +218,8 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   // MOLOKA-9: MS8471B has no measurements on the site; MS/MG photos are 1920x768, scaled by photoFit like RSD6018
   assert.equal(moloka.find((p) => p.id === 'ms-8471b').size, null);
   for (const id of ['ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']) assert.equal(moloka.find((p) => p.id === id).photoFit.aspect, 2.5, id);
-  // SUCCESS-1: the real Success models have photos too; the other collections are still drawings
-  const real = D.PRODUCTS.filter((p) => p.collection === 'moloka' || p.collection === 'success');
+  // SUCCESS-1 / BERGMAN-4: the real Success and Bergman models have photos too; the other collections are still drawings
+  const real = D.PRODUCTS.filter((p) => ['moloka', 'success', 'bergman'].includes(p.collection));
   assert.deepEqual(withPhotos, real.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
@@ -321,10 +321,65 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
   assert.equal(new Set(D.PRODUCTS.map((p) => p.id)).size, D.PRODUCTS.length);
 });
 
+test('Bergman: every clip-on frame of bergman.pl replaces the demo BG 301-304 (BERGMAN-4, FILIP 2026-11-30 19:36-19:42)', () => {
+  const bergman = D.PRODUCTS.filter((p) => p.collection === 'bergman');
+  // the listing's order (import refuses another); the site mixes its collections, so the lines interleave
+  assert.deepEqual(bergman.map((p) => p.id), ['bergman-5978', 'orange-8940', 'bergman-bc104', 'bergman-bc145', 'bergman-bc156',
+    'bergman-bc194', 'bergman-bc214', 'bergman-bc230', 'bergman-bc310', 'bergman-bc326', 'bergman-bc340', 'bergman-bc355', 'bergman-bc404',
+    'bergman-bc423', 'bergman-bc443', 'bergman-bc448', 'bergman-bc465', 'bergman-bc474', 'bergman-bc482', 'bergman-bc525', 'bergman-bc585',
+    'bergman-bc614', 'bergman-bc633', 'bergman-bc654', 'bergman-bc717', 'bergman-bc723', 'bergman-bc728', 'bergman-bc781', 'bergman-bc810',
+    'bergman-bc812', 'bergman-bc873', 'bergman-bc910', 'bergman-bc925', 'nordik-nc121', 'nordik-nc170', 'nordik-nc204', 'nordik-nc257',
+    'nordik-nc368', 'nordik-nc410', 'nordik-nc436', 'nordik-nc548', 'nordik-nc614', 'nordik-nc722', 'nordik-nc761', 'orange-oc186',
+    'orange-oc212', 'orange-oc255', 'orange-oc277', 'orange-oc320', 'orange-oc501', 'orange-oc580']);
+  assert.equal(bergman.reduce((n, p) => n + p.colors.length, 0), 86);
+  assert.ok(!D.PRODUCTS.some((p) => /^bg-/.test(p.id)), 'demo BG models are gone (FILIP 19:41)');
+  // the line is the collection on the site, the name like Moloka's "SATURA MM2629"
+  for (const p of bergman) {
+    assert.equal(p.id, p.line + '-' + p.name.split(' ')[1].toLowerCase(), p.id);
+    assert.equal(p.name.split(' ')[0], p.line.toUpperCase(), p.id);
+  }
+  // FILIP 19:38: every frame has its sun clip included; some also a night-driving clip for an extra price
+  const night = ['bergman-5978', 'bergman-bc145', 'bergman-bc156', 'bergman-bc214', 'bergman-bc230', 'bergman-bc326', 'bergman-bc340',
+    'bergman-bc423', 'bergman-bc443', 'bergman-bc448', 'bergman-bc474', 'bergman-bc482', 'bergman-bc585', 'bergman-bc633', 'bergman-bc654',
+    'bergman-bc717', 'bergman-bc723', 'bergman-bc812', 'bergman-bc873', 'bergman-bc910', 'nordik-nc121', 'nordik-nc170', 'nordik-nc204',
+    'nordik-nc257', 'nordik-nc368', 'nordik-nc410', 'nordik-nc436', 'nordik-nc614'];
+  assert.deepEqual(bergman.filter((p) => p.nightClip).map((p) => p.id), night);
+  for (const p of bergman) {
+    assert.equal(p.clipOn, true, p.id);
+    assert.equal(p.sun, false, p.id);
+    assert.equal(S.sunLabel(p), '', p.id);
+    assert.ok(p.size && p.size.lens > 0, p.id + ' size from the site');
+    assert.deepEqual(p.photoFit && p.photoFit.aspect, 2.17, p.id);
+    for (const c of p.colors) {
+      // the frame alone first (tile), then with the sun clip; the night clip (extra price) last
+      const views = c.photos.map((ph) => /-(front-nachtclip|front-clip|links-clip|front|links)\.jpg$/.exec(ph.src)[1]);
+      assert.deepEqual(views, ['front', 'front-clip', 'links', 'links-clip'].concat(p.nightClip ? ['front-nachtclip'] : []), p.id + ' ' + c.key);
+    }
+  }
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'bergman-5978').colors[0].photos.map((ph) => ph.alt), ['BERGMAN 5978 C3 – Vorderansicht',
+    'BERGMAN 5978 C3 – Vorderansicht mit Sonnenclip', 'BERGMAN 5978 C3 – Ansicht links', 'BERGMAN 5978 C3 – Ansicht links mit Sonnenclip',
+    'BERGMAN 5978 C3 – Vorderansicht mit Nachtfahrclip']);
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'bergman-5978').size, { lens: 55, bridge: 17, temple: 140 });
+  // the site's words: Metal = Edelstahl (MAT-2), TR = TR-90 (as Success), Płyta = Acetat, Ultem; unisex = Damen & Herren
+  const count = (f) => bergman.reduce((o, p) => { o[f(p)] = (o[f(p)] || 0) + 1; return o; }, {});
+  assert.deepEqual(count((p) => p.material), { Edelstahl: 24, 'Kunststoff - TR-90': 8, Ultem: 18, Acetat: 1 });
+  assert.deepEqual(count((p) => p.gender), { Herren: 20, Kinder: 8, Damen: 22, 'Damen & Herren': 1 });
+  assert.deepEqual(count((p) => p.line), { bergman: 32, orange: 8, nordik: 11 });
+  assert.equal(S.findProduct(D.PRODUCTS, 'bergman-bc614').gender, 'Damen & Herren');
+  assert.equal(S.findProduct(D.PRODUCTS, 'nordik-nc121').material, 'Acetat');
+  // "Nowość" on the site
+  assert.equal(bergman.filter((p) => p.isNew).length, 12);
+  assert.ok(S.filterProducts(D.PRODUCTS, null, 'ultem', false).every((p) => p.collection === 'bergman'));
+});
+
 test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has models and filters its feed', () => {
   const moloka = D.COLLECTIONS.find((c) => c.id === 'moloka');
   assert.deepEqual(moloka.lines.map((l) => l.name), ['Satura', 'Premium Size', 'Essence', 'Hypnotize', 'Kanza', 'Zorella']);
-  for (const c of D.COLLECTIONS) if (c.id !== 'moloka') assert.equal(c.lines, undefined, c.id + ' has no lines yet');
+  // BERGMAN-4: the Bergman group's collections on bergman.pl are Bergman's lines
+  const bergman = D.COLLECTIONS.find((c) => c.id === 'bergman');
+  assert.deepEqual(bergman.lines.map((l) => l.name), ['Bergman', 'Nordik', 'Orange']);
+  for (const l of bergman.lines) assert.ok(S.filterProducts(D.PRODUCTS, 'bergman', '', false, l.id).length > 0, l.id + ' has models');
+  for (const c of D.COLLECTIONS) if (c.id !== 'moloka' && c.id !== 'bergman') assert.equal(c.lines, undefined, c.id + ' has no lines yet');
   for (const p of D.PRODUCTS) {
     if (p.line == null) continue;
     const c = D.COLLECTIONS.find((x) => x.id === p.collection);
@@ -346,10 +401,12 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
 });
 
 test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FILIP 2026-11-29); Success keeps "Kunststoff" (P27)', () => {
-  // FILIP 2026-11-30 13:57-13:58 (P27): Success kids' frames are plastic (TR-90), not acetate - "Kunststoff" only there
+  // FILIP 2026-11-30 13:57-13:58 (P27): Success kids' frames are plastic (TR-90), not acetate - "Kunststoff" only there;
+  // BERGMAN-4: bergman.pl's "TR" is the same "Kunststoff - TR-90"
   for (const p of D.PRODUCTS) {
     assert.doesNotMatch(p.material, /Azetat/, p.id + ' material');
-    if (p.collection !== 'success') assert.doesNotMatch(p.material, /Kunststoff/, p.id + ' material');
+    if (p.collection !== 'success' && p.collection !== 'bergman') assert.doesNotMatch(p.material, /Kunststoff/, p.id + ' material');
+    if (/Kunststoff/.test(p.material)) assert.equal(p.material, 'Kunststoff - TR-90', p.id + ' material');
   }
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
   assert.ok(moloka.some((p) => p.material === 'Acetat'), 'a Moloka model in acetate');
@@ -363,7 +420,8 @@ test('materials: a maker metal is "Edelstahl" in every brand, never "Metall" (MA
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
   assert.equal(moloka.filter((p) => p.material === 'Edelstahl').length, 42);
   assert.equal(moloka.filter((p) => p.material === 'Edelstahl / Acetat').length, 8);
-  assert.equal(S.findProduct(D.PRODUCTS, 'bg-301').material, 'Edelstahl');
+  // BERGMAN-4: bergman.pl's "Metal" = "Edelstahl" too
+  assert.equal(S.findProduct(D.PRODUCTS, 'bergman-5978').material, 'Edelstahl');
   assert.equal(S.findProduct(D.PRODUCTS, 'nc-501').material, 'Titan');
   assert.ok(S.filterProducts(D.PRODUCTS, null, 'edelstahl', false).some((p) => p.collection === 'moloka'));
 });
@@ -391,6 +449,8 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.equal(S.photoScale(D.PRODUCTS.find((p) => !p.colors[0].photos), 1, false), 1, 'drawn demo model');
   const successIds = D.PRODUCTS.filter((p) => p.collection === 'success').map((p) => p.id);
   assert.equal(successIds.length, 121);
+  const bergmanIds = D.PRODUCTS.filter((p) => p.collection === 'bergman').map((p) => p.id);
+  assert.equal(bergmanIds.length, 51);
   // every model with photos that are not square has photoFit, and its aspect is the real one
   for (const p of D.PRODUCTS) {
     for (const c of p.colors) {
@@ -404,7 +464,9 @@ test('photo scale: a model shot with more margin looks as big as the others in e
     'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
     'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432',
     // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 121 models of pages 1-9 (SUCCESS-2, SUCCESS-3)
-    ...successIds]);
+    ...successIds,
+    // BERGMAN-4: every bergman.pl photo is 900x415 (2.17:1)
+    ...bergmanIds]);
   // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; the 4:3 cover tile would show
   // only the middle 53 % of the photo (the bridge), so the tile shows it with contain (whole width) and scales it a
   // little down, like the square gallery
@@ -422,7 +484,9 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.deepEqual(D.PRODUCTS.filter((p) => S.photoCutsFrame(p, 4 / 3, true)).map((p) => p.id),
     ['z-06', 'z-05', 'z-04', 'z-01', 'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a',
       // SUCCESS-1: 2:1 photos, frame ~94-99 % of the width - the 4:3 tile shows them whole (contain), like MS/MG
-      ...successIds]);
+      ...successIds,
+      // BERGMAN-4: 2.17:1 photos, frame ~91-94 % of the width - contain as well
+      ...bergmanIds]);
   assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'z-05'), 4 / 3, true), 0.959);
   // in every box the frame of a photo that fits = standard width 0.89 x the standard photo's shown width (frame visible whole)
   for (const p of D.PRODUCTS.filter((x) => x.photoFit)) {
@@ -751,7 +815,9 @@ test('clip-on frames (CLIP-1, FILIP 12:26 / 12:33): the models with "mit Sonnenc
   const clip = D.PRODUCTS.filter((p) => p.clipOn).map((p) => p.id);
   // SUCCESS-2: the four "Magnetclip" models of moonlight.pl page 5 (FILIP 16:21); SUCCESS-3: three more on page 8
   assert.deepEqual(clip, ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621', 'cp-11', 'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730',
-    'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674']);
+    'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674',
+    // BERGMAN-4 (FILIP 19:37 "te wszystkie clipy"): every model of bergman.pl/clip-all-pl
+    ...D.PRODUCTS.filter((p) => p.collection === 'bergman').map((p) => p.id)]);
   // clipOn comes from the photos alone: a model is clip-on exactly when one of its photos shows the sun clip
   for (const p of D.PRODUCTS) {
     const clipPhoto = p.colors.some((c) => (c.photos || []).some((ph) => /-clip\.jpg$/.test(ph.src) && / mit Sonnenclip$/.test(ph.alt)));
@@ -766,7 +832,11 @@ test('clip-on frames (CLIP-1, FILIP 12:26 / 12:33): the models with "mit Sonnenc
 test('clip-on spec row "Sonnenclip: inklusive" (FILIP 12:33) only for clip-on frames, never an empty row; no "Sonnenbrille" for them', () => {
   assert.deepEqual(S.extraSpecs({ clipOn: true }), [{ label: 'Sonnenclip', value: 'inklusive' }]);
   assert.deepEqual(S.extraSpecs({}), []);
-  for (const p of D.PRODUCTS) assert.equal(S.extraSpecs(p).length, p.clipOn ? 1 : 0, p.id);
+  // BERGMAN-4 (FILIP 19:38): the night-driving clip costs extra, a second row only where the site sells it
+  assert.deepEqual(S.extraSpecs({ clipOn: true, nightClip: true }), [{ label: 'Sonnenclip', value: 'inklusive' },
+    { label: 'Nachtfahrclip', value: 'gegen Aufpreis' }]);
+  for (const p of D.PRODUCTS) assert.equal(S.extraSpecs(p).length, (p.clipOn ? 1 : 0) + (p.nightClip ? 1 : 0), p.id);
+  for (const p of D.PRODUCTS) if (p.nightClip) assert.ok(p.clipOn && p.collection === 'bergman', p.id + ' night clip only on Bergman clip-on frames');
   // the manufacturer types MC2621-MC2625 "sunglasses"; they are prescription frames with a clip
   assert.deepEqual(D.PRODUCTS.filter((p) => p.sun && p.collection === 'moloka').map((p) => p.id), ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621']);
   assert.equal(S.sunLabel({ sun: true, clipOn: true }), '');

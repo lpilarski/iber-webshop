@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Imports real models of a brand (manufacturer's photos and page data) into the app: Moloka (MOLOKA-5, FOTO-1 photos
-// from molokaeyewear.pl) and Success (SUCCESS-1, photos from moonlight.pl).
+// from molokaeyewear.pl), Success (SUCCESS-1, photos from moonlight.pl) and Bergman (BERGMAN-4, clip-on frames of bergman.pl).
 //   node tools/import-moloka.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]
 // <photo-folder> = download result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = page data per
 // colour page (FOTO-1: type, material, measurements, offer; SUCCESS-1: material, rim, gender, measurements, "Neu" flag).
 // The selection is the models file (default tools/moloka-models.json); its "site" says how to read the page data
-// ("moloka" default, "moonlight"), "out" / "global" where the generated file goes (default app/js/moloka.js, IberMoloka).
+// ("moloka" default, "moonlight", "bergman"), "out" / "global" where the generated file goes (default app/js/moloka.js, IberMoloka).
 // Writes the generated file and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
 // (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6; spaces in a model name become "-").
 // The first photo of every colour (the front view) also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1,
@@ -37,6 +37,10 @@ const VIEW_ALT = {
   detail: 'Detail',
   set: 'Lieferumfang'
 };
+// a view may name what is on the frame: "front clip" = with its sun clip (CLIP-1), "front nachtclip" = with the night-driving
+// clip sold for an extra price (BERGMAN-4, FILIP 2026-11-30 19:38). A clip view comes right after the same view without it;
+// night-clip views come last, after everything that is in the box
+const VIEW_EXTRA = { clip: ' mit Sonnenclip', nachtclip: ' mit Nachtfahrclip' };
 // "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff".
 // Any metal of a maker is "Edelstahl" in the app, never "Metall" (MAT-2, FILIP 2026-11-30 14:55-14:57: every brand).
 const MATERIAL = { metal: 'Edelstahl', plastik: 'Acetat', tytan: 'Titan' };
@@ -59,15 +63,26 @@ const MOONLIGHT = {
   clipRim: 'Magnetclip',
   sunRim: 'Sonnenbrillen'
 };
+// bergman.pl (BERGMAN-4, Polish filter words of the clip-on listing, one per colour): "Metal" = "Edelstahl" (MAT-2), "TR" =
+// TR-90 as at Success, "Płyta" (sheet acetate) = "Acetat" as Moloka's "plastik", "Ultem" stays "Ultem"; "unisex" = the
+// app's "Damen & Herren" (Moloka "damskie meskie"), "dziecięce" = "Kinder" (Success). Rim "ramka" (full rim) / "żyłka"
+// (nylor) is not shown in the app, like Success "Vollrand". Anything new stops the import.
+const BERGMAN = {
+  material: { Metal: 'Edelstahl', TR: 'Kunststoff - TR-90', 'Płyta': 'Acetat', Ultem: 'Ultem' },
+  gender: { damskie: 'Damen', 'męskie': 'Herren', unisex: 'Damen & Herren', 'dziecięce': 'Kinder' },
+  rim: ['ramka', 'żyłka']
+};
 // the words a models file "material" may set: the ones the import itself writes (no free text in the app)
-const APP_MATERIALS = new Set([...Object.values(MATERIAL), ...Object.values(MOONLIGHT.material)]);
+const APP_MATERIALS = new Set([...Object.values(MATERIAL), ...Object.values(MOONLIGHT.material), ...Object.values(BERGMAN.material)]);
 
 // the generated file's comment per site (the Moloka text is the one moloka.js has had since MOLOKA-5)
 const HEADER = {
   moloka: ' * Real Moloka models with the manufacturer\'s photos and data (molokaeyewear.pl, FOTO-1 2026-11-29);\n' +
     ' * price and stock are demo values until the backend (D2). lines = sub-collections of Moloka. */\n',
   moonlight: ' * Real models with the manufacturer\'s photos and data (moonlight.pl, SUCCESS-1 2026-11-30);\n' +
-    ' * price and stock are demo values until the backend (D2). */\n'
+    ' * price and stock are demo values until the backend (D2). */\n',
+  bergman: ' * Real Bergman clip-on models with the manufacturer\'s photos and data (bergman.pl, BERGMAN-4 2026-11-30);\n' +
+    ' * price and stock are demo values until the backend (D2). lines = the Bergman group\'s collections. */\n'
 };
 
 function loadConfig(file) {
@@ -139,7 +154,8 @@ function imageSize(file) {
 
 function viewKey(view) {
   const [base, extra] = view.split(' ');
-  if (!VIEWS.includes(base) || (extra && extra !== 'clip') || view.split(' ').length > 2) return null;
+  if (!VIEWS.includes(base) || (extra && !VIEW_EXTRA[extra]) || view.split(' ').length > 2) return null;
+  if (extra === 'nachtclip') return VIEWS.length * 2 + VIEWS.indexOf(base);
   return VIEWS.indexOf(base) * 2 + (extra ? 1 : 0);
 }
 
@@ -198,6 +214,34 @@ function moonlightFacts(pages, model) {
   };
 }
 
+// bergman.pl colours (BERGMAN-4, download.cjs): one material, gender and rim word per colour (the listing's filters), isNew =
+// "Nowość"; every colour of the clip-on listing comes with its sun clip (clipRim), nightClip = the night-driving clip of
+// every colour (only some = stop, like "Magnetclip")
+function bergmanFacts(pages, model) {
+  const materials = [];
+  const genders = [];
+  for (const p of pages) {
+    if (!BERGMAN.material[p.material]) fail(model + ': unknown material "' + p.material + '"');
+    if (!BERGMAN.gender[p.gender]) fail(model + ': unknown gender "' + p.gender + '"');
+    if (!BERGMAN.rim.includes(p.rim)) fail(model + ': unknown rim type "' + p.rim + '"');
+    if (!p.clips || !p.clips.length) fail(model + ' ' + p.colour + ': no sun clip on the site');
+    if (!materials.includes(BERGMAN.material[p.material])) materials.push(BERGMAN.material[p.material]);
+    if (!genders.includes(BERGMAN.gender[p.gender])) genders.push(BERGMAN.gender[p.gender]);
+  }
+  const nights = pages.filter((p) => p.nightClip).length;
+  if (nights && nights !== pages.length) fail(model + ': only some colours have the night-driving clip');
+  return {
+    material: materials.join(' / '),
+    gender: genders.join(' & '),
+    sun: false,
+    isNew: pages.some((p) => p.isNew),
+    clipRim: true,
+    nightClip: nights > 0
+  };
+}
+
+const FACTS = { moloka: molokaFacts, moonlight: moonlightFacts, bergman: bergmanFacts };
+
 function build(folder, catalogFile, config) {
   const modelsFile = path.basename(config.file);
   const index = readIndex(folder);
@@ -216,7 +260,8 @@ function build(folder, catalogFile, config) {
     const brand = same(rows.map((r) => r.marka), 'brand', entry.model);
     let line = null;
     let name = entry.model; // moonlight: the model as the site writes it ("GP XS 6769")
-    if (config.site === 'moloka') {
+    // Moloka: "SATURA MM2629"; Bergman (BERGMAN-4): the collection on the site is the line, "NORDIK NC722"
+    if (config.site === 'moloka' || config.site === 'bergman') {
       const source = entry.line || same(rows.map((r) => r.linia), 'line', entry.model) || (brand !== 'MOLOKA' ? brand : '');
       line = source ? lineBySource.get(source) : null;
       if (source && !line) fail(entry.model + ': line "' + source + '" is not in ' + modelsFile + ' lines');
@@ -257,7 +302,7 @@ function build(folder, catalogFile, config) {
     } else {
       size = sizes.length ? same(sizes, 'size', entry.model) : null;
     }
-    const facts = (config.site === 'moloka' ? molokaFacts : moonlightFacts)(colourPages, entry.model);
+    const facts = FACTS[config.site](colourPages, entry.model);
     // SUCCESS-2: "material" in the models file = FILIP's word over the site's (KB RBS 6759 "Kunststoff" on the site is
     // acetate, FILIP 2026-11-30 16:27); only an app word, and refused when the site already gives it (like "size")
     if (entry.material !== undefined) {
@@ -269,6 +314,20 @@ function build(folder, catalogFile, config) {
     if (config.site === 'moonlight' && facts.clipRim !== clipOn) {
       fail(entry.model + (clipOn ? ': a clip photo, but the site does not say "' : ': the site says "') + MOONLIGHT.clipRim +
         (clipOn ? '"' : '", but no "<view> clip" photo (agents/chat/artefakty/SUCCESS-2/clip-views.cjs)'));
+    }
+    // BERGMAN-4: every colour shows the frame with its sun clip, and the night-driving clip photo exactly where the site
+    // sells that clip (FILIP 19:38: the sun clip is included, the night clip costs extra)
+    if (config.site === 'bergman') {
+      for (const [i, code] of codes.entries()) {
+        const views = rows.filter((r) => r.kolor === code).map((r) => r.widok);
+        if (!views.includes('front clip')) fail(entry.model + ' ' + code + ': no "front clip" photo');
+        if (views.includes('front nachtclip') !== Boolean(colourPages[i].nightClip)) {
+          fail(entry.model + ' ' + code + ': the "front nachtclip" photo and the site\'s night-driving clip disagree');
+        }
+      }
+    }
+    if (config.site !== 'bergman' && rows.some((r) => r.widok.split(' ')[1] === 'nachtclip')) {
+      fail(entry.model + ': a "nachtclip" photo, but only bergman.pl sells a night-driving clip');
     }
 
     // photo sizes; a PNG (converted anyway) in another aspect than most photos of its model gets a white canvas in the
@@ -302,7 +361,7 @@ function build(folder, catalogFile, config) {
         const [base, extra] = row.widok.split(' ');
         const photo = { src: 'img/products/' + file };
         if (thumb) photo.thumb = 'img/products/thumbs/' + file;
-        photo.alt = name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? ' mit Sonnenclip' : '');
+        photo.alt = name + ' ' + code + ' – ' + VIEW_ALT[base] + (extra ? VIEW_EXTRA[extra] : '');
         return photo;
       });
       return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
@@ -318,9 +377,13 @@ function build(folder, catalogFile, config) {
     }
     const photoFit = entry.frame !== undefined ? { frame: entry.frame, aspect } : undefined;
 
-    return {
-      // MM2629 -> mm-2629 (Moloka); GP XS 6769 -> gp-xs-6769 (moonlight)
-      id: config.site === 'moloka' ? entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase() : entry.model.replace(/\s+/g, '-').toLowerCase(),
+    // MM2629 -> mm-2629 (Moloka); GP XS 6769 -> gp-xs-6769 (moonlight); Bergman: line + model, NC722 -> nordik-nc722
+    // (5978 alone would be a bare number, NC... would look like the demo NCE ids nc-501)
+    const id = config.site === 'moloka' ? entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase()
+      : config.site === 'bergman' ? line.id + '-' + entry.model.toLowerCase()
+        : entry.model.replace(/\s+/g, '-').toLowerCase();
+    const product = {
+      id,
       collection: config.collection,
       line: line ? line.id : null,
       name,
@@ -336,9 +399,12 @@ function build(folder, catalogFile, config) {
       // CLIP-1 (FILIP 2026-11-30 12:26): a frame sold with a sun clip; the manufacturer shows it with the clip on in
       // extra "<view> clip" photos, so one such photo in any colour makes the model clip-on
       clipOn,
-      // Moloka: the model's page without the colour suffix; moonlight has no model page: the first colour's page
+      // Moloka: the model's page without the colour suffix; moonlight and bergman.pl have no model page: the first colour's page
       source: config.site === 'moloka' ? rows[0].strona.replace(/-c\d+$/i, '') : colourPages[0].url
     };
+    // BERGMAN-4: a night-driving clip for an extra price (FILIP 19:38); only set when true, so Moloka / Success stay as generated
+    if (facts.nightClip) product.nightClip = true;
+    return product;
   });
 
   const usedLines = config.lines.filter((l) => products.some((p) => p.line === l.id)).map((l) => ({ id: l.id, name: l.name }));

@@ -9,7 +9,7 @@
 // SHELL again on every version. They are cached by the fetch handler below when a page shows them.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v48';
+var CACHE_NAME = 'iber-shell-v49';
 var SHELL = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ var SHELL = [
   'css/app.css',
   'js/moloka.js',
   'js/success.js',
+  'js/bergman.js',
   'js/data.js',
   'js/store.js',
   'js/frames.js',

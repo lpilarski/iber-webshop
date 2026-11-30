@@ -379,8 +379,11 @@
   // Product page spec rows after the measurements; "Sonnenclip: inklusive" only for clip-on frames, no empty row for the
   // others (FILIP 12:33). A clip-on frame is a prescription frame: the manufacturer types it "sunglasses" (MC2621-MC2625),
   // so "Sonnenbrille" is not shown for it (sunLabel).
+  // BERGMAN-4 (FILIP 2026-11-30 19:38): some Bergman clip-on frames also have a night-driving clip, sold for an extra price
   function extraSpecs(product) {
-    return product.clipOn ? [{ label: 'Sonnenclip', value: 'inklusive' }] : [];
+    var out = product.clipOn ? [{ label: 'Sonnenclip', value: 'inklusive' }] : [];
+    if (product.nightClip) out.push({ label: 'Nachtfahrclip', value: 'gegen Aufpreis' });
+    return out;
   }
   function sunLabel(product) {
     return product.sun && !product.clipOn ? 'Sonnenbrille' : '';
