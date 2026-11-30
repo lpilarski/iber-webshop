@@ -769,10 +769,10 @@ test('thumbnails are used by tiles, the Neu strip, swatches and cart lines; the 
     'picture(product)', 'picture(own[0])', 'picture(p)', 'picture(p, color.key)']);
 });
 
-test('photo counter (SWIPE-1, FILIP 14:48 "1 z 2"): "1 von 2" on the product gallery, nothing for a single photo', () => {
-  assert.equal(S.photoCounter(0, 2), '1 von 2');
-  assert.equal(S.photoCounter(1, 2), '2 von 2');
-  assert.equal(S.photoCounter(2, 5), '3 von 5');
+test('photo counter (SWIPE-1, text P28 FILIP 14:59): "1 / 2" on the product gallery, nothing for a single photo', () => {
+  assert.equal(S.photoCounter(0, 2), '1 / 2');
+  assert.equal(S.photoCounter(1, 2), '2 / 2');
+  assert.equal(S.photoCounter(2, 5), '3 / 5');
   assert.equal(S.photoCounter(0, 1), '');
   assert.equal(S.photoCounter(0, 0), '');
   const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');

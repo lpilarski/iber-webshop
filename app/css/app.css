@@ -316,7 +316,7 @@ svg { display: block; }
 .gallery__dots button { width: 24px; height: 24px; padding: 0; background: none; display: grid; place-items: center; }
 .gallery__dots button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, .2); }
 .gallery__dots button.on::after { background: var(--ink); }
-/* SWIPE-1 (FILIP 14:48 / 14:52): photo counter "1 von 2" with the "Brillen-Kamera", CLIP-ON look (.tag--clip), level with the dots;
+/* SWIPE-1 (FILIP 14:48 / 14:52, text P28 14:59): photo counter "1 / 2" with the "Brillen-Kamera", CLIP-ON look (.tag--clip), level with the dots;
    on every photo change it lights up for half a second like a camera flash */
 .counter {
   position: absolute;
