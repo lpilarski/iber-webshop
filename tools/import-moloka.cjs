@@ -44,9 +44,9 @@ const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 // moonlight.pl (German pages): the site's own words; only values seen on the site so far, anything new stops the import
 // so a person decides (a sunglasses type, another rim). Success "Kunststoff" = "Kunststoff - TR-90" (FILIP 2026-11-30
 // 13:57-13:58, P27: their plastic frames are as a rule TR-90, not acetate; MAT-1 "Acetat" is for Moloka's "plastik");
-// PEBAX is its own material. Metal = "Edelstahl" as at Moloka (MAT-2), whichever word the site uses.
+// the site's "PEBAX" (JO 6750) is shown as "Kunststoff - TR-90" too (MAT-3, FILIP 2026-11-30 15:43). Metal = "Edelstahl" as at Moloka (MAT-2), whichever word the site uses.
 const MOONLIGHT = {
-  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'PEBAX', Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
+  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'Kunststoff - TR-90', Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
   gender: { Kinder: 'Kinder' },
   rim: ['Vollrand']
 };

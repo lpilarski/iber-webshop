@@ -267,7 +267,10 @@ test('Success: real models from moonlight.pl page 1 replace the demo SX 201-204 
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'gp-xs-6769').size, { lens: 52, bridge: 17, temple: 143 });
   // site "Kunststoff" = TR-90 as a rule (FILIP 13:57-13:58, P27)
   assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Kunststoff - TR-90');
-  assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').material, 'PEBAX');
+  // the site's "PEBAX" is shown as TR-90 as well (MAT-3, FILIP 2026-11-30 15:43): every Success model says the same
+  assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').material, 'Kunststoff - TR-90');
+  for (const p of success) assert.equal(p.material, 'Kunststoff - TR-90', p.id + ' material');
+  for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /pebax/i, p.id + ' material');
   // "Neu" flag on the site: the XS models yes, JO / JZ JO no
   assert.deepEqual(success.filter((p) => p.isNew).length, 9);
   // ids are unique across all collections

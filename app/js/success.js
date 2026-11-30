@@ -1016,7 +1016,7 @@
           "bridge": 15,
           "temple": 118
         },
-        "material": "PEBAX",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": false,
