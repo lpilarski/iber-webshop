@@ -49,12 +49,15 @@ const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 // knows better than the site has "material" in its models file entry (6758-6761, 6717, 6720 = "Acetat", FILIP 16:21/16:27).
 // Rim "Magnetclip" (page 5: GLN XS 6731, CN XS 6728, GA XS 6729, DW XS 6730) = a full rim sold with a magnetic sun
 // clip: the model must have a "<view> clip" photo (clipOn, CLIP-1), and a clip photo needs the "Magnetclip" page.
+// SUCCESS-3 (pages 6-9, FILIP 2026-11-30 17:03): "Titan" (YS 5884) = the app's "Titan" (Moloka "tytan"); type
+// "Sonnenbrillen" (the 9 kids' OKS models) = sunglasses, sun: true -> "Sonnenbrille" as at Moloka (P31, default "tak").
 const MOONLIGHT = {
   material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'Kunststoff - TR-90', TR90: 'Kunststoff - TR-90', Acetat: 'Acetat',
-    Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
+    Metall: 'Edelstahl', Edelstahl: 'Edelstahl', Titan: 'Titan' },
   gender: { Kinder: 'Kinder' },
-  rim: ['Vollrand', 'Magnetclip'],
-  clipRim: 'Magnetclip'
+  rim: ['Vollrand', 'Magnetclip', 'Sonnenbrillen'],
+  clipRim: 'Magnetclip',
+  sunRim: 'Sonnenbrillen'
 };
 // the words a models file "material" may set: the ones the import itself writes (no free text in the app)
 const APP_MATERIALS = new Set([...Object.values(MATERIAL), ...Object.values(MOONLIGHT.material)]);
@@ -168,7 +171,7 @@ function molokaFacts(pages, model) {
 }
 
 // moonlight.pl pages (SUCCESS-1, German): one material, rim type and gender per colour page, isNew = the "Neu" flag;
-// the site shows no sunglasses type for these frames, so sun stays false (a new rim / material word stops the import)
+// sun = every colour page says "Sonnenbrillen" (only some = stop, like "Magnetclip"); a new rim / material word stops the import
 function moonlightFacts(pages, model) {
   const materials = [];
   const genders = [];
@@ -184,10 +187,12 @@ function moonlightFacts(pages, model) {
   }
   const clipRims = pages.filter((p) => p.rim === MOONLIGHT.clipRim).length;
   if (clipRims && clipRims !== pages.length) fail(model + ': only some colour pages say "' + MOONLIGHT.clipRim + '"');
+  const sunRims = pages.filter((p) => p.rim === MOONLIGHT.sunRim).length;
+  if (sunRims && sunRims !== pages.length) fail(model + ': only some colour pages say "' + MOONLIGHT.sunRim + '"');
   return {
     material: materials.join(' / '),
     gender: genders.map((w) => MOONLIGHT.gender[w]).join(' & '),
-    sun: false,
+    sun: sunRims > 0,
     isNew,
     clipRim: clipRims > 0
   };

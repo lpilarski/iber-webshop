@@ -76,7 +76,8 @@ test('filterProducts by collection, new and query', () => {
   const moloka = S.filterProducts(D.PRODUCTS, 'moloka', '', false);
   assert.ok(moloka.length > 0 && moloka.every((p) => p.collection === 'moloka'));
   assert.ok(S.filterProducts(D.PRODUCTS, null, '', true).every((p) => p.isNew));
-  assert.deepEqual(S.filterProducts(D.PRODUCTS, null, '  titan ', false).map((p) => p.collection).filter((c) => c !== 'nce'), []);
+  // SUCCESS-3: YS 5884 (moonlight.pl page 9) is the one titanium frame outside NCE
+  assert.deepEqual(S.filterProducts(D.PRODUCTS, null, '  titan ', false).filter((p) => p.collection !== 'nce').map((p) => p.id), ['ys-5884']);
   assert.equal(S.filterProducts(D.PRODUCTS, null, 'gibt es nicht', false).length, 0);
 });
 
@@ -235,7 +236,7 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   for (const p of moloka) for (const c of p.colors) assert.match(c.photos[0].src, /-front.jpg$/, p.id + ' ' + c.key + ' front first');
 });
 
-test('Success: real models from moonlight.pl pages 1-5 replace the demo SX 201-204 (SUCCESS-1 FILIP 2026-11-30 13:34, SUCCESS-2 16:21)', () => {
+test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-204 (SUCCESS-1 FILIP 2026-11-30 13:34, SUCCESS-2 16:21, SUCCESS-3 17:03)', () => {
   const success = D.PRODUCTS.filter((p) => p.collection === 'success');
   // the listing's order (import refuses another), 11 models, 49 colours (48 of page 1 + JZ JO 6749 C5 from page 2,
   // SUCCESS-1a, FILIP 13:59)
@@ -247,8 +248,18 @@ test('Success: real models from moonlight.pl pages 1-5 replace the demo SX 201-2
     'BK XS 6739', 'DH XS 6740', 'BJ XS 6742', 'IE CYS 6710', 'CH XS 6735', 'CYS 6721', 'XS 6724', 'XS 6725', 'CJB XS 6717',
     'CWB XS 6718', 'DKA XS 6720', 'JM CYS 6682', 'EG XS 6743', 'GC XS 6744', 'EL XS 6733', 'GM XS 6734', 'G XS 6738', 'DK XS 6732',
     'JP CYS 6712', 'DHF XS 6746', 'JN CYS 6705', 'BJF XS 6745', 'JR XS 6714', 'JS XS 6715', 'GLN XS 6731', 'CN XS 6728',
-    'GA XS 6729', 'DW XS 6730', 'IL CYS 6706', 'JH CYS 6676', 'JI CYS 6678', 'JJ CYS 6679', 'JK CYS 6680']);
-  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 240);
+    'GA XS 6729', 'DW XS 6730', 'IL CYS 6706', 'JH CYS 6676', 'JI CYS 6678', 'JJ CYS 6679', 'JK CYS 6680',
+    // SUCCESS-3 (FILIP 2026-11-30 17:03 "do strony 9"): pages 6-9, 60 models, 192 colours
+    'JO CYS 6711', 'ID CYS 6713', 'HB BIS 6683', 'HF BIS 6684', 'GS MGS 6707', 'IXF YBS 6638', 'JAF YBS 6639',
+    'IYF YBS 6637', 'ITF YBS 6633', 'IVF YBS 6634', 'IWF YBS 6635', 'IZF YBS 6636', 'JG MTS 6665', 'IJ XS 6689', 'EF XS 6696', 'OKS 6649',
+    'GB XS 6688', 'BJ XS 6700', 'CZ XS 6701', 'AS XS 6702', 'AT XS 6703', 'DD XS 6704', 'IH XS 6699', 'BB XS 6694', 'CK XS 6695',
+    'CW XS 6687', 'DC XS 6690', 'EJ XS 6691', 'BT XS 6686', 'GN XS 6643', 'GR XS 6645', 'EH XS 6668', 'BH XS 6666', 'DB XS 6641',
+    'IH XS 6646', 'CYS 6627', 'GKA XS 6675', 'DZA XS 6672', 'GPA XS 6674', 'OKS 6648', 'OKS 6650', 'OKS 6651', 'OKS 6652', 'OKS 6655',
+    'OKS 6671', 'OKS 6654', 'OKS 6653', 'IS XS 6647', 'DH XS 6667', 'AD XS 6644', 'EF XS 6642', 'AT XS 6640', 'GP XS 6693', 'GN XS 6697',
+    'GR XS 6698', 'GK XS 6685', 'EZ XS 6692', 'JD XS 6658', 'JC XS 6657', 'YS 5884']);
+  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 432);
+  // SUCCESS-3: only the colours in stock, so BJ XS 6700 starts at C2 and has 8 colours
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'bj-xs-6700').colors.map((c) => c.name), ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
   // the site lists only the colours in stock: XS 6724 starts at C2, CZ XS 6741 has no C8; up to 9 colours (EI XS 7576)
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'xs-6724').colors.map((c) => c.name), ['C2', 'C3']);
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'cz-xs-6741').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C9']);
@@ -261,11 +272,15 @@ test('Success: real models from moonlight.pl pages 1-5 replace the demo SX 201-2
   // "other photo layout" (FILIP 13:43): the site shows the 3/4 view first, the app the front (tile picture), then the
   // 3/4 view, then on JO / JZ JO the frame with its strap ("set"); the "Magnetclip" models of page 5 (SUCCESS-2, FILIP 16:21
   // "na stronie 5 sa clipy") show the 3/4 view with the sun clip on, the front (tile) without it
-  const clipModels = ['gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730'];
+  // SUCCESS-3: three more "Magnetclip" models on page 8
+  const clipModels = ['gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730', 'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674'];
+  // SUCCESS-3: "Typ: Sonnenbrillen" (the kids' OKS models, pages 6, 8, 9) = sunglasses, "Sonnenbrille" as at Moloka (P31)
+  const sunModels = ['oks-6649', 'oks-6648', 'oks-6650', 'oks-6651', 'oks-6652', 'oks-6655', 'oks-6671', 'oks-6654', 'oks-6653'];
   for (const p of success) {
     for (const c of p.colors) {
       const views = c.photos.map((ph) => /-(links-clip|\w+)\.jpg$/.exec(ph.src)[1]);
-      const want = /^jo-|^jz-jo-/.test(p.id) ? ['front', 'links', 'set'] : clipModels.includes(p.id) ? ['front', 'links-clip'] : ['front', 'links'];
+      // only JO 6750 / JZ JO 6749 have the "set" photo (SUCCESS-3: JO CYS 6711 is another model)
+      const want = ['jo-6750', 'jz-jo-6749'].includes(p.id) ? ['front', 'links', 'set'] : clipModels.includes(p.id) ? ['front', 'links-clip'] : ['front', 'links'];
       assert.deepEqual(views, want, p.id + ' ' + c.key);
       assert.equal(c.photos[0].thumb, c.photos[0].src.replace('img/products/', 'img/products/thumbs/'), p.id + ' ' + c.key + ' thumb');
     }
@@ -273,7 +288,8 @@ test('Success: real models from moonlight.pl pages 1-5 replace the demo SX 201-2
     assert.equal(p.photoFit.aspect, 2, p.id);
     assert.equal(S.photoCutsFrame(p, 4 / 3, true), true, p.id);
     assert.equal(p.gender, 'Kinder', p.id);
-    assert.equal(p.sun, false, p.id);
+    assert.equal(p.sun, sunModels.includes(p.id), p.id);
+    assert.equal(S.sunLabel(p), sunModels.includes(p.id) ? 'Sonnenbrille' : '', p.id);
     assert.equal(p.clipOn, clipModels.includes(p.id), p.id);
     assert.ok(p.size && p.size.lens > 0, p.id + ' size from the site');
   }
@@ -289,9 +305,13 @@ test('Success: real models from moonlight.pl pages 1-5 replace the demo SX 201-2
   const acetat = ['ka-rbs-6761', 'gj-rbs-6760', 'gf-rbs-6758', 'kb-rbs-6759', 'cjb-xs-6717', 'dka-xs-6720'];
   const metal = ['if-cys-6752', 'hj-cys-6755', 'hka-cys-6756', 'hta-cys-6757', 'jx-cys-6751', 'hfb-cys-6753', 'gda-cys-6754',
     'ie-cys-6710', 'xs-6724', 'xs-6725', 'jm-cys-6682', 'jp-cys-6712', 'jn-cys-6705', 'il-cys-6706', 'jh-cys-6676', 'ji-cys-6678',
-    'jj-cys-6679', 'jk-cys-6680'];
+    'jj-cys-6679', 'jk-cys-6680',
+    // SUCCESS-3: pages 6-9
+    'jo-cys-6711', 'id-cys-6713', 'hb-bis-6683', 'hf-bis-6684', 'gs-mgs-6707', 'ixf-ybs-6638', 'jaf-ybs-6639', 'iyf-ybs-6637',
+    'itf-ybs-6633', 'ivf-ybs-6634', 'iwf-ybs-6635', 'izf-ybs-6636', 'cys-6627', 'jd-xs-6658', 'jc-xs-6657'];
   for (const p of success) {
-    const want = acetat.includes(p.id) ? 'Acetat' : metal.includes(p.id) ? 'Edelstahl' : 'Kunststoff - TR-90';
+    // SUCCESS-3: the site's "Titan" (YS 5884) = the app's "Titan"
+    const want = acetat.includes(p.id) ? 'Acetat' : metal.includes(p.id) ? 'Edelstahl' : p.id === 'ys-5884' ? 'Titan' : 'Kunststoff - TR-90';
     assert.equal(p.material, want, p.id + ' material');
   }
   for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /pebax/i, p.id + ' material');
@@ -370,7 +390,7 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'mm-2629'), 1, false), 1, 'square photos are not scaled');
   assert.equal(S.photoScale(D.PRODUCTS.find((p) => !p.colors[0].photos), 1, false), 1, 'drawn demo model');
   const successIds = D.PRODUCTS.filter((p) => p.collection === 'success').map((p) => p.id);
-  assert.equal(successIds.length, 61);
+  assert.equal(successIds.length, 121);
   // every model with photos that are not square has photoFit, and its aspect is the real one
   for (const p of D.PRODUCTS) {
     for (const c of p.colors) {
@@ -383,7 +403,7 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
     'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
     'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432',
-    // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 61 models of pages 1-5 (SUCCESS-2)
+    // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 121 models of pages 1-9 (SUCCESS-2, SUCCESS-3)
     ...successIds]);
   // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; the 4:3 cover tile would show
   // only the middle 53 % of the photo (the bridge), so the tile shows it with contain (whole width) and scales it a
@@ -729,8 +749,9 @@ test('colour count only on the home feed (FILIP 19:12 "tylko na tej glownej stro
 
 test('clip-on frames (CLIP-1, FILIP 12:26 / 12:33): the models with "mit Sonnenclip" photos, CLIP-ON badge after NEU', () => {
   const clip = D.PRODUCTS.filter((p) => p.clipOn).map((p) => p.id);
-  // SUCCESS-2: the four "Magnetclip" models of moonlight.pl page 5 (FILIP 16:21)
-  assert.deepEqual(clip, ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621', 'cp-11', 'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730']);
+  // SUCCESS-2: the four "Magnetclip" models of moonlight.pl page 5 (FILIP 16:21); SUCCESS-3: three more on page 8
+  assert.deepEqual(clip, ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621', 'cp-11', 'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730',
+    'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674']);
   // clipOn comes from the photos alone: a model is clip-on exactly when one of its photos shows the sun clip
   for (const p of D.PRODUCTS) {
     const clipPhoto = p.colors.some((c) => (c.photos || []).some((ph) => /-clip\.jpg$/.test(ph.src) && / mit Sonnenclip$/.test(ph.alt)));
