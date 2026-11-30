@@ -45,11 +45,19 @@ const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 // so a person decides (a sunglasses type, another rim). Success "Kunststoff" = "Kunststoff - TR-90" (FILIP 2026-11-30
 // 13:57-13:58, P27: their plastic frames are as a rule TR-90, not acetate; MAT-1 "Acetat" is for Moloka's "plastik");
 // the site's "PEBAX" (JO 6750) is shown as "Kunststoff - TR-90" too (MAT-3, FILIP 2026-11-30 15:43). Metal = "Edelstahl" as at Moloka (MAT-2), whichever word the site uses.
+// SUCCESS-2: "TR90" (GF RBS 6758) is the same TR-90; "Acetat" (KA RBS 6761) stays "Acetat". A model whose material FILIP
+// knows better than the site has "material" in its models file entry (6758-6761, 6717, 6720 = "Acetat", FILIP 16:21/16:27).
+// Rim "Magnetclip" (page 5: GLN XS 6731, CN XS 6728, GA XS 6729, DW XS 6730) = a full rim sold with a magnetic sun
+// clip: the model must have a "<view> clip" photo (clipOn, CLIP-1), and a clip photo needs the "Magnetclip" page.
 const MOONLIGHT = {
-  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'Kunststoff - TR-90', Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
+  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'Kunststoff - TR-90', TR90: 'Kunststoff - TR-90', Acetat: 'Acetat',
+    Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
   gender: { Kinder: 'Kinder' },
-  rim: ['Vollrand']
+  rim: ['Vollrand', 'Magnetclip'],
+  clipRim: 'Magnetclip'
 };
+// the words a models file "material" may set: the ones the import itself writes (no free text in the app)
+const APP_MATERIALS = new Set([...Object.values(MATERIAL), ...Object.values(MOONLIGHT.material)]);
 
 // the generated file's comment per site (the Moloka text is the one moloka.js has had since MOLOKA-5)
 const HEADER = {
@@ -174,11 +182,14 @@ function moonlightFacts(pages, model) {
     if (!genders.includes(p.gender)) genders.push(p.gender);
     if (p.isNew) isNew = true;
   }
+  const clipRims = pages.filter((p) => p.rim === MOONLIGHT.clipRim).length;
+  if (clipRims && clipRims !== pages.length) fail(model + ': only some colour pages say "' + MOONLIGHT.clipRim + '"');
   return {
     material: materials.join(' / '),
     gender: genders.map((w) => MOONLIGHT.gender[w]).join(' & '),
     sun: false,
-    isNew
+    isNew,
+    clipRim: clipRims > 0
   };
 }
 
@@ -242,6 +253,18 @@ function build(folder, catalogFile, config) {
       size = sizes.length ? same(sizes, 'size', entry.model) : null;
     }
     const facts = (config.site === 'moloka' ? molokaFacts : moonlightFacts)(colourPages, entry.model);
+    // SUCCESS-2: "material" in the models file = FILIP's word over the site's (KB RBS 6759 "Kunststoff" on the site is
+    // acetate, FILIP 2026-11-30 16:27); only an app word, and refused when the site already gives it (like "size")
+    if (entry.material !== undefined) {
+      if (!APP_MATERIALS.has(entry.material)) fail(entry.model + ': material "' + entry.material + '" is not one of ' + [...APP_MATERIALS].join(', '));
+      if (entry.material === facts.material) fail(entry.model + ': "material" ' + entry.material + ' is what the site says - remove it');
+      facts.material = entry.material;
+    }
+    const clipOn = rows.some((r) => r.widok.split(' ')[1] === 'clip');
+    if (config.site === 'moonlight' && facts.clipRim !== clipOn) {
+      fail(entry.model + (clipOn ? ': a clip photo, but the site does not say "' : ': the site says "') + MOONLIGHT.clipRim +
+        (clipOn ? '"' : '", but no "<view> clip" photo (agents/chat/artefakty/SUCCESS-2/clip-views.cjs)'));
+    }
 
     // photo sizes; a PNG (converted anyway) in another aspect than most photos of its model gets a white canvas in the
     // model's aspect (MR06 C2 front 1536x1024 among 1920x1440), so one photoFit fits every photo of the model
@@ -307,7 +330,7 @@ function build(folder, catalogFile, config) {
       sun: facts.sun,
       // CLIP-1 (FILIP 2026-11-30 12:26): a frame sold with a sun clip; the manufacturer shows it with the clip on in
       // extra "<view> clip" photos, so one such photo in any colour makes the model clip-on
-      clipOn: rows.some((r) => r.widok.split(' ')[1] === 'clip'),
+      clipOn,
       // Moloka: the model's page without the colour suffix; moonlight has no model page: the first colour's page
       source: config.site === 'moloka' ? rows[0].strona.replace(/-c\d+$/i, '') : colourPages[0].url
     };
