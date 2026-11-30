@@ -1,40 +1,78 @@
 #!/usr/bin/env node
-// Imports real Moloka models (FOTO-1 photos from molokaeyewear.pl) into the app (MOLOKA-5).
-//   node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]
-// <photo-folder> = FOTO-1 result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = FOTO-1 page data
-// (type, material, measurements, offer per product page). The selection is tools/moloka-models.json.
-// Writes app/js/moloka.js and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
-// (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6).
+// Imports real models of a brand (manufacturer's photos and page data) into the app: Moloka (MOLOKA-5, FOTO-1 photos
+// from molokaeyewear.pl) and Success (SUCCESS-1, photos from moonlight.pl).
+//   node tools/import-moloka.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]
+// <photo-folder> = download result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = page data per
+// colour page (FOTO-1: type, material, measurements, offer; SUCCESS-1: material, rim, gender, measurements, "Neu" flag).
+// The selection is the models file (default tools/moloka-models.json); its "site" says how to read the page data
+// ("moloka" default, "moonlight"), "out" / "global" where the generated file goes (default app/js/moloka.js, IberMoloka).
+// Writes the generated file and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
+// (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6; spaces in a model name become "-").
 // The first photo of every colour (the front view) also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1,
 // D19a): long side THUMB px, made by tools/resize-jpg.ps1 from the app photo; tiles, the Neu strip, colour swatches and
 // cart lines load it and only ever show a colour's first photo, the product gallery loads the full photos (D26: the
 // other views get no thumbnail, nothing would load it).
 // Never overwrites a different existing photo or thumbnail; --check writes nothing and fails when the app is not up to
-// date (also for a missing thumbnail or a file in thumbs/ that no photo has).
+// date (also for a missing thumbnail or a file in thumbs/ that no photo has; thumbnails of the other brands are the ones
+// their generated files in app/js load).
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT_JS = path.join(ROOT, 'app', 'js', 'moloka.js');
 const OUT_IMG = path.join(ROOT, 'app', 'img', 'products');
 const OUT_THUMB = path.join(OUT_IMG, 'thumbs');
 // a phone tile is ~200 CSS px wide at 3 device pixels per CSS pixel; on a computer ~250 px at 2x
 const THUMB = 600;
 
 // photo order on the product page (the first one is the tile picture) and German alt text per view (FOTO-1 names)
-const VIEWS = ['front', 'links', 'rechts', 'seite', 'perspektive', 'detail'];
+// set = the frame with its accessories (strap, spare temples), third photo of some Success kids' frames (SUCCESS-1)
+const VIEWS = ['front', 'links', 'rechts', 'seite', 'perspektive', 'detail', 'set'];
 const VIEW_ALT = {
   front: 'Vorderansicht',
   links: 'Ansicht links',
   rechts: 'Ansicht rechts',
   seite: 'Seitenansicht',
   perspektive: 'Ansicht von oben',
-  detail: 'Detail'
+  detail: 'Detail',
+  set: 'Lieferumfang'
 };
 // "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff"
 const MATERIAL = { metal: 'Metall', plastik: 'Acetat', tytan: 'Titan' };
 const GENDER = { damskie: 'Damen', meskie: 'Herren' };
+// moonlight.pl (German pages): the site's own words; only values seen on the site so far, anything new stops the import
+// so a person decides (a sunglasses type, another rim). "Kunststoff" -> "Acetat": FILIP 2026-11-29 12:13 "zamiast
+// Kunststoff zrob wszedzie Acetat" (MAT-1, test "never Kunststoff"); PEBAX is its own material and stays.
+const MOONLIGHT = {
+  material: { Kunststoff: 'Acetat', PEBAX: 'PEBAX' },
+  gender: { Kinder: 'Kinder' },
+  rim: ['Vollrand']
+};
+
+// the generated file's comment per site (the Moloka text is the one moloka.js has had since MOLOKA-5)
+const HEADER = {
+  moloka: ' * Real Moloka models with the manufacturer\'s photos and data (molokaeyewear.pl, FOTO-1 2026-11-29);\n' +
+    ' * price and stock are demo values until the backend (D2). lines = sub-collections of Moloka. */\n',
+  moonlight: ' * Real models with the manufacturer\'s photos and data (moonlight.pl, SUCCESS-1 2026-11-30);\n' +
+    ' * price and stock are demo values until the backend (D2). */\n'
+};
+
+function loadConfig(file) {
+  const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+  config.file = file;
+  config.site = config.site || 'moloka';
+  config.out = config.out || 'app/js/moloka.js';
+  config.global = config.global || 'IberMoloka';
+  if (!HEADER[config.site]) fail(path.basename(file) + ': unknown site "' + config.site + '"');
+  if (!/^[A-Za-z]+$/.test(config.global)) fail(path.basename(file) + ': global must be a plain name');
+  if (!/^app\/js\/[a-z]+\.js$/.test(config.out)) fail(path.basename(file) + ': out must be app/js/<name>.js');
+  return config;
+}
+
+// every brand's models file (tools/*-models.json): the thumbnails of the other brands are not "unused"
+function allConfigs() {
+  return fs.readdirSync(__dirname).filter((f) => /-models\.json$/.test(f)).sort().map((f) => loadConfig(path.join(__dirname, f)));
+}
 
 function fail(msg) {
   console.error('import-moloka: ' + msg);
@@ -92,26 +130,79 @@ function viewKey(view) {
   return VIEWS.indexOf(base) * 2 + (extra ? 1 : 0);
 }
 
-function build(folder, catalogFile) {
-  const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'moloka-models.json'), 'utf8'));
+// Moloka pages (FOTO-1, Polish words): material "metal plastik", type "damskie przeciwsloneczne", offer "new"
+function molokaFacts(pages, model) {
+  const materials = new Set();
+  const genders = new Set();
+  let sun = false;
+  let isNew = false;
+  for (const p of pages) {
+    for (const word of (p.material || '').split(' ').filter(Boolean)) {
+      if (!MATERIAL[word]) fail(model + ': unknown material "' + word + '"');
+      materials.add(word);
+    }
+    for (const word of (p.type || '').split(' ').filter(Boolean)) {
+      if (word === 'przeciwsloneczne') sun = true;
+      else if (GENDER[word]) genders.add(word);
+      else fail(model + ': unknown type "' + word + '"');
+    }
+    if (/\bnew\b/.test(p.offer || '')) isNew = true;
+  }
+  if (!materials.size) fail(model + ': no material on the site');
+  return {
+    material: ['metal', 'tytan', 'plastik'].filter((w) => materials.has(w)).map((w) => MATERIAL[w]).join(' / '),
+    gender: ['damskie', 'meskie'].filter((w) => genders.has(w)).map((w) => GENDER[w]).join(' & ') || null,
+    sun,
+    isNew
+  };
+}
+
+// moonlight.pl pages (SUCCESS-1, German): one material, rim type and gender per colour page, isNew = the "Neu" flag;
+// the site shows no sunglasses type for these frames, so sun stays false (a new rim / material word stops the import)
+function moonlightFacts(pages, model) {
+  const materials = [];
+  const genders = [];
+  let isNew = false;
+  for (const p of pages) {
+    if (!MOONLIGHT.material[p.material]) fail(model + ': unknown material "' + p.material + '"');
+    if (!MOONLIGHT.gender[p.gender]) fail(model + ': unknown gender "' + p.gender + '"');
+    if (!MOONLIGHT.rim.includes(p.rim)) fail(model + ': unknown rim type "' + p.rim + '"');
+    if (!materials.includes(p.material)) materials.push(p.material);
+    if (!genders.includes(p.gender)) genders.push(p.gender);
+    if (p.isNew) isNew = true;
+  }
+  return {
+    material: materials.map((w) => MOONLIGHT.material[w]).join(' / '),
+    gender: genders.map((w) => MOONLIGHT.gender[w]).join(' & '),
+    sun: false,
+    isNew
+  };
+}
+
+function build(folder, catalogFile, config) {
+  const modelsFile = path.basename(config.file);
   const index = readIndex(folder);
   const pages = new Map(JSON.parse(fs.readFileSync(catalogFile, 'utf8')).filter((p) => p && p.url).map((p) => [p.url, p]));
   const lineBySource = new Map(config.lines.map((l) => [l.source, l]));
   // the app shows the models in the manufacturer's order (index.csv = site order, newest first; FILIP 2026-11-29 13:56)
   const siteOrder = [...new Set(index.map((r) => r.model))];
   const wanted = config.models.map((m) => m.model);
-  if (new Set(wanted).size !== wanted.length) fail('a model is listed twice in moloka-models.json');
+  if (new Set(wanted).size !== wanted.length) fail('a model is listed twice in ' + modelsFile);
   const sorted = wanted.slice().sort((a, b) => siteOrder.indexOf(a) - siteOrder.indexOf(b));
-  if (wanted.join() !== sorted.join()) fail('moloka-models.json is not in site order (index.csv), expected: ' + sorted.join(', '));
+  if (wanted.join() !== sorted.join()) fail(modelsFile + ' is not in site order (index.csv), expected: ' + sorted.join(', '));
   const copies = [];
   const products = config.models.map((entry) => {
     const rows = index.filter((r) => r.model === entry.model);
     if (!rows.length) fail(entry.model + ': not in index.csv');
     const brand = same(rows.map((r) => r.marka), 'brand', entry.model);
-    const source = entry.line || same(rows.map((r) => r.linia), 'line', entry.model) || (brand !== 'MOLOKA' ? brand : '');
-    const line = source ? lineBySource.get(source) : null;
-    if (source && !line) fail(entry.model + ': line "' + source + '" is not in moloka-models.json lines');
-    const name = (line ? source : brand) + ' ' + entry.model;
+    let line = null;
+    let name = entry.model; // moonlight: the model as the site writes it ("GP XS 6769")
+    if (config.site === 'moloka') {
+      const source = entry.line || same(rows.map((r) => r.linia), 'line', entry.model) || (brand !== 'MOLOKA' ? brand : '');
+      line = source ? lineBySource.get(source) : null;
+      if (source && !line) fail(entry.model + ': line "' + source + '" is not in ' + modelsFile + ' lines');
+      name = (line ? source : brand) + ' ' + entry.model;
+    }
 
     const codes = [...new Set(rows.map((r) => r.kolor))];
     for (const c of codes) if (!/^C\d+$/.test(c)) fail(entry.model + ': unexpected colour code ' + c);
@@ -147,23 +238,7 @@ function build(folder, catalogFile) {
     } else {
       size = sizes.length ? same(sizes, 'size', entry.model) : null;
     }
-    const materials = new Set();
-    const genders = new Set();
-    let sun = false;
-    let isNew = false;
-    for (const p of colourPages) {
-      for (const word of (p.material || '').split(' ').filter(Boolean)) {
-        if (!MATERIAL[word]) fail(entry.model + ': unknown material "' + word + '"');
-        materials.add(word);
-      }
-      for (const word of (p.type || '').split(' ').filter(Boolean)) {
-        if (word === 'przeciwsloneczne') sun = true;
-        else if (GENDER[word]) genders.add(word);
-        else fail(entry.model + ': unknown type "' + word + '"');
-      }
-      if (/\bnew\b/.test(p.offer || '')) isNew = true;
-    }
-    if (!materials.size) fail(entry.model + ': no material on the site');
+    const facts = (config.site === 'moloka' ? molokaFacts : moonlightFacts)(colourPages, entry.model);
 
     // photo sizes; a PNG (converted anyway) in another aspect than most photos of its model gets a white canvas in the
     // model's aspect (MR06 C2 front 1536x1024 among 1920x1440), so one photoFit fits every photo of the model
@@ -188,7 +263,7 @@ function build(folder, catalogFile) {
         return { row: r, key };
       }).sort((a, b) => a.key - b.key);
       const photos = shots.map(({ row }, n) => {
-        const file = (entry.model + '-' + code + '-' + row.widok.replace(' ', '-')).toLowerCase() + '.jpg';
+        const file = (entry.model + '-' + code + '-' + row.widok).replace(/\s+/g, '-').toLowerCase() + '.jpg';
         // only a colour's first photo gets a thumbnail (D26): it is the only one tiles, Neu, swatches and cart show
         const thumb = n === 0;
         copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256, convert: /\.png$/i.test(row.plik),
@@ -208,12 +283,13 @@ function build(folder, catalogFile) {
     if (entry.frame !== undefined && !(entry.frame > 0 && entry.frame < 1)) fail(entry.model + ': frame must be a fraction (0..1)');
     if (aspect !== 1 && entry.frame === undefined) {
       fail(entry.model + ': photos are not square (' + aspect + '), set "frame" (frame width / photo width, front view of the cover ' +
-        'colour) in moloka-models.json so the app can scale them to the size of the others');
+        'colour) in ' + modelsFile + ' so the app can scale them to the size of the others');
     }
     const photoFit = entry.frame !== undefined ? { frame: entry.frame, aspect } : undefined;
 
     return {
-      id: entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase(),
+      // MM2629 -> mm-2629 (Moloka); GP XS 6769 -> gp-xs-6769 (moonlight)
+      id: config.site === 'moloka' ? entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase() : entry.model.replace(/\s+/g, '-').toLowerCase(),
       collection: config.collection,
       line: line ? line.id : null,
       name,
@@ -221,28 +297,28 @@ function build(folder, catalogFile) {
       colors,
       photoFit,
       size,
-      material: ['metal', 'tytan', 'plastik'].filter((w) => materials.has(w)).map((w) => MATERIAL[w]).join(' / '),
-      gender: ['damskie', 'meskie'].filter((w) => genders.has(w)).map((w) => GENDER[w]).join(' & ') || null,
+      material: facts.material,
+      gender: facts.gender,
       price: config.demoPrice,
-      isNew,
-      sun,
+      isNew: facts.isNew,
+      sun: facts.sun,
       // CLIP-1 (FILIP 2026-11-30 12:26): a frame sold with a sun clip; the manufacturer shows it with the clip on in
       // extra "<view> clip" photos, so one such photo in any colour makes the model clip-on
       clipOn: rows.some((r) => r.widok.split(' ')[1] === 'clip'),
-      source: rows[0].strona.replace(/-c\d+$/i, '')
+      // Moloka: the model's page without the colour suffix; moonlight has no model page: the first colour's page
+      source: config.site === 'moloka' ? rows[0].strona.replace(/-c\d+$/i, '') : colourPages[0].url
     };
   });
 
   const usedLines = config.lines.filter((l) => products.some((p) => p.line === l.id)).map((l) => ({ id: l.id, name: l.name }));
   const js =
-    '/* GENERATED by tools/import-moloka.cjs from tools/moloka-models.json - do not edit by hand, run the tool again.\n' +
-    ' * Real Moloka models with the manufacturer\'s photos and data (molokaeyewear.pl, FOTO-1 2026-11-29);\n' +
-    ' * price and stock are demo values until the backend (D2). lines = sub-collections of Moloka. */\n' +
+    '/* GENERATED by tools/import-moloka.cjs from tools/' + modelsFile + ' - do not edit by hand, run the tool again.\n' +
+    HEADER[config.site] +
     '(function (root) {\n' +
     '  \'use strict\';\n' +
     '  var api = ' + JSON.stringify({ lines: usedLines, products }, null, 2).replace(/\n/g, '\n  ') + ';\n' +
     '  if (typeof module !== \'undefined\' && module.exports) module.exports = api;\n' +
-    '  else root.IberMoloka = api;\n' +
+    '  else root.' + config.global + ' = api;\n' +
     '})(this);\n';
   return { js, copies };
 }
@@ -253,11 +329,27 @@ function sha256(file) {
 
 function main() {
   const args = process.argv.slice(2);
+  const usage = 'usage: node tools/import-moloka.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]';
   const check = args.includes('--check');
-  const [folder, catalogFile] = args.filter((a) => a !== '--check');
-  if (!folder || !catalogFile) fail('usage: node tools/import-moloka.cjs <photo-folder> <catalog.json> [--check]');
-  const { js, copies } = build(folder, catalogFile);
-  for (const c of copies) if (sha256(c.from) !== c.sha) fail('source photo changed since FOTO-1: ' + c.from);
+  let modelsFile = path.join(__dirname, 'moloka-models.json');
+  const rest = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--check') continue;
+    if (args[i] === '--models') {
+      if (!args[i + 1]) fail(usage);
+      modelsFile = path.resolve(args[++i]);
+    } else if (args[i].startsWith('--')) fail('unknown option ' + args[i] + '\n' + usage);
+    else rest.push(args[i]);
+  }
+  const [folder, catalogFile] = rest;
+  if (!folder || !catalogFile || rest.length > 2) fail(usage);
+  // only a models file next to this tool: the thumbnail check below knows the brands by tools/*-models.json
+  if (path.dirname(modelsFile) !== __dirname || !/-models\.json$/.test(modelsFile)) fail('--models must be tools/<brand>-models.json');
+  const config = loadConfig(modelsFile);
+  const OUT_JS = path.join(ROOT, config.out);
+  const outName = config.out;
+  const { js, copies } = build(folder, catalogFile, config);
+  for (const c of copies) if (sha256(c.from) !== c.sha) fail('source photo changed since it was downloaded: ' + c.from);
   // PNG photos (MR01-MR06, 1.3 MB each) become JPEGs (tools/png-to-jpg.ps1, one batch): the app gets the converted
   // file; --check converts again and compares, so a hand-edited photo is still found. JPEGs stay byte for byte.
   // Thumbnails (resize-jpg.ps1, one batch) are made again on every run and compared the same way.
@@ -301,8 +393,18 @@ function main() {
     if (c.thumb) thumbs += place(c.thumbMade, c.thumbTo, sha256(c.thumbMade), 'thumbnail');
   }
   // a thumbnail nothing loads (model taken out of the list, renamed view, a view that is not a colour's first photo)
-  // is reported, never removed by the tool
+  // is reported, never removed by the tool; the other brands' thumbnails are the ones their generated files load
+  // (SUCCESS-1: Moloka and Success share img/products/thumbs/)
   const wantedThumbs = new Set(withThumb.map((c) => path.basename(c.thumbTo)));
+  for (const other of allConfigs()) {
+    if (other.out === config.out) continue;
+    const file = path.join(ROOT, other.out);
+    if (!fs.existsSync(file)) continue;
+    for (const m of fs.readFileSync(file, 'utf8').matchAll(/"img\/products\/thumbs\/([^"]+)"/g)) {
+      if (withThumb.some((c) => path.basename(c.thumbTo) === m[1])) problems.push('thumbnail of two brands: ' + m[1]);
+      wantedThumbs.add(m[1]);
+    }
+  }
   for (const f of fs.existsSync(OUT_THUMB) ? fs.readdirSync(OUT_THUMB) : []) {
     if (!wantedThumbs.has(f)) problems.push('thumbnail nothing loads: ' + path.relative(ROOT, path.join(OUT_THUMB, f)));
   }
@@ -316,11 +418,11 @@ function main() {
   fs.rmdirSync(tmp);
   const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
   if (current !== js) {
-    if (check) problems.push('app/js/moloka.js is not what the tool generates');
+    if (check) problems.push(outName + ' is not what the tool generates');
     else fs.writeFileSync(OUT_JS, js);
   }
   if (problems.length) fail(problems.join('\n'));
-  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + withThumb.length + ' thumbnails (' + thumbs + ' written), app/js/moloka.js ' +
+  console.log('import-moloka: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + withThumb.length + ' thumbnails (' + thumbs + ' written), ' + outName + ' ' +
     (current === js ? 'unchanged' : 'written'));
 }
 

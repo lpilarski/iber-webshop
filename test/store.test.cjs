@@ -217,7 +217,9 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   // MOLOKA-9: MS8471B has no measurements on the site; MS/MG photos are 1920x768, scaled by photoFit like RSD6018
   assert.equal(moloka.find((p) => p.id === 'ms-8471b').size, null);
   for (const id of ['ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']) assert.equal(moloka.find((p) => p.id === id).photoFit.aspect, 2.5, id);
-  assert.deepEqual(withPhotos, moloka.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
+  // SUCCESS-1: the real Success models have photos too; the other collections are still drawings
+  const real = D.PRODUCTS.filter((p) => p.collection === 'moloka' || p.collection === 'success');
+  assert.deepEqual(withPhotos, real.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
   assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629');
@@ -231,6 +233,42 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
     assert.deepEqual(nos, nos.slice().sort((a, b) => a - b), p.id + ' colours in number order');
   }
   for (const p of moloka) for (const c of p.colors) assert.match(c.photos[0].src, /-front.jpg$/, p.id + ' ' + c.key + ' front first');
+});
+
+test('Success: real models from moonlight.pl page 1 replace the demo SX 201-204 (SUCCESS-1, FILIP 2026-11-30 13:34)', () => {
+  const success = D.PRODUCTS.filter((p) => p.collection === 'success');
+  // the listing's order (import refuses another), 11 models, 48 colours
+  assert.deepEqual(success.map((p) => p.name), ['GP XS 6769', 'KC XS 6770', 'CG XS 6764', 'IC XS 6765', 'EH XS 6766', 'EZ XS 6767',
+    'GL XS 6768', 'C XS 6762', 'AD XS 6763', 'JO 6750', 'JZ JO 6749']);
+  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 48);
+  assert.ok(!D.PRODUCTS.some((p) => /^sx-/.test(p.id)), 'demo SX models are gone');
+  // "more colours" (FILIP 13:43): up to 8 per model, in number order C1..C8 (JO 6750 is c3, c4, c5, c1, c2 on the site)
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'eh-xs-6766').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']);
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'jo-6750').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5']);
+  // "other photo layout" (FILIP 13:43): the site shows the 3/4 view first, the app the front (tile picture), then the
+  // 3/4 view, then on JO / JZ JO the frame with its strap ("set")
+  for (const p of success) {
+    for (const c of p.colors) {
+      const views = c.photos.map((ph) => /-(\w+)\.jpg$/.exec(ph.src)[1]);
+      assert.deepEqual(views, /^jo-|^jz-jo-/.test(p.id) ? ['front', 'links', 'set'] : ['front', 'links'], p.id + ' ' + c.key);
+      assert.equal(c.photos[0].thumb, c.photos[0].src.replace('img/products/', 'img/products/thumbs/'), p.id + ' ' + c.key + ' thumb');
+    }
+    // 2:1 photos: the 4:3 cover tile would cut the frame, so it is shown whole (contain) at the standard frame size
+    assert.equal(p.photoFit.aspect, 2, p.id);
+    assert.equal(S.photoCutsFrame(p, 4 / 3, true), true, p.id);
+    assert.equal(p.gender, 'Kinder', p.id);
+    assert.equal(p.sun, false, p.id);
+    assert.equal(p.clipOn, false, p.id);
+    assert.ok(p.size && p.size.lens > 0, p.id + ' size from the site');
+  }
+  assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').colors[0].photos[2].alt, 'JO 6750 C1 – Lieferumfang');
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'gp-xs-6769').size, { lens: 52, bridge: 17, temple: 143 });
+  assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Acetat'); // site "Kunststoff", MAT-1
+  assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').material, 'PEBAX');
+  // "Neu" flag on the site: the XS models yes, JO / JZ JO no
+  assert.deepEqual(success.filter((p) => p.isNew).length, 9);
+  // ids are unique across all collections
+  assert.equal(new Set(D.PRODUCTS.map((p) => p.id)).size, D.PRODUCTS.length);
 });
 
 test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has models and filters its feed', () => {
@@ -298,7 +336,10 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   }
   assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
     'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
-    'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432']);
+    'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432',
+    // SUCCESS-1: every Success photo is 1600x800 (2:1)
+    'gp-xs-6769', 'kc-xs-6770', 'cg-xs-6764', 'ic-xs-6765', 'eh-xs-6766', 'ez-xs-6767', 'gl-xs-6768', 'c-xs-6762', 'ad-xs-6763',
+    'jo-6750', 'jz-jo-6749']);
   // MOLOKA-9: MS/MG photos are 1920x768 (2.5:1) with the frame across ~96 % of the width; the 4:3 cover tile would show
   // only the middle 53 % of the photo (the bridge), so the tile shows it with contain (whole width) and scales it a
   // little down, like the square gallery
@@ -314,7 +355,10 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   // the 4:3 cover tile shows 1 / 1.125 = 89 % of a 3:2 photo: Z05 (frame 93 %) lost its temple tips before MOLOKA-9, now
   // contain; RSD6018 (frame 73 %) and MM2432 (48 %) fit and stay cover
   assert.deepEqual(D.PRODUCTS.filter((p) => S.photoCutsFrame(p, 4 / 3, true)).map((p) => p.id),
-    ['z-06', 'z-05', 'z-04', 'z-01', 'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']);
+    ['z-06', 'z-05', 'z-04', 'z-01', 'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a',
+      // SUCCESS-1: 2:1 photos, frame ~98 % of the width - the 4:3 tile shows them whole (contain), like MS/MG
+      'gp-xs-6769', 'kc-xs-6770', 'cg-xs-6764', 'ic-xs-6765', 'eh-xs-6766', 'ez-xs-6767', 'gl-xs-6768', 'c-xs-6762', 'ad-xs-6763',
+      'jo-6750', 'jz-jo-6749']);
   assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'z-05'), 4 / 3, true), 0.959);
   // in every box the frame of a photo that fits = standard width 0.89 x the standard photo's shown width (frame visible whole)
   for (const p of D.PRODUCTS.filter((x) => x.photoFit)) {

@@ -85,6 +85,6 @@ test('service worker is registered only over http(s)', () => {
 test('index.html loads css/js as file?v=<N> with N = the CACHE_NAME number, so an update never mixes versions', () => {
   const n = loadServiceWorker().CACHE_NAME.replace('iber-shell-v', '');
   const refs = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(refs, ['css/app.css', 'js/moloka.js', 'js/data.js', 'js/store.js', 'js/frames.js', 'js/app.js'].map((f) => f + '?v=' + n));
+  assert.deepEqual(refs, ['css/app.css', 'js/moloka.js', 'js/success.js', 'js/data.js', 'js/store.js', 'js/frames.js', 'js/app.js'].map((f) => f + '?v=' + n));
   for (const r of refs) assert.ok(fs.existsSync(path.join(APP, r.split('?')[0])), r);
 });

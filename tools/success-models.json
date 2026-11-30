@@ -1,0 +1,22 @@
+{
+  "comment": "Real Success models imported by tools/import-moloka.cjs --models tools/success-models.json (SUCCESS-1, FILIP 2026-11-30 13:34: moonlight.pl, filter 'verfugbar + Success', page 1 first, then page by page). Photos from the download folder of SUCCESS-1 (index.csv + catalog.json, agents/chat/artefakty/SUCCESS-1/download.cjs). Order = order on the listing page, the import refuses any other order. name = the model as the site writes it (title without colour and brand). Every photo is 1600x800 (2:1) with the frame across ~98 % of the width, so every model needs frame (front photo of C1, measure-frame.ps1, agents/chat/artefakty/SUCCESS-1/measure-photos.txt); the app scales it to the size of the others (FOTO-2). Views: links (3/4) and front, on JO / JZ JO also set (frame with strap and spare temples); the tile shows the front. price and stock are demo values until the backend (D2).",
+  "collection": "success",
+  "site": "moonlight",
+  "out": "app/js/success.js",
+  "global": "IberSuccess",
+  "demoPrice": 32.9,
+  "lines": [],
+  "models": [
+    { "model": "GP XS 6769", "frame": 0.984 },
+    { "model": "KC XS 6770", "frame": 0.981 },
+    { "model": "CG XS 6764", "frame": 0.984 },
+    { "model": "IC XS 6765", "frame": 0.985 },
+    { "model": "EH XS 6766", "frame": 0.985 },
+    { "model": "EZ XS 6767", "frame": 0.981 },
+    { "model": "GL XS 6768", "frame": 0.984 },
+    { "model": "C XS 6762", "frame": 0.986 },
+    { "model": "AD XS 6763", "frame": 0.984 },
+    { "model": "JO 6750", "frame": 0.985 },
+    { "model": "JZ JO 6749", "frame": 0.983 }
+  ]
+}
