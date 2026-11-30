@@ -639,6 +639,34 @@ test('colour count only on the home feed (FILIP 19:12 "tylko na tej glownej stro
   assert.equal((app.match(/colorCountLabel/g) || []).length, 1, 'used once, in the feed tile');
 });
 
+test('clip-on frames (CLIP-1, FILIP 12:26 / 12:33): the models with "mit Sonnenclip" photos, CLIP-ON badge after NEU', () => {
+  const clip = D.PRODUCTS.filter((p) => p.clipOn).map((p) => p.id);
+  assert.deepEqual(clip, ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621', 'cp-11']);
+  // clipOn comes from the photos alone: a model is clip-on exactly when one of its photos shows the sun clip
+  for (const p of D.PRODUCTS) {
+    const clipPhoto = p.colors.some((c) => (c.photos || []).some((ph) => /-clip\.jpg$/.test(ph.src) && / mit Sonnenclip$/.test(ph.alt)));
+    assert.equal(!!p.clipOn, clipPhoto, p.id);
+  }
+  assert.deepEqual(S.productBadges({ isNew: true, clipOn: true }), [{ label: 'Neu', cls: '' }, { label: 'Clip-on', cls: 'tag--clip' }]);
+  assert.deepEqual(S.productBadges({ clipOn: true }), [{ label: 'Clip-on', cls: 'tag--clip' }]);
+  assert.deepEqual(S.productBadges({ isNew: true }), [{ label: 'Neu', cls: '' }]);
+  assert.deepEqual(S.productBadges({}), []);
+});
+
+test('clip-on spec row "Sonnenclip: inklusive" (FILIP 12:33) only for clip-on frames, never an empty row; no "Sonnenbrille" for them', () => {
+  assert.deepEqual(S.extraSpecs({ clipOn: true }), [{ label: 'Sonnenclip', value: 'inklusive' }]);
+  assert.deepEqual(S.extraSpecs({}), []);
+  for (const p of D.PRODUCTS) assert.equal(S.extraSpecs(p).length, p.clipOn ? 1 : 0, p.id);
+  // the manufacturer types MC2621-MC2625 "sunglasses"; they are prescription frames with a clip
+  assert.deepEqual(D.PRODUCTS.filter((p) => p.sun && p.collection === 'moloka').map((p) => p.id), ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621']);
+  assert.equal(S.sunLabel({ sun: true, clipOn: true }), '');
+  assert.equal(S.sunLabel({ sun: true }), 'Sonnenbrille');
+  assert.equal(S.sunLabel({}), '');
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.ok(!/Sonnenbrille/.test(app), 'the label comes from S.sunLabel only');
+  assert.ok(!/class="tag">Neu/.test(app), 'badges come from S.productBadges only');
+});
+
 // JPEG width / height from its SOF marker (no image library on this station)
 function jpegSize(buf) {
   let i = 2;

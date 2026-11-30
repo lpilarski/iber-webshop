@@ -226,6 +226,9 @@ function build(folder, catalogFile) {
       price: config.demoPrice,
       isNew,
       sun,
+      // CLIP-1 (FILIP 2026-11-30 12:26): a frame sold with a sun clip; the manufacturer shows it with the clip on in
+      // extra "<view> clip" photos, so one such photo in any colour makes the model clip-on
+      clipOn: rows.some((r) => r.widok.split(' ')[1] === 'clip'),
       source: rows[0].strona.replace(/-c\d+$/i, '')
     };
   });

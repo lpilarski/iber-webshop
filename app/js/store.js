@@ -368,8 +368,29 @@
     return n > 1 ? n + ' Farben' : n === 1 ? '1 Farbe' : '';
   }
 
+  // Badges on a product picture (tile, Neu, product page), in this order: NEU, then CLIP-ON (CLIP-1, FILIP 12:26 / 12:33)
+  function productBadges(product) {
+    var out = [];
+    if (product.isNew) out.push({ label: 'Neu', cls: '' });
+    if (product.clipOn) out.push({ label: 'Clip-on', cls: 'tag--clip' });
+    return out;
+  }
+
+  // Product page spec rows after the measurements; "Sonnenclip: inklusive" only for clip-on frames, no empty row for the
+  // others (FILIP 12:33). A clip-on frame is a prescription frame: the manufacturer types it "sunglasses" (MC2621-MC2625),
+  // so "Sonnenbrille" is not shown for it (sunLabel).
+  function extraSpecs(product) {
+    return product.clipOn ? [{ label: 'Sonnenclip', value: 'inklusive' }] : [];
+  }
+  function sunLabel(product) {
+    return product.sun && !product.clipOn ? 'Sonnenbrille' : '';
+  }
+
   var api = {
     colorCountLabel: colorCountLabel,
+    productBadges: productBadges,
+    extraSpecs: extraSpecs,
+    sunLabel: sunLabel,
     seededRandom: seededRandom,
     feedPages: feedPages,
     pageOf: pageOf,

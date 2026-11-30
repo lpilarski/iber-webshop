@@ -91,6 +91,14 @@
     return F.frameSvg(product.shape, color.hex, { metal: isMetal(product), sun: product.sun });
   }
 
+  // NEU / CLIP-ON badges over a picture (S.productBadges); nothing when the product has none
+  function badges(product) {
+    var list = S.productBadges(product);
+    return list.length ? '<span class="tags">' + list.map(function (b) {
+      return '<span class="tag' + (b.cls ? ' ' + b.cls : '') + '">' + esc(b.label) + '</span>';
+    }).join('') + '</span>' : '';
+  }
+
   // Product page: swipeable gallery with dots when the colour has photos, otherwise the drawing.
   function gallery(product, color) {
     var photos = color.photos || [];
@@ -160,7 +168,7 @@
       '<article class="tile">' +
       '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + ratio +
       ';background:' + TONES[index % TONES.length] + '">' + picture(product) +
-      (product.isNew ? '<span class="tag">Neu</span>' : '') + '</a>' +
+      badges(product) + '</a>' +
       '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
       '<a class="tile__meta" href="#/p/' + product.id + '">' +
       '<span class="tile__name">' + esc(product.name) +
@@ -411,10 +419,10 @@
         '<div class="pdp">' +
         '<div class="pdp__img' + (color.photos ? ' pdp__img--photos' : '') + '">' + gallery(product, color) +
         '<button class="fav fav--lg' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
-        (product.isNew ? '<span class="tag">Neu</span>' : '') + '</div>' +
+        badges(product) + '</div>' +
         '<div class="pdp__body">' +
         '<p class="eyebrow">' + esc(collection.name) + (line ? ' · ' + esc(line.name) : '') +
-          (product.gender ? ' · ' + esc(product.gender) : '') + (product.sun ? ' · Sonnenbrille' : '') + '</p>' +
+          (product.gender ? ' · ' + esc(product.gender) : '') + (S.sunLabel(product) ? ' · ' + S.sunLabel(product) : '') + '</p>' +
         '<h1>' + esc(product.name) + '</h1>' +
         '<div class="pdp__price">' + priceHtml(product) + (priced ? '<small>Großhandelspreis, netto zzgl. MwSt.</small>' : '') + '</div>' +
         '<h3>Farbe: <span>' + esc(color.name) + '</span></h3>' +
@@ -436,6 +444,7 @@
             '<div><dt>Bügel</dt><dd>' + product.size.temple + ' mm</dd></div>'
           : '') +
         '<div><dt>Material</dt><dd>' + esc(product.material) + '</dd></div>' +
+        S.extraSpecs(product).map(function (row) { return '<div><dt>' + esc(row.label) + '</dt><dd>' + esc(row.value) + '</dd></div>'; }).join('') +
         '</dl>' +
         (last ? '<p class="note">Zuletzt bestellt am ' + S.formatDate(last.date) + ' · ' + last.qty + ' Stk.</p>' : '') +
         '</div></div>' +

@@ -199,6 +199,7 @@
         "price": 59.9,
         "isNew": true,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mm2629"
       },
       {
@@ -369,6 +370,7 @@
         "price": 59.9,
         "isNew": true,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mm2628"
       },
       {
@@ -514,6 +516,7 @@
         "price": 59.9,
         "isNew": true,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mm2627"
       },
       {
@@ -589,6 +592,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mr05"
       },
       {
@@ -664,6 +668,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mr06"
       },
       {
@@ -739,6 +744,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mr04"
       },
       {
@@ -814,6 +820,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mr03"
       },
       {
@@ -889,6 +896,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mr01"
       },
       {
@@ -984,6 +992,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2626"
       },
       {
@@ -1079,6 +1088,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2625"
       },
       {
@@ -1174,6 +1184,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2624"
       },
       {
@@ -1269,6 +1280,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2623"
       },
       {
@@ -1364,6 +1376,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2622"
       },
       {
@@ -1459,6 +1472,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2621"
       },
       {
@@ -1554,6 +1568,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2620"
       },
       {
@@ -1649,6 +1664,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2619"
       },
       {
@@ -1719,6 +1735,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2618"
       },
       {
@@ -1814,6 +1831,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2617"
       },
       {
@@ -1909,6 +1927,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2616"
       },
       {
@@ -2079,6 +2098,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2615"
       },
       {
@@ -2249,6 +2269,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-premium-size-mm2614"
       },
       {
@@ -2344,6 +2365,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2613"
       },
       {
@@ -2439,6 +2461,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2608"
       },
       {
@@ -2484,6 +2507,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj8"
       },
       {
@@ -2579,6 +2603,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-ag18"
       },
       {
@@ -2674,6 +2699,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap14"
       },
       {
@@ -2744,6 +2770,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap5"
       },
       {
@@ -2839,6 +2866,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2624"
       },
       {
@@ -2934,6 +2962,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2623"
       },
       {
@@ -3004,6 +3033,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2622"
       },
       {
@@ -3099,6 +3129,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2621"
       },
       {
@@ -3169,6 +3200,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2620"
       },
       {
@@ -3264,6 +3296,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2619"
       },
       {
@@ -3359,6 +3392,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2618"
       },
       {
@@ -3454,6 +3488,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2617"
       },
       {
@@ -3549,6 +3584,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2616"
       },
       {
@@ -3644,6 +3680,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2615"
       },
       {
@@ -3739,6 +3776,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2626"
       },
       {
@@ -3809,6 +3847,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/kanza-k2025"
       },
       {
@@ -3884,6 +3923,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6018"
       },
       {
@@ -3959,6 +3999,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6015"
       },
       {
@@ -4034,6 +4075,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6014"
       },
       {
@@ -4092,6 +4134,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6013"
       },
       {
@@ -4167,6 +4210,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6012"
       },
       {
@@ -4242,6 +4286,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6011"
       },
       {
@@ -4317,6 +4362,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-rsd6010"
       },
       {
@@ -4375,6 +4421,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-z06"
       },
       {
@@ -4450,6 +4497,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-z05"
       },
       {
@@ -4525,6 +4573,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-z04"
       },
       {
@@ -4583,6 +4632,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-z02"
       },
       {
@@ -4658,6 +4708,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/zorella-z01"
       },
       {
@@ -4728,6 +4779,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2612"
       },
       {
@@ -4798,6 +4850,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2611"
       },
       {
@@ -4893,6 +4946,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2610"
       },
       {
@@ -4988,6 +5042,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2609"
       },
       {
@@ -5083,6 +5138,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2607"
       },
       {
@@ -5128,6 +5184,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2606"
       },
       {
@@ -5198,6 +5255,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj23"
       },
       {
@@ -5243,6 +5301,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj22"
       },
       {
@@ -5313,6 +5372,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2604"
       },
       {
@@ -5358,6 +5418,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj21"
       },
       {
@@ -5478,6 +5539,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mm2603"
       },
       {
@@ -5573,6 +5635,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj20"
       },
       {
@@ -5626,6 +5689,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": true,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2625"
       },
       {
@@ -5712,6 +5776,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": true,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2624"
       },
       {
@@ -5807,6 +5872,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj17"
       },
       {
@@ -5893,6 +5959,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": true,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2623"
       },
       {
@@ -6012,6 +6079,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": true,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2622"
       },
       {
@@ -6107,6 +6175,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj11"
       },
       {
@@ -6160,6 +6229,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": true,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-mc2621"
       },
       {
@@ -6205,6 +6275,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj15"
       },
       {
@@ -6254,6 +6325,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": true,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-cp11"
       },
       {
@@ -6324,6 +6396,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj9"
       },
       {
@@ -6419,6 +6492,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj12"
       },
       {
@@ -6489,6 +6563,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj7"
       },
       {
@@ -6559,6 +6634,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj6"
       },
       {
@@ -6629,6 +6705,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj5"
       },
       {
@@ -6674,6 +6751,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj4"
       },
       {
@@ -6719,6 +6797,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-satura-aj1"
       },
       {
@@ -6768,6 +6847,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-ms8480"
       },
       {
@@ -6813,6 +6893,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-ms8471b"
       },
       {
@@ -6887,6 +6968,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mg6993a"
       },
       {
@@ -6936,6 +7018,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-mg6988a"
       },
       {
@@ -6981,6 +7064,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-essence-mm2602"
       },
       {
@@ -7080,6 +7164,7 @@
         "price": 59.9,
         "isNew": false,
         "sun": false,
+        "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-hypnotize-mm2432"
       }
     ]
