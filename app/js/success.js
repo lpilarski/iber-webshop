@@ -74,7 +74,7 @@
           "bridge": 17,
           "temple": 143
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -167,7 +167,7 @@
           "bridge": 16,
           "temple": 130
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -243,7 +243,7 @@
           "bridge": 20,
           "temple": 125
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -387,7 +387,7 @@
           "bridge": 18,
           "temple": 125
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -548,7 +548,7 @@
           "bridge": 19,
           "temple": 132
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -624,7 +624,7 @@
           "bridge": 17,
           "temple": 138
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -700,7 +700,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -793,7 +793,7 @@
           "bridge": 15,
           "temple": 125
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -886,7 +886,7 @@
           "bridge": 17,
           "temple": 127
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -1114,6 +1114,27 @@
                 "alt": "JZ JO 6749 C4 – Lieferumfang"
               }
             ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/jz-jo-6749-c5-front.jpg",
+                "thumb": "img/products/thumbs/jz-jo-6749-c5-front.jpg",
+                "alt": "JZ JO 6749 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jz-jo-6749-c5-links.jpg",
+                "alt": "JZ JO 6749 C5 – Ansicht links"
+              },
+              {
+                "src": "img/products/jz-jo-6749-c5-set.jpg",
+                "alt": "JZ JO 6749 C5 – Lieferumfang"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -1125,7 +1146,7 @@
           "bridge": 16,
           "temple": 118
         },
-        "material": "Kunststoff",
+        "material": "Kunststoff - TR-90",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": false,

@@ -237,10 +237,12 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
 
 test('Success: real models from moonlight.pl page 1 replace the demo SX 201-204 (SUCCESS-1, FILIP 2026-11-30 13:34)', () => {
   const success = D.PRODUCTS.filter((p) => p.collection === 'success');
-  // the listing's order (import refuses another), 11 models, 48 colours
+  // the listing's order (import refuses another), 11 models, 49 colours (48 of page 1 + JZ JO 6749 C5 from page 2,
+  // SUCCESS-1a, FILIP 13:59)
   assert.deepEqual(success.map((p) => p.name), ['GP XS 6769', 'KC XS 6770', 'CG XS 6764', 'IC XS 6765', 'EH XS 6766', 'EZ XS 6767',
     'GL XS 6768', 'C XS 6762', 'AD XS 6763', 'JO 6750', 'JZ JO 6749']);
-  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 48);
+  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 49);
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'jz-jo-6749').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5']);
   assert.ok(!D.PRODUCTS.some((p) => /^sx-/.test(p.id)), 'demo SX models are gone');
   // "more colours" (FILIP 13:43): up to 8 per model, in number order C1..C8 (JO 6750 is c3, c4, c5, c1, c2 on the site)
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'eh-xs-6766').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']);
@@ -263,7 +265,8 @@ test('Success: real models from moonlight.pl page 1 replace the demo SX 201-204 
   }
   assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').colors[0].photos[2].alt, 'JO 6750 C1 – Lieferumfang');
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'gp-xs-6769').size, { lens: 52, bridge: 17, temple: 143 });
-  assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Kunststoff'); // as on the site (FILIP 13:57, P27)
+  // site "Kunststoff" = TR-90 as a rule (FILIP 13:57-13:58, P27)
+  assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Kunststoff - TR-90');
   assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').material, 'PEBAX');
   // "Neu" flag on the site: the XS models yes, JO / JZ JO no
   assert.deepEqual(success.filter((p) => p.isNew).length, 9);
@@ -296,7 +299,7 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
 });
 
 test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FILIP 2026-11-29); Success keeps "Kunststoff" (P27)', () => {
-  // FILIP 2026-11-30 13:57 (P27): Success kids' frames are plastic, not acetate - the site's "Kunststoff" stays there only
+  // FILIP 2026-11-30 13:57-13:58 (P27): Success kids' frames are plastic (TR-90), not acetate - "Kunststoff" only there
   for (const p of D.PRODUCTS) {
     assert.doesNotMatch(p.material, /Azetat/, p.id + ' material');
     if (p.collection !== 'success') assert.doesNotMatch(p.material, /Kunststoff/, p.id + ' material');
