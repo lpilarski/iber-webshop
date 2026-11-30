@@ -208,6 +208,9 @@ test('fetchLive: a hung connection times out and is retried (D35); an error that
     res.end(hang[req.url] || 'ok');
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  // guard: code without a time limit would wait for the hung request forever (and keep this process alive);
+  // after 5 s the server drops every connection, so such code ends in a plain test failure instead
+  const guard = setTimeout(() => { server.closeAllConnections(); server.close(); }, 5000);
   const logged = [];
   const origError = console.error;
   console.error = (m) => logged.push(m);
@@ -236,6 +239,7 @@ test('fetchLive: a hung connection times out and is retried (D35); an error that
     assert.deepEqual((await d.fetchLive(cfg, ['x.js'], odd)).entries.map((e) => e.body.toString()), ['x']);
     assert.deepEqual(logged, ['deploy: x.js: socket hang up - retry 1/2']);
   } finally {
+    clearTimeout(guard);
     console.error = origError;
     server.closeAllConnections();
     server.close();
