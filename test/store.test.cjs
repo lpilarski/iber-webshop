@@ -306,9 +306,19 @@ test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FIL
   }
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
   assert.ok(moloka.some((p) => p.material === 'Acetat'), 'a Moloka model in acetate');
-  assert.ok(moloka.some((p) => p.material === 'Metall / Acetat'), 'a Moloka model in metal and acetate');
+  assert.ok(moloka.some((p) => p.material === 'Edelstahl / Acetat'), 'a Moloka model in metal and acetate');
   // search finds the new word
   assert.ok(S.filterProducts(D.PRODUCTS, null, 'acetat', false).some((p) => p.collection === 'moloka'));
+});
+
+test('materials: a maker metal is "Edelstahl" in every brand, never "Metall" (MAT-2, FILIP 2026-11-30 14:55-14:57)', () => {
+  for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /metal/i, p.id + ' material');
+  const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
+  assert.equal(moloka.filter((p) => p.material === 'Edelstahl').length, 42);
+  assert.equal(moloka.filter((p) => p.material === 'Edelstahl / Acetat').length, 8);
+  assert.equal(S.findProduct(D.PRODUCTS, 'bg-301').material, 'Edelstahl');
+  assert.equal(S.findProduct(D.PRODUCTS, 'nc-501').material, 'Titan');
+  assert.ok(S.filterProducts(D.PRODUCTS, null, 'edelstahl', false).some((p) => p.collection === 'moloka'));
 });
 
 test('photo scale: a model shot with more margin looks as big as the others in every picture box (FILIP 2026-11-29)', () => {

@@ -194,7 +194,7 @@
           "bridge": 20,
           "temple": 140
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": true,
@@ -511,7 +511,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": true,
@@ -587,7 +587,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -663,7 +663,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -739,7 +739,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -815,7 +815,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -891,7 +891,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -987,7 +987,7 @@
           "bridge": 18,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1083,7 +1083,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1179,7 +1179,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1275,7 +1275,7 @@
           "bridge": 20,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1659,7 +1659,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1730,7 +1730,7 @@
           "bridge": 18,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -1826,7 +1826,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2093,7 +2093,7 @@
           "bridge": 20,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2264,7 +2264,7 @@
           "bridge": 21,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2360,7 +2360,7 @@
           "bridge": 22,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2456,7 +2456,7 @@
           "bridge": 17,
           "temple": 142
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2502,7 +2502,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2598,7 +2598,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2694,7 +2694,7 @@
           "bridge": 19,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -2765,7 +2765,7 @@
           "bridge": 20,
           "temple": 142
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4416,7 +4416,7 @@
           "bridge": 16,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4492,7 +4492,7 @@
           "bridge": 16,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4568,7 +4568,7 @@
           "bridge": 18,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4627,7 +4627,7 @@
           "bridge": 16,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4703,7 +4703,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4774,7 +4774,7 @@
           "bridge": 19,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4845,7 +4845,7 @@
           "bridge": 16,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -4941,7 +4941,7 @@
           "bridge": 18,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5037,7 +5037,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5133,7 +5133,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5179,7 +5179,7 @@
           "bridge": 18,
           "temple": 142
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5250,7 +5250,7 @@
           "bridge": 17,
           "temple": 142
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5413,7 +5413,7 @@
           "bridge": 20,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5534,7 +5534,7 @@
           "bridge": 21,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5630,7 +5630,7 @@
           "bridge": 19,
           "temple": 145
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Herren",
         "price": 59.9,
         "isNew": false,
@@ -5684,7 +5684,7 @@
           "bridge": 20,
           "temple": 140
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5771,7 +5771,7 @@
           "bridge": 15,
           "temple": 145
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5867,7 +5867,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -5954,7 +5954,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6074,7 +6074,7 @@
           "bridge": 20,
           "temple": 140
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6487,7 +6487,7 @@
           "bridge": 22,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6558,7 +6558,7 @@
           "bridge": 18,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6629,7 +6629,7 @@
           "bridge": 21,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6700,7 +6700,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6746,7 +6746,7 @@
           "bridge": 19,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -6792,7 +6792,7 @@
           "bridge": 20,
           "temple": 140
         },
-        "material": "Metall",
+        "material": "Edelstahl",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -7059,7 +7059,7 @@
           "bridge": 17,
           "temple": 145
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,
@@ -7159,7 +7159,7 @@
           "bridge": 22,
           "temple": 145
         },
-        "material": "Metall / Acetat",
+        "material": "Edelstahl / Acetat",
         "gender": "Damen",
         "price": 59.9,
         "isNew": false,

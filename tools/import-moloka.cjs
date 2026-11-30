@@ -37,15 +37,16 @@ const VIEW_ALT = {
   detail: 'Detail',
   set: 'Lieferumfang'
 };
-// "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff"
-const MATERIAL = { metal: 'Metall', plastik: 'Acetat', tytan: 'Titan' };
+// "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff".
+// Any metal of a maker is "Edelstahl" in the app, never "Metall" (MAT-2, FILIP 2026-11-30 14:55-14:57: every brand).
+const MATERIAL = { metal: 'Edelstahl', plastik: 'Acetat', tytan: 'Titan' };
 const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 // moonlight.pl (German pages): the site's own words; only values seen on the site so far, anything new stops the import
 // so a person decides (a sunglasses type, another rim). Success "Kunststoff" = "Kunststoff - TR-90" (FILIP 2026-11-30
 // 13:57-13:58, P27: their plastic frames are as a rule TR-90, not acetate; MAT-1 "Acetat" is for Moloka's "plastik");
-// PEBAX is its own material.
+// PEBAX is its own material. Metal = "Edelstahl" as at Moloka (MAT-2), whichever word the site uses.
 const MOONLIGHT = {
-  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'PEBAX' },
+  material: { Kunststoff: 'Kunststoff - TR-90', PEBAX: 'PEBAX', Metall: 'Edelstahl', Edelstahl: 'Edelstahl' },
   gender: { Kinder: 'Kinder' },
   rim: ['Vollrand']
 };
@@ -168,12 +169,13 @@ function moonlightFacts(pages, model) {
     if (!MOONLIGHT.material[p.material]) fail(model + ': unknown material "' + p.material + '"');
     if (!MOONLIGHT.gender[p.gender]) fail(model + ': unknown gender "' + p.gender + '"');
     if (!MOONLIGHT.rim.includes(p.rim)) fail(model + ': unknown rim type "' + p.rim + '"');
-    if (!materials.includes(p.material)) materials.push(p.material);
+    // by the app's word: "Metall" and "Edelstahl" pages of one model are one material
+    if (!materials.includes(MOONLIGHT.material[p.material])) materials.push(MOONLIGHT.material[p.material]);
     if (!genders.includes(p.gender)) genders.push(p.gender);
     if (p.isNew) isNew = true;
   }
   return {
-    material: materials.map((w) => MOONLIGHT.material[w]).join(' / '),
+    material: materials.join(' / '),
     gender: genders.map((w) => MOONLIGHT.gender[w]).join(' & '),
     sun: false,
     isNew
