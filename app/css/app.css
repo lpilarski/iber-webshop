@@ -352,11 +352,15 @@ svg { display: block; }
   font-size: 11px;
   color: var(--ink-2);
 }
-/* own clipping box: a scaled photo (FOTO-2) stays inside its tile */
-.swatch__pic { display: block; aspect-ratio: 1 / 1; background: var(--paper-2); overflow: hidden; border-bottom: 3px solid transparent; }
+/* own clipping box: a scaled photo (FOTO-2) stays inside its tile; rounded like the other small photo boxes
+   (Neu strip, cart line: 12px), ROGI-1 / FILIP I2 */
+.swatch__pic { display: block; aspect-ratio: 1 / 1; background: var(--paper-2); border-radius: 12px; overflow: hidden; }
 .swatch__pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
 .swatch--photo.on { color: var(--ink); font-weight: 500; }
-.swatch--photo.on .swatch__pic { border-bottom-color: var(--ink); }
+/* the bar under the chosen tile sits on top of the colour code, under the rounded box: a border on the box itself
+   would bend with its corners */
+.swatch__pic + span { border-top: 3px solid transparent; padding-top: 4px; }
+.swatch--photo.on .swatch__pic + span { border-top-color: var(--ink); }
 .stock { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 20px; }
 .stock i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .stock--ok { color: var(--ok); }

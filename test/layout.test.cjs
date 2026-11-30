@@ -86,7 +86,13 @@ test('colour tiles (KOLORY-1): real colours as 4 square photo tiles per row, bar
   assert.match(base, /\.swatches--photo \{ display: grid; grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);[^}]*\}/);
   assert.match(base, /\.swatch__pic \{[^}]*aspect-ratio: 1 \/ 1;[^}]*overflow: hidden;[^}]*\}/);
   assert.match(base, /\.swatch__pic img \{[^}]*object-fit: contain;[^}]*mix-blend-mode: multiply;[^}]*\}/);
-  assert.match(base, /\.swatch--photo\.on \.swatch__pic \{ border-bottom-color: var\(--ink\); \}/);
+  // ROGI-1 (FILIP I2, 11:38): the tile is rounded like the other small photo boxes, the bar moved under the box onto the colour code
+  assert.match(base, /\.swatch__pic \{[^}]*border-radius: 12px;[^}]*\}/);
+  assert.match(base, /\.strip__img \{[^}]*border-radius: 12px;[^}]*\}/);
+  assert.match(base, /\.line__img \{[^}]*border-radius: 12px;[^}]*\}/);
+  assert.doesNotMatch(base, /\.swatch__pic \{[^}]*border-bottom/);
+  assert.match(base, /\.swatch__pic \+ span \{ border-top: 3px solid transparent; padding-top: 4px; \}/);
+  assert.match(base, /\.swatch--photo\.on \.swatch__pic \+ span \{ border-top-color: var\(--ink\); \}/);
   assert.doesNotMatch(css, /aspect-ratio: 2 \/ 1/);
   // no media query resizes the tiles: 4 per row on every screen
   assert.doesNotMatch(css.slice(css.indexOf('@media')), /swatch/);
