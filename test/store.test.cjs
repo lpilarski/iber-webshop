@@ -768,3 +768,26 @@ test('thumbnails are used by tiles, the Neu strip, swatches and cart lines; the 
   assert.deepEqual(app.match(/picture\([^)]*\)/g), ['picture(product, colorKey, full)', 'picture(product, color.key, true)',
     'picture(product)', 'picture(own[0])', 'picture(p)', 'picture(p, color.key)']);
 });
+
+test('photo counter (SWIPE-1, FILIP 14:48 "1 z 2"): "1 von 2" on the product gallery, nothing for a single photo', () => {
+  assert.equal(S.photoCounter(0, 2), '1 von 2');
+  assert.equal(S.photoCounter(1, 2), '2 von 2');
+  assert.equal(S.photoCounter(2, 5), '3 von 5');
+  assert.equal(S.photoCounter(0, 1), '');
+  assert.equal(S.photoCounter(0, 0), '');
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  // the counter lives in the gallery only (2+ photos), starts at the first photo and follows the shown photo
+  assert.match(app, /<button class="counter" data-next aria-label="Nächstes Bild">' \+ cameraSvg\(\) \+/);
+  assert.match(app, /'<span class="counter__text">' \+ S\.photoCounter\(0, photos\.length\) \+ '<\/span><\/button>'/);
+  assert.match(app, /counter\.querySelector\('\.counter__text'\)\.textContent = S\.photoCounter\(shotIndex, dots\.length\);/);
+  assert.equal((app.match(/class="counter"/g) || []).length, 1, 'one counter, in gallery()');
+  // a click on the counter shows the next photo, after the last one the first
+  assert.match(app, /var to = dot \? Number\(dot\.getAttribute\('data-shot'\)\) : \(shotIndex \+ 1\) % count;/);
+  // the flash only on a photo change (the scroll handler), never on a re-render
+  assert.equal((app.match(/classList\.add\('flash'\)/g) || []).length, 1);
+  assert.ok(!/ von ' \+ photos/.test(app.replace(/aria-label="Bild ' \+ \(i \+ 1\) \+ ' von ' \+ photos\.length/, '')), 'counter text only from S.photoCounter');
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'css', 'app.css'), 'utf8');
+  // CLIP-ON look: white, 1px black outline, same type as the badges
+  assert.match(css, /\.counter \{[^}]*background: #fff;[^}]*border: 1px solid var\(--ink\);[^}]*font-size: 10\.5px;[^}]*letter-spacing: \.12em;[^}]*text-transform: uppercase;/);
+  assert.match(css, /\.counter\.flash \{ animation: flash \.5s ease-out; \}/);
+});

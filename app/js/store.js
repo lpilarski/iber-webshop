@@ -386,8 +386,14 @@
     return product.sun && !product.clipOn ? 'Sonnenbrille' : '';
   }
 
+  // SWIPE-1 (FILIP 14:48 "1 z 2"): photo counter on the product page gallery, "1 von 2"; nothing for a single photo
+  function photoCounter(index, total) {
+    return total > 1 ? (index + 1) + ' von ' + total : '';
+  }
+
   var api = {
     colorCountLabel: colorCountLabel,
+    photoCounter: photoCounter,
     productBadges: productBadges,
     extraSpecs: extraSpecs,
     sunLabel: sunLabel,

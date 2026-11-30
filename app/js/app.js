@@ -110,7 +110,17 @@
     }).join('') + '</div>' +
       '<div class="gallery__dots">' + photos.map(function (photo, i) {
         return '<button data-shot="' + i + '" aria-label="Bild ' + (i + 1) + ' von ' + photos.length + '"></button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      // SWIPE-1 (FILIP 14:52): counter with the "Brillen-Kamera" in the CLIP-ON look; a click shows the next photo
+      '<button class="counter" data-next aria-label="Nächstes Bild">' + cameraSvg() +
+      '<span class="counter__text">' + S.photoCounter(0, photos.length) + '</span></button>';
+  }
+
+  // "Brillen-Kamera" (SWIPE-1, K2): a camera whose two lenses are spectacle glasses
+  function cameraSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<rect x="1.5" y="7" width="21" height="13" rx="2.5"/><path d="M16 7V5.2h3.5V7"/><rect x="4" y="9" width="2.4" height="1.2" rx=".4"/>' +
+      '<circle cx="7.9" cy="14.6" r="3"/><circle cx="16.1" cy="14.6" r="3"/><path d="M10.9 14q1.1-1.3 2.2 0"/></svg>';
   }
 
   function heartSvg(filled) {
@@ -458,27 +468,39 @@
       bindGallery();
     }
 
-    // keeps the dots in step with swiping and restores the shown photo after a re-render
+    // keeps the dots and the counter in step with swiping and restores the shown photo after a re-render;
+    // the counter flashes only when the photo changes (FILIP 14:52), not on a re-render
     function bindGallery() {
       var g = document.getElementById('gallery');
       if (!g) return;
       var dots = $view.querySelectorAll('[data-shot]');
+      var counter = $view.querySelector('.counter');
       function mark() {
         for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === shotIndex);
+        counter.querySelector('.counter__text').textContent = S.photoCounter(shotIndex, dots.length);
       }
       g.scrollLeft = shotIndex * g.clientWidth;
       mark();
       g.addEventListener('scroll', function () {
         var i = Math.round(g.scrollLeft / Math.max(1, g.clientWidth));
-        if (i !== shotIndex) { shotIndex = i; mark(); }
+        if (i !== shotIndex) {
+          shotIndex = i;
+          mark();
+          counter.classList.remove('flash');
+          void counter.offsetWidth; // restart the animation on every change
+          counter.classList.add('flash');
+        }
       }, { passive: true });
     }
 
     $view.onclick = function (e) {
       var dot = e.target.closest('[data-shot]');
-      if (dot) {
+      var next = e.target.closest('[data-next]');
+      if (dot || next) {
         var g = document.getElementById('gallery');
-        g.scrollTo({ left: Number(dot.getAttribute('data-shot')) * g.clientWidth, behavior: 'smooth' });
+        var count = $view.querySelectorAll('[data-shot]').length;
+        var to = dot ? Number(dot.getAttribute('data-shot')) : (shotIndex + 1) % count;
+        g.scrollTo({ left: to * g.clientWidth, behavior: 'smooth' });
         return;
       }
       var sw = e.target.closest('[data-color]');
