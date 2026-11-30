@@ -188,18 +188,31 @@ function sha(buf) {
 }
 
 // network retries for each live request (D34: one dropped HTTPS connection used to end a 10-minute run of ~2900 files)
-const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000 };
+// D35: each attempt (answer and body) has timeoutMs, so a hung connection becomes a network error that is retried
+const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 60000 };
 
-// one request with its body read: a network error (thrown by fetch or while reading the body, e.g. "terminated")
-// is tried again up to net.tries times in all; any HTTP status is an answer and is returned as is, never retried.
-// The final error names the file, the attempts and the last network error.
+// errors worth another attempt: the time limit, fetch's network failures ("fetch failed", "terminated") and any error
+// while reading the body; anything else thrown by fetch (e.g. "Failed to parse URL") is not retried
+function isNetworkError(err, phase) {
+  if (err && err.name === 'TimeoutError') return true;
+  if (phase === 'body') return true;
+  return err instanceof TypeError && (err.message === 'fetch failed' || err.message === 'terminated');
+}
+
+// one request with its body read: a network error (see isNetworkError) is tried again up to net.tries times in all;
+// any HTTP status is an answer and is returned as is, never retried. The final error names the file, the attempts
+// and the last network error; an error that is not a network error stops at once and names the file.
 async function fetchOnce(url, opts, label, net) {
   for (let attempt = 1; ; attempt++) {
+    let phase = 'fetch';
     try {
-      const res = await net.fetch(url, opts);
+      const res = await net.fetch(url, { ...opts, signal: AbortSignal.timeout(net.timeoutMs) });
+      phase = 'body';
       return { status: res.status, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null };
     } catch (err) {
-      const why = err.cause && err.cause.message ? err.message + ' (' + err.cause.message + ')' : err.message;
+      const why = err && err.name === 'TimeoutError' ? 'no answer within ' + net.timeoutMs + ' ms'
+        : err.cause && err.cause.message ? err.message + ' (' + err.cause.message + ')' : err.message;
+      if (!isNetworkError(err, phase)) throw new Error(label + ': ' + why);
       if (attempt >= net.tries) throw new Error(label + ': network error after ' + attempt + ' attempt(s): ' + why);
       console.error('deploy: ' + label + ': ' + why + ' - retry ' + attempt + '/' + (net.tries - 1));
       await new Promise((r) => setTimeout(r, net.pauseMs));

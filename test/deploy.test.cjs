@@ -167,7 +167,7 @@ test('fetchLive retries a network error (D34): thrown by fetch or while reading 
   const origError = console.error;
   console.error = (m) => logged.push(m);
   try {
-    const net = { fetch: fake, tries: 3, pauseMs: 0 };
+    const net = { fetch: fake, tries: 3, pauseMs: 0, timeoutMs: 1000 };
     const cfg = { url: 'https://x.test/', appUser: 'u', appPass: 'p' };
     const got = await d.fetchLive(cfg, Object.keys(files), net);
     assert.equal(got.anonStatus, 401);
@@ -193,6 +193,54 @@ test('fetchLive retries a network error (D34): thrown by fetch or while reading 
     console.error = origError;
   }
   assert.deepEqual([d.NET.tries, typeof d.NET.fetch], [3, 'function'], 'the real run: 3 attempts in all');
+});
+
+test('fetchLive: a hung connection times out and is retried (D35); an error that is not a network error is not', { timeout: 15000 }, async () => {
+  // a real local server: the first request for each file hangs (no answer / body that never ends), the next one answers
+  const hang = { '/head.js': 'head', '/body.js': 'body' };
+  const seen = [];
+  const server = http.createServer((req, res) => {
+    seen.push(req.url);
+    if (req.url === '/') { res.statusCode = 401; return res.end(); }
+    const first = seen.filter((u) => u === req.url).length === 1;
+    if (first && req.url === '/head.js') return; // never answers
+    if (first && req.url === '/body.js') { res.writeHead(200, { 'content-length': 100 }); return res.write('part'); } // body hangs
+    res.end(hang[req.url] || 'ok');
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const logged = [];
+  const origError = console.error;
+  console.error = (m) => logged.push(m);
+  try {
+    const net = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 0, timeoutMs: 300 };
+    const cfg = { url: 'http://127.0.0.1:' + server.address().port + '/', appUser: 'u', appPass: 'p' };
+    const got = await d.fetchLive(cfg, ['head.js', 'body.js', 'ok.js'], net);
+    assert.deepEqual(got.entries.map((e) => e.rel + ' ' + e.status + ' ' + e.body.toString()), ['head.js 200 head', 'body.js 200 body', 'ok.js 200 ok']);
+    assert.deepEqual(seen, ['/', '/head.js', '/head.js', '/body.js', '/body.js', '/ok.js']);
+    assert.deepEqual(logged, ['deploy: head.js: no answer within 300 ms - retry 1/2', 'deploy: body.js: no answer within 300 ms - retry 1/2']);
+
+    // a bad URL (not a network error): one attempt, the error names the request and is not called "network error"
+    let calls = 0;
+    const counting = { ...net, fetch: (...a) => { calls++; return fetch(...a); } };
+    await assert.rejects(d.fetchLive({ ...cfg, url: 'not a url/' }, [], counting),
+      /^Error: not a url\/ \(without login\): Failed to parse URL from not a url\/ \(Invalid URL\)$/);
+    assert.equal(calls, 1, 'not retried');
+
+    // any error while reading the body counts as a network error, whatever its type
+    let bodyFails = 1;
+    const odd = { ...net, fetch: async (url) => ({ status: 200, arrayBuffer: async () => {
+      if (url.endsWith('x.js') && bodyFails-- > 0) throw new Error('socket hang up');
+      return Buffer.from('x');
+    } }) };
+    logged.length = 0;
+    assert.deepEqual((await d.fetchLive(cfg, ['x.js'], odd)).entries.map((e) => e.body.toString()), ['x']);
+    assert.deepEqual(logged, ['deploy: x.js: socket hang up - retry 1/2']);
+  } finally {
+    console.error = origError;
+    server.closeAllConnections();
+    server.close();
+  }
+  assert.equal(d.NET.timeoutMs, 60000, 'the real run: 60 s per attempt');
 });
 
 test('writeZip writes HEAD:app as a zip and refuses an existing file, a non-.zip name or a path in app/', () => {
