@@ -199,7 +199,7 @@
         '<a class="tile mood mood--photo" href="#/start?c=' + collection.id + '">' +
         '<img class="mood__photo" src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' +
         '<span class="mood__name">' + esc(collection.name) + '</span>' +
-        '<span class="mood__line">' + esc(collection.tagline) + '</span>' +
+        '<span class="mood__line">' + esc(S.moodLine(collection, photo)) + '</span>' +
         '<span class="mood__cta">Kollektion ansehen →</span></a>'
       );
     }

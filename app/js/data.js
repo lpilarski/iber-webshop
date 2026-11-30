@@ -35,9 +35,11 @@
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
       logo: { src: 'img/success-logo.png', width: 2172, height: 724 },
       moodPhotos: ['img/mood/success-1.jpg', 'img/mood/success-2.jpg', 'img/mood/success-3.jpg'], moodPerPage: 1 },
-    { id: 'bergman', name: 'Bergman', tagline: 'Klare Linien, feiner Edelstahl', tone: '#ffffff', light: true,
+    { id: 'bergman', name: 'Bergman', tagline: 'Clip-Ons – Sonnenclip inklusive', tone: '#ffffff', light: true,
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 }, lines: BERGMAN.lines,
-      moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'], moodPerPage: 1 },
+      moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'], moodPerPage: 1,
+      // BERGMAN-5 (FILIP 20:24): the woman in sunglasses gets a sunglasses line - Bergman sunglasses come next
+      moodLines: { 'img/mood/bergman-1-sun.jpg': 'Sonnenbrillen mit Stil' } },
     { id: 'trunique', name: 'Trunique', tagline: 'Charakterstarke Formen', tone: '#ffffff', light: true,
       logo: { src: 'img/trunique-logo.svg', width: 4349, height: 690 },
       moodPhotos: ['img/mood/trunique-1.jpg', 'img/mood/trunique-2.jpg', 'img/mood/trunique-3.jpg'], moodPerPage: 1 },

@@ -200,6 +200,13 @@
     return list[k % list.length];
   }
 
+  // Line under the brand name on a mood card: the photo's own line from collection.moodLines when it has one
+  // (BERGMAN-5, FILIP 20:24: the woman in sunglasses gets a sunglasses line), otherwise the collection's tagline.
+  function moodLine(collection, photo) {
+    var own = collection && collection.moodLines && photo ? collection.moodLines[photo] : null;
+    return own || (collection && collection.tagline) || '';
+  }
+
   // Small seeded random generator (mulberry32): the same seed gives the same numbers in [0, 1), so one page load
   // keeps one feed layout (back to "Alle", resize) and a reload gets a new one (LOSOWO-1).
   function seededRandom(seed) {
@@ -406,6 +413,7 @@
     pageLinks: pageLinks,
     moodPagePlan: moodPagePlan,
     moodPhoto: moodPhoto,
+    moodLine: moodLine,
     toColumns: toColumns,
     fromColumns: fromColumns,
     tileShapes: tileShapes,

@@ -783,13 +783,37 @@ test('pages in the app (STRONA-1): the feed shows one page, "Zurück 1 2 … Wei
   assert.match(app, /'Zurück'/);
   assert.match(app, /'Weiter'/);
   // the brand cards come only from the page plan
-  assert.deepEqual(app.match(/S\.mood\w+\(/g), ['S.moodPhoto(', 'S.moodPagePlan(']);
+  assert.deepEqual(app.match(/S\.mood\w+\(/g), ['S.moodPhoto(', 'S.moodLine(', 'S.moodPagePlan(']);
 });
 
 test('NCE tagline (NCE-1, FILIP 20:14): "Unsere Klassiker" instead of "Titan und Leichtigkeit"', () => {
   const nce = D.COLLECTIONS.find((c) => c.id === 'nce');
   assert.equal(nce.tagline, 'Unsere Klassiker');
   assert.ok(D.COLLECTIONS.every((c) => !/Leichtigkeit/.test(c.tagline)));
+});
+
+test('Bergman tagline (BERGMAN-5, P33 FILIP 20:22 "zmien na clipy"): about the clips, not the steel', () => {
+  const bergman = D.COLLECTIONS.find((c) => c.id === 'bergman');
+  assert.equal(bergman.tagline, 'Clip-Ons – Sonnenclip inklusive');
+  assert.ok(D.COLLECTIONS.every((c) => !/Klare Linien|feiner Edelstahl/.test(c.tagline)));
+});
+
+test('mood card line (BERGMAN-5, FILIP 20:24): the photo\'s own line, else the collection tagline', () => {
+  const c = { tagline: 'T', moodPhotos: ['x', 'y'], moodLines: { y: 'Y' } };
+  assert.equal(S.moodLine(c, 'x'), 'T');
+  assert.equal(S.moodLine(c, 'y'), 'Y');
+  assert.equal(S.moodLine({ tagline: 'T' }, 'x'), 'T');
+  assert.equal(S.moodLine(c, null), 'T');
+  const bergman = D.COLLECTIONS.find((b) => b.id === 'bergman');
+  assert.equal(S.moodLine(bergman, 'img/mood/bergman-1-sun.jpg'), 'Sonnenbrillen mit Stil');
+  assert.equal(S.moodLine(bergman, 'img/mood/bergman-2-korrektion.jpg'), 'Clip-Ons – Sonnenclip inklusive');
+  // every own line belongs to a photo of that collection (no line left for a photo that is gone)
+  for (const col of D.COLLECTIONS) {
+    for (const src of Object.keys(col.moodLines || {})) assert.ok(col.moodPhotos.includes(src), col.id + ' ' + src);
+  }
+  // the photo card's line comes from moodLine, not straight from collection.tagline
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.match(app, /esc\(S\.moodLine\(collection, photo\)\)/);
 });
 
 test('colour count on the home feed tile (FARBEN-1): "N Farben" from 2 colours, "1 Farbe" for one (P19)', () => {
