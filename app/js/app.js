@@ -64,6 +64,7 @@
 
   // tile backgrounds: soft warm tones, kept light (JASNO-1: FILIP 13:39, each tone halfway to white, same hue)
   var TONES = ['#f7f6f3', '#f4f2ee', '#faf9f7', '#f1eeea', '#f6f5f3'];
+  // tile picture shapes; which one a tile gets = its place in the grid (S.tileShapes, STRONA-2), not its product
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
   // style attribute that scales a photo shot with more margin to the frame size of the others (FOTO-2);
@@ -151,13 +152,13 @@
   }
 
   // ---------- tiles ----------
-  // withColors (FARBEN-1): only the home feed shows the colour count next to the name
-  function tile(product, index, withColors) {
+  // withColors (FARBEN-1): only the home feed shows the colour count next to the name; ratio = picture shape (RATIOS)
+  function tile(product, index, withColors, ratio) {
     var fav = state.favs.indexOf(product.id) >= 0;
     var colors = withColors ? S.colorCountLabel(product) : '';
     return (
       '<article class="tile">' +
-      '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + RATIOS[index % RATIOS.length] +
+      '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + ratio +
       ';background:' + TONES[index % TONES.length] + '">' + picture(product) +
       (product.isNew ? '<span class="tag">Neu</span>' : '') + '</a>' +
       '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
@@ -204,12 +205,19 @@
     }
     var n = masonryCols();
     var moods = mood ? moodPlanFor(mood, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
-    var cells = mixMoods(products.map(function (p, i) { return tile(p, i, withColors); }), moods, mood, n);
+    // products as { p, i } between the card strings, then each product tile with the shape of its cell
+    var items = mixMoods(products.map(function (p, i) { return { p: p, i: i }; }), moods, mood, n);
+    var shapes = S.tileShapes(items.map(isCardItem), n, RATIOS.length);
+    var cells = items.map(function (x, cell) {
+      return isCardItem(x) ? x : tile(x.p, x.i, withColors, RATIOS[shapes[cell]]);
+    });
     return '<div class="masonry' + (moods.length ? ' masonry--mood' : '') + '" data-cols="' + n + '"' +
       (moods.length ? ' data-mood="' + mood.total + ',' + mood.page + '"' : '') + '>' + S.toColumns(cells, n).map(function (col) {
       return '<div class="masonry__col">' + col.join('') + '</div>';
     }).join('') + '</div>';
   }
+
+  function isCardItem(x) { return typeof x === 'string'; }
 
   // column count of the feed = --cols in app.css (2 on a phone, 3 / 4 / 5 on wider screens, same breakpoints as before)
   function masonryCols() {
@@ -238,18 +246,23 @@
   }
 
   // a resize across a breakpoint lays the same tile elements out in the new column count (no re-render: search
-  // field, scroll position and loaded photos stay); in "Alle" the brand cards move to the plan for that count
+  // field, scroll position and loaded photos stay); in "Alle" the brand cards move to the plan for that count, and every
+  // product tile takes the shape of its new cell (STRONA-2)
+  function isMoodEl(el) { return el.classList.contains('mood'); }
   function relayoutMasonry() {
     var n = masonryCols();
     [].forEach.call(document.querySelectorAll('.masonry'), function (m) {
       if (Number(m.getAttribute('data-cols')) === n) return;
       var cells = S.fromColumns([].map.call(m.children, function (col) { return [].slice.call(col.children); }));
       if (m.classList.contains('masonry--mood')) {
-        var isMood = function (el) { return el.classList.contains('mood'); };
-        var products = cells.filter(function (el) { return !isMood(el); });
+        var products = cells.filter(function (el) { return !isMoodEl(el); });
         var at = m.getAttribute('data-mood').split(',');
-        cells = mixMoods(products, cells.filter(isMood), { total: Number(at[0]), page: Number(at[1]) }, n);
+        cells = mixMoods(products, cells.filter(isMoodEl), { total: Number(at[0]), page: Number(at[1]) }, n);
       }
+      var shapes = S.tileShapes(cells.map(isMoodEl), n, RATIOS.length);
+      cells.forEach(function (el, cell) {
+        if (shapes[cell] >= 0) el.querySelector('.tile__img').style.aspectRatio = RATIOS[shapes[cell]];
+      });
       m.textContent = '';
       S.toColumns(cells, n).forEach(function (list) {
         var col = document.createElement('div');
@@ -292,18 +305,21 @@
       '<div id="neu-strip"></div>' +
       '<div id="feed"></div>';
 
-    // STRONA-1: D.FEED.perPage products a page, page number in the address (p, Wstecz goes back a page); brand cards
-    // only in "Alle" without a search, on the pages 1 .. D.FEED.moodPages
+    // STRONA-1: pages with the number in the address (p, Wstecz goes back a page); brand cards only in "Alle" without a
+    // search, on the pages 1 .. D.FEED.moodPages. STRONA-2: D.FEED.perPage tiles a page, the brand cards included (S.feedPages)
     var base = '#/start' + (c ? '?c=' + c.id + (line ? '&l=' + line.id : '') : '');
     function feedList() {
       return S.filterProducts(D.PRODUCTS, c ? c.id : null, state.query, false, line ? line.id : null);
     }
-    var page = S.pageOf(params.p, S.pageCount(feedList().length, D.FEED.perPage));
+    function withCards() { return !c && !state.query.trim(); }
+    function feedPages(list) { return S.feedPages(list.length, withCards() ? D.COLLECTIONS : [], D.FEED); }
+    var page = S.pageOf(params.p, feedPages(feedList()).length);
     function renderFeed() {
       var list = feedList();
-      var showStrip = !c && !state.query.trim();
-      var pages = S.pageCount(list.length, D.FEED.perPage);
-      var shown = S.pageSlice(list, page, D.FEED.perPage);
+      var showStrip = withCards();
+      var all = feedPages(list);
+      var pages = all.length;
+      var shown = list.slice(all[page - 1].start, all[page - 1].start + all[page - 1].count);
       var mood = showStrip && { total: list.length, page: page };
       document.getElementById('neu-strip').innerHTML = showStrip ? neuStrip() : '';
       document.getElementById('feed').innerHTML =

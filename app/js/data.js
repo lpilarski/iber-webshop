@@ -122,9 +122,10 @@
     }
   ];
 
-  // Pages of the home feed (STRONA-1): perPage products a page (FILIP 21:15 "48", P22), brand cards only on
-  // pages 1 .. moodPages (FILIP 21:19 "na stronie 1 i 2, od 3 same oprawy"); brand cards do not count towards perPage.
-  var FEED = { perPage: 48, moodPages: 2 };
+  // Pages of the home feed: perPage tiles a page, brand cards included (STRONA-2, FILIP 04:32-04:35: 60 = full rows in
+  // 2, 3, 4 and 5 columns; "Alle" pages with cards = 54 frames + 6 cards; 48 before, STRONA-1), brand cards only on
+  // pages 1 .. moodPages (FILIP 21:19 "na stronie 1 i 2, od 3 same oprawy").
+  var FEED = { perPage: 60, moodPages: 2 };
 
   var DEMO_CUSTOMER = { company: 'Optik Muster GmbH (Demo)', customerNo: '10042', city: 'Berlin' };
 

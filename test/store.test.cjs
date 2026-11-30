@@ -349,27 +349,85 @@ test('seededRandom: same seed = same numbers in [0, 1), another seed = other num
 // the plan laid out as the feed: cell of a card = its product index + cards before it (as mixMoods in app.js)
 function moodCells(plan) { return plan.map((m, b) => m.before + b); }
 
-test('pages of the feed (STRONA-1, FILIP 21:15 "48"): page count, slices, p from the address', () => {
-  assert.deepEqual(D.FEED, { perPage: 48, moodPages: 2 });
-  assert.equal(S.pageCount(0, 48), 1);
-  assert.equal(S.pageCount(1, 48), 1);
-  assert.equal(S.pageCount(48, 48), 1);
-  assert.equal(S.pageCount(49, 48), 2);
-  assert.equal(S.pageCount(96, 48), 2);
-  assert.equal(S.pageCount(97, 48), 3);
+// products of every page of feedPages: counts only
+function pageCounts(total, cols, feed) { return S.feedPages(total, cols, feed).map((p) => p.count); }
+
+test('pages of the feed (STRONA-1, STRONA-2 "60" FILIP 04:35): page sizes, p from the address', () => {
+  assert.deepEqual(D.FEED, { perPage: 60, moodPages: 2 });
+  // without brand cards (a brand, a line, a search): 60 products a page, an empty list is one empty page
+  assert.deepEqual(pageCounts(0, [], D.FEED), [0]);
+  assert.deepEqual(pageCounts(1, [], D.FEED), [1]);
+  assert.deepEqual(pageCounts(60, [], D.FEED), [60]);
+  assert.deepEqual(pageCounts(61, [], D.FEED), [60, 1]);
+  assert.deepEqual(pageCounts(85, [], D.FEED), [60, 25]);
+  assert.deepEqual(pageCounts(121, [], D.FEED), [60, 60, 1]);
   // p from the address: garbage, 0 or negative = page 1, past the end = the last page
   for (const [p, want] of [[undefined, 1], ['', 1], ['abc', 1], ['0', 1], ['-3', 1], ['1', 1], ['2', 2], ['3', 3], ['4', 3], ['99', 3], ['2x', 2]]) {
     assert.equal(S.pageOf(p, 3), want, 'p=' + p);
   }
   assert.equal(S.pageOf('5', 1), 1);
-  // slices: every product exactly once, in order, at most 48 a page
-  const list = Array.from({ length: 71 }, (_, i) => i);
-  const pages = [1, 2].map((p) => S.pageSlice(list, p, 48));
-  assert.deepEqual(pages.map((x) => x.length), [48, 23]);
-  assert.deepEqual([].concat(...pages), list);
-  assert.deepEqual(S.pageSlice(list, 3, 48), []);
-  // the real feed today: 71 frames = 2 pages
-  assert.equal(S.pageCount(D.PRODUCTS.length, D.FEED.perPage), Math.ceil(D.PRODUCTS.length / 48));
+  // "Alle" (cards on pages 1 and 2): the cards count towards the 60 tiles, so 54 products + 6 cards, from page 3 60 products
+  assert.deepEqual(S.feedPages(101, D.COLLECTIONS, D.FEED), [{ start: 0, count: 54, cards: 6 }, { start: 54, count: 47, cards: 6 }]);
+  assert.deepEqual(pageCounts(200, D.COLLECTIONS, D.FEED), [54, 54, 60, 32]);
+  // every product exactly once, in order; every page but the last = 60 tiles; cards = what the page plan shows
+  for (const cols of [[], PAGE_COLS, D.COLLECTIONS]) {
+    for (let total = 0; total <= 260; total++) {
+      const pages = S.feedPages(total, cols, D.FEED);
+      const where = cols.length + ' collections, ' + total;
+      pages.forEach((p, i) => {
+        assert.equal(p.start, i ? pages[i - 1].start + pages[i - 1].count : 0, where + ' start ' + i);
+        if (i < pages.length - 1) assert.equal(p.count + p.cards, 60, where + ' tiles on page ' + (i + 1));
+        assert.equal(p.cards, S.moodPagePlan(total, i + 1, cols, 4, 7, D.FEED).length, where + ' cards on page ' + (i + 1));
+        if (i >= 2) assert.equal(p.cards, 0, where + ' no cards from page 3');
+      });
+      assert.equal(pages[pages.length - 1].start + pages[pages.length - 1].count, total, where + ' all products');
+      assert.ok(pages.every((p) => p.count > 0) || total === 0, where + ' no empty page');
+    }
+  }
+  // p from the address: garbage, 0 or negative = page 1, past the end = the last page (pageOf, as before)
+  assert.equal(S.pageOf('3', S.feedPages(101, D.COLLECTIONS, D.FEED).length), 2);
+});
+
+test('tile shapes by place in the grid (STRONA-2, FILIP 04:33 phone): every column runs through all shapes, columns end level', () => {
+  // heights of the 6 RATIOS of app.js (height / width) and a brand card (aspect-ratio 3 / 4.4 in app.css), name lines ~0.3
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  const ratios = app.match(/var RATIOS = \[([^\]]+)\]/)[1].match(/'[^']+'/g).map((x) => x.slice(1, -1).split(' / ').map(Number));
+  assert.equal(ratios.length, 6);
+  const H = ratios.map(([w, h]) => h / w);
+  const META = 0.3;
+  const CARD = 4.4 / 3;
+  const tile = H.reduce((a, b) => a + b) / H.length + META;
+  function spread(isCard, n) {
+    const shapes = S.tileShapes(isCard, n, H.length);
+    const cols = Array(n).fill(0);
+    shapes.forEach((s, cell) => { cols[cell % n] += s < 0 ? CARD : H[s] + META; });
+    return (Math.max(...cols) - Math.min(...cols)) / tile;
+  }
+  // the old pattern (shape = product index % 6) for comparison: on a phone 48 products left ~5 tiles of space
+  const old = Array(2).fill(0);
+  for (let i = 0; i < 48; i++) old[i % 2] += H[i % 6] + META;
+  assert.ok((Math.max(...old) - Math.min(...old)) / tile > 5, 'the gap FILIP saw');
+  for (const n of [2, 3, 4, 5]) {
+    // a full page without cards (brand, line, search) and a full "Alle" page with its 6 cards, many layouts
+    assert.ok(spread(Array(60).fill(false), n) < 0.5, n + ' columns, 60 products');
+    for (let seed = 1; seed <= 100; seed++) {
+      const plan = S.moodPagePlan(101, 1, D.COLLECTIONS, n, seed, D.FEED);
+      const at = new Set(plan.map((m) => m.before));
+      const isCard = [];
+      for (let i = 0; i < 54; i++) { if (at.has(i)) isCard.push(true); isCard.push(false); }
+      assert.equal(isCard.length, 60);
+      assert.ok(spread(isCard, n) < 0.6, n + ' columns, seed ' + seed + ': ' + spread(isCard, n).toFixed(2));
+    }
+    // each column: shapes in turn; neighbours in a row never the same shape
+    const shapes = S.tileShapes(Array(60).fill(false), n, 6);
+    for (let cell = 0; cell < 60; cell++) {
+      const above = cell - n;
+      if (above >= 0) assert.equal(shapes[cell], (shapes[above] + 1) % 6, n + ' cell ' + cell);
+      if (cell % n) assert.notEqual(shapes[cell], shapes[cell - 1], n + ' row neighbours ' + cell);
+    }
+  }
+  // brand cards keep no shape and do not break their column's turn
+  assert.deepEqual(S.tileShapes([false, true, false, false, false], 2, 6), [0, -1, 1, 1, 2]);
 });
 
 test('page numbers (STRONA-1): all up to 7 pages, otherwise first, last, current with neighbours and "…" gaps', () => {
@@ -400,18 +458,19 @@ test('page numbers (STRONA-1): all up to 7 pages, otherwise first, last, current
 // fake collections as in data.js: 'a' 2 a page (Moloka), the others 1, 'e' at most 2 in the whole feed (NCE)
 const PAGE_COLS = [{ id: 'a', moodPerPage: 2 }, { id: 'b', moodPerPage: 1 }, { id: 'c', moodPerPage: 1 }, { id: 'd', moodPerPage: 1 },
   { id: 'e', moodPerPage: 1, moodMax: 2 }];
-const FEED2 = { perPage: 48, moodPages: 2 };
+const FEED2 = { perPage: 60, moodPages: 2 };
 
 test('brand cards on a page (STRONA-1, FILIP 21:18/21:19): 2 a + 1 each other = 6 on pages 1 and 2, none from page 3', () => {
   const count = (plan) => plan.reduce((m, x) => { m[x.collection.id] = (m[x.collection.id] || 0) + 1; return m; }, {});
-  for (const total of [12, 16, 20, 21, 30, 48, 49, 60, 69, 71, 91, 96, 97, 150, 300]) {
-    const pages = S.pageCount(total, 48);
+  for (const total of [12, 16, 20, 21, 30, 48, 49, 54, 55, 60, 66, 69, 71, 91, 96, 97, 108, 109, 150, 300]) {
+    const sizes = pageCounts(total, PAGE_COLS, FEED2);
+    const pages = sizes.length;
     for (const n of [2, 3, 4, 5]) {
       for (let seed = 1; seed <= 60; seed++) {
         const seen = {};
         for (let page = 1; page <= pages + 1; page++) {
           const plan = S.moodPagePlan(total, page, PAGE_COLS, n, seed, FEED2);
-          const len = Math.min(48, Math.max(0, total - (page - 1) * 48));
+          const len = sizes[page - 1] || 0;
           const where = 'total ' + total + ' page ' + page + ' n ' + n + ' seed ' + seed;
           if (page > 2 || page > pages) { assert.deepEqual(plan, [], where + ': no cards from page 3'); continue; }
           // the composition of every page with cards, the short last one too
@@ -441,8 +500,8 @@ test('brand cards on a page (STRONA-1, FILIP 21:18/21:19): 2 a + 1 each other = 
             seen[m.collection.id] = m.k + 1;
           }
         }
-        // 'e' (NCE, moodMax 2) twice in the whole feed when there are 2 full pages with cards
-        if (total >= 60) assert.equal(seen.e, 2, 'total ' + total + ' seed ' + seed);
+        // 'e' (NCE, moodMax 2) twice in the whole feed when page 2 has its 6 cards (54 + 12 products)
+        if (total >= 66) assert.equal(seen.e, 2, 'total ' + total + ' seed ' + seed);
       }
     }
   }
@@ -504,7 +563,7 @@ test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1, STRONA-1): ev
   // every collection has campaign photos now (NCE-1): no frame card left in the feed
   assert.deepEqual(D.COLLECTIONS.map((c) => c.id).sort(), Object.keys(MOOD_PHOTOS).sort());
   const total = D.PRODUCTS.length;
-  const pages = S.pageCount(total, D.FEED.perPage);
+  const pages = S.feedPages(total, D.COLLECTIONS, D.FEED).length;
   assert.ok(pages >= 2, 'the real feed has 2 pages or more');
   for (const id of Object.keys(MOOD_PHOTOS)) {
     const want = MOOD_PHOTOS[id];
@@ -538,7 +597,11 @@ test('mood cards in "Alle" with campaign photos (NOTO-1..3, NCE-1, STRONA-1): ev
 
 test('pages in the app (STRONA-1): the feed shows one page, "Zurück 1 2 … Weiter" under it, p in the address', () => {
   const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
-  assert.match(app, /var shown = S\.pageSlice\(list, page, D\.FEED\.perPage\);/);
+  assert.match(app, /var shown = list\.slice\(all\[page - 1\]\.start, all\[page - 1\]\.start \+ all\[page - 1\]\.count\);/);
+  assert.match(app, /S\.feedPages\(list\.length, withCards\(\) \? D\.COLLECTIONS : \[\], D\.FEED\)/);
+  // the tile shape comes from the grid (STRONA-2), on render and on a resize
+  assert.equal(app.match(/S\.tileShapes\(/g).length, 2);
+  assert.doesNotMatch(app, /RATIOS\[index/);
   assert.match(app, /var mood = showStrip && \{ total: list\.length, page: page \};/);
   assert.match(app, /masonry\(shown, mood, true\) \+ pager\(page, pages, base\)/);
   assert.match(app, /var page = S\.pageOf\(params\.p, /);

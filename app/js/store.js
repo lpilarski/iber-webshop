@@ -164,6 +164,23 @@
     return cols;
   }
 
+  // Height pattern of the feed tiles (STRONA-2, FILIP 04:33 phone photo): shape s of `shapes` patterns for every cell of a
+  // grid in n columns (toColumns), -1 for a brand card (isCard[cell]). Before, a tile's shape came from its product
+  // index, so on a phone (2 columns) the left column got only the tall shapes of the 6 and the right one only the short
+  // ones (48 products: ~5 tiles of empty space under the right column). Now the k-th product tile of column c gets
+  // shape (k + c) % shapes: every column runs through all shapes in turn, so the columns end level (to under half a
+  // tile, brand cards too), and neighbours in a row still differ.
+  function tileShapes(isCard, n, shapes) {
+    n = Math.max(1, Math.floor(n) || 1);
+    var seen = [];
+    for (var c = 0; c < n; c++) seen.push(0);
+    return isCard.map(function (card, cell) {
+      if (card) return -1;
+      var col = cell % n;
+      return (seen[col]++ + col) % shapes;
+    });
+  }
+
   // the list back from its columns (inverse of toColumns), to lay the same tiles out again for another column count
   function fromColumns(cols) {
     var items = [];
@@ -196,10 +213,33 @@
     };
   }
 
-  // ---------- pages of the home feed (STRONA-1, FILIP 21:13-21:19) ----------
-  // number of pages for `total` products, perPage on a page; an empty list is still one (empty) page
-  function pageCount(total, perPage) {
-    return Math.max(1, Math.ceil(total / perPage));
+  // ---------- pages of the home feed (STRONA-1, FILIP 21:13-21:19; STRONA-2, FILIP 04:32-04:35) ----------
+  // cards of collection c on one page when `used` of its cards were shown on the pages before (moodPerPage, moodMax)
+  function cardsOf(c, used) {
+    var max = c.moodMax >= 0 ? c.moodMax : Infinity;
+    return Math.max(0, Math.min(c.moodPerPage || 0, max - used));
+  }
+
+  // The pages of a feed of `total` products: feed.perPage TILES a page (STRONA-2: 60, divisible by 2, 3, 4 and 5 columns,
+  // so every full page ends in a full row), brand cards included - on the pages 1 .. feed.moodPages with collections
+  // (the "Alle" feed) a page is 54 products + 6 cards. collections = [] for a feed without cards (brand, line, search).
+  // Returns [{ start, count, cards }] (products start .. start + count - 1, number of brand cards); an empty list is
+  // still one (empty) page. The number of cards does not depend on the seed (only the short last page cuts them).
+  function feedPages(total, collections, feed) {
+    var pages = [];
+    var used = collections.map(function () { return 0; });
+    var start = 0;
+    do {
+      var take = collections.map(function (c, i) { return pages.length < feed.moodPages ? cardsOf(c, used[i]) : 0; });
+      var want = take.reduce(function (s, x) { return s + x; }, 0);
+      var count = total ? Math.max(1, Math.min(total - start, feed.perPage - want)) : 0;
+      var cards = Math.min(want, Math.floor(count / 2));
+      // a page with all its cards uses them up; a page that cut them is the last one, nothing comes after it
+      take.forEach(function (x, i) { used[i] += x; });
+      pages.push({ start: start, count: count, cards: cards });
+      start += count;
+    } while (start < total);
+    return pages;
   }
 
   // page number from the address (#/start?...&p=2): not a number or below 1 = page 1, past the end = the last page
@@ -207,11 +247,6 @@
     var p = parseInt(value, 10);
     if (!(p >= 1)) return 1;
     return Math.min(p, Math.max(1, pages));
-  }
-
-  // the products of one page (page 1 = the first perPage)
-  function pageSlice(list, page, perPage) {
-    return list.slice((page - 1) * perPage, page * perPage);
   }
 
   // Page numbers under the grid: every page up to 7, otherwise the first, the last and the current one with its
@@ -248,9 +283,7 @@
   function pageCards(collections, used, rand, count) {
     var list = [];
     collections.forEach(function (c, i) {
-      var max = c.moodMax >= 0 ? c.moodMax : Infinity;
-      var take = Math.max(0, Math.min(c.moodPerPage || 0, max - used[i]));
-      for (var t = 0; t < take; t++) list.push(i);
+      for (var t = cardsOf(c, used[i]); t > 0; t--) list.push(i);
     });
     function twice() {
       for (var a = 1; a < list.length; a++) if (list[a] === list[a - 1]) return true;
@@ -303,18 +336,18 @@
     return search(0, 0, true) || search(0, 0, false) || blocks.map(function (list) { return list[0]; });
   }
 
-  // Brand cards of page `page` of "Alle" with `total` products in n columns. feed = { perPage, moodPages } (data.js):
-  // only pages 1 .. moodPages have cards (FILIP 21:19 "od 3 same oprawy"), placed by placeCards (LOSOWO-1 on every
+  // Brand cards of page `page` of "Alle" with `total` products in n columns. feed = { perPage, moodPages } (data.js), the
+  // pages as feedPages (cards count towards perPage): only pages 1 .. moodPages have cards (FILIP 21:19 "od 3 same oprawy"), placed by placeCards (LOSOWO-1 on every
   // page). The collections come first from the page's generator, so card b is the same card for every n (resize).
   // k = the k-th card of its collection over the whole feed (its k-th photo), so page 2 goes on with the next photos.
   // Returns [{ before, collection, k }] in page order.
   function moodPagePlan(total, page, collections, n, seed, feed) {
     n = Math.max(1, Math.floor(n) || 1);
-    var pages = pageCount(total, feed.perPage);
-    if (!collections.length || page < 1 || page > Math.min(pages, feed.moodPages)) return [];
+    var pages = feedPages(total, collections, feed);
+    if (!collections.length || page < 1 || page > Math.min(pages.length, feed.moodPages)) return [];
     var used = collections.map(function () { return 0; });
     for (var q = 1; q <= page; q++) {
-      var count = Math.min(feed.perPage, total - (q - 1) * feed.perPage);
+      var count = pages[q - 1].count;
       var rand = pageRandom(seed, q);
       var cards = pageCards(collections, used, rand, count);
       if (q < page) {
@@ -338,14 +371,14 @@
   var api = {
     colorCountLabel: colorCountLabel,
     seededRandom: seededRandom,
-    pageCount: pageCount,
+    feedPages: feedPages,
     pageOf: pageOf,
-    pageSlice: pageSlice,
     pageLinks: pageLinks,
     moodPagePlan: moodPagePlan,
     moodPhoto: moodPhoto,
     toColumns: toColumns,
     fromColumns: fromColumns,
+    tileShapes: tileShapes,
     photoScale: photoScale,
     photoCutsFrame: photoCutsFrame,
     formatEUR: formatEUR,
