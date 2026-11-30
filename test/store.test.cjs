@@ -263,7 +263,7 @@ test('Success: real models from moonlight.pl page 1 replace the demo SX 201-204 
   }
   assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').colors[0].photos[2].alt, 'JO 6750 C1 – Lieferumfang');
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'gp-xs-6769').size, { lens: 52, bridge: 17, temple: 143 });
-  assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Acetat'); // site "Kunststoff", MAT-1
+  assert.equal(S.findProduct(D.PRODUCTS, 'gp-xs-6769').material, 'Kunststoff'); // as on the site (FILIP 13:57, P27)
   assert.equal(S.findProduct(D.PRODUCTS, 'jo-6750').material, 'PEBAX');
   // "Neu" flag on the site: the XS models yes, JO / JZ JO no
   assert.deepEqual(success.filter((p) => p.isNew).length, 9);
@@ -295,8 +295,12 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'zorella')), zorella);
 });
 
-test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FILIP 2026-11-29)', () => {
-  for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /Kunststoff|Azetat/, p.id + ' material');
+test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FILIP 2026-11-29); Success keeps "Kunststoff" (P27)', () => {
+  // FILIP 2026-11-30 13:57 (P27): Success kids' frames are plastic, not acetate - the site's "Kunststoff" stays there only
+  for (const p of D.PRODUCTS) {
+    assert.doesNotMatch(p.material, /Azetat/, p.id + ' material');
+    if (p.collection !== 'success') assert.doesNotMatch(p.material, /Kunststoff/, p.id + ' material');
+  }
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
   assert.ok(moloka.some((p) => p.material === 'Acetat'), 'a Moloka model in acetate');
   assert.ok(moloka.some((p) => p.material === 'Metall / Acetat'), 'a Moloka model in metal and acetate');

@@ -74,7 +74,7 @@
           "bridge": 17,
           "temple": 143
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -167,7 +167,7 @@
           "bridge": 16,
           "temple": 130
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -243,7 +243,7 @@
           "bridge": 20,
           "temple": 125
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -387,7 +387,7 @@
           "bridge": 18,
           "temple": 125
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -548,7 +548,7 @@
           "bridge": 19,
           "temple": 132
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -624,7 +624,7 @@
           "bridge": 17,
           "temple": 138
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -700,7 +700,7 @@
           "bridge": 17,
           "temple": 140
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -793,7 +793,7 @@
           "bridge": 15,
           "temple": 125
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -886,7 +886,7 @@
           "bridge": 17,
           "temple": 127
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": true,
@@ -1125,7 +1125,7 @@
           "bridge": 16,
           "temple": 118
         },
-        "material": "Acetat",
+        "material": "Kunststoff",
         "gender": "Kinder",
         "price": 32.9,
         "isNew": false,

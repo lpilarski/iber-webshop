@@ -41,10 +41,10 @@ const VIEW_ALT = {
 const MATERIAL = { metal: 'Metall', plastik: 'Acetat', tytan: 'Titan' };
 const GENDER = { damskie: 'Damen', meskie: 'Herren' };
 // moonlight.pl (German pages): the site's own words; only values seen on the site so far, anything new stops the import
-// so a person decides (a sunglasses type, another rim). "Kunststoff" -> "Acetat": FILIP 2026-11-29 12:13 "zamiast
-// Kunststoff zrob wszedzie Acetat" (MAT-1, test "never Kunststoff"); PEBAX is its own material and stays.
+// so a person decides (a sunglasses type, another rim). Success "Kunststoff" stays Kunststoff (FILIP 2026-11-30 13:57,
+// P27: kids' plastic frames are not acetate; MAT-1 "Acetat" is for Moloka's "plastik"); PEBAX is its own material.
 const MOONLIGHT = {
-  material: { Kunststoff: 'Acetat', PEBAX: 'PEBAX' },
+  material: { Kunststoff: 'Kunststoff', PEBAX: 'PEBAX' },
   gender: { Kinder: 'Kinder' },
   rim: ['Vollrand']
 };
