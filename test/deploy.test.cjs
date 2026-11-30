@@ -193,7 +193,8 @@ test('main: a bad argument or --help returns 2 before the settings file is read;
   const said = [];
   console.error = (s) => said.push(String(s));
   try {
-    for (const argv of [['--help'], ['--check-onyl'], [], ['--dry-run', '--upload'], ['--upload', '-h']]) {
+    // ['--upload', '--check-onyl']: a typo next to a real mode must stop too (the settings file is missing, so no network)
+    for (const argv of [['--help'], ['--check-onyl'], [], ['--dry-run', '--upload'], ['--upload', '-h'], ['--upload', '--check-onyl']]) {
       said.length = 0;
       assert.equal(await d.main([...argv, '--env', missing]), 2, argv.join(' '));
       assert.match(said.join('\n'), /^(deploy: .*\n)?Usage: node tools\/deploy\.cjs <mode>/, argv.join(' '));
