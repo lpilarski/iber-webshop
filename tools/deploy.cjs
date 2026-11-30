@@ -187,15 +187,35 @@ function sha(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+// network retries for each live request (D34: one dropped HTTPS connection used to end a 10-minute run of ~2900 files)
+const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000 };
+
+// one request with its body read: a network error (thrown by fetch or while reading the body, e.g. "terminated")
+// is tried again up to net.tries times in all; any HTTP status is an answer and is returned as is, never retried.
+// The final error names the file, the attempts and the last network error.
+async function fetchOnce(url, opts, label, net) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await net.fetch(url, opts);
+      return { status: res.status, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null };
+    } catch (err) {
+      const why = err.cause && err.cause.message ? err.message + ' (' + err.cause.message + ')' : err.message;
+      if (attempt >= net.tries) throw new Error(label + ': network error after ' + attempt + ' attempt(s): ' + why);
+      console.error('deploy: ' + label + ': ' + why + ' - retry ' + attempt + '/' + (net.tries - 1));
+      await new Promise((r) => setTimeout(r, net.pauseMs));
+    }
+  }
+}
+
 // the live site: status without login, and (with the app login) each file's status and body
-async function fetchLive(cfg, files) {
-  const anon = await fetch(cfg.url, { redirect: 'manual' });
+async function fetchLive(cfg, files, net = NET) {
+  const anon = await fetchOnce(cfg.url, { redirect: 'manual' }, cfg.url + ' (without login)', net);
   const live = { anonStatus: anon.status, entries: [] };
   if (!cfg.appUser) return live;
   const auth = 'Basic ' + Buffer.from(cfg.appUser + ':' + cfg.appPass).toString('base64');
   for (const rel of files) {
-    const res = await fetch(cfg.url + encodePath(rel), { headers: { Authorization: auth } });
-    live.entries.push({ rel, status: res.status, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null });
+    const res = await fetchOnce(cfg.url + encodePath(rel), { headers: { Authorization: auth } }, rel, net);
+    live.entries.push({ rel, status: res.status, body: res.body });
   }
   return live;
 }
@@ -298,4 +318,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, fetchLive, changedFiles, writeZip };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip };

@@ -143,6 +143,58 @@ test('fetchLive + changedFiles against a local server: 401 without login, missin
   }
 });
 
+test('fetchLive retries a network error (D34): thrown by fetch or while reading the body; HTTP statuses are not retried', async () => {
+  const files = { 'a.js': 'A', 'b.js': 'B', 'gone.js': null, 'err.js': 500 };
+  const calls = [];
+  let failFetch = new Set(['a.js']); // fetch itself throws once (like "fetch failed")
+  let failBody = new Set(['b.js']); // the body read throws once (like "terminated")
+  const fake = async (url) => {
+    const rel = url.replace('https://x.test/', '') || '/';
+    calls.push(rel);
+    if (failFetch.delete(rel)) throw new TypeError('fetch failed', { cause: new Error('ECONNRESET') });
+    if (rel === '/') return { status: 401, arrayBuffer: async () => new ArrayBuffer(0) };
+    const v = files[rel];
+    const status = v === null ? 404 : typeof v === 'number' ? v : 200;
+    return {
+      status,
+      arrayBuffer: async () => {
+        if (failBody.delete(rel)) throw new TypeError('terminated');
+        return Buffer.from(String(v));
+      },
+    };
+  };
+  const logged = [];
+  const origError = console.error;
+  console.error = (m) => logged.push(m);
+  try {
+    const net = { fetch: fake, tries: 3, pauseMs: 0 };
+    const cfg = { url: 'https://x.test/', appUser: 'u', appPass: 'p' };
+    const got = await d.fetchLive(cfg, Object.keys(files), net);
+    assert.equal(got.anonStatus, 401);
+    assert.deepEqual(got.entries.map((e) => e.rel + ' ' + e.status + ' ' + (e.body ? e.body.toString() : '-')),
+      ['a.js 200 A', 'b.js 200 B', 'gone.js 404 -', 'err.js 500 -']);
+    assert.deepEqual(calls, ['/', 'a.js', 'a.js', 'b.js', 'b.js', 'gone.js', 'err.js'], 'one retry each for a.js and b.js, none for 404 / 500');
+    assert.equal(logged.length, 2);
+    assert.match(logged[0], /a\.js: fetch failed \(ECONNRESET\) - retry 1\/2/);
+    assert.match(logged[1], /b\.js: terminated - retry 1\/2/);
+
+    // a file that keeps failing: stops after net.tries attempts, the error names the file
+    const calls2 = [];
+    const always = async (url) => { calls2.push(url); if (url.endsWith('b.js')) throw new TypeError('terminated'); return fake(url); };
+    await assert.rejects(d.fetchLive(cfg, ['a.js', 'b.js', 'gone.js'], { ...net, fetch: always }),
+      /^Error: b\.js: network error after 3 attempt\(s\): terminated$/);
+    assert.deepEqual(calls2.map((u) => u.replace('https://x.test/', '')), ['', 'a.js', 'b.js', 'b.js', 'b.js'], 'nothing fetched after the failing file');
+
+    // the request without login is retried the same way
+    failFetch = new Set(['/']);
+    failBody = new Set();
+    assert.equal((await d.fetchLive({ ...cfg, appUser: '' }, ['a.js'], net)).anonStatus, 401);
+  } finally {
+    console.error = origError;
+  }
+  assert.deepEqual([d.NET.tries, typeof d.NET.fetch], [3, 'function'], 'the real run: 3 attempts in all');
+});
+
 test('writeZip writes HEAD:app as a zip and refuses an existing file, a non-.zip name or a path in app/', () => {
   const out = path.join(os.tmpdir(), 'deploy-test-' + process.pid + '-' + Date.now() + '.zip');
   try {
