@@ -22,8 +22,18 @@ function mediaBlock(query) {
 test('phone first: base .app is a 480 px column, every @media is a min-width query', () => {
   const base = css.slice(0, css.indexOf('@media'));
   assert.match(base, /\.app \{\s*max-width: 480px;/);
-  const queries = css.match(/@media \([^)]*\)/g);
-  assert.deepEqual(queries, ['@media (min-width: 720px)', '@media (min-width: 1024px)', '@media (min-width: 1240px)']);
+  const queries = css.match(/@media [^{]*\{/g).map((q) => q.slice(0, -1).trim());
+  assert.deepEqual(queries, ['@media (min-width: 720px)', '@media (min-width: 720px) and (max-width: 1023px) and (max-height: 500px)',
+    '@media (min-width: 1024px)', '@media (min-width: 1240px)']);
+});
+
+test('phone on its side (D13b): only between the tablet and the computer layout and only on a short screen - the photo fits between the bars, the buy bar sticks', () => {
+  const side = mediaBlock('min-width: 720px) and (max-width: 1023px) and (max-height: 500px');
+  assert.match(side, /\.pdp__img \{ width: min\(100%, calc\(100svh - var\(--topbar-h\) - var\(--tabbar-h\) - 24px\)\); justify-self: center; \}/);
+  assert.match(side, /\.buybar \{ grid-row: 1 \/ span 2; position: sticky; bottom: calc\(var\(--tabbar-h\) \+ env\(safe-area-inset-bottom\)\);/);
+  assert.match(side, /\.pdp__body \{ grid-row: 1 \/ span 2; padding-bottom: 84px; \}/);
+  // it comes after the tablet block (same selectors, the later rule wins)
+  assert.ok(css.indexOf('@media (min-width: 720px) and') > css.indexOf('@media (min-width: 720px) {'));
 });
 
 test('tablet (720 px+): full width up to 1280 px, 3 columns, product page in two columns', () => {
