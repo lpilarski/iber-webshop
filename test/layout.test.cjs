@@ -79,6 +79,14 @@ test('masonry (MOLOKA-6): explicit flex columns, 2 on a phone, no CSS multi-colu
   assert.doesNotMatch(css, /[\s;{]columns: \d/);
 });
 
+test('feed columns (D21a / D27a): only 2-5 - the brand-card rule (LOSOWO-1, placeCards) is proven for 2-5 columns only', () => {
+  // store.test.cjs "brand cards on a page" checks every page for n = 2, 3, 4, 5; from 6 columns the rule (other column
+  // and other row than the card before) is sometimes impossible inside a block and the fallback may break it. A new
+  // breakpoint with 6+ columns has to change the rule and that test first, then this list.
+  const cols = [...css.matchAll(/--cols: (\d+);/g)].map((m) => Number(m[1]));
+  assert.deepEqual(cols, [2, 3, 4, 5]);
+});
+
 test('brand logo hero: every logo in the same 14:5 box (contain), light hero and light mood card with the same edge (BERGMAN-3)', () => {
   const base = css.slice(0, css.indexOf('@media'));
   assert.match(base, /\.hero--logo \.hero__logo \{[^}]*aspect-ratio: 14 \/ 5;[^}]*object-fit: contain;/);
