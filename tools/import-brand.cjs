@@ -105,9 +105,13 @@ function allConfigs() {
   return fs.readdirSync(__dirname).filter((f) => /-models\.json$/.test(f)).sort().map((f) => loadConfig(path.join(__dirname, f)));
 }
 
+// a failure the tool reports in one line: thrown, never process.exit here, so that withTempFolder still cleans up on the
+// way out also when it comes from deep inside the work (D38b: placeAll -> allConfigs -> loadConfig of a bad models file);
+// the command line prints it and exits 1 (bottom of this file)
+class ImportError extends Error {}
+
 function fail(msg) {
-  console.error('import-brand: ' + msg);
-  process.exit(1);
+  throw new ImportError(msg);
 }
 
 function readIndex(folder) {
@@ -464,9 +468,6 @@ function main() {
     (current === js ? 'unchanged' : 'written'));
 }
 
-// a failure the tool reports in one line (fail), thrown so that withTempFolder still cleans up on the way out
-class ImportError extends Error {}
-
 // D20b: runs work(inTmp) in a new folder from mkdtemp; inTmp(name) gives the path of a file in it and remembers the name.
 // Afterwards - also when work throws - only the remembered files are removed, by name, then the folder with rmdirSync
 // (never a recursive remove: agents/kit/protokol/kasowanie.md). A file nobody named keeps the folder: a warning, not an error.
@@ -554,9 +555,10 @@ if (require.main === module) {
   try {
     main();
   } catch (e) {
-    if (e instanceof ImportError) fail(e.message);
-    throw e;
+    if (!(e instanceof ImportError)) throw e;
+    console.error('import-brand: ' + e.message);
+    process.exitCode = 1;
   }
 } else {
-  module.exports = { withTempFolder, ImportError };
+  module.exports = { withTempFolder, ImportError, fail, loadConfig };
 }

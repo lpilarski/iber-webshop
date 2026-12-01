@@ -1,4 +1,4 @@
-// D20b: the import's temporary folder (mkdtemp) goes away also when the work fails - only the files the tool named,
+// D20b, D38b: the import's temporary folder (mkdtemp) goes away also when the work fails - only the files the tool named,
 // by name, then rmdirSync; never a recursive remove (agents/kit/protokol/kasowanie.md).
 'use strict';
 const test = require('node:test');
@@ -68,4 +68,31 @@ test('withTempFolder (D20b): a file nobody named is never removed - the folder s
     fs.unlinkSync(path.join(seen, 'stranger.txt'));
     fs.rmdirSync(seen);
   }
+});
+
+// D38b: fail() used to call process.exit, so a failure deep inside the work (placeAll -> allConfigs -> loadConfig of a bad
+// tools/*-models.json) ended the process before withTempFolder's finally ran and the mkdtemp folder stayed behind.
+const { fail, loadConfig } = require('../tools/import-brand.cjs');
+
+test('fail (D38b): throws an ImportError with the message, the process goes on', () => {
+  assert.throws(() => fail('MM2629: not in index.csv'), (e) => e instanceof ImportError && e.message === 'MM2629: not in index.csv');
+});
+
+test('withTempFolder (D38b): a bad models file read inside the work - ImportError passed on, named files and the folder removed', () => {
+  let seen;
+  assert.throws(() => withTempFolder(PREFIX, (inTmp) => {
+    seen = path.dirname(inTmp('png.txt'));
+    fs.writeFileSync(inTmp('png.txt'), 'list');
+    const bad = inTmp('broken-models.json');
+    fs.writeFileSync(bad, JSON.stringify({ site: 'nowhere', models: [] }));
+    loadConfig(bad);
+  }), (e) => e instanceof ImportError && e.message === 'broken-models.json: unknown site "nowhere"');
+  assert.equal(fs.existsSync(seen), false);
+});
+
+test('command line (D38b): a failure is one line "import-brand: ..." on stderr and exit code 1', () => {
+  const r = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'import-brand.cjs')], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.equal(r.stdout, '');
+  assert.equal(r.stderr, 'import-brand: usage: node tools/import-brand.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]\n');
 });
