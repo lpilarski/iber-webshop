@@ -36,6 +36,9 @@ Ein Service Worker läuft nur über http(s), nicht beim Öffnen als Datei:
 
     node tools/serve.cjs        # dann http://localhost:8080/ öffnen
 
+Der Server hört nur auf diesem Rechner (127.0.0.1); `node tools/serve.cjs --lan` öffnet ihn fürs lokale Netz.
+Die Tailscale-Vorschau (`tailscale serve --bg --https=8443 http://127.0.0.1:8080`) braucht kein `--lan`.
+
 Chrome/Edge bieten dann „App installieren“ an; auf iPhone/iPad in Safari „Teilen → Zum Home-Bildschirm“.
 Auf einem Handy im Netzwerk braucht es HTTPS (Hosting), `localhost` gilt nur auf dem eigenen Rechner.
 
