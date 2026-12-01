@@ -168,12 +168,19 @@ function refusals(s) {
   return out;
 }
 
+// true when file lies inside dir (both absolute); D14b: Windows paths ignore case (c:\... = C:\...), so compare them lower-case
+function isInside(file, dir, platform = process.platform) {
+  const p = platform === 'win32' ? path.win32 : path.posix;
+  const fold = (s) => (platform === 'win32' ? s.toLowerCase() : s);
+  return fold(p.resolve(file)).startsWith(fold(p.resolve(dir)) + p.sep);
+}
+
 // writes the committed app/ of HEAD as a zip; no CRLF conversion, so every file equals its git blob
 function writeZip(out) {
   const abs = path.resolve(out);
   if (!/\.zip$/i.test(abs)) throw new Error('--zip: the file name must end with .zip');
   if (fs.existsSync(abs)) throw new Error('--zip: ' + abs + ' already exists - pick a new name');
-  if (abs.startsWith(APP + path.sep)) throw new Error('--zip: not inside app/');
+  if (isInside(abs, APP)) throw new Error('--zip: not inside app/');
   git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=zip', '-o', abs, 'HEAD:app']);
   return abs;
 }
@@ -335,4 +342,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside };

@@ -265,6 +265,24 @@ test('writeZip writes HEAD:app as a zip and refuses an existing file, a non-.zip
   }
   assert.throws(() => d.writeZip(path.join(os.tmpdir(), 'x.tar')), /must end with \.zip/);
   assert.throws(() => d.writeZip(path.resolve(__dirname, '../app/x.zip')), /not inside app/);
+  if (process.platform === 'win32') {
+    // D14b: the same folder with other letter case (c:\ for C:\) is still app/
+    const swapped = path.resolve(__dirname, '../app/x.zip').replace(/[a-z]/gi, (c) => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()));
+    try {
+      assert.throws(() => d.writeZip(swapped), /not inside app/);
+    } finally {
+      if (fs.existsSync(swapped)) fs.unlinkSync(swapped); // a regression would have written it into app/
+    }
+  }
+});
+
+test('isInside (D14b): letter case ignored on win32 only; a sibling folder with the same prefix is outside', () => {
+  assert.equal(d.isInside('c:\\work\\shop\\app\\x.zip', 'C:\\Work\\Shop\\App', 'win32'), true);
+  assert.equal(d.isInside('C:\\Work\\Shop\\APP\\sub\\x.zip', 'C:\\Work\\Shop\\app', 'win32'), true);
+  assert.equal(d.isInside('C:\\Work\\Shop\\app-old\\x.zip', 'C:\\Work\\Shop\\app', 'win32'), false);
+  assert.equal(d.isInside('C:\\Work\\Shop\\x.zip', 'C:\\Work\\Shop\\app', 'win32'), false);
+  assert.equal(d.isInside('/work/shop/app/x.zip', '/work/shop/app', 'linux'), true);
+  assert.equal(d.isInside('/work/shop/APP/x.zip', '/work/shop/app', 'linux'), false, 'case matters on linux');
 });
 
 // D29 / DEPLOY-1: arguments are checked first; only an explicit --upload sends files to the live site
