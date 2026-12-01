@@ -25,6 +25,15 @@ Der Zustand (Warenkorb, Favoriten, Anmeldung, Bestellungen) liegt im `localStora
 
       node tools/import-brand.cjs <foto-ordner> <catalog.json> [--models tools/success-models.json] [--check]
 
+  Die Foto-Ordner liegen außerhalb des Repos (Fotos des Herstellers, `index.csv` mit sha256 jedes Fotos); die
+  Seitendaten liegen bei jeder Marke als `catalog.json` im selben Ordner, also immer `<foto-ordner>/catalog.json`:
+
+  | Marke   | `<foto-ordner>` (unter `C:/Lukas/iber Gmbh 11.02.2026/oprawy/`)               | `--models`                   |
+  |---------|------------------------------------------------------------------------------|------------------------------|
+  | Moloka  | `Moloka/Zdjecia ze strony molokaeyewear.pl 2026-11-29`                       | (ohne)                       |
+  | Success | `Oko Optical/Zdjecia ze strony moonlight.pl 2026-11-30`                      | `tools/success-models.json`  |
+  | Bergman | `Bergman-Prostaf- Kollektion/Zdjecia ze strony bergman.pl 2026-11-30`        | `tools/bergman-models.json`  |
+
   Preis und Bestand sind auch dort Demowerte.
 - Die Logo-Dateien in `app/img/` sind 1:1 aus `iber EYEWEAR-LENSES-2025.eps` (in Kurven) umgewandelt.
 
