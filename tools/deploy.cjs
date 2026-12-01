@@ -121,9 +121,27 @@ function git(args) {
   return r.stdout.trim();
 }
 
-// committed files of app/, relative to app/ ('/' separators)
-function appFiles() {
-  return git(['ls-files', '--', 'app']).split('\n').filter(Boolean).map((f) => f.replace(/^app\//, ''));
+// committed files of app/ at rev: Map rel (to app/, '/' separators) -> blob id. D23a: the live site is compared with
+// these blobs, never with the files on disk - a step started in the same tree during a check (FARBEN-1 during
+// TABELKA-1W) used to show false "differs" lines
+function headBlobs(rev) {
+  const blobs = new Map();
+  for (const rec of git(['ls-tree', '-r', '-z', rev, '--', 'app/']).split('\0')) {
+    const m = /^\d+ blob ([0-9a-f]+)\tapp\/(.+)$/.exec(rec);
+    if (m) blobs.set(m[2], m[1]);
+  }
+  if (!blobs.size) throw new Error('no committed files in app/ at ' + rev);
+  return blobs;
+}
+
+// git's id of a blob with this content ("blob <size>\0<bytes>"; sha1, or sha256 in a repo with 64-digit ids)
+function gitBlobId(buf, algo = 'sha1') {
+  return crypto.createHash(algo).update('blob ' + buf.length + '\0').update(buf).digest('hex');
+}
+
+// the text of a committed file of app/ at rev (sw.js for its CACHE_NAME)
+function headText(rev, rel) {
+  return git(['show', rev + ':app/' + rel]);
 }
 
 // why this branch may not deploy ('' = it may); 'HEAD' is git's name for a detached HEAD (D14c: it used to be compared
@@ -203,10 +221,6 @@ function upload(cfg, rel) {
   if (r.status !== 0) throw new Error('upload ' + rel + ' failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
 }
 
-function sha(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
-
 // network retries for each live request (D34: one dropped HTTPS connection used to end a 10-minute run of ~2900 files)
 // D35: each attempt (answer and body) has timeoutMs, so a hung connection becomes a network error that is retried
 const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 60000 };
@@ -253,13 +267,17 @@ async function fetchLive(cfg, files, net = NET) {
   return live;
 }
 
-// files whose live copy is missing or differs from app/ (dir = folder holding the local files)
-function changedFiles(entries, dir = APP) {
-  return entries.filter((e) => !e.body || sha(e.body) !== sha(fs.readFileSync(path.join(dir, e.rel)))).map((e) => e.rel);
+// files whose live copy is missing or differs from its committed blob (blobs = headBlobs(); the disk is never read, D23a)
+function changedFiles(entries, blobs) {
+  const same = (e) => {
+    const id = blobs.get(e.rel);
+    return !!(e.body && id && gitBlobId(e.body, id.length === 64 ? 'sha256' : 'sha1') === id);
+  };
+  return entries.filter((e) => !same(e)).map((e) => e.rel);
 }
 
-// compares every app file on the live site with the local copy; also checks that the password prompt is on
-async function checkLive(cfg, files) {
+// compares every app file on the live site with its committed blob; also checks that the password prompt is on
+async function checkLive(cfg, files, blobs) {
   const problems = [];
   const live = await fetchLive(cfg, files);
   if (cfg.appUser) {
@@ -270,21 +288,21 @@ async function checkLive(cfg, files) {
   }
   for (const e of live.entries) {
     if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
-    else if (changedFiles([e]).length) problems.push(e.rel + ': live file differs from app/');
+    else if (changedFiles([e], blobs).length) problems.push(e.rel + ': live file differs from app/');
   }
   return problems;
 }
 
 // the D9 checks before anything is sent; returns { refused, changed }
-async function preflight(cfg, repo, files) {
+async function preflight(cfg, repo, files, blobs) {
   const live = await fetchLive(cfg, files);
   const liveSw = live.entries.find((e) => e.rel === 'sw.js');
-  const changed = changedFiles(live.entries);
+  const changed = changedFiles(live.entries, blobs);
   const refused = refusals({
     url: cfg.url, anonStatus: live.anonStatus, appLogin: !!cfg.appUser,
     unreadable: live.entries.filter((e) => e.status !== 200 && e.status !== 404).map((e) => e.rel + ': HTTP ' + e.status),
     branch: repo.branch, head: repo.head, pushed: pushedHead(repo.branch), changed,
-    localName: cacheName(fs.readFileSync(path.join(APP, 'sw.js'), 'utf8')),
+    localName: cacheName(headText(repo.head, 'sw.js')),
     liveName: liveSw && liveSw.body ? cacheName(liveSw.body.toString('utf8')) : '',
   });
   return { refused, changed };
@@ -307,12 +325,13 @@ async function main(argv) {
   const cfg = settings(parseEnv(fs.readFileSync(opts.env, 'utf8')));
   const zipOut = opts.zip;
   const repo = checkRepo(opts.anyBranch);
-  const files = uploadOrder(appFiles());
+  const blobs = headBlobs(repo.head);
+  const files = uploadOrder([...blobs.keys()]);
 
   const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
   console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
   if (opts.mode !== 'check-only') {
-    const pre = await preflight(cfg, repo, files);
+    const pre = await preflight(cfg, repo, files, blobs);
     for (const f of pre.changed) console.log('  changed ' + f);
     if (pre.refused.length) {
       for (const p of pre.refused) console.log('  REFUSED: ' + p);
@@ -338,7 +357,7 @@ async function main(argv) {
       console.log('  uploaded ' + f);
     }
   }
-  const problems = await checkLive(cfg, files);
+  const problems = await checkLive(cfg, files, blobs);
   for (const p of problems) console.log('  CHECK: ' + p);
   console.log(problems.length ? 'deploy check FAILED (' + problems.length + ')' : 'deploy check OK: ' + cfg.url + ' = app/ at ' + repo.sha);
   return problems.length ? 1 : 0;
@@ -351,4 +370,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside, branchProblem };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside, branchProblem, headBlobs, gitBlobId, headText };

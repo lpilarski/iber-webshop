@@ -122,10 +122,8 @@ test('refusals: no app login, or live files that cannot be read (wrong APP_PASS)
 });
 
 test('fetchLive + changedFiles against a local server: 401 without login, missing and different files', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-'));
-  fs.writeFileSync(path.join(dir, 'same.js'), 'same');
-  fs.writeFileSync(path.join(dir, 'new.js'), 'new');
-  fs.writeFileSync(path.join(dir, 'diff.js'), 'local');
+  // D23a: the committed side is a map of blob ids - none of these files exists on disk, so nothing is read from it
+  const blobs = new Map(['same.js', 'new.js', 'diff.js'].map((f) => [f, d.gitBlobId(Buffer.from(f === 'diff.js' ? 'local' : f.replace('.js', '')))]));
   const live = { '/same.js': 'same', '/diff.js': 'old' };
   const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
   const server = http.createServer((req, res) => {
@@ -139,15 +137,30 @@ test('fetchLive + changedFiles against a local server: 401 without login, missin
     const got = await d.fetchLive(cfg, ['same.js', 'new.js', 'diff.js']);
     assert.equal(got.anonStatus, 401);
     assert.deepEqual(got.entries.map((e) => e.rel + ' ' + e.status), ['same.js 200', 'new.js 404', 'diff.js 200']);
-    assert.deepEqual(d.changedFiles(got.entries, dir), ['new.js', 'diff.js']);
+    assert.deepEqual(d.changedFiles(got.entries, blobs), ['new.js', 'diff.js']);
+    assert.deepEqual(d.changedFiles(got.entries, new Map()), ['same.js', 'new.js', 'diff.js'], 'a file without a blob counts as changed');
     const wrong = await d.fetchLive({ ...cfg, appPass: 'x' }, ['same.js']);
     assert.deepEqual(wrong.entries.map((e) => e.status), [401]);
     assert.deepEqual((await d.fetchLive({ ...cfg, appUser: '' }, ['same.js'])).entries, [], 'no login: files not fetched');
   } finally {
     server.close();
-    for (const f of ['same.js', 'new.js', 'diff.js']) fs.unlinkSync(path.join(dir, f));
-    fs.rmdirSync(dir);
   }
+});
+
+test('headBlobs / gitBlobId / headText (D23a): the committed app/ of HEAD, ids as git computes them', () => {
+  const git = (...a) => spawnSync('git', a, { cwd: path.resolve(__dirname, '..') });
+  const head = git('rev-parse', 'HEAD').stdout.toString().trim();
+  const blobs = d.headBlobs(head);
+  const swId = git('rev-parse', head + ':app/sw.js').stdout.toString().trim();
+  assert.equal(blobs.get('sw.js'), swId);
+  assert.equal(blobs.get('index.html'), git('rev-parse', head + ':app/index.html').stdout.toString().trim());
+  assert.equal(blobs.size, git('ls-tree', '-r', '--name-only', head, '--', 'app/').stdout.toString().trim().split('\n').length);
+  assert.equal([...blobs.keys()].some((k) => k.startsWith('app/')), false, 'names are relative to app/');
+  const swBytes = git('show', head + ':app/sw.js').stdout; // a Buffer: the blob byte for byte
+  assert.equal(d.gitBlobId(swBytes), swId);
+  assert.equal(d.cacheName(d.headText(head, 'sw.js')), d.cacheName(swBytes.toString('utf8')));
+  assert.equal(d.gitBlobId(Buffer.from('')), 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391', "git's id of the empty blob");
+  assert.throws(() => d.headBlobs('no-such-rev-d23a'), /git ls-tree/);
 });
 
 test('fetchLive retries a network error (D34): thrown by fetch or while reading the body; HTTP statuses are not retried', async () => {
