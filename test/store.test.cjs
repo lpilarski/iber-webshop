@@ -984,3 +984,16 @@ test('Zurück (D1): app.js asks the trail, never history.length (it counts pages
   assert.equal((app.match(/if \(S\.canGoBack\(trail\)\) history\.back\(\);/g) || []).length, 1, 'Zurück button');
   assert.equal((app.match(/trail = S\.trailStep\(trail, location\.hash\);/g) || []).length, 1, 'route() keeps the trail');
 });
+
+test('page links (D27b): only a plain main-button click changes the route here and scrolls to the grid', () => {
+  const click = (o) => Object.assign({ button: 0, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false }, o);
+  assert.equal(S.sameTabClick(click({})), true);
+  assert.equal(S.sameTabClick(click({ ctrlKey: true })), false, 'Ctrl = new tab');
+  assert.equal(S.sameTabClick(click({ metaKey: true })), false, 'Cmd = new tab (Mac)');
+  assert.equal(S.sameTabClick(click({ shiftKey: true })), false, 'Shift = new window');
+  assert.equal(S.sameTabClick(click({ altKey: true })), false, 'Alt = download');
+  assert.equal(S.sameTabClick(click({ button: 1 })), false, 'middle button = new tab');
+  const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../app/js/app.js'), 'utf8');
+  assert.equal((app.match(/if \(e\.target\.closest\('\[data-pager\]'\) && S\.sameTabClick\(e\)\) toFeed = true;/g) || []).length, 1);
+  assert.equal((app.match(/toFeed = true/g) || []).length, 1, 'no other place sets toFeed');
+});

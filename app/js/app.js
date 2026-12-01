@@ -770,7 +770,8 @@
   var trail = [];
   var toFeed = false;
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-pager]')) toFeed = true;
+    // a page number opened in a new tab / window (D27b) changes nothing here: the next route would scroll to the grid
+    if (e.target.closest('[data-pager]') && S.sameTabClick(e)) toFeed = true;
   }, true);
 
   window.addEventListener('hashchange', route);

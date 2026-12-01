@@ -420,11 +420,18 @@
     return trail.length > 1;
   }
 
+  // D27b: does a click on a link change the route in THIS tab? Ctrl / Cmd (new tab), Shift (new window), Alt (download)
+  // and any button but the main one open the link elsewhere - this tab gets no hashchange
+  function sameTabClick(e) {
+    return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+  }
+
   var api = {
     colorCountLabel: colorCountLabel,
     photoCounter: photoCounter,
     trailStep: trailStep,
     canGoBack: canGoBack,
+    sameTabClick: sameTabClick,
     productBadges: productBadges,
     extraSpecs: extraSpecs,
     sunLabel: sunLabel,
