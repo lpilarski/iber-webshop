@@ -191,6 +191,15 @@ test('collection logos: the file exists in app/ and width/height match the PNG o
   }
 });
 
+test('Success logo (D17a/b): a light copy in the SHELL - at most 3x the widest logo box (360 css px), well under 200 KB', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const file = path.join(__dirname, '..', 'app', 'img', 'success-logo.png');
+  const buf = fs.readFileSync(file);
+  assert.ok(buf.readUInt32BE(16) <= 1100, 'width about 3 x 360: ' + buf.readUInt32BE(16));
+  assert.ok(buf.length < 200 * 1024, 'size ' + buf.length + ' B (was 1 039 007 B)');
+});
+
 test('Bergman logo: black artwork only (one path, black fill), so it needs the light hero', () => {
   const fs = require('node:fs');
   const path = require('node:path');

@@ -33,7 +33,7 @@
       logo: { src: 'img/moloka-logo.png', width: 1119, height: 349 }, lines: MOLOKA.lines, moodPerPage: 2,
       moodPhotos: ['img/mood/moloka-noto-5448.jpg', 'img/mood/moloka-noto-6275.jpg', 'img/mood/moloka-noto-6922.jpg'] },
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
-      logo: { src: 'img/success-logo.png', width: 2172, height: 724 },
+      logo: { src: 'img/success-logo.png', width: 1086, height: 362 },
       moodPhotos: ['img/mood/success-1.jpg', 'img/mood/success-2.jpg', 'img/mood/success-3.jpg'], moodPerPage: 1 },
     { id: 'bergman', name: 'Bergman', tagline: 'Clip-Ons – Sonnenclip inklusive', tone: '#ffffff', light: true,
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 }, lines: BERGMAN.lines,
