@@ -69,6 +69,39 @@
     return cents / 100;
   }
 
+  // D19c: cart lines whose product and colour are still in the catalogue. A cart saved by an older version (demo models
+  // MK 101-105, a colour gone after an import) keeps lines nobody can see; the app drops them on load and says so.
+  function knownLines(cart, products) {
+    return cart.filter(function (line) {
+      var product = findProduct(products, line.productId);
+      return !!(product && findColor(product, line.color));
+    });
+  }
+
+  // D19c: favourites still in the catalogue, in their order
+  function knownFavs(favs, products) {
+    return favs.filter(function (id) { return !!findProduct(products, id); });
+  }
+
+  // D4: what "Bestellung absenden" may order now - known lines whose colour is not "out" (stock can change after a line
+  // went into the cart: a newer catalogue, an import); the other lines stay in the cart, marked, and count in no total
+  function orderableLines(cart, products) {
+    return knownLines(cart, products).filter(function (line) {
+      return findColor(findProduct(products, line.productId), line.color).stock !== 'out';
+    });
+  }
+
+  // D4: orders newest first; the same date = the one placed later (later in the list) first, never the engine's choice
+  function ordersNewestFirst(orders) {
+    return orders
+      .map(function (order, i) { return { order: order, i: i }; })
+      .sort(function (a, b) {
+        if (a.order.date !== b.order.date) return a.order.date < b.order.date ? 1 : -1;
+        return b.i - a.i;
+      })
+      .map(function (x) { return x.order; });
+  }
+
   function toggleFav(favs, productId) {
     return favs.indexOf(productId) >= 0
       ? favs.filter(function (id) { return id !== productId; })
@@ -77,7 +110,7 @@
 
   // Every product+colour ever ordered, newest order first: what "Nachbestellen" offers.
   function reorderCandidates(orders) {
-    var sorted = orders.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var sorted = ordersNewestFirst(orders);
     var seen = {};
     var out = [];
     sorted.forEach(function (order) {
@@ -100,11 +133,12 @@
     return out;
   }
 
+  // the same date: the order placed later wins (as ordersNewestFirst)
   function lastOrderOf(orders, productId) {
     var hit = null;
     orders.forEach(function (order) {
       order.items.forEach(function (item) {
-        if (item.productId === productId && (!hit || order.date > hit.date)) {
+        if (item.productId === productId && (!hit || order.date >= hit.date)) {
           hit = { date: order.date, qty: item.qty, color: item.color };
         }
       });
@@ -456,6 +490,10 @@
     cartSetQty: cartSetQty,
     cartCount: cartCount,
     cartTotal: cartTotal,
+    knownLines: knownLines,
+    knownFavs: knownFavs,
+    orderableLines: orderableLines,
+    ordersNewestFirst: ordersNewestFirst,
     toggleFav: toggleFav,
     reorderCandidates: reorderCandidates,
     lastOrderOf: lastOrderOf,

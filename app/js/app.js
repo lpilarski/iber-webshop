@@ -571,7 +571,7 @@
       return;
     }
     var candidates = S.reorderCandidates(state.orders);
-    var orders = state.orders.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var orders = S.ordersNewestFirst(state.orders);
     $view.innerHTML =
       '<header class="page-head"><h1>Nachbestellen</h1><p>Verkaufte Modelle schnell wieder auf Lager bringen.</p></header>' +
       '<ul class="lines">' + candidates.map(function (c) {
@@ -639,23 +639,30 @@
         '<a class="btn btn--primary" href="#/start">Fassungen entdecken</a> <a class="btn btn--ghost" href="#/nach">Nachbestellen</a></div>';
       return;
     }
-    var total = S.cartTotal(state.cart, D.PRODUCTS);
+    // D4: only orderable lines (colour not "out" now) are summed and sent; the others stay in the cart, marked
+    var orderable = S.orderableLines(state.cart, D.PRODUCTS);
+    var unavailable = S.cartCount(state.cart) - S.cartCount(orderable);
+    var total = S.cartTotal(orderable, D.PRODUCTS);
     $view.innerHTML =
       '<header class="page-head"><h1>Warenkorb</h1><p>' + S.cartCount(state.cart) + ' Fassungen</p></header>' +
       '<ul class="lines">' + state.cart.map(function (item) {
-        return lineRow(item, function (p) {
+        return lineRow(item, function (p, color) {
           var key = p.id + '|' + item.color;
+          var out = color.stock === 'out';
           return '<div class="line__row"><div class="stepper stepper--small">' +
             '<button data-q="' + key + '|' + (item.qty - 1) + '" aria-label="Weniger">−</button><span>' + item.qty + '</span>' +
-            '<button data-q="' + key + '|' + (item.qty + 1) + '" aria-label="Mehr">+</button></div>' +
-            '<span class="price">' + S.formatEUR(S.cartTotal([item], D.PRODUCTS)) + '</span></div>';
+            '<button data-q="' + key + '|' + (item.qty + 1) + '" aria-label="Mehr"' + (out ? ' disabled' : '') + '>+</button></div>' +
+            (out
+              ? '<span class="stock stock--out"><i></i>' + STOCK.out.label + '</span>'
+              : '<span class="price">' + S.formatEUR(S.cartTotal([item], D.PRODUCTS)) + '</span>') + '</div>';
         });
       }).join('') + '</ul>' +
       '<section class="summary">' +
       '<label class="field"><span>Kommission / Bemerkung</span><input id="note" type="text" placeholder="z. B. Schaufenster Dezember"></label>' +
       '<div class="summary__row"><span>Summe netto</span><strong>' + S.formatEUR(total) + '</strong></div>' +
       '<p class="muted">zzgl. MwSt. · Lieferung an ' + esc(state.session.company) + '</p>' +
-      '<button class="btn btn--primary btn--wide" id="checkout">Bestellung absenden</button></section>';
+      (unavailable ? '<p class="muted">' + unavailable + ' nicht verfügbare Fassung(en) werden nicht bestellt und bleiben im Warenkorb.</p>' : '') +
+      '<button class="btn btn--primary btn--wide" id="checkout"' + (orderable.length ? '' : ' disabled') + '>Bestellung absenden</button></section>';
 
     $view.onclick = function (e) {
       var q = e.target.closest('[data-q]');
@@ -666,11 +673,14 @@
         return;
       }
       if (e.target.closest('#checkout')) {
+        // D4: stock is checked again at the moment of sending, not taken from the rendered page
+        var items = S.orderableLines(state.cart, D.PRODUCTS);
+        if (!items.length) { viewCart(); return; }
         var today = new Date();
         var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-        var order = { id: 'IB-' + String(Date.now()).slice(-6), date: iso, items: state.cart, note: document.getElementById('note').value };
+        var order = { id: 'IB-' + String(Date.now()).slice(-6), date: iso, items: items, note: document.getElementById('note').value };
         setOrders(state.orders.concat([order]));
-        setCart([]);
+        setCart(state.cart.filter(function (line) { return items.indexOf(line) < 0; }));
         location.hash = '#/danke/' + order.id;
       }
     };

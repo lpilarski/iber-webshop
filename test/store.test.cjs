@@ -54,6 +54,45 @@ test('cartTotal sums in cents and ignores unknown products', () => {
   assert.equal(S.cartCount(cart), 6);
 });
 
+test('D4: only known lines in a colour not "out" are orderable; the cart keeps the rest', () => {
+  const products = [
+    { id: 'a', price: 10, colors: [{ key: 'x', stock: 'in' }, { key: 'y', stock: 'out' }, { key: 'z', stock: 'low' }] }
+  ];
+  const cart = [
+    { productId: 'a', color: 'x', qty: 2 },
+    { productId: 'a', color: 'y', qty: 1 },
+    { productId: 'a', color: 'z', qty: 1 },
+    { productId: 'a', color: 'gone', qty: 3 },
+    { productId: 'mk-101', color: 'x', qty: 4 }
+  ];
+  const ok = S.orderableLines(cart, products);
+  assert.deepEqual(ok, [cart[0], cart[2]]);
+  assert.ok(ok[0] === cart[0], 'the same line objects (app.js removes the ordered ones by identity)');
+  assert.equal(S.cartTotal(ok, products), 30);
+  assert.equal(cart.length, 5, 'input untouched');
+});
+
+test('D4: orders on the same date - the one placed later comes first, everywhere', () => {
+  const orders = [
+    { id: 'o1', date: '2026-11-06', items: [{ productId: 'a', color: 'x', qty: 1 }] },
+    { id: 'o0', date: '2026-10-01', items: [{ productId: 'a', color: 'x', qty: 9 }] },
+    { id: 'o2', date: '2026-11-06', items: [{ productId: 'a', color: 'x', qty: 2 }] }
+  ];
+  assert.deepEqual(S.ordersNewestFirst(orders).map((o) => o.id), ['o2', 'o1', 'o0']);
+  assert.deepEqual(S.ordersNewestFirst(orders.slice().reverse()).map((o) => o.id), ['o1', 'o2', 'o0']);
+  assert.equal(S.reorderCandidates(orders)[0].lastQty, 2);
+  assert.equal(S.lastOrderOf(orders, 'a').qty, 2);
+  assert.equal(orders[0].id, 'o1', 'input untouched');
+});
+
+test('D4: app.js sends only orderable lines, checked again on the click, and sorts orders through the store', () => {
+  const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../app/js/app.js'), 'utf8');
+  const checkout = app.slice(app.indexOf("if (e.target.closest('#checkout'))"));
+  assert.match(checkout, /^[^]*?var items = S\.orderableLines\(state\.cart, D\.PRODUCTS\);[^]*?items: items,/);
+  assert.doesNotMatch(checkout.slice(0, 900), /items: state\.cart/);
+  assert.doesNotMatch(app, /\.sort\(function \(a, b\) \{ return a\.date/);
+});
+
 test('toggleFav adds and removes', () => {
   assert.deepEqual(S.toggleFav([], 'x'), ['x']);
   assert.deepEqual(S.toggleFav(['x', 'y'], 'x'), ['y']);
