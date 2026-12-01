@@ -193,7 +193,7 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
   assert.equal(moloka.length, 85);
-  // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more + MR01-MR06 (P14 "Tak dodaj", PNG converted), newest first = the manufacturer's site order (import-moloka refuses another)
+  // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more + MR01-MR06 (P14 "Tak dodaj", PNG converted), newest first = the manufacturer's site order (import-brand refuses another)
   assert.deepEqual(moloka.map((p) => p.id), ['mm-2629', 'mm-2628', 'mm-2627', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
     'mm-2621', 'mm-2620', 'mm-2619', 'mm-2618', 'mm-2617', 'mm-2616', 'mm-2615', 'mm-2614', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1',
     'ap-14-1', 'ap-5-1', 'k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',

@@ -19,10 +19,11 @@ Der Zustand (Warenkorb, Favoriten, Anmeldung, Bestellungen) liegt im `localStora
 
 - Produktbilder sind SVG-Zeichnungen der Fassungsform (`app/js/frames.js`), bis echte Fotos vorliegen.
 - Modelle, Preise, Maße, Bestand und Slogans in `app/js/data.js` sind erfundene Demodaten.
-- Ausnahme: Moloka und Success sind echte Modelle mit Fotos und Daten des Herstellers (`app/js/moloka.js`,
-  `app/js/success.js`), erzeugt aus den heruntergeladenen Ordnern; Auswahl in `tools/<marke>-models.json`:
+- Ausnahme: Moloka, Success und Bergman sind echte Modelle mit Fotos und Daten des Herstellers (`app/js/moloka.js`,
+  `app/js/success.js`, `app/js/bergman.js`), erzeugt aus den heruntergeladenen Ordnern mit einem Werkzeug für alle
+  Marken; Auswahl in `tools/<marke>-models.json` (ohne `--models`: Moloka):
 
-      node tools/import-moloka.cjs <foto-ordner> <catalog.json> [--models tools/success-models.json] [--check]
+      node tools/import-brand.cjs <foto-ordner> <catalog.json> [--models tools/success-models.json] [--check]
 
   Preis und Bestand sind auch dort Demowerte.
 - Die Logo-Dateien in `app/img/` sind 1:1 aus `iber EYEWEAR-LENSES-2025.eps` (in Kurven) umgewandelt.

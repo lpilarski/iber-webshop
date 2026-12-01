@@ -131,7 +131,7 @@
 
   // Scale for a product's photos in a picture box of aspect boxAspect (width / height) drawn with object-fit cover
   // (cover true) or contain, so the frame looks as big as on a standard photo in the same box. 1 = no scaling.
-  // product.photoFit = { frame: frame width / photo width, aspect: photo width / height } (tools/import-moloka.cjs).
+  // product.photoFit = { frame: frame width / photo width, aspect: photo width / height } (tools/import-brand.cjs).
   function photoScale(product, boxAspect, cover) {
     var fit = product && product.photoFit;
     if (!fit) return 1;
