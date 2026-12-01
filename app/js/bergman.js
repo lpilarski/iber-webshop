@@ -51,7 +51,7 @@
               },
               {
                 "src": "img/products/5978-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN 5978 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN 5978 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -256,7 +256,7 @@
               },
               {
                 "src": "img/products/bc145-c8-front-nachtclip.jpg",
-                "alt": "BERGMAN BC145 C8 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC145 C8 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -285,7 +285,7 @@
               },
               {
                 "src": "img/products/bc145-c9-front-nachtclip.jpg",
-                "alt": "BERGMAN BC145 C9 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC145 C9 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -340,7 +340,7 @@
               },
               {
                 "src": "img/products/bc156-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC156 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC156 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -369,7 +369,7 @@
               },
               {
                 "src": "img/products/bc156-c4-front-nachtclip.jpg",
-                "alt": "BERGMAN BC156 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC156 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -499,7 +499,7 @@
               },
               {
                 "src": "img/products/bc214-c4-front-nachtclip.jpg",
-                "alt": "BERGMAN BC214 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC214 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -528,7 +528,7 @@
               },
               {
                 "src": "img/products/bc214-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC214 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC214 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -583,7 +583,7 @@
               },
               {
                 "src": "img/products/bc230-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC230 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC230 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -688,7 +688,7 @@
               },
               {
                 "src": "img/products/bc326-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC326 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC326 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -717,7 +717,7 @@
               },
               {
                 "src": "img/products/bc326-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC326 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC326 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -772,7 +772,7 @@
               },
               {
                 "src": "img/products/bc340-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC340 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC340 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -801,7 +801,7 @@
               },
               {
                 "src": "img/products/bc340-c10-front-nachtclip.jpg",
-                "alt": "BERGMAN BC340 C10 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC340 C10 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -956,7 +956,7 @@
               },
               {
                 "src": "img/products/bc423-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC423 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC423 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -985,7 +985,7 @@
               },
               {
                 "src": "img/products/bc423-c10-front-nachtclip.jpg",
-                "alt": "BERGMAN BC423 C10 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC423 C10 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1040,7 +1040,7 @@
               },
               {
                 "src": "img/products/bc443-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC443 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC443 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1095,7 +1095,7 @@
               },
               {
                 "src": "img/products/bc448-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC448 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC448 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -1124,7 +1124,7 @@
               },
               {
                 "src": "img/products/bc448-c5-front-nachtclip.jpg",
-                "alt": "BERGMAN BC448 C5 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC448 C5 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1254,7 +1254,7 @@
               },
               {
                 "src": "img/products/bc474-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC474 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC474 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -1283,7 +1283,7 @@
               },
               {
                 "src": "img/products/bc474-c4-front-nachtclip.jpg",
-                "alt": "BERGMAN BC474 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC474 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1338,7 +1338,7 @@
               },
               {
                 "src": "img/products/bc482-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC482 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC482 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1468,7 +1468,7 @@
               },
               {
                 "src": "img/products/bc585-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC585 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC585 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1598,7 +1598,7 @@
               },
               {
                 "src": "img/products/bc633-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC633 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC633 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -1627,7 +1627,7 @@
               },
               {
                 "src": "img/products/bc633-c4-front-nachtclip.jpg",
-                "alt": "BERGMAN BC633 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC633 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1682,7 +1682,7 @@
               },
               {
                 "src": "img/products/bc654-c4-front-nachtclip.jpg",
-                "alt": "BERGMAN BC654 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC654 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -1711,7 +1711,7 @@
               },
               {
                 "src": "img/products/bc654-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC654 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC654 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1766,7 +1766,7 @@
               },
               {
                 "src": "img/products/bc717-c10-front-nachtclip.jpg",
-                "alt": "BERGMAN BC717 C10 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC717 C10 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -1821,7 +1821,7 @@
               },
               {
                 "src": "img/products/bc723-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC723 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC723 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -1850,7 +1850,7 @@
               },
               {
                 "src": "img/products/bc723-c8-front-nachtclip.jpg",
-                "alt": "BERGMAN BC723 C8 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC723 C8 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2105,7 +2105,7 @@
               },
               {
                 "src": "img/products/bc812-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC812 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC812 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2160,7 +2160,7 @@
               },
               {
                 "src": "img/products/bc873-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC873 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC873 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2215,7 +2215,7 @@
               },
               {
                 "src": "img/products/bc910-c3-front-nachtclip.jpg",
-                "alt": "BERGMAN BC910 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC910 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2244,7 +2244,7 @@
               },
               {
                 "src": "img/products/bc910-c6-front-nachtclip.jpg",
-                "alt": "BERGMAN BC910 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "BERGMAN BC910 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2374,7 +2374,7 @@
               },
               {
                 "src": "img/products/nc121-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC121 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC121 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2429,7 +2429,7 @@
               },
               {
                 "src": "img/products/nc170-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC170 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC170 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2458,7 +2458,7 @@
               },
               {
                 "src": "img/products/nc170-c4-front-nachtclip.jpg",
-                "alt": "NORDIK NC170 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC170 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2513,7 +2513,7 @@
               },
               {
                 "src": "img/products/nc204-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC204 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC204 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2542,7 +2542,7 @@
               },
               {
                 "src": "img/products/nc204-c5-front-nachtclip.jpg",
-                "alt": "NORDIK NC204 C5 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC204 C5 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2597,7 +2597,7 @@
               },
               {
                 "src": "img/products/nc257-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC257 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC257 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2626,7 +2626,7 @@
               },
               {
                 "src": "img/products/nc257-c6-front-nachtclip.jpg",
-                "alt": "NORDIK NC257 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC257 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2681,7 +2681,7 @@
               },
               {
                 "src": "img/products/nc368-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC368 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC368 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2710,7 +2710,7 @@
               },
               {
                 "src": "img/products/nc368-c6-front-nachtclip.jpg",
-                "alt": "NORDIK NC368 C6 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC368 C6 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2765,7 +2765,7 @@
               },
               {
                 "src": "img/products/nc410-c2-front-nachtclip.jpg",
-                "alt": "NORDIK NC410 C2 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC410 C2 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2794,7 +2794,7 @@
               },
               {
                 "src": "img/products/nc410-c4-front-nachtclip.jpg",
-                "alt": "NORDIK NC410 C4 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC410 C4 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -2849,7 +2849,7 @@
               },
               {
                 "src": "img/products/nc436-c5-front-nachtclip.jpg",
-                "alt": "NORDIK NC436 C5 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC436 C5 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           },
@@ -2878,7 +2878,7 @@
               },
               {
                 "src": "img/products/nc436-c9-front-nachtclip.jpg",
-                "alt": "NORDIK NC436 C9 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC436 C9 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }
@@ -3008,7 +3008,7 @@
               },
               {
                 "src": "img/products/nc614-c3-front-nachtclip.jpg",
-                "alt": "NORDIK NC614 C3 – Vorderansicht mit Nachtfahrclip"
+                "alt": "NORDIK NC614 C3 – Nachtfahrclip (gegen Aufpreis)"
               }
             ]
           }

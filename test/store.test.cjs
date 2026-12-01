@@ -358,7 +358,11 @@ test('Bergman: every clip-on frame of bergman.pl replaces the demo BG 301-304 (B
   }
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'bergman-5978').colors[0].photos.map((ph) => ph.alt), ['BERGMAN 5978 C3 – Vorderansicht',
     'BERGMAN 5978 C3 – Vorderansicht mit Sonnenclip', 'BERGMAN 5978 C3 – Ansicht links', 'BERGMAN 5978 C3 – Ansicht links mit Sonnenclip',
-    'BERGMAN 5978 C3 – Vorderansicht mit Nachtfahrclip']);
+    'BERGMAN 5978 C3 – Nachtfahrclip (gegen Aufpreis)']);
+  // D33: the "front nachtclip" photo is the night-driving clip alone (no frame), so its alt names the clip, not a view of the frame
+  for (const p of bergman) for (const c of p.colors) for (const ph of c.photos) {
+    assert.equal(/-front-nachtclip\.jpg$/.test(ph.src), /– Nachtfahrclip \(gegen Aufpreis\)$/.test(ph.alt), ph.src + ' ' + ph.alt);
+  }
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'bergman-5978').size, { lens: 55, bridge: 17, temple: 140 });
   // the site's words: Metal = Edelstahl (MAT-2), TR = TR-90 (as Success), Płyta = Acetat, Ultem; unisex = Damen & Herren
   const count = (f) => bergman.reduce((o, p) => { o[f(p)] = (o[f(p)] || 0) + 1; return o; }, {});
