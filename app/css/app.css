@@ -170,6 +170,9 @@ svg { display: block; }
 .strip__row { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 4px; scrollbar-width: none; }
 .strip__row::-webkit-scrollbar { display: none; }
 .strip__item { flex: none; width: 132px; text-align: center; }
+/* D13c: one line per name in the strip (a long name, "PREMIUM SIZE MM2625", broke into two and the row went uneven);
+   12 px a hair tighter (tiles 14 px) fits the longest name of today in the 132 px box; whatever is longer still ends in "…" (full name in the title and on the product page) */
+.strip__item .tile__name { font-size: 12px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .strip__img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; padding: 14px; margin-bottom: 6px; }
 
 /* ---------- masonry (Pinterest-like) ---------- */

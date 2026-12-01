@@ -395,7 +395,7 @@
       '<section class="strip"><div class="strip__head"><h2 class="section-title">Neu bei iBer</h2><a href="#/neu">Alle Neuheiten</a></div>' +
       '<div class="strip__row">' +
       items.map(function (p, i) {
-        return '<a class="strip__item" href="#/p/' + p.id + '"><span class="strip__img" style="background:' + TONES[(i + 2) % TONES.length] + '">' +
+        return '<a class="strip__item" href="#/p/' + p.id + '" title="' + esc(p.name) + '"><span class="strip__img" style="background:' + TONES[(i + 2) % TONES.length] + '">' +
           picture(p) + '</span><span class="tile__name">' + esc(p.name) + '</span></a>';
       }).join('') +
       '</div></section>'

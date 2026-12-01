@@ -27,6 +27,13 @@ test('phone first: base .app is a 480 px column, every @media is a min-width que
     '@media (min-width: 1024px)', '@media (min-width: 1240px)']);
 });
 
+test('Neu strip (D13c): one line per name, "…" for what does not fit, the full name in the title', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /\.strip__item \.tile__name \{ font-size: 12px; letter-spacing: -\.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  assert.match(js, /'<a class="strip__item" href="#\/p\/' \+ p\.id \+ '" title="' \+ esc\(p\.name\) \+ '">/);
+});
+
 test('phone on its side (D13b): only between the tablet and the computer layout and only on a short screen - the photo fits between the bars, the buy bar sticks', () => {
   const side = mediaBlock('min-width: 720px) and (max-width: 1023px) and (max-height: 500px');
   assert.match(side, /\.pdp__img \{ width: min\(100%, calc\(100svh - var\(--topbar-h\) - var\(--tabbar-h\) - 24px\)\); justify-self: center; \}/);
