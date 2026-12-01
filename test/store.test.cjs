@@ -948,3 +948,39 @@ test('photo counter (SWIPE-1, text P28 FILIP 14:59): "1 / 2" on the product gall
   assert.match(css, /\.counter \{[^}]*background: #fff;[^}]*border: 1px solid var\(--ink\);[^}]*font-size: 10\.5px;[^}]*letter-spacing: \.12em;[^}]*text-transform: uppercase;/);
   assert.match(css, /\.counter\.flash \{ animation: flash \.5s ease-out; \}/);
 });
+
+test('Zurück (D1): the trail holds only routes of this tab, so a link from another site never gives a step back', () => {
+  // entered from another site straight on a product: one route, no step back (history.length would be 2)
+  let t = S.trailStep([], '#/p/mc-2622');
+  assert.deepEqual(t, ['#/p/mc-2622']);
+  assert.equal(S.canGoBack(t), false);
+  // start -> collection -> product: two steps back
+  t = ['#/start', '#/start?c=moloka', '#/p/mc-2622'].reduce(S.trailStep, []);
+  assert.deepEqual(t, ['#/start', '#/start?c=moloka', '#/p/mc-2622']);
+  assert.equal(S.canGoBack(t), true);
+  // history.back() (Zurück or the browser) lands on the route before: one step less
+  t = S.trailStep(t, '#/start?c=moloka');
+  assert.deepEqual(t, ['#/start', '#/start?c=moloka']);
+  t = S.trailStep(t, '#/start');
+  assert.deepEqual(t, ['#/start']);
+  assert.equal(S.canGoBack(t), false);
+  // the same route again (first route() of the page, a repeated hashchange) changes nothing
+  assert.deepEqual(S.trailStep(['#/start'], '#/start'), ['#/start']);
+  // browser forward after a step back = a new step
+  assert.deepEqual(S.trailStep(['#/start'], '#/start?c=moloka'), ['#/start', '#/start?c=moloka']);
+  // never longer than 50, the newest stay
+  let long = [];
+  for (let i = 0; i < 60; i++) long = S.trailStep(long, '#/p/' + i);
+  assert.equal(long.length, 50);
+  assert.equal(long[0], '#/p/10');
+  assert.equal(long[49], '#/p/59');
+  assert.equal(S.canGoBack(long), true);
+});
+
+test('Zurück (D1): app.js asks the trail, never history.length (it counts pages before the app)', () => {
+  const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../app/js/app.js'), 'utf8');
+  assert.equal(/history\.length/.test(app), false);
+  assert.equal((app.match(/S\.canGoBack\(trail\) \? history\.back\(\)/g) || []).length, 1, 'return after Anmelden');
+  assert.equal((app.match(/if \(S\.canGoBack\(trail\)\) history\.back\(\);/g) || []).length, 1, 'Zurück button');
+  assert.equal((app.match(/trail = S\.trailStep\(trail, location\.hash\);/g) || []).length, 1, 'route() keeps the trail');
+});

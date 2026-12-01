@@ -401,9 +401,30 @@
     return total > 1 ? (index + 1) + ' / ' + total : '';
   }
 
+  // D1: the app's own trail of routes (hashes) seen in this tab since the page loaded. history.length also counts the
+  // pages before the app (a link from another site), so "Zurück" with history.back() could leave the app; the trail
+  // only holds hash changes inside it. trailStep(trail, hash) = the trail after a hash change: back to the route
+  // before the last one = one step back (browser back button, history.back()), the same route = unchanged, anything
+  // else = one more step. At most TRAIL_MAX routes (the oldest go): the count only says "is there a step back".
+  var TRAIL_MAX = 50;
+  function trailStep(trail, hash) {
+    var n = trail.length;
+    if (n > 1 && trail[n - 2] === hash) return trail.slice(0, n - 1);
+    if (n && trail[n - 1] === hash) return trail;
+    return trail.concat([hash]).slice(-TRAIL_MAX);
+  }
+
+  // "Zurück" (and the return after Anmelden) goes back in the browser only to a route of this app; otherwise to the
+  // fallback route (the product's collection, the start page) - never out of the app
+  function canGoBack(trail) {
+    return trail.length > 1;
+  }
+
   var api = {
     colorCountLabel: colorCountLabel,
     photoCounter: photoCounter,
+    trailStep: trailStep,
+    canGoBack: canGoBack,
     productBadges: productBadges,
     extraSpecs: extraSpecs,
     sunLabel: sunLabel,

@@ -709,7 +709,7 @@
       var no = e.target.elements.no.value.trim();
       setSession({ customerNo: no || D.DEMO_CUSTOMER.customerNo, company: D.DEMO_CUSTOMER.company, city: D.DEMO_CUSTOMER.city });
       toast('Willkommen zurück');
-      history.length > 1 ? history.back() : (location.hash = '#/start');
+      S.canGoBack(trail) ? history.back() : (location.hash = '#/start');
     };
   }
 
@@ -728,14 +728,16 @@
     }
   }, true);
 
+  // D1: back only to a route of this app (store.js trailStep), else the fallback route of the screen (data-href)
   $back.addEventListener('click', function () {
     var href = $back.getAttribute('data-href');
-    if (history.length > 1) history.back();
+    if (S.canGoBack(trail)) history.back();
     else location.hash = href;
   });
 
   // ---------- router ----------
   function route() {
+    trail = S.trailStep(trail, location.hash);
     $view.onclick = null;
     var hash = location.hash.replace(/^#/, '') || '/start';
     var qs = hash.split('?');
@@ -764,6 +766,8 @@
     else window.scrollTo(0, 0);
   }
 
+  // routes seen in this tab since the page loaded (D1), filled by route()
+  var trail = [];
   var toFeed = false;
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-pager]')) toFeed = true;
