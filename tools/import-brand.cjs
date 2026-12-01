@@ -453,19 +453,58 @@ function main() {
   // PNG photos (MR01-MR06, 1.3 MB each) become JPEGs (tools/png-to-jpg.ps1, one batch): the app gets the converted
   // file; --check converts again and compares, so a hand-edited photo is still found. JPEGs stay byte for byte.
   // Thumbnails (resize-jpg.ps1, one batch) are made again on every run and compared the same way.
-  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-brand-'));
+  const { problems, copied, thumbs, withThumb } = withTempFolder('import-brand-', (inTmp) => placeAll(copies, config, check, inTmp));
+  const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
+  if (current !== js) {
+    if (check) problems.push(outName + ' is not what the tool generates');
+    else fs.writeFileSync(OUT_JS, js);
+  }
+  if (problems.length) fail(problems.join('\n'));
+  console.log('import-brand: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + withThumb.length + ' thumbnails (' + thumbs + ' written), ' + outName + ' ' +
+    (current === js ? 'unchanged' : 'written'));
+}
+
+// a failure the tool reports in one line (fail), thrown so that withTempFolder still cleans up on the way out
+class ImportError extends Error {}
+
+// D20b: runs work(inTmp) in a new folder from mkdtemp; inTmp(name) gives the path of a file in it and remembers the name.
+// Afterwards - also when work throws - only the remembered files are removed, by name, then the folder with rmdirSync
+// (never a recursive remove: agents/kit/protokol/kasowanie.md). A file nobody named keeps the folder: a warning, not an error.
+function withTempFolder(prefix, work) {
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), prefix));
+  const named = new Set();
+  const inTmp = (name) => {
+    const file = path.join(tmp, name);
+    named.add(file);
+    return file;
+  };
+  try {
+    return work(inTmp);
+  } finally {
+    for (const file of named) if (fs.existsSync(file)) fs.unlinkSync(file);
+    try {
+      fs.rmdirSync(tmp);
+    } catch (e) {
+      console.error('import-brand: warning - temporary folder left in place (' + e.code + '): ' + tmp);
+    }
+  }
+}
+
+// makes the converted photos and the thumbnails in the temporary folder, then places them in the app (or, with
+// --check, only compares); returns what main reports
+function placeAll(copies, config, check, inTmp) {
   const ps = (script, list) => {
     const r = require('node:child_process').spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
       path.join(__dirname, script), list], { encoding: 'utf8', windowsHide: true });
-    if (r.status !== 0) fail(script + ' failed: ' + (r.stderr || r.error || r.status));
+    if (r.status !== 0) throw new ImportError(script + ' failed: ' + (r.stderr || r.error || r.status));
   };
-  const pngList = path.join(tmp, 'png.txt');
-  const thumbList = path.join(tmp, 'thumbs.txt');
+  const pngList = inTmp('png.txt');
+  const thumbList = inTmp('thumbs.txt');
   copies.forEach((c, i) => {
-    if (c.convert) c.made = path.join(tmp, i + '.jpg');
+    if (c.convert) c.made = inTmp(i + '.jpg');
     if (!c.thumb) return;
     c.thumbTo = path.join(OUT_THUMB, path.basename(c.to));
-    c.thumbMade = path.join(tmp, i + '-thumb.jpg');
+    c.thumbMade = inTmp(i + '-thumb.jpg');
   });
   const withThumb = copies.filter((c) => c.thumb);
   if (copies.some((c) => c.convert)) {
@@ -508,22 +547,16 @@ function main() {
   for (const f of fs.existsSync(OUT_THUMB) ? fs.readdirSync(OUT_THUMB) : []) {
     if (!wantedThumbs.has(f)) problems.push('thumbnail nothing loads: ' + path.relative(ROOT, path.join(OUT_THUMB, f)));
   }
-  // only the files this run wrote, by name, then the (now empty) folder made by mkdtemp above
-  for (const c of copies) {
-    if (c.made) fs.unlinkSync(c.made);
-    if (c.thumb) fs.unlinkSync(c.thumbMade);
-  }
-  if (fs.existsSync(pngList)) fs.unlinkSync(pngList);
-  fs.unlinkSync(thumbList);
-  fs.rmdirSync(tmp);
-  const current = fs.existsSync(OUT_JS) ? fs.readFileSync(OUT_JS, 'utf8') : null;
-  if (current !== js) {
-    if (check) problems.push(outName + ' is not what the tool generates');
-    else fs.writeFileSync(OUT_JS, js);
-  }
-  if (problems.length) fail(problems.join('\n'));
-  console.log('import-brand: ' + (check ? 'up to date' : 'done') + ' - ' + copies.length + ' photos (' + copied + ' copied), ' + withThumb.length + ' thumbnails (' + thumbs + ' written), ' + outName + ' ' +
-    (current === js ? 'unchanged' : 'written'));
+  return { problems, copied, thumbs, withThumb };
 }
 
-main();
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    if (e instanceof ImportError) fail(e.message);
+    throw e;
+  }
+} else {
+  module.exports = { withTempFolder, ImportError };
+}
