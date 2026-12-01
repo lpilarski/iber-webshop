@@ -109,6 +109,13 @@ test('refusals (c): files changed but CACHE_NAME equals the live one', () => {
   assert.match(d.refusals({ ...OK, localName: '' }).join('\n'), /no CACHE_NAME in app\/sw.js/);
 });
 
+test('refusals (c, D14a): a CACHE_NAME lower than the live one is refused, also with nothing changed; v10 > v9 by number', () => {
+  const older = ['CACHE_NAME iber-shell-v9 is older than the live iber-shell-v10 - deploy only a newer version'];
+  assert.deepEqual(d.refusals({ ...OK, localName: 'iber-shell-v9', liveName: 'iber-shell-v10' }), older);
+  assert.deepEqual(d.refusals({ ...OK, localName: 'iber-shell-v9', liveName: 'iber-shell-v10', changed: [] }), older);
+  assert.deepEqual(d.refusals({ ...OK, localName: 'iber-shell-v10', liveName: 'iber-shell-v9' }), [], 'compared as numbers, not as text');
+});
+
 test('refusals: no app login, or live files that cannot be read (wrong APP_PASS)', () => {
   assert.match(d.refusals({ ...OK, appLogin: false }).join('\n'), /APP_USER \/ APP_PASS not set/);
   assert.match(d.refusals({ ...OK, unreadable: ['sw.js: HTTP 401'] }).join('\n'), /live sw.js: HTTP 401 - cannot compare/);

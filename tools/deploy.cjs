@@ -156,8 +156,12 @@ function refusals(s) {
   if (!s.pushed) out.push('origin/' + s.branch + ' does not exist - push first');
   else if (s.pushed !== s.head) out.push('HEAD ' + s.head.slice(0, 7) + ' is not origin/' + s.branch + ' ' + s.pushed.slice(0, 7) + ' - push (or pull) first');
   const n = /(\d+)$/.exec(s.localName || '');
+  const live = /(\d+)$/.exec(s.liveName || '');
   if (!n) out.push('no CACHE_NAME in app/sw.js');
-  else if (s.changed.length && s.localName === s.liveName) {
+  else if (live && Number(n[1]) < Number(live[1])) {
+    // D14a: an older version (old branch, a revert) would take phones back to old files under a known cache name
+    out.push('CACHE_NAME ' + s.localName + ' is older than the live ' + s.liveName + ' - deploy only a newer version');
+  } else if (s.changed.length && s.localName === s.liveName) {
     out.push(s.changed.length + ' file(s) differ from the live site, but CACHE_NAME is still ' + s.localName +
       ' - bump it and ?v=' + n[1] + ' in index.html');
   }
