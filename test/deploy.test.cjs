@@ -312,8 +312,12 @@ test('main: a bad argument or --help returns 2 before the settings file is read;
 
 test('the command line: "--help" (the D29 incident), a typo and no flag print the usage, exit 2, start nothing', () => {
   const cli = path.resolve(__dirname, '../tools/deploy.cjs');
+  // D30: a settings file that does not exist, never the default agents/deploy.env (the real FTP password) - after a
+  // parser regression on a pushed main this run would otherwise reach the live site; exit 2 comes before the file anyway
+  const missing = path.join(os.tmpdir(), 'deploy-test-missing-cli-' + process.pid + '.env');
+  assert.equal(fs.existsSync(missing), false);
   for (const argv of [['--help'], ['--check-onyl'], []]) {
-    const r = spawnSync(process.execPath, [cli, ...argv], { encoding: 'utf8' });
+    const r = spawnSync(process.execPath, [cli, ...argv, '--env', missing], { encoding: 'utf8' });
     assert.equal(r.status, 2, argv.join(' '));
     assert.equal(r.stdout, '', 'no "deploy <branch> <sha>" line: ' + argv.join(' '));
     assert.match(r.stderr, /Usage: node tools\/deploy\.cjs <mode>/);
