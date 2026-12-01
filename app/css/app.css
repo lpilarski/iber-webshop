@@ -564,6 +564,11 @@ svg { display: block; }
   .masonry { gap: 16px; padding: 0 24px; }
   .tile { margin-bottom: 20px; }
 
+  /* D7: on a computer screen (mostly 1x) the logo's BERLIN line was 3.6 px high in the 48 px logo - a taller bar
+     (84 px) with a 64 px logo makes it 4.8 px; every rule that uses --topbar-h (tab bar, sticky photo, page jump) follows */
+  :root { --topbar-h: 84px; }
+  .topbar__logo { height: 64px; }
+
   /* back button only takes space when shown, so the logo lines up with the content below */
   .topbar { grid-template-columns: auto auto 1fr; padding: 0 24px; border-bottom-color: var(--line); }
   .topbar__title { justify-self: start; }

@@ -27,6 +27,18 @@ test('phone first: base .app is a 480 px column, every @media is a min-width que
     '@media (min-width: 1024px)', '@media (min-width: 1240px)']);
 });
 
+test('logo on a computer (D7): taller bar and logo from 1024 px, the phone and tablet keep 68 / 48 px', () => {
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /--topbar-h: 68px;/);
+  assert.match(base, /\.topbar__logo \{ height: 48px; width: auto; display: block; \}/);
+  const desk = mediaBlock('min-width: 1024px');
+  assert.match(desk, /:root \{ --topbar-h: 84px; \}/);
+  assert.match(desk, /\.topbar__logo \{ height: 64px; \}/);
+  assert.doesNotMatch(mediaBlock('min-width: 720px'), /topbar__logo|--topbar-h:/);
+  // every height that follows the bar uses the variable (no 68 px written anywhere else)
+  assert.equal((css.match(/\b68px/g) || []).length, 1);
+});
+
 test('Neu strip (D13c): one line per name, "…" for what does not fit, the full name in the title', () => {
   const base = css.slice(0, css.indexOf('@media'));
   assert.match(base, /\.strip__item \.tile__name \{ font-size: 12px; letter-spacing: -\.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}/);
