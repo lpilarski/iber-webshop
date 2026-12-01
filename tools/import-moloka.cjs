@@ -37,12 +37,12 @@ const VIEW_ALT = {
   detail: 'Detail',
   set: 'Lieferumfang'
 };
-// a view may name what is on the frame: "front clip" = with its sun clip (CLIP-1), "front nachtclip" = with the night-driving
-// clip sold for an extra price (BERGMAN-4, FILIP 2026-11-30 19:38). A clip view comes right after the same view without it;
-// night-clip views come last, after everything that is in the box
-const VIEW_EXTRA = { clip: ' mit Sonnenclip', nachtclip: ' mit Nachtfahrclip' };
-// a photo that shows only the accessory, without the frame: its alt names the accessory instead of the view (D33: bergman.pl's
-// "front nachtclip" photo is the yellow night-driving clip alone - no temples, no nose pads - sold for an extra price)
+// a view may name what is on the frame: "front clip" = with its sun clip (CLIP-1), alt "... mit Sonnenclip". A clip view comes
+// right after the same view without it
+const VIEW_EXTRA = { clip: ' mit Sonnenclip' };
+// or show an accessory ALONE, without the frame: its alt names the accessory instead of the view. "front nachtclip" = the
+// night-driving clip sold for an extra price (BERGMAN-4, FILIP 2026-11-30 19:38), bergman.pl's photo is the yellow clip alone -
+// no temples, no nose pads (D33). Accessory views come last, after everything that is in the box
 const ACCESSORY_ALT = { nachtclip: 'Nachtfahrclip (gegen Aufpreis)' };
 // "plastik" frames are acetate; FILIP wants "Acetat" (trade term, same as the other collections in data.js), not "Kunststoff".
 // Any metal of a maker is "Edelstahl" in the app, never "Metall" (MAT-2, FILIP 2026-11-30 14:55-14:57: every brand).
@@ -157,8 +157,8 @@ function imageSize(file) {
 
 function viewKey(view) {
   const [base, extra] = view.split(' ');
-  if (!VIEWS.includes(base) || (extra && !VIEW_EXTRA[extra]) || view.split(' ').length > 2) return null;
-  if (extra === 'nachtclip') return VIEWS.length * 2 + VIEWS.indexOf(base);
+  if (!VIEWS.includes(base) || (extra && !VIEW_EXTRA[extra] && !ACCESSORY_ALT[extra]) || view.split(' ').length > 2) return null;
+  if (ACCESSORY_ALT[extra]) return VIEWS.length * 2 + VIEWS.indexOf(base);
   return VIEWS.indexOf(base) * 2 + (extra ? 1 : 0);
 }
 
@@ -364,7 +364,7 @@ function build(folder, catalogFile, config) {
         const [base, extra] = row.widok.split(' ');
         const photo = { src: 'img/products/' + file };
         if (thumb) photo.thumb = 'img/products/thumbs/' + file;
-        photo.alt = name + ' ' + code + ' – ' + (ACCESSORY_ALT[extra] || VIEW_ALT[base] + (extra ? VIEW_EXTRA[extra] : ''));
+        photo.alt = name + ' ' + code + ' – ' + (ACCESSORY_ALT[extra] || VIEW_ALT[base] + (VIEW_EXTRA[extra] || ''));
         return photo;
       });
       return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
