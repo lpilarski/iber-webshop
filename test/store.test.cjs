@@ -841,7 +841,7 @@ test('pages in the app (STRONA-1): the feed shows one page, "Zurück 1 2 … Wei
   assert.match(app, /masonry\(shown, mood, true\) \+ pager\(page, pages, base\)/);
   assert.match(app, /var page = S\.pageOf\(params\.p, /);
   // another search goes back to page 1; a page link scrolls to the top of the grid
-  assert.match(app, /if \(page !== 1\) \{ page = 1; history\.replaceState\(null, '', base\); \}/);
+  assert.match(app, /if \(page !== 1\) \{ page = 1; history\.replaceState\(history\.state, '', base\); \}/);
   assert.match(app, /if \(feed\) feed\.scrollIntoView\(\);/);
   assert.match(app, /'Zurück'/);
   assert.match(app, /'Weiter'/);
@@ -1008,40 +1008,98 @@ test('photo counter (SWIPE-1, text P28 FILIP 14:59): "1 / 2" on the product gall
   assert.match(css, /\.counter\.flash \{ animation: flash \.5s ease-out; \}/);
 });
 
-test('Zurück (D1): the trail holds only routes of this tab, so a link from another site never gives a step back', () => {
-  // entered from another site straight on a product: one route, no step back (history.length would be 2)
-  let t = S.trailStep([], '#/p/mc-2622');
-  assert.deepEqual(t, ['#/p/mc-2622']);
-  assert.equal(S.canGoBack(t), false);
-  // start -> collection -> product: two steps back
-  t = ['#/start', '#/start?c=moloka', '#/p/mc-2622'].reduce(S.trailStep, []);
-  assert.deepEqual(t, ['#/start', '#/start?c=moloka', '#/p/mc-2622']);
-  assert.equal(S.canGoBack(t), true);
-  // history.back() (Zurück or the browser) lands on the route before: one step less
-  t = S.trailStep(t, '#/start?c=moloka');
-  assert.deepEqual(t, ['#/start', '#/start?c=moloka']);
-  t = S.trailStep(t, '#/start');
-  assert.deepEqual(t, ['#/start']);
-  assert.equal(S.canGoBack(t), false);
-  // the same route again (first route() of the page, a repeated hashchange) changes nothing
-  assert.deepEqual(S.trailStep(['#/start'], '#/start'), ['#/start']);
-  // browser forward after a step back = a new step
-  assert.deepEqual(S.trailStep(['#/start'], '#/start?c=moloka'), ['#/start', '#/start?c=moloka']);
-  // never longer than 50, the newest stay
-  let long = [];
-  for (let i = 0; i < 60; i++) long = S.trailStep(long, '#/p/' + i);
-  assert.equal(long.length, 50);
-  assert.equal(long[0], '#/p/10');
-  assert.equal(long[49], '#/p/59');
-  assert.equal(S.canGoBack(long), true);
+// A browser tab's session history as the HTML spec runs it for fragment navigation, driving the app's two handlers the
+// way app.js wires them: popstate -> S.restoredDepth, hashchange (and the first load) -> route() = S.routeDepth + replaceState.
+function tab(firstHash, entriesBefore) {
+  const h = { entries: [], i: -1, depth: -1 };
+  for (let k = 0; k < (entriesBefore || 0); k++) h.entries.push({ hash: 'other-site-' + k, state: null, app: false });
+  h.i = h.entries.length - 1;
+  function route() {
+    h.depth = S.routeDepth(h.entries[h.i].state, h.depth);
+    const st = h.entries[h.i].state;
+    if (!st || st.depth !== h.depth) h.entries[h.i].state = { depth: h.depth };
+  }
+  h.load = (hash) => { h.entries.splice(h.i + 1); h.entries.push({ hash, state: null, app: true }); h.i++; h.depth = -1; route(); };
+  // a link / location.hash = ... : new entry (state null), popstate then hashchange
+  h.go = (hash) => {
+    h.entries.splice(h.i + 1);
+    h.entries.push({ hash, state: null, app: true });
+    h.i++;
+    h.depth = S.restoredDepth(null, h.depth);
+    route();
+  };
+  // history.replaceState(history.state, '', base): new hash, same entry, no event
+  h.replaceHash = (hash) => { h.entries[h.i].hash = hash; };
+  // back / forward by n: popstate always, hashchange only when the hash differs
+  h.travel = (n) => {
+    const from = h.entries[h.i].hash;
+    h.i += n;
+    const e = h.entries[h.i];
+    if (!e.app) return 'left the app';
+    h.depth = S.restoredDepth(e.state, h.depth);
+    if (e.hash !== from) route();
+    return e.hash;
+  };
+  h.zurueck = () => (S.canGoBack(h.depth) ? h.travel(-1) : 'fallback');
+  return h;
+}
+
+test('Zurück (D1 / D38a): the depth in history.state counts only entries of this app', () => {
+  // entered from another site straight on a product: no step back (history.length would be 2)
+  let t = tab();
+  t.load('#/p/mc-2622');
+  assert.equal(t.depth, 0);
+  assert.equal(S.canGoBack(t.depth), false);
+  t = tab('', 3);
+  t.load('#/p/mc-2622');
+  assert.equal(t.zurueck(), 'fallback', 'three pages of another site before the app do not count');
+  // start -> collection -> product: two steps back, then none
+  t.go('#/start');
+  t.go('#/start?c=moloka');
+  assert.equal(t.depth, 2);
+  assert.equal(t.zurueck(), '#/start');
+  assert.equal(t.depth, 1);
+  assert.equal(t.zurueck(), '#/p/mc-2622');
+  assert.equal(t.zurueck(), 'fallback');
+  // browser forward gets the stored depth back
+  assert.equal(t.travel(2), '#/start?c=moloka');
+  assert.equal(t.depth, 2);
+  // a reload keeps the entries' states: route() of the new page load reads the stored depth
+  t.depth = -1;
+  t.travel(0);
+  assert.equal(S.routeDepth(t.entries[t.i].state, -1), 2);
 });
 
-test('Zurück (D1): app.js asks the trail, never history.length (it counts pages before the app)', () => {
+test('D38a: S2 example - same-hash neighbours after a search and the browser back button no longer let Zurück leave the app', () => {
+  const t = tab('', 2);
+  t.load('#/p/P');                   // link from outside on product P
+  t.go('#/start?c=moloka');          // Zurück fallback: collection C
+  t.go('#/start?c=moloka&p=2');      // page 2
+  t.replaceHash('#/start?c=moloka'); // a search on page 2: replaceState to the base, no hashchange
+  t.go('#/p/Q');                     // product Q
+  assert.equal(t.zurueck(), '#/start?c=moloka');
+  assert.equal(t.travel(-1), '#/start?c=moloka', 'browser back to the same hash: popstate only');
+  assert.equal(t.travel(-1), '#/p/P');
+  assert.equal(t.depth, 0);
+  assert.equal(t.zurueck(), 'fallback', 'on P Zurück stays in the app (the old trail said true here and left it)');
+  // stored states are whole numbers >= 0; anything else counts as a new entry
+  assert.equal(S.routeDepth({ depth: -1 }, 4), 5);
+  assert.equal(S.routeDepth({ depth: 1.5 }, 4), 5);
+  assert.equal(S.routeDepth({ other: 1 }, 4), 5);
+  assert.equal(S.restoredDepth(null, 4), 4);
+  assert.equal(S.restoredDepth({ depth: 0 }, 4), 0);
+});
+
+test('Zurück (D1 / D38a): app.js asks the depth, never history.length (it counts pages before the app)', () => {
   const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../app/js/app.js'), 'utf8');
   assert.equal(/history\.length/.test(app), false);
-  assert.equal((app.match(/S\.canGoBack\(trail\) \? history\.back\(\)/g) || []).length, 1, 'return after Anmelden');
-  assert.equal((app.match(/if \(S\.canGoBack\(trail\)\) history\.back\(\);/g) || []).length, 1, 'Zurück button');
-  assert.equal((app.match(/trail = S\.trailStep\(trail, location\.hash\);/g) || []).length, 1, 'route() keeps the trail');
+  assert.equal(/trail/.test(app), false, 'the old hash trail is gone');
+  assert.equal((app.match(/S\.canGoBack\(depth\) \? history\.back\(\)/g) || []).length, 1, 'return after Anmelden');
+  assert.equal((app.match(/if \(S\.canGoBack\(depth\)\) history\.back\(\);/g) || []).length, 1, 'Zurück button');
+  assert.equal((app.match(/depth = S\.routeDepth\(history\.state, depth\);\n\s*if \(!history\.state \|\| history\.state\.depth !== depth\) history\.replaceState\(\{ depth: depth \}, ''\);/g) || []).length, 1, 'route() stores the depth');
+  assert.match(app, /window\.addEventListener\('popstate', function \(\) \{ depth = S\.restoredDepth\(history\.state, depth\); \}\);/);
+  // every other replaceState keeps the entry's state (the search on page 2+)
+  assert.deepEqual(app.match(/history\.replaceState\([^,]*/g), ['history.replaceState(history.state', 'history.replaceState({ depth: depth }']);
 });
 
 test('page links (D27b): only a plain main-button click changes the route here and scrolls to the grid', () => {

@@ -352,7 +352,7 @@
     document.getElementById('search').addEventListener('input', function (e) {
       state.query = e.target.value;
       // another search = page 1 (address without p, no re-render of the view: the field keeps its focus)
-      if (page !== 1) { page = 1; history.replaceState(null, '', base); }
+      if (page !== 1) { page = 1; history.replaceState(history.state, '', base); }
       renderFeed();
     });
     renderFeed();
@@ -722,7 +722,7 @@
       var no = e.target.elements.no.value.trim();
       setSession({ customerNo: no || D.DEMO_CUSTOMER.customerNo, company: D.DEMO_CUSTOMER.company, city: D.DEMO_CUSTOMER.city });
       toast('Willkommen zurück');
-      S.canGoBack(trail) ? history.back() : (location.hash = '#/start');
+      S.canGoBack(depth) ? history.back() : (location.hash = '#/start');
     };
   }
 
@@ -741,16 +741,17 @@
     }
   }, true);
 
-  // D1: back only to a route of this app (store.js trailStep), else the fallback route of the screen (data-href)
+  // D1: back only to an entry of this app (store.js routeDepth), else the fallback route of the screen (data-href)
   $back.addEventListener('click', function () {
     var href = $back.getAttribute('data-href');
-    if (S.canGoBack(trail)) history.back();
+    if (S.canGoBack(depth)) history.back();
     else location.hash = href;
   });
 
   // ---------- router ----------
   function route() {
-    trail = S.trailStep(trail, location.hash);
+    depth = S.routeDepth(history.state, depth);
+    if (!history.state || history.state.depth !== depth) history.replaceState({ depth: depth }, '');
     $view.onclick = null;
     var hash = location.hash.replace(/^#/, '') || '/start';
     var qs = hash.split('?');
@@ -779,8 +780,10 @@
     else window.scrollTo(0, 0);
   }
 
-  // routes seen in this tab since the page loaded (D1), filled by route()
-  var trail = [];
+  // D38a: app entries behind the current history entry (-1 = nothing routed yet), set by route() and popstate; the
+  // browser's back / forward between two entries with the same hash fires popstate but no hashchange
+  var depth = -1;
+  window.addEventListener('popstate', function () { depth = S.restoredDepth(history.state, depth); });
   var toFeed = false;
   document.addEventListener('click', function (e) {
     // a page number opened in a new tab / window (D27b) changes nothing here: the next route would scroll to the grid

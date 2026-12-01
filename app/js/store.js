@@ -443,23 +443,31 @@
     return total > 1 ? (index + 1) + ' / ' + total : '';
   }
 
-  // D1: the app's own trail of routes (hashes) seen in this tab since the page loaded. history.length also counts the
-  // pages before the app (a link from another site), so "Zurück" with history.back() could leave the app; the trail
-  // only holds hash changes inside it. trailStep(trail, hash) = the trail after a hash change: back to the route
-  // before the last one = one step back (browser back button, history.back()), the same route = unchanged, anything
-  // else = one more step. At most TRAIL_MAX routes (the oldest go): the count only says "is there a step back".
-  var TRAIL_MAX = 50;
-  function trailStep(trail, hash) {
-    var n = trail.length;
-    if (n > 1 && trail[n - 2] === hash) return trail.slice(0, n - 1);
-    if (n && trail[n - 1] === hash) return trail;
-    return trail.concat([hash]).slice(-TRAIL_MAX);
+  // D1 / D38a: how many history entries of this app lie behind the current one. history.length also counts the pages
+  // before the app (a link from another site), so "Zurück" with history.back() could leave the app. Every entry the
+  // app routes gets its depth written into history.state (app.js route(): replaceState({ depth })), so the browser
+  // keeps it per entry - going back and forth, reloading, two neighbour entries with the same hash (a search's
+  // replaceState), none of it can bring the count out of step as the old hash trail did (D38a).
+  // routeDepth = the depth of the entry being routed: its own stored depth, or one more than the entry before it (a new
+  // entry: a link, location.hash = ...); the first entry of a visit (current -1) = 0.
+  function routeDepth(state, current) {
+    return hasDepth(state) ? state.depth : current + 1;
   }
 
-  // "Zurück" (and the return after Anmelden) goes back in the browser only to a route of this app; otherwise to the
+  // the depth after a popstate: the entry's stored depth; an entry without one (a fragment link creates its entry
+  // with state null and fires popstate before hashchange) keeps the current depth - route() then counts it once
+  function restoredDepth(state, current) {
+    return hasDepth(state) ? state.depth : current;
+  }
+
+  function hasDepth(state) {
+    return !!state && typeof state.depth === 'number' && state.depth >= 0 && Math.floor(state.depth) === state.depth;
+  }
+
+  // "Zurück" (and the return after Anmelden) goes back in the browser only to an entry of this app; otherwise to the
   // fallback route (the product's collection, the start page) - never out of the app
-  function canGoBack(trail) {
-    return trail.length > 1;
+  function canGoBack(depth) {
+    return depth > 0;
   }
 
   // D27b: does a click on a link change the route in THIS tab? Ctrl / Cmd (new tab), Shift (new window), Alt (download)
@@ -471,7 +479,8 @@
   var api = {
     colorCountLabel: colorCountLabel,
     photoCounter: photoCounter,
-    trailStep: trailStep,
+    routeDepth: routeDepth,
+    restoredDepth: restoredDepth,
     canGoBack: canGoBack,
     sameTabClick: sameTabClick,
     productBadges: productBadges,
