@@ -141,11 +141,12 @@
     out: { label: 'Derzeit nicht verfügbar', cls: 'out' }
   };
 
-  function toast(text) {
+  // ms: how long it stays (a longer text needs longer than the default)
+  function toast(text, ms) {
     $toast.textContent = text;
     $toast.classList.add('show');
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(function () { $toast.classList.remove('show'); }, 1800);
+    toast.timer = setTimeout(function () { $toast.classList.remove('show'); }, ms || 1800);
   }
 
   function updateBadges() {
@@ -785,6 +786,15 @@
     // a page number opened in a new tab / window (D27b) changes nothing here: the next route would scroll to the grid
     if (e.target.closest('[data-pager]') && S.sameTabClick(e)) toFeed = true;
   }, true);
+
+  // D19c: a cart / favourites saved by an older version can hold models no longer in the catalogue - drop them once
+  // here (the badge then counts what the cart shows) and say so after the splash, instead of losing them silently
+  var keptCart = S.knownLines(state.cart, D.PRODUCTS);
+  var keptFavs = S.knownFavs(state.favs, D.PRODUCTS);
+  var dropped = (state.cart.length - keptCart.length) + (state.favs.length - keptFavs.length);
+  if (keptCart.length !== state.cart.length) setCart(keptCart);
+  if (keptFavs.length !== state.favs.length) setFavs(keptFavs);
+  if (dropped) setTimeout(function () { toast(S.droppedNotice(dropped), 5000); }, 1700);
 
   window.addEventListener('hashchange', route);
   window.addEventListener('resize', relayoutMasonry);

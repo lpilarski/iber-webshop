@@ -83,6 +83,14 @@
     return favs.filter(function (id) { return !!findProduct(products, id); });
   }
 
+  // D19c: the one line the app shows after dropping n saved items that left the catalogue ('' for none)
+  function droppedNotice(n) {
+    if (!(n > 0)) return '';
+    return n === 1
+      ? '1 gemerkter Artikel ist nicht mehr im Sortiment und wurde entfernt.'
+      : n + ' gemerkte Artikel sind nicht mehr im Sortiment und wurden entfernt.';
+  }
+
   // D4: what "Bestellung absenden" may order now - known lines whose colour is not "out" (stock can change after a line
   // went into the cart: a newer catalogue, an import); the other lines stay in the cart, marked, and count in no total
   function orderableLines(cart, products) {
@@ -492,6 +500,7 @@
     cartTotal: cartTotal,
     knownLines: knownLines,
     knownFavs: knownFavs,
+    droppedNotice: droppedNotice,
     orderableLines: orderableLines,
     ordersNewestFirst: ordersNewestFirst,
     toggleFav: toggleFav,

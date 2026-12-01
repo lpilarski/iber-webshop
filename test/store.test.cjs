@@ -93,6 +93,26 @@ test('D4: app.js sends only orderable lines, checked again on the click, and sor
   assert.doesNotMatch(app, /\.sort\(function \(a, b\) \{ return a\.date/);
 });
 
+test('D19c: saved items no longer in the catalogue are dropped once on load, with a notice', () => {
+  const products = [{ id: 'a', colors: [{ key: 'x' }] }, { id: 'b', colors: [{ key: 'y' }] }];
+  const cart = [
+    { productId: 'a', color: 'x', qty: 1 },
+    { productId: 'mk-101', color: 'havana', qty: 2 },
+    { productId: 'b', color: 'gone', qty: 1 }
+  ];
+  assert.deepEqual(S.knownLines(cart, products), [cart[0]]);
+  assert.deepEqual(S.knownFavs(['mk-102', 'b', 'a'], products), ['b', 'a']);
+  assert.equal(S.droppedNotice(0), '');
+  assert.equal(S.droppedNotice(1), '1 gemerkter Artikel ist nicht mehr im Sortiment und wurde entfernt.');
+  assert.equal(S.droppedNotice(3), '3 gemerkte Artikel sind nicht mehr im Sortiment und wurden entfernt.');
+  // the old demo ids are really gone from the catalogue (what MOLOKA-5 left in older carts)
+  assert.deepEqual(S.knownFavs(['mk-101', 'mk-105'], D.PRODUCTS), []);
+  const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../app/js/app.js'), 'utf8');
+  const load = app.indexOf('var keptCart = S.knownLines(state.cart, D.PRODUCTS);');
+  assert.ok(load > 0 && load < app.indexOf('updateBadges();\n  route();'), 'pruned before the first badge and route');
+  assert.match(app, /toast\(S\.droppedNotice\(dropped\), 5000\)/);
+});
+
 test('toggleFav adds and removes', () => {
   assert.deepEqual(S.toggleFav([], 'x'), ['x']);
   assert.deepEqual(S.toggleFav(['x', 'y'], 'x'), ['y']);
