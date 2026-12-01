@@ -314,6 +314,7 @@ test('parseArgs: each mode flag alone, with the options', () => {
   assert.equal(d.parseArgs(['--dry-run']).mode, 'dry-run');
   assert.equal(d.parseArgs(['--upload']).mode, 'upload');
   assert.deepEqual(d.parseArgs(['--zip', 'a.zip']), { help: false, mode: 'zip', zip: 'a.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false });
+  assert.deepEqual(d.parseArgs(['--zip-changed', 'b.zip']), { help: false, mode: 'zip-changed', zip: 'b.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false });
   assert.deepEqual(d.parseArgs(['--any-branch', '--upload', '--env', 'x.env']), { help: false, mode: 'upload', zip: null, env, anyBranch: true });
   assert.equal(d.parseArgs(['--help']).help, true);
   assert.equal(d.parseArgs(['-h']).help, true);
@@ -332,6 +333,9 @@ test('parseArgs refuses no mode, two modes, unknown, repeated and value-less arg
     [['--dry-run', '--upload'], /only one mode: --dry-run and --upload/],
     [['--zip', 'a.zip', '--upload'], /only one mode: --zip and --upload/],
     [['--zip'], /--zip needs a file name/],
+    [['--zip-changed'], /--zip-changed needs a file name/],
+    [['--zip', 'a.zip', '--zip-changed', 'b.zip'], /only one mode: --zip and --zip-changed/],
+    [['--zip-changed', 'b.zip', '--check-only'], /only one mode: --zip-changed and --check-only/],
     [['--zip', '--upload'], /--zip needs a file name/],
     [['--upload', '--env'], /--env needs a file name/],
   ];
@@ -369,5 +373,85 @@ test('the command line: "--help" (the D29 incident), a typo and no flag print th
     assert.equal(r.stdout, '', 'no "deploy <branch> <sha>" line: ' + argv.join(' '));
     assert.match(r.stderr, /Usage: node tools\/deploy\.cjs <mode>/);
     assert.match(r.stderr, /--upload +run the checks, upload app\/ over FTPS to the LIVE site/);
+    assert.match(r.stderr, /--zip-changed <file> +like --zip, but only the files that differ from the live site/);
   }
+});
+
+// DEPLOY-4: the entries of a zip as name -> bytes (central directory; stored or deflated, as git archive writes them)
+function readZip(buf) {
+  const zlib = require('node:zlib');
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert.ok(eocd >= 0, 'zip end record');
+  const count = buf.readUInt16LE(eocd + 10);
+  let p = buf.readUInt32LE(eocd + 16);
+  const out = new Map();
+  for (let i = 0; i < count; i++) {
+    assert.equal(buf.readUInt32LE(p), 0x02014b50, 'central entry ' + i);
+    const method = buf.readUInt16LE(p + 10);
+    const size = buf.readUInt32LE(p + 20);
+    const n = buf.readUInt16LE(p + 28), e = buf.readUInt16LE(p + 30), c = buf.readUInt16LE(p + 32);
+    const local = buf.readUInt32LE(p + 42);
+    const name = buf.toString('utf8', p + 46, p + 46 + n);
+    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const raw = buf.subarray(start, start + size);
+    if (!name.endsWith('/')) out.set(name, method === 8 ? zlib.inflateRawSync(raw) : Buffer.from(raw));
+    p += 46 + n + e + c;
+  }
+  return out;
+}
+
+test('--zip-changed (DEPLOY-4): fake server - a different and a missing file are packed, an identical one not; list with sha256', async () => {
+  const git = (...a) => spawnSync('git', a, { cwd: path.resolve(__dirname, '..') });
+  const head = git('rev-parse', 'HEAD').stdout.toString().trim();
+  const all = d.headBlobs(head);
+  const three = ['sw.js', 'index.html', 'manifest.webmanifest'];
+  const blobs = new Map(three.map((f) => [f, all.get(f)]));
+  const bytes = (f) => git('show', head + ':app/' + f).stdout;
+  const live = { '/sw.js': bytes('sw.js'), '/index.html': Buffer.from('<!doctype html>old') }; // manifest: 404
+  const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
+  const server = http.createServer((req, res) => {
+    if (req.headers.authorization !== auth) { res.statusCode = 401; return res.end('login'); }
+    if (!(req.url in live)) { res.statusCode = 404; return res.end(); }
+    res.end(live[req.url]);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const out = path.join(os.tmpdir(), 'deploy-test-changed-' + process.pid + '-' + Date.now() + '.zip');
+  const list = out + '.sha256.txt';
+  const indexBefore = git('ls-files', '-s').stdout.toString();
+  try {
+    const cfg = { url: 'http://127.0.0.1:' + server.address().port + '/', appUser: 'u', appPass: 'p' };
+    const changed = d.changedFiles((await d.fetchLive(cfg, three)).entries, blobs);
+    assert.deepEqual(changed, ['index.html', 'manifest.webmanifest']);
+    const pack = d.packChanged(changed, out, head);
+    assert.equal(pack.abs, out);
+    assert.deepEqual(pack.only, ['manifest.webmanifest', 'index.html'], 'upload order: index.html last');
+    const zip = readZip(fs.readFileSync(out));
+    assert.deepEqual([...zip.keys()].sort(), ['index.html', 'manifest.webmanifest'], 'only the changed files, paths as in app/');
+    for (const [f, b] of zip) assert.equal(d.gitBlobId(b), all.get(f), f + ' = its git blob byte for byte');
+    const sha = (b) => require('node:crypto').createHash('sha256').update(b).digest('hex');
+    assert.equal(fs.readFileSync(list, 'utf8'), pack.only.map((f) => sha(bytes(f)) + '  ' + f).join('\n') + '\n');
+    assert.throws(() => d.packChanged(changed, out, head), /already exists/);
+    fs.unlinkSync(out);
+    assert.throws(() => d.packChanged(changed, out, head), /\.sha256\.txt already exists/, 'an old list is never overwritten');
+  } finally {
+    server.close();
+    for (const f of [out, list]) if (fs.existsSync(f)) fs.unlinkSync(f);
+  }
+  assert.equal(git('ls-files', '-s').stdout.toString(), indexBefore, "the repo's own index is not touched");
+  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith('deploy-zip-index-' + process.pid + '-')), [], 'temporary index removed');
+});
+
+test('--zip-changed (DEPLOY-4): nothing changed = refused and no zip; a file not committed in app/ is refused', () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const out = path.join(os.tmpdir(), 'deploy-test-empty-' + process.pid + '-' + Date.now() + '.zip');
+  try {
+    assert.match(d.packChanged([], out, head).refused, /^no file differs from the live site/);
+    assert.equal(fs.existsSync(out), false, 'no zip written');
+    assert.throws(() => d.writeZip(out, [], head), /--zip-changed: no files to pack/);
+    assert.throws(() => d.packChanged(['sw.js', 'no-such-file.js'], out, head), /not committed in app\/ at .*: no-such-file\.js/);
+    assert.throws(() => d.writeZip(path.resolve(__dirname, '../app/x.zip'), ['sw.js'], head), /--zip-changed: not inside app\//);
+  } finally {
+    for (const f of [out, out + '.sha256.txt']) if (fs.existsSync(f)) fs.unlinkSync(f);
+  }
+  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith('deploy-zip-index-' + process.pid + '-')), [], 'temporary index removed after a refusal too');
 });

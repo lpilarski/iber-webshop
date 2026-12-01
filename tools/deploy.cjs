@@ -12,6 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..');
@@ -26,6 +27,8 @@ const USAGE = [
   '  --check-only    only compare the live site with app/ (nothing sent)',
   '  --zip <file>    run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual',
   '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
+  '  --zip-changed <file>  like --zip, but only the files that differ from the live site or are missing there',
+  '                  (a small package; a list with sha256 next to it as <file>.sha256.txt); no such file = refused',
   '  --dry-run       run the checks and print what would be uploaded, upload nothing',
   '  --upload        run the checks, upload app/ over FTPS to the LIVE site, then compare every file',
   'Options:',
@@ -34,11 +37,11 @@ const USAGE = [
   'No mode, an unknown argument or --help: this text, exit 2, nothing read or sent.',
 ].join('\n');
 
-const MODES = ['--check-only', '--zip', '--dry-run', '--upload'];
+const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload'];
 const OPTIONS = ['--any-branch', '--env'];
-const TAKES_VALUE = ['--zip', '--env'];
+const TAKES_VALUE = ['--zip', '--zip-changed', '--env'];
 
-// argv -> { help } or { mode: 'check-only' | 'zip' | 'dry-run' | 'upload', zip, env, anyBranch };
+// argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload', zip, env, anyBranch };
 // throws on an unknown or repeated argument, a missing value, no mode or two modes
 function parseArgs(argv) {
   const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false };
@@ -52,7 +55,7 @@ function parseArgs(argv) {
     if (TAKES_VALUE.includes(a)) {
       const v = argv[++i];
       if (!v || v.startsWith('-')) throw new Error(a + ' needs a file name');
-      if (a === '--zip') out.zip = v;
+      if (a === '--zip' || a === '--zip-changed') out.zip = v;
       else out.env = path.resolve(v);
     }
     if (a === '--any-branch') out.anyBranch = true;
@@ -115,8 +118,10 @@ function curlUserConfig(user, pass) {
   return 'user = "' + quote(user + ':' + pass) + '"\n';
 }
 
-function git(args) {
-  const r = spawnSync('git', args, { cwd: REPO, encoding: 'utf8' });
+// opts.input: text for stdin; opts.env: extra environment variables (GIT_INDEX_FILE for the small zip)
+function git(args, opts = {}) {
+  const env = opts.env ? { ...process.env, ...opts.env } : process.env;
+  const r = spawnSync('git', args, { cwd: REPO, encoding: 'utf8', input: opts.input, env });
   if (r.status !== 0) throw new Error('git ' + args.join(' ') + ': ' + (r.stderr || '').trim());
   return r.stdout.trim();
 }
@@ -202,14 +207,64 @@ function isInside(file, dir, platform = process.platform) {
   return fold(p.resolve(file)).startsWith(fold(p.resolve(dir)) + p.sep);
 }
 
-// writes the committed app/ of HEAD as a zip; no CRLF conversion, so every file equals its git blob
-function writeZip(out) {
+// DEPLOY-4: a git tree with only these files of app/ at rev (paths relative to app/), built in a temporary index
+// file (GIT_INDEX_FILE) - the repo's own index and working tree are never touched. The paths go through stdin, so
+// any number of files fits (a command line would not). The temporary index is removed by its name.
+function subsetTree(rev, rels) {
+  const want = new Set(rels);
+  const records = [];
+  for (const rec of git(['ls-tree', '-r', '-z', rev, '--', 'app/']).split('\0')) {
+    const m = /^(\d+) blob ([0-9a-f]+)\tapp\/(.+)$/.exec(rec);
+    if (m && want.delete(m[3])) records.push(m[1] + ' ' + m[2] + '\t' + m[3]);
+  }
+  if (want.size) throw new Error('not committed in app/ at ' + rev + ': ' + [...want].join(', '));
+  const index = path.join(os.tmpdir(), 'deploy-zip-index-' + process.pid + '-' + Date.now());
+  try {
+    const env = { GIT_INDEX_FILE: index };
+    git(['update-index', '-z', '--add', '--index-info'], { env, input: records.join('\0') + '\0' });
+    return git(['write-tree'], { env });
+  } finally {
+    if (fs.existsSync(index)) fs.unlinkSync(index);
+  }
+}
+
+// sha256 of each committed file (rel -> hex), read from its blob at rev
+function blobSha256(rev, rels) {
+  return rels.map((rel) => {
+    const r = spawnSync('git', ['cat-file', 'blob', rev + ':app/' + rel], { cwd: REPO, maxBuffer: 1 << 30 });
+    if (r.status !== 0) throw new Error('git cat-file ' + rel + ': ' + String(r.stderr).trim());
+    return crypto.createHash('sha256').update(r.stdout).digest('hex') + '  ' + rel;
+  });
+}
+
+// writes the committed app/ of HEAD as a zip; no CRLF conversion, so every file equals its git blob.
+// only (DEPLOY-4, --zip-changed): just these files (paths relative to app/) at rev, and a list
+// "<sha256>  <path>" next to the zip as <zip>.sha256.txt (sha256sum -c format)
+function writeZip(out, only = null, rev = 'HEAD') {
+  const flag = only ? '--zip-changed' : '--zip';
   const abs = path.resolve(out);
-  if (!/\.zip$/i.test(abs)) throw new Error('--zip: the file name must end with .zip');
-  if (fs.existsSync(abs)) throw new Error('--zip: ' + abs + ' already exists - pick a new name');
-  if (isInside(abs, APP)) throw new Error('--zip: not inside app/');
-  git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=zip', '-o', abs, 'HEAD:app']);
+  if (!/\.zip$/i.test(abs)) throw new Error(flag + ': the file name must end with .zip');
+  if (fs.existsSync(abs)) throw new Error(flag + ': ' + abs + ' already exists - pick a new name');
+  if (isInside(abs, APP)) throw new Error(flag + ': not inside app/');
+  if (!only) {
+    git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=zip', '-o', abs, rev + ':app']);
+    return abs;
+  }
+  if (!only.length) throw new Error(flag + ': no files to pack');
+  const list = abs + '.sha256.txt';
+  if (fs.existsSync(list)) throw new Error(flag + ': ' + list + ' already exists - pick a new name');
+  const tree = subsetTree(rev, only);
+  git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=zip', '-o', abs, tree]);
+  fs.writeFileSync(list, blobSha256(rev, only).join('\n') + '\n');
   return abs;
+}
+
+// DEPLOY-4: the small package from the files that differ from the live site (changedFiles: different or missing
+// there); nothing changed = refused, no zip written. Returns { refused } or { abs, only } (only in upload order).
+function packChanged(changed, out, rev) {
+  if (!changed.length) return { refused: 'no file differs from the live site - an empty package makes no sense' };
+  const only = uploadOrder(changed);
+  return { abs: writeZip(out, only, rev), only };
 }
 
 function upload(cfg, rel) {
@@ -338,6 +393,17 @@ async function main(argv) {
       console.log('deploy refused (' + pre.refused.length + ') - nothing sent');
       return 1;
     }
+    if (opts.mode === 'zip-changed') {
+      const pack = packChanged(pre.changed, zipOut, repo.head);
+      if (pack.refused) {
+        console.log('  REFUSED: ' + pack.refused);
+        console.log('deploy refused (1) - no zip written');
+        return 1;
+      }
+      console.log('zip written: ' + pack.abs + ' (' + pack.only.length + ' of ' + files.length + ' files changed, ' + repo.sha +
+        '; list ' + path.basename(pack.abs) + '.sha256.txt) - upload by hand, then --check-only');
+      return 0;
+    }
     if (!pre.changed.length) {
       console.log('nothing to deploy: ' + cfg.url + ' already = app/ at ' + repo.sha);
       return 0;
@@ -370,4 +436,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };

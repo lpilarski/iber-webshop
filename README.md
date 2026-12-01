@@ -67,12 +67,20 @@ Hochladen (nur von einem sauberen `main`, per FTPS mit `curl`; Dateien werden nu
     node tools/deploy.cjs --dry-run     # prüft und zeigt, was hochgeladen würde
     node tools/deploy.cjs --upload      # prüft, lädt hoch und vergleicht danach jede Datei live mit app/
     node tools/deploy.cjs --zip app.zip # prüft und schreibt app/ als Zip zum Hochladen im Dateimanager
+    node tools/deploy.cjs --zip-changed app-klein.zip
+                                        # wie --zip, aber nur Dateien, die live fehlen oder anders sind
     node tools/deploy.cjs --check-only  # nur der Vergleich
+
+`--zip-changed` vergleicht jede Datei der Live-Seite mit `app/` (wie `--check-only`) und packt nur die
+abweichenden oder fehlenden – meist ein paar KB statt der ganzen App mit Fotos. Daneben liegt
+`<zip>.sha256.txt` (Format von `sha256sum -c`). Weicht nichts ab, wird kein Zip geschrieben (Code 1).
+Im Dateimanager wird das kleine Zip genauso entpackt wie das große; danach prüft `--check-only` alle Dateien.
+`--zip` (ganze App) bleibt für den Notfall, z. B. wenn der Server neu aufgesetzt wurde.
 
 Genau ein Modus ist Pflicht. Ohne Modus, mit unbekanntem Argument oder `--help` zeigt das Werkzeug nur die
 Hilfe und endet mit Code 2, ohne etwas zu lesen oder zu senden (früher startete jeder Tippfehler den Upload).
 
-Vor dem Hochladen (auch bei `--dry-run` und `--zip`) wird nichts gesendet, wenn die Seite ohne Login nicht
+Vor dem Hochladen (auch bei `--dry-run`, `--zip` und `--zip-changed`) wird nichts gesendet, wenn die Seite ohne Login nicht
 mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/main`) oder Dateien sich von der
 Live-Seite unterscheiden, `CACHE_NAME` in `sw.js` aber noch der live Wert ist (Version nicht hochgezählt).
 Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (ohne FTP-Liste nicht prüfbar).
