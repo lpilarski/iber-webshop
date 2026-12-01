@@ -153,3 +153,19 @@ test('Sale % tab (SALE-1, FILIP 20:50): between Nachbestellen and Warenkorb, the
   assert.match(js, /case 'sale': viewSale\(\); break;/);
   assert.match(js, /function viewSale\(\) \{\s*setTop\(null\);\s*setTab\('sale'\);/);
 });
+
+test('brand cards (D21c / D27c): one render of the feed and one relayout make the card plan once each', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  const body = (name) => {
+    const start = js.indexOf('  function ' + name + '(');
+    assert.ok(start > 0, name);
+    return js.slice(start, js.indexOf('\n  }\n', start));
+  };
+  const calls = (name) => (body(name).match(/moodPlanFor\(/g) || []).length;
+  assert.equal(calls('masonry'), 1);
+  assert.equal(calls('relayoutMasonry'), 1);
+  assert.equal(calls('mixMoods'), 0, 'mixMoods takes the plan, never makes it');
+  assert.match(body('mixMoods'), /^  function mixMoods\(products, plan, moods\) \{/);
+  // moodPlanFor itself is the only caller of S.moodPagePlan
+  assert.equal((js.match(/S\.moodPagePlan\(/g) || []).length, 1);
+});

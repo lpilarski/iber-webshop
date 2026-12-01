@@ -222,9 +222,11 @@
       return '<p class="empty">Keine Fassungen gefunden.</p>';
     }
     var n = masonryCols();
-    var moods = mood ? moodPlanFor(mood, n).map(function (m) { return moodTile(m.collection, m.k); }) : [];
+    // the plan is made once (D21c / D27c: each call makes the pages before this one again)
+    var plan = mood ? moodPlanFor(mood, n) : [];
+    var moods = plan.map(function (m) { return moodTile(m.collection, m.k); });
     // products as { p, i } between the card strings, then each product tile with the shape of its cell
-    var items = mixMoods(products.map(function (p, i) { return { p: p, i: i }; }), moods, mood, n);
+    var items = mixMoods(products.map(function (p, i) { return { p: p, i: i }; }), plan, moods);
     var shapes = S.tileShapes(items.map(isCardItem), n, RATIOS.length);
     var cells = items.map(function (x, cell) {
       return isCardItem(x) ? x : tile(x.p, x.i, withColors, RATIOS[shapes[cell]]);
@@ -250,11 +252,11 @@
     return S.moodPagePlan(mood.total, mood.page, D.COLLECTIONS, n, moodSeed, D.FEED);
   }
 
-  // products in order with the mood cards (moods[b] = card b of the plan) before their products
-  function mixMoods(products, moods, mood, n) {
+  // products in order with the mood cards (moods[b] = card b of plan, from moodPlanFor) before their products
+  function mixMoods(products, plan, moods) {
     if (!moods.length) return products;
     var at = {};
-    moodPlanFor(mood, n).forEach(function (m, b) { at[m.before] = moods[b]; });
+    plan.forEach(function (m, b) { at[m.before] = moods[b]; });
     var cells = [];
     products.forEach(function (p, i) {
       if (at[i]) cells.push(at[i]);
@@ -275,7 +277,7 @@
       if (m.classList.contains('masonry--mood')) {
         var products = cells.filter(function (el) { return !isMoodEl(el); });
         var at = m.getAttribute('data-mood').split(',');
-        cells = mixMoods(products, cells.filter(isMoodEl), { total: Number(at[0]), page: Number(at[1]) }, n);
+        cells = mixMoods(products, moodPlanFor({ total: Number(at[0]), page: Number(at[1]) }, n), cells.filter(isMoodEl));
       }
       var shapes = S.tileShapes(cells.map(isMoodEl), n, RATIOS.length);
       cells.forEach(function (el, cell) {
