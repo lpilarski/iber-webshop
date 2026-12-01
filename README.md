@@ -64,8 +64,9 @@ Zugangsdaten stehen nur lokal in `agents/deploy.env` (nie im Git):
 
 Hochladen (nur von einem sauberen `main`, per FTPS mit `curl`; Dateien werden nur ersetzt, nie gelöscht):
 
-    node tools/deploy.cjs --dry-run     # prüft und zeigt, was hochgeladen würde
-    node tools/deploy.cjs --upload      # prüft, lädt hoch und vergleicht danach jede Datei live mit app/
+    node tools/deploy.cjs --dry-run     # prüft und zeigt, was hochgeladen würde (nur geänderte Dateien)
+    node tools/deploy.cjs --upload      # prüft, lädt nur live fehlende oder abweichende Dateien hoch (index.html
+                                        # zuletzt) und vergleicht danach jede Datei live mit app/
     node tools/deploy.cjs --zip app.zip # prüft und schreibt app/ als Zip zum Hochladen im Dateimanager
     node tools/deploy.cjs --zip-changed app-klein.zip
                                         # wie --zip, aber nur Dateien, die live fehlen oder anders sind

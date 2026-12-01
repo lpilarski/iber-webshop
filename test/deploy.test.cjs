@@ -372,7 +372,7 @@ test('the command line: "--help" (the D29 incident), a typo and no flag print th
     assert.equal(r.status, 2, argv.join(' '));
     assert.equal(r.stdout, '', 'no "deploy <branch> <sha>" line: ' + argv.join(' '));
     assert.match(r.stderr, /Usage: node tools\/deploy\.cjs <mode>/);
-    assert.match(r.stderr, /--upload +run the checks, upload app\/ over FTPS to the LIVE site/);
+    assert.match(r.stderr, /--upload +run the checks, upload the files of app\/ that differ from the live site or are missing there\n +over FTPS to the LIVE site/);
     assert.match(r.stderr, /--zip-changed <file> +like --zip, but only the files that differ from the live site/);
   }
 });
@@ -454,4 +454,72 @@ test('--zip-changed (DEPLOY-4): nothing changed = refused and no zip; a file not
     for (const f of [out, out + '.sha256.txt']) if (fs.existsSync(f)) fs.unlinkSync(f);
   }
   assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith('deploy-zip-index-' + process.pid + '-')), [], 'temporary index removed after a refusal too');
+});
+
+// DEPLOY-5: --upload sends only the changed files (each one = a separate curl = a separate FTP login), the check
+// after it still covers every file. main runs with fakes for git, the live site and the sending - no network, no curl.
+test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, sw.js and index.html last; then every file is compared', async () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  // sw.js = the real committed one (its CACHE_NAME is read from git); the rest are made up
+  const local = { 'sw.js': Buffer.from(d.headText(head, 'sw.js')) };
+  for (const f of ['css/app.css', 'img/a.jpg', 'img/b.jpg', 'js/app.js', 'index.html', 'manifest.webmanifest']) local[f] = Buffer.from('new ' + f);
+  const blobs = new Map(Object.entries(local).map(([f, b]) => [f, d.gitBlobId(b)]));
+  const live = {
+    'css/app.css': local['css/app.css'], 'img/a.jpg': local['img/a.jpg'], 'img/b.jpg': local['img/b.jpg'], // the same
+    'js/app.js': Buffer.from('old'), 'index.html': Buffer.from('old index'), // different; manifest.webmanifest missing (404)
+    'sw.js': Buffer.from("var CACHE_NAME = 'iber-shell-v1';"),
+  };
+  const expected = ['js/app.js', 'manifest.webmanifest', 'sw.js', 'index.html'];
+  let fetched = [];
+  const fake = async (url) => {
+    const rel = decodeURIComponent(url.replace('https://x.test/', ''));
+    fetched.push(rel);
+    const status = rel === '' ? 401 : rel in live ? 200 : 404;
+    return { status, arrayBuffer: async () => (status === 200 ? live[rel] : Buffer.alloc(0)) };
+  };
+  const sent = [];
+  let pushed = head;
+  const io = {
+    net: { fetch: fake, tries: 1, pauseMs: 0, timeoutMs: 1000 },
+    send: (cfg, rel) => { assert.equal(cfg.host, 'ftp.x.test'); sent.push(rel); live[rel] = local[rel]; },
+    checkRepo: () => ({ branch: 'main', sha: head.slice(0, 7), head }),
+    pushedHead: () => pushed,
+    headBlobs: () => blobs,
+  };
+  const env = path.join(os.tmpdir(), 'deploy-test-upload-' + process.pid + '-' + Date.now() + '.env');
+  fs.writeFileSync(env, 'FTP_HOST=ftp.x.test\nFTP_USER=u\nFTP_PASS=p\nAPP_USER=u\nAPP_PASS=p\nAPP_URL=https://x.test/\n');
+  const said = [];
+  const log = console.log;
+  console.log = (s) => said.push(String(s));
+  const run = async (mode) => { said.length = 0; fetched = []; return d.main([mode, '--env', env], io); };
+  try {
+    // a refusal still stops everything before the first file (here: HEAD not pushed)
+    pushed = 'b'.repeat(40);
+    assert.equal(await run('--upload'), 1);
+    assert.match(said.join('\n'), /REFUSED: HEAD .* is not origin\/main bbbbbbb/);
+    assert.deepEqual(sent, [], 'refused: nothing sent');
+    pushed = head;
+
+    assert.equal(await run('--dry-run'), 0);
+    assert.deepEqual(said.filter((s) => s.startsWith('  would upload ')).map((s) => s.slice(15)), expected);
+    assert.ok(said.includes('dry run: 4 of 7 files changed, nothing sent'), said.join('\n'));
+    assert.deepEqual(sent, [], 'dry run: nothing sent');
+
+    assert.equal(await run('--upload'), 0, said.join('\n'));
+    assert.deepEqual(sent, expected, 'only the changed / missing files, in upload order, index.html last');
+    assert.ok(said.includes('uploaded 4 of 7 files; now comparing all of them with the live site'), said.join('\n'));
+    const afterUpload = fetched.slice(fetched.lastIndexOf('') + 1); // the requests of checkLive (after its 401 probe)
+    assert.deepEqual(afterUpload.slice().sort(), Object.keys(local).sort(), 'the check after the upload reads every file');
+    assert.match(said[said.length - 1], /^deploy check OK: https:\/\/x\.test\/ = app\/ at /);
+
+    sent.length = 0;
+    assert.equal(await run('--upload'), 0);
+    assert.deepEqual(sent, [], 'nothing changed: nothing sent');
+    assert.match(said.join('\n'), /nothing to deploy: https:\/\/x\.test\/ already = app\//);
+  } finally {
+    console.log = log;
+    fs.unlinkSync(env);
+  }
+  assert.equal(d.IO.send.name, 'upload', 'the real run sends with curl');
+  assert.equal(d.IO.net, d.NET);
 });

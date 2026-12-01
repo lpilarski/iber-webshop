@@ -1,6 +1,7 @@
 // Upload app/ to the web host over FTPS (TLS required) and check the live site afterwards.
 // Uses curl (built into Windows 10+), no npm dependencies. Settings and passwords: agents/deploy.env
-// (outside git, see "Hosting" in README.md). Only committed files of app/ on a clean main are uploaded.
+// (outside git, see "Hosting" in README.md). Only committed files of app/ on a clean main are uploaded, and of
+// those only the ones that differ from the live site or are missing there (DEPLOY-5: one FTP login per file).
 // Remote files are only added or overwritten, never deleted (the host's .htaccess / password files stay).
 // Before an upload, a dry run or a zip, nothing is sent unless: the site still asks for the password
 // (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
@@ -29,8 +30,9 @@ const USAGE = [
   '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
   '  --zip-changed <file>  like --zip, but only the files that differ from the live site or are missing there',
   '                  (a small package; a list with sha256 next to it as <file>.sha256.txt); no such file = refused',
-  '  --dry-run       run the checks and print what would be uploaded, upload nothing',
-  '  --upload        run the checks, upload app/ over FTPS to the LIVE site, then compare every file',
+  '  --dry-run       run the checks and print what would be uploaded (the changed files), upload nothing',
+  '  --upload        run the checks, upload the files of app/ that differ from the live site or are missing there',
+  '                  over FTPS to the LIVE site (index.html last), then compare every file',
   'Options:',
   '  --any-branch    allow a branch other than main (test uploads only)',
   '  --env <file>    settings file (default agents/deploy.env)',
@@ -280,6 +282,10 @@ function upload(cfg, rel) {
 // D35: each attempt (answer and body) has timeoutMs, so a hung connection becomes a network error that is retried
 const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 60000 };
 
+// what main() reads from git and the network and how it sends a file; the tests swap these for fakes
+// (DEPLOY-5: a run of main without git fetch, curl or the live site)
+const IO = { net: NET, send: upload, checkRepo, pushedHead, headBlobs };
+
 // errors worth another attempt: the time limit, fetch's network failures ("fetch failed", "terminated") and any error
 // while reading the body; anything else thrown by fetch (e.g. "Failed to parse URL") is not retried
 function isNetworkError(err, phase) {
@@ -332,9 +338,9 @@ function changedFiles(entries, blobs) {
 }
 
 // compares every app file on the live site with its committed blob; also checks that the password prompt is on
-async function checkLive(cfg, files, blobs) {
+async function checkLive(cfg, files, blobs, net = NET) {
   const problems = [];
-  const live = await fetchLive(cfg, files);
+  const live = await fetchLive(cfg, files, net);
   if (cfg.appUser) {
     if (live.anonStatus !== 401) problems.push('without login ' + cfg.url + ' answers ' + live.anonStatus + ', expected 401 (password)');
   } else {
@@ -349,21 +355,21 @@ async function checkLive(cfg, files, blobs) {
 }
 
 // the D9 checks before anything is sent; returns { refused, changed }
-async function preflight(cfg, repo, files, blobs) {
-  const live = await fetchLive(cfg, files);
+async function preflight(cfg, repo, files, blobs, io = IO) {
+  const live = await fetchLive(cfg, files, io.net);
   const liveSw = live.entries.find((e) => e.rel === 'sw.js');
   const changed = changedFiles(live.entries, blobs);
   const refused = refusals({
     url: cfg.url, anonStatus: live.anonStatus, appLogin: !!cfg.appUser,
     unreadable: live.entries.filter((e) => e.status !== 200 && e.status !== 404).map((e) => e.rel + ': HTTP ' + e.status),
-    branch: repo.branch, head: repo.head, pushed: pushedHead(repo.branch), changed,
+    branch: repo.branch, head: repo.head, pushed: io.pushedHead(repo.branch), changed,
     localName: cacheName(headText(repo.head, 'sw.js')),
     liveName: liveSw && liveSw.body ? cacheName(liveSw.body.toString('utf8')) : '',
   });
   return { refused, changed };
 }
 
-async function main(argv) {
+async function main(argv, io = IO) {
   // first, before the settings file, git or the network: a typo must never reach the live site (D29)
   let opts;
   try {
@@ -379,14 +385,14 @@ async function main(argv) {
   if (!fs.existsSync(opts.env)) throw new Error('missing ' + opts.env + ' (template: README.md, "Hosting")');
   const cfg = settings(parseEnv(fs.readFileSync(opts.env, 'utf8')));
   const zipOut = opts.zip;
-  const repo = checkRepo(opts.anyBranch);
-  const blobs = headBlobs(repo.head);
+  const repo = io.checkRepo(opts.anyBranch);
+  const blobs = io.headBlobs(repo.head);
   const files = uploadOrder([...blobs.keys()]);
 
   const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
   console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
   if (opts.mode !== 'check-only') {
-    const pre = await preflight(cfg, repo, files, blobs);
+    const pre = await preflight(cfg, repo, files, blobs, io);
     for (const f of pre.changed) console.log('  changed ' + f);
     if (pre.refused.length) {
       for (const p of pre.refused) console.log('  REFUSED: ' + p);
@@ -408,8 +414,11 @@ async function main(argv) {
       console.log('nothing to deploy: ' + cfg.url + ' already = app/ at ' + repo.sha);
       return 0;
     }
+    // DEPLOY-5: only the changed files go over FTP (each one is a separate curl = a separate FTP login), in upload order
+    const toSend = uploadOrder(pre.changed);
     if (opts.mode === 'dry-run') {
-      for (const f of files) console.log('  would upload ' + f);
+      for (const f of toSend) console.log('  would upload ' + f);
+      console.log('dry run: ' + toSend.length + ' of ' + files.length + ' files changed, nothing sent');
       return 0;
     }
     if (opts.mode === 'zip') {
@@ -418,12 +427,14 @@ async function main(argv) {
       return 0;
     }
     if (opts.mode !== 'upload') throw new Error('mode ' + opts.mode + ': nothing to do');
-    for (const f of files) {
-      upload(cfg, f);
+    for (const f of toSend) {
+      io.send(cfg, f);
       console.log('  uploaded ' + f);
     }
+    console.log('uploaded ' + toSend.length + ' of ' + files.length + ' files; now comparing all of them with the live site');
   }
-  const problems = await checkLive(cfg, files, blobs);
+  // every file, not only the uploaded ones: the check after an upload covers the whole app
+  const problems = await checkLive(cfg, files, blobs, io.net);
   for (const p of problems) console.log('  CHECK: ' + p);
   console.log(problems.length ? 'deploy check FAILED (' + problems.length + ')' : 'deploy check OK: ' + cfg.url + ' = app/ at ' + repo.sha);
   return problems.length ? 1 : 0;
@@ -436,4 +447,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
