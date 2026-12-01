@@ -126,9 +126,18 @@ function appFiles() {
   return git(['ls-files', '--', 'app']).split('\n').filter(Boolean).map((f) => f.replace(/^app\//, ''));
 }
 
+// why this branch may not deploy ('' = it may); 'HEAD' is git's name for a detached HEAD (D14c: it used to be compared
+// with origin/HEAD, i.e. origin/main, under the confusing name "origin/HEAD")
+function branchProblem(branch, anyBranch) {
+  if (branch === 'HEAD') return 'detached HEAD (no branch checked out): switch to a branch first - deploy compares HEAD with origin/<branch>';
+  if (branch !== 'main' && !anyBranch) return 'on branch ' + branch + ': deploy only from main (or --any-branch)';
+  return '';
+}
+
 function checkRepo(anyBranch) {
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
-  if (branch !== 'main' && !anyBranch) throw new Error('on branch ' + branch + ': deploy only from main (or --any-branch)');
+  const problem = branchProblem(branch, anyBranch);
+  if (problem) throw new Error(problem);
   if (git(['status', '--porcelain', '--', 'app'])) throw new Error('app/ has uncommitted changes - commit first');
   return { branch, sha: git(['rev-parse', '--short', 'HEAD']), head: git(['rev-parse', 'HEAD']) };
 }
@@ -342,4 +351,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, fetchLive, changedFiles, writeZip, isInside, branchProblem };

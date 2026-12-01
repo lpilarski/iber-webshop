@@ -285,6 +285,15 @@ test('isInside (D14b): letter case ignored on win32 only; a sibling folder with 
   assert.equal(d.isInside('/work/shop/APP/x.zip', '/work/shop/app', 'linux'), false, 'case matters on linux');
 });
 
+test('branchProblem (D14c): a detached HEAD is refused with its own message, also with --any-branch', () => {
+  assert.equal(d.branchProblem('main', false), '');
+  assert.equal(d.branchProblem('krok/X', true), '');
+  assert.equal(d.branchProblem('krok/X', false), 'on branch krok/X: deploy only from main (or --any-branch)');
+  for (const any of [false, true]) {
+    assert.match(d.branchProblem('HEAD', any), /^detached HEAD \(no branch checked out\): switch to a branch first/);
+  }
+});
+
 // D29 / DEPLOY-1: arguments are checked first; only an explicit --upload sends files to the live site
 test('parseArgs: each mode flag alone, with the options', () => {
   const env = path.resolve('x.env');
