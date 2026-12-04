@@ -170,11 +170,15 @@
   }
 
   // lineId: one line (sub-collection) of the collection, e.g. Moloka / Satura; omitted = the whole collection
+  // BERGMAN-SUN-1 (FILIP 2026-12-04 22:23, 22:26 "tak"): the "Sonnenbrillen" chip of a brand is not a line of the maker but
+  // every sunglasses model of the brand, whatever its line (data.js puts it among the brand's lines with this id)
+  var SUN_LINE = 'sonnenbrillen';
+
   function filterProducts(products, collectionId, query, onlyNew, lineId) {
     var q = (query || '').trim().toLowerCase();
     return products.filter(function (product) {
       if (collectionId && product.collection !== collectionId) return false;
-      if (lineId && product.line !== lineId) return false;
+      if (lineId === SUN_LINE ? !product.sun : lineId && product.line !== lineId) return false;
       if (onlyNew && !product.isNew) return false;
       if (!q) return true;
       var haystack = (product.name + ' ' + product.collection + ' ' + product.material + ' ' +
@@ -532,7 +536,8 @@
     toggleFav: toggleFav,
     reorderCandidates: reorderCandidates,
     lastOrderOf: lastOrderOf,
-    filterProducts: filterProducts
+    filterProducts: filterProducts,
+    SUN_LINE: SUN_LINE
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.IberStore = api;
