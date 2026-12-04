@@ -313,9 +313,10 @@ test('parseArgs: each mode flag alone, with the options', () => {
   assert.equal(d.parseArgs(['--check-only']).mode, 'check-only');
   assert.equal(d.parseArgs(['--dry-run']).mode, 'dry-run');
   assert.equal(d.parseArgs(['--upload']).mode, 'upload');
-  assert.deepEqual(d.parseArgs(['--zip', 'a.zip']), { help: false, mode: 'zip', zip: 'a.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false });
-  assert.deepEqual(d.parseArgs(['--zip-changed', 'b.zip']), { help: false, mode: 'zip-changed', zip: 'b.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false });
-  assert.deepEqual(d.parseArgs(['--any-branch', '--upload', '--env', 'x.env']), { help: false, mode: 'upload', zip: null, env, anyBranch: true });
+  const none = { dryRun: false, backup: null, plan: null, savePlan: null }; // DEPLOY-6: the --delete-orphans options
+  assert.deepEqual(d.parseArgs(['--zip', 'a.zip']), { help: false, mode: 'zip', zip: 'a.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false, ...none });
+  assert.deepEqual(d.parseArgs(['--zip-changed', 'b.zip']), { help: false, mode: 'zip-changed', zip: 'b.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false, ...none });
+  assert.deepEqual(d.parseArgs(['--any-branch', '--upload', '--env', 'x.env']), { help: false, mode: 'upload', zip: null, env, anyBranch: true, ...none });
   assert.equal(d.parseArgs(['--help']).help, true);
   assert.equal(d.parseArgs(['-h']).help, true);
 });
@@ -709,4 +710,350 @@ test('--orphans (D9d): one listing of every folder, the extra names printed, not
   assert.equal(d.IO.list, d.listFolders, 'the real run lists with curl');
   assert.equal(d.parseArgs(['--orphans']).mode, 'orphans');
   assert.throws(() => d.parseArgs(['--orphans', '--upload']), /only one mode/);
+});
+
+// ---- DEPLOY-6: --delete-orphans ----
+
+test('parseArgs (DEPLOY-6): --delete-orphans with --dry-run is the rehearsal; the real one needs --plan and --backup', () => {
+  const r = (...a) => d.parseArgs(a);
+  assert.deepEqual([r('--delete-orphans', '--dry-run').mode, r('--delete-orphans', '--dry-run').dryRun], ['delete-orphans', true]);
+  assert.deepEqual([r('--dry-run', '--delete-orphans').mode, r('--dry-run', '--delete-orphans').dryRun], ['delete-orphans', true], 'either order');
+  const dry = r('--delete-orphans', '--dry-run', '--save-plan', 'p.txt', '--plan', 'old.txt');
+  assert.deepEqual([dry.savePlan, dry.plan, dry.backup], [path.resolve('p.txt'), path.resolve('old.txt'), null]);
+  const real = r('--delete-orphans', '--plan', 'p.txt', '--backup', 'kopia');
+  assert.deepEqual([real.mode, real.dryRun, real.plan, real.backup], ['delete-orphans', false, path.resolve('p.txt'), path.resolve('kopia')]);
+  assert.equal(r('--dry-run').mode, 'dry-run', '--dry-run alone is still the upload rehearsal');
+  const bad = [
+    [['--delete-orphans'], /needs --plan <file> .* and --backup <new folder>/],
+    [['--delete-orphans', '--plan', 'p.txt'], /needs --plan/],
+    [['--delete-orphans', '--backup', 'k'], /needs --plan/],
+    [['--delete-orphans', '--dry-run', '--backup', 'k'], /--backup only for the real deletion/],
+    [['--delete-orphans', '--plan', 'p.txt', '--backup', 'k', '--save-plan', 'q.txt'], /--save-plan only with --dry-run/],
+    [['--upload', '--plan', 'p.txt'], /--plan only with --delete-orphans/],
+    [['--dry-run', '--save-plan', 'p.txt'], /--save-plan only with --delete-orphans/],
+    [['--orphans', '--backup', 'k'], /--backup only with --delete-orphans/],
+    [['--delete-orphans', '--upload'], /only one mode: --delete-orphans and --upload/],
+    [['--delete-orphans', '--orphans'], /only one mode/],
+    [['--delete-orphans', '--dry-run', '--dry-run'], /--dry-run given twice/],
+    [['--delete-orphans', '--dry-run', '--save-plan'], /--save-plan needs a file name/],
+  ];
+  for (const [argv, re] of bad) assert.throws(() => d.parseArgs(argv), re, argv.join(' '));
+});
+
+test('configLine (DEPLOY-6): quotes and backslashes escaped, a control character (a new option line) refused', () => {
+  assert.equal(d.configLine('quote', 'DELE img/a "b"\\c.jpg'), 'quote = "DELE img/a \\"b\\"\\\\c.jpg"');
+  assert.equal(d.configLine('output', 'C:\\x\\y.jpg'), 'output = "C:\\\\x\\\\y.jpg"');
+  for (const v of ['a\nurl = "ftp://evil/"', 'a\rb', 'a\u0000b', 'a\tb']) assert.throws(() => d.configLine('quote', v), /control character/);
+});
+
+test('parseMlsd (DEPLOY-6): the server\'s lines - type, size, name with spaces; "." / ".." out; a line without facts refused', () => {
+  const text = [
+    'modify=20261129000337;perm=flcdmpe;type=dir;unique=97CUD54002A;UNIX.group=1649;UNIX.groupname=ftp;UNIX.mode=0755;UNIX.owner=1642;UNIX.ownername=ftp; js',
+    'modify=20261201070831;perm=flcdmpe;type=cdir;unique=97CUD54087B;UNIX.mode=0755; .',
+    'type=pdir;perm=e; ..',
+    'modify=20261201070831;perm=adfrw;size=10231;type=file;unique=97CUD54000E;UNIX.mode=0644; iber-logo.svg',
+    'Type=File;Size=7; old name; x.jpg',
+    'type=OS.unix=symlink;size=9; link',
+    'type=file; nosize.jpg',
+    '',
+  ].join('\r\n');
+  assert.deepEqual(d.parseMlsd(text), [
+    { name: 'js', type: 'dir', size: null },
+    { name: 'iber-logo.svg', type: 'file', size: 10231 },
+    { name: 'old name; x.jpg', type: 'file', size: 7 },
+    { name: 'link', type: 'os.unix=symlink', size: 9 },
+    { name: 'nosize.jpg', type: 'file', size: null },
+  ]);
+  assert.deepEqual(d.parseMlsd(''), []);
+  for (const bad of [' name-only', 'drwxr-xr-x 2 ftp ftp 4096 Dec 1 12:00 js', 'type=file;size=1;']) assert.throws(() => d.parseMlsd(bad), /MLSD line not understood/);
+});
+
+// an FTP server in memory: rel path (no trailing '/') -> { type: 'file', bytes } | { type: 'dir' }; base = the app folder
+// relative to the login folder (quote commands carry it, URLs do not - ftpUrl adds cfg.dir). Each call of listTyped /
+// quote / fetchFiles is one curl run = one login and is logged.
+function fakeFtp(spec, base = '') {
+  const tree = new Map();
+  const addDirs = (rel) => { const p = rel.split('/'); for (let i = 1; i < p.length; i++) tree.set(p.slice(0, i).join('/'), { type: 'dir' }); };
+  for (const [rel, v] of Object.entries(spec)) {
+    addDirs(rel);
+    tree.set(rel.replace(/\/$/, ''), v === 'dir' ? { type: 'dir' } : { type: v.type || 'file', bytes: Buffer.from(v.bytes || v) });
+  }
+  const parent = (rel) => rel.replace(/\/?[^/]*$/, '');
+  const name = (rel) => rel.replace(/^.*\//, '');
+  const logins = [];
+  const sent = [];
+  const strip = (p) => { assert.ok(p.startsWith(base), 'command path ' + p + ' starts with ' + base); return p.slice(base.length); };
+  const ftp = {
+    tree, logins, sent,
+    listTyped: (cfg, folders) => {
+      logins.push('list ' + folders.join(','));
+      return new Map(folders.map((f) => {
+        const dir = f.replace(/\/$/, '');
+        if (dir && (!tree.has(dir) || tree.get(dir).type !== 'dir')) throw new Error('FTP listing (MLSD) failed (curl 9): ' + f);
+        const kids = [...tree].filter(([rel]) => rel && parent(rel) === dir).sort(([a], [b]) => a.localeCompare(b));
+        return [f, kids.map(([rel, v]) => ({ name: name(rel), type: v.type, size: v.type === 'file' ? v.bytes.length : null }))];
+      }));
+    },
+    quote: (cfg, commands) => {
+      logins.push('quote ' + commands.length);
+      for (const c of commands) {
+        const [, verb, arg] = /^(\S+) ?(.*)$/.exec(c);
+        const rel = verb === 'TYPE' ? '' : strip(arg);
+        const e = tree.get(rel);
+        const fail = () => { throw new Error('FTP commands stopped (curl 21): 550 ' + c); };
+        if (verb === 'TYPE') { if (arg !== 'I') fail(); } else if (verb === 'SIZE') { if (!e || e.type !== 'file') fail(); } else if (verb === 'DELE') {
+          if (!e || e.type !== 'file') fail();
+          tree.delete(rel);
+        } else if (verb === 'RMD') {
+          if (!e || e.type !== 'dir' || [...tree.keys()].some((k) => parent(k) === rel)) fail();
+          tree.delete(rel);
+        } else fail();
+        sent.push(c);
+      }
+    },
+    fetchFiles: (cfg, rels, dir) => {
+      logins.push('fetch ' + rels.length);
+      for (const rel of rels) {
+        const p = d.backupPath(dir, rel);
+        fs.mkdirSync(path.dirname(p), { recursive: true });
+        fs.writeFileSync(p, ftp.corrupt === rel ? Buffer.from('x') : tree.get(rel).bytes);
+      }
+    },
+  };
+  return ftp;
+}
+
+const APP6 = { 'index.html': 'new index', 'sw.js': null, 'manifest.webmanifest': '{}', 'img/a.jpg': 'A', 'img/products/thumbs/x.jpg': 'X', 'js/app.js': 'app' };
+const ORPHANS6 = {
+  'old.html': 'old', 'img/old name.jpg': 'on', 'img/products/thumbs/old-1.jpg': 'o1', 'img/products/thumbs/old-2.jpg': 'o22',
+  'img/img/logo.svg': '<svg/>', 'img/img/products/p.jpg': 'pp', 'img/img/empty/': 'dir', 'img/js/app.js': 'old app',
+};
+const SERVER6 = { '.htaccess': 'AuthType Basic', '.htaccess-kopia3': 'copy', '.ftpquota': '1', 'cgi-bin/x.cgi': 'cgi' };
+const PLAN6 = [
+  'DELE img/img/products/p.jpg', 'DELE img/products/thumbs/old-1.jpg', 'DELE img/products/thumbs/old-2.jpg',
+  'DELE img/img/logo.svg', 'DELE img/js/app.js', 'DELE img/old name.jpg', 'DELE old.html',
+  'RMD img/img/empty', 'RMD img/img/products', 'RMD img/img', 'RMD img/js',
+];
+
+test('orphanPlan / deleteCommands (DEPLOY-6): orphan folders listed to the bottom, files deepest first, then folders; server files and app/ kept', () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  const ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+  const files = Object.keys(app);
+  const plan = d.orphanPlan(ftp.listTyped({}, d.appFolders(files)), files, (f) => ftp.listTyped({}, f));
+  assert.deepEqual(plan.refused, []);
+  assert.deepEqual(d.deleteCommands(plan), PLAN6);
+  assert.deepEqual(d.deleteCommands(plan, 'sub/app/').slice(0, 1), ['DELE sub/app/img/img/products/p.jpg'], 'base in front of every path');
+  assert.deepEqual(plan.files.find((f) => f.rel === 'img/products/thumbs/old-2.jpg'), { rel: 'img/products/thumbs/old-2.jpg', size: 3 });
+  assert.deepEqual(ftp.logins, ['list ,img/,img/products/,img/products/thumbs/,js/', 'list img/img/,img/js/', 'list img/img/empty/,img/img/products/'],
+    'one login per level of orphan folders');
+  for (const keep of ['.htaccess', '.htaccess-kopia3', '.ftpquota', 'cgi-bin', 'cgi-bin/x.cgi', ...files]) {
+    assert.ok(!d.deleteCommands(plan).some((c) => c.endsWith(' ' + keep)), keep + ' is not in the plan');
+  }
+  const none = d.orphanPlan(fakeFtp({ ...app, ...SERVER6 }).listTyped({}, d.appFolders(files)), files, () => assert.fail('nothing to list deeper'));
+  assert.deepEqual([none.files, none.dirs, none.refused], [[], [], []]);
+});
+
+test('orphanPlan (DEPLOY-6): refuses a server file or a link inside an orphan folder, a file without size and a runaway depth; the last guard throws', () => {
+  const files = ['index.html', 'img/a.jpg'];
+  const level0 = (more) => new Map([['', [{ name: 'index.html', type: 'file', size: 1 }, { name: 'img', type: 'dir', size: null }, ...more]],
+    ['img/', [{ name: 'a.jpg', type: 'file', size: 1 }]]]);
+  const plan = d.orphanPlan(level0([{ name: 'old', type: 'dir', size: null }, { name: 'link', type: 'os.unix=symlink', size: 4 },
+    { name: 'nosize.jpg', type: 'file', size: null }]), files, (folders) => {
+    assert.deepEqual(folders, ['old/']);
+    return new Map([['old/', [{ name: '.htaccess', type: 'file', size: 3 }, { name: 'cgi-bin', type: 'dir', size: null }, { name: 'b.jpg', type: 'file', size: 2 }]]]);
+  });
+  assert.deepEqual(plan.refused, [
+    'link: type "os.unix=symlink" (neither a file nor a folder, e.g. a link) - not deleted',
+    'nosize.jpg: no size in the listing - the backup could not be checked',
+    'old/.htaccess: a server file (.htaccess*, .ftpquota, cgi-bin) inside an orphan folder - not deleted',
+    'old/cgi-bin: a server file (.htaccess*, .ftpquota, cgi-bin) inside an orphan folder - not deleted',
+  ]);
+  let depth = 0;
+  const deep = d.orphanPlan(level0([{ name: 'loop', type: 'dir', size: null }]), files, (folders) => {
+    depth++;
+    return new Map(folders.map((f) => [f, [{ name: 'loop', type: 'dir', size: null }]]));
+  });
+  assert.equal(depth, d.MAX_DEPTH);
+  assert.match(deep.refused[0], /^orphan folders deeper than 12 levels: loop\/loop\//);
+  assert.throws(() => d.orphanPlan(level0([{ name: 'old', type: 'dir', size: null }]), files,
+    () => new Map([['old/', [{ name: '', type: 'file', size: 1 }]]])), /internal: the plan would delete "old\/" - stopped, nothing deleted/);
+});
+
+// main with the fake FTP and a fake live site (as in the DEPLOY-5 test): no network, no curl
+async function runDelete6(argv, { app, ftp, live, envExtra = '' }) {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const blobs = new Map(Object.entries(app).map(([f, b]) => [f, d.gitBlobId(Buffer.from(b))]));
+  const fetched = [];
+  const fake = async (url, opts) => {
+    if (url === 'http://x.test/') return { status: 301, headers: new Headers({ Location: 'https://x.test/' }), arrayBuffer: async () => Buffer.alloc(0) };
+    const rel = decodeURIComponent(url.replace('https://x.test/', ''));
+    fetched.push(rel);
+    const status = rel === '' ? 401 : rel in live ? 200 : 404;
+    return { status, headers: new Headers({ 'Cache-Control': d.expectedCache(rel) }), arrayBuffer: async () => Buffer.from(status === 200 ? live[rel] : '') };
+  };
+  const io = {
+    net: { fetch: fake, tries: 1, pauseMs: 0, timeoutMs: 1000 },
+    send: () => assert.fail('nothing is uploaded'),
+    list: () => assert.fail('--delete-orphans lists with MLSD'),
+    listTyped: ftp.listTyped, quote: ftp.quote, fetchFiles: ftp.fetchFiles,
+    checkRepo: () => ({ branch: 'main', sha: head.slice(0, 7), head }),
+    pushedHead: () => head,
+    headBlobs: () => blobs,
+  };
+  const env = path.join(os.tmpdir(), 'deploy-test-del-' + process.pid + '-' + Date.now() + '.env');
+  fs.writeFileSync(env, 'FTP_HOST=ftp.x.test\nFTP_USER=u\nFTP_PASS=p\nAPP_USER=u\nAPP_PASS=p\nAPP_URL=https://x.test/\n' + envExtra);
+  const said = [];
+  const log = console.log;
+  console.log = (s) => said.push(String(s));
+  try {
+    const code = await d.main([...argv, '--env', env], io);
+    return { code, said, fetched };
+  } finally {
+    console.log = log;
+    fs.unlinkSync(env);
+  }
+}
+
+test('--delete-orphans --dry-run (DEPLOY-6): live = app/ checked, plan printed and saved, every file asked with SIZE, nothing deleted', async () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  const ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 }, 'sub/app/');
+  const before = new Map(ftp.tree);
+  const planFile = path.join(os.tmpdir(), 'deploy-test-plan-' + process.pid + '-' + Date.now() + '.txt');
+  try {
+    const r = await runDelete6(['--delete-orphans', '--dry-run', '--save-plan', planFile], { app, ftp, live: { ...app }, envExtra: 'FTP_DIR=sub/app\n' });
+    assert.equal(r.code, 0, r.said.join('\n'));
+    assert.deepEqual(r.said.filter((s) => s.startsWith('  would ')).map((s) => s.slice(8)), PLAN6);
+    assert.equal(r.said[r.said.length - 1], 'dry run: 7 file(s) and 4 folder(s) would be deleted (every file found by its path on the server); plan written to ' + planFile + ' - nothing deleted');
+    assert.equal(fs.readFileSync(planFile, 'utf8'), PLAN6.join('\n') + '\n');
+    assert.deepEqual(ftp.sent, ['TYPE I', ...['img/img/logo.svg', 'img/img/products/p.jpg', 'img/js/app.js', 'img/old name.jpg', 'img/products/thumbs/old-1.jpg',
+      'img/products/thumbs/old-2.jpg', 'old.html'].map((f) => 'SIZE sub/app/' + f)], 'the rehearsal sends the paths the deletion would send (with the app folder)');
+    assert.deepEqual(ftp.tree, before, 'nothing deleted');
+    assert.deepEqual(ftp.logins.map((l) => l.split(' ')[0]), ['list', 'list', 'list', 'quote']);
+    assert.deepEqual(r.fetched.filter(Boolean).sort(), Object.keys(app).sort(), 'every app file compared first (the dry run has no check after)');
+    // --save-plan never overwrites; checked before any network or FTP
+    ftp.logins.length = 0;
+    await assert.rejects(runDelete6(['--delete-orphans', '--dry-run', '--save-plan', planFile], { app, ftp, live: { ...app } }), /--save-plan: .* already exists/);
+    assert.deepEqual(ftp.logins, []);
+  } finally {
+    if (fs.existsSync(planFile)) fs.unlinkSync(planFile);
+  }
+});
+
+test('--delete-orphans (DEPLOY-6): copy of every file + sha256, then DELE / RMD in plan order, 0 orphans after, every app file checked', async () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  const ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-del-'));
+  const planFile = path.join(tmp, 'plan.txt');
+  const backup = path.join(tmp, 'kopia');
+  fs.writeFileSync(planFile, PLAN6.join('\r\n') + '\r\n'); // CRLF from Notepad
+  try {
+    const r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 0, r.said.join('\n'));
+    assert.deepEqual(ftp.logins.map((l) => l.split(' ')[0]), ['list', 'list', 'list', 'fetch', 'quote', 'list'], 'fetch before the deletion, one listing after');
+    assert.deepEqual(ftp.sent, PLAN6, 'exactly the plan, in its order');
+    for (const [rel, v] of Object.entries(ORPHANS6)) {
+      assert.equal(ftp.tree.has(rel.replace(/\/$/, '')), false, rel + ' deleted');
+      if (v !== 'dir') assert.equal(fs.readFileSync(d.backupPath(backup, rel), 'utf8'), v, rel + ' copied byte for byte');
+    }
+    for (const keep of [...Object.keys(app), ...Object.keys(SERVER6), 'cgi-bin', 'img', 'img/products', 'img/products/thumbs', 'js']) assert.ok(ftp.tree.has(keep), keep + ' kept');
+    const sha = (s) => require('node:crypto').createHash('sha256').update(s).digest('hex');
+    const sums = fs.readFileSync(path.join(backup, 'sha256.txt'), 'utf8').trim().split('\n');
+    assert.equal(sums.length, 7);
+    assert.ok(sums.includes(sha('o22') + '  img/products/thumbs/old-2.jpg'));
+    assert.equal(fs.readFileSync(path.join(backup, 'plan.txt'), 'utf8'), PLAN6.join('\n') + '\n');
+    assert.ok(r.said.includes('deleted: 7 file(s) and 4 folder(s)'), r.said.join('\n'));
+    assert.equal(r.said[r.said.length - 1], 'delete check OK: no orphans left, https://x.test/ = app/ at ' + head.slice(0, 7) + '; copies in ' + backup);
+    // a second run: the backup folder exists = refused before anything
+    ftp.logins.length = 0;
+    await assert.rejects(runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup], { app, ftp, live: { ...app } }), /--backup: .* already exists/);
+    assert.deepEqual(ftp.logins, []);
+  } finally {
+    for (const rel of [...Object.keys(ORPHANS6).filter((r) => ORPHANS6[r] !== 'dir')]) { const p = d.backupPath(backup, rel); if (fs.existsSync(p)) fs.unlinkSync(p); }
+    for (const f of ['sha256.txt', 'plan.txt']) if (fs.existsSync(path.join(backup, f))) fs.unlinkSync(path.join(backup, f));
+    for (const dir of ['files/img/img/products', 'files/img/img', 'files/img/js', 'files/img/products/thumbs', 'files/img/products', 'files/img', 'files', '']) {
+      if (fs.existsSync(path.join(backup, dir))) fs.rmdirSync(path.join(backup, dir));
+    }
+    fs.unlinkSync(planFile);
+    fs.rmdirSync(tmp);
+  }
+});
+
+test('--delete-orphans (DEPLOY-6) refuses and deletes nothing: live != app/, a line outside the plan, a bad copy; a stopped deletion fails the check', async () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-ref-'));
+  const planFile = path.join(tmp, 'plan.txt');
+  const backups = [];
+  const backup = () => { const b = path.join(tmp, 'kopia' + backups.length); backups.push(b); return b; };
+  try {
+    // (a) the live site is not app/ (js/app.js differs): no FTP at all
+    let ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+    let r = await runDelete6(['--delete-orphans', '--dry-run'], { app, ftp, live: { ...app, 'js/app.js': 'older' } });
+    assert.equal(r.code, 1);
+    assert.match(r.said.join('\n'), /REFUSED: 1 file\(s\) of app\/ differ from the live site or are missing there \(js\/app\.js\) - the live version may still use names/);
+    assert.match(r.said.join('\n'), /REFUSED: 1 file\(s\) differ from the live site, but CACHE_NAME is still/, 'the upload refusals come too');
+    assert.equal(r.said[r.said.length - 1], 'delete-orphans refused (2) - nothing listed or deleted');
+    assert.deepEqual(ftp.logins, []);
+
+    // (b) the server has an orphan the reviewed plan does not: refused after the listing, nothing fetched or deleted
+    fs.writeFileSync(planFile, PLAN6.filter((l) => l !== 'DELE old.html').join('\n') + '\nDELE gone.jpg\n');
+    ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+    r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup()], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 1);
+    assert.ok(r.said.includes('  already gone (in the plan, not on the server): DELE gone.jpg'), r.said.join('\n'));
+    assert.match(r.said.join('\n'), /REFUSED: 1 line\(s\) not in the plan .*plan\.txt: DELE old\.html - orphans nobody reviewed: ask before deleting them/);
+    assert.deepEqual(ftp.logins.map((l) => l.split(' ')[0]), ['list', 'list', 'list']);
+    assert.equal(fs.existsSync(backups[0]), false, 'no backup folder made');
+    // the same plan in the dry run: refused too (the check works without --backup)
+    r = await runDelete6(['--delete-orphans', '--dry-run', '--plan', planFile], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 1);
+    assert.deepEqual(ftp.sent, [], 'no SIZE, no DELE');
+
+    // (c) a copy that does not match the listed size: nothing deleted
+    fs.writeFileSync(planFile, PLAN6.join('\n') + '\n');
+    ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+    ftp.corrupt = 'img/products/thumbs/old-2.jpg';
+    r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup()], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 1);
+    assert.match(r.said.join('\n'), /REFUSED: backup img\/products\/thumbs\/old-2\.jpg: copy has 1 bytes, the server listed 3/);
+    assert.deepEqual(ftp.sent, [], 'nothing deleted');
+
+    // (d) the deletion stops half way (a file appeared in an orphan folder after the listing): RMD refused, the check fails
+    ftp = fakeFtp({ ...app, ...ORPHANS6, ...SERVER6 });
+    const quote = ftp.quote;
+    ftp.quote = (cfg, cmds) => { ftp.tree.set('img/js/late.js', { type: 'file', bytes: Buffer.from('late') }); return quote(cfg, cmds); };
+    r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup()], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 1);
+    assert.deepEqual(ftp.sent, PLAN6.slice(0, PLAN6.indexOf('RMD img/js')), 'stopped at RMD img/js');
+    assert.ok(r.said.includes('  still on the server: DELE img/js/late.js'), r.said.join('\n'));
+    assert.ok(r.said.includes('  still on the server: RMD img/js'));
+    assert.match(r.said[r.said.length - 1], /^delete check FAILED \(2\) - the copies are in /);
+    assert.match(r.said.join('\n'), /CHECK: FTP commands stopped \(curl 21\): 550 RMD img\/js/);
+  } finally {
+    const rm = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) rm(p); else fs.unlinkSync(p); } fs.rmdirSync(dir); };
+    // only the test's own mkdtemp folder (a fresh name under os.tmpdir(), never a project folder)
+    assert.ok(path.dirname(tmp) === os.tmpdir() && path.basename(tmp).startsWith('deploy-test-ref-'), 'cleanup only in its own temp folder: ' + tmp);
+    rm(tmp);
+  }
+});
+
+test('--delete-orphans (DEPLOY-6): a plan file that is missing or not a plan is refused before any network', async () => {
+  const missing = path.join(os.tmpdir(), 'deploy-test-noplan-' + process.pid + '.txt');
+  assert.throws(() => d.readPlan(missing), /--plan: .* does not exist \(write it with --delete-orphans --dry-run --save-plan\)/);
+  const bad = path.join(os.tmpdir(), 'deploy-test-badplan-' + process.pid + '-' + Date.now() + '.txt');
+  fs.writeFileSync(bad, 'DELE a.jpg\nrm -rf img\n');
+  try {
+    assert.throws(() => d.readPlan(bad), /--plan: line not understood: "rm -rf img"/);
+    const ftp = fakeFtp({ 'index.html': 'i' });
+    await assert.rejects(runDelete6(['--delete-orphans', '--plan', bad, '--backup', path.join(os.tmpdir(), 'never-made-' + process.pid)], { app: { 'index.html': 'i' }, ftp, live: {} }), /line not understood/);
+    assert.deepEqual(ftp.logins, []);
+  } finally {
+    fs.unlinkSync(bad);
+  }
+  assert.equal(d.IO.listTyped, d.listTyped);
+  assert.equal(d.IO.quote, d.ftpQuote);
+  assert.equal(d.IO.fetchFiles, d.fetchFiles);
 });

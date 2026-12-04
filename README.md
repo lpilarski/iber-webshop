@@ -99,7 +99,19 @@ Vor dem Hochladen (auch bei `--dry-run`, `--zip` und `--zip-changed`) wird nicht
 mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/main`) oder Dateien sich von der
 Live-Seite unterscheiden, `CACHE_NAME` in `sw.js` aber noch der live Wert ist (Version nicht hochgezählt).
 Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (Hochladen löscht nie). `--orphans` listet sie: jeder
-Ordner von `app/` per FTP in EINEM Login, nur lesen, nichts wird gelöscht (Löschen von Hand im Dateimanager).
+Ordner von `app/` per FTP in EINEM Login, nur lesen, nichts wird gelöscht.
+
+Löschen (DEPLOY-6) in zwei Schritten, nur wenn die Live-Seite gleich `app/` ist (alle Dateien verglichen - sonst könnte die
+Live-Version noch einen Namen benutzen, den `app/` nicht mehr hat):
+1. `node tools/deploy.cjs --delete-orphans --dry-run --save-plan <plan.txt>` - Probe: verwaiste Ordner werden bis zur letzten
+   Datei gelistet (MLSD, ein Login pro Ebene), jede zu löschende Datei wird per Pfad abgefragt (`SIZE`), der Plan
+   (`DELE <Datei>` / `RMD <Ordner>`) wird ausgegeben und gespeichert. Nichts wird gelöscht.
+2. `node tools/deploy.cjs --delete-orphans --plan <plan.txt> --backup <neuer Ordner>` - löscht auf dem LIVE-Server: frische Liste,
+   abgelehnt, wenn sie eine Zeile hat, die nicht im Plan steht; vorher wird jede Datei in den neuen Ordner geladen (`files/`,
+   `sha256.txt`, `plan.txt`) und mit der gelisteten Größe verglichen; dann Dateien (tiefste zuerst), dann Ordner, in EINER
+   FTP-Sitzung; danach erneut gelistet (0 erwartet) und jede Datei wie nach dem Hochladen geprüft.
+Nie gelöscht: `.htaccess*`, `.ftpquota`, `cgi-bin` und jeder Name aus `app/`; liegt eine solche Datei oder ein Link in einem
+verwaisten Ordner, wird gar nichts gelöscht.
 
 Ohne Login öffnen sich auf dem Server nur Manifest und Icons (für die Installation: Chrome baut das Icon auf einem
 Google-Server ohne Passwort). Die Zeilen dafür stehen am Ende der `.htaccess` auf dem Server, eine Kopie ohne Passwortzeilen

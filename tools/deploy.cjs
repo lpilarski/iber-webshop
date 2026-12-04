@@ -2,7 +2,9 @@
 // Uses curl (built into Windows 10+), no npm dependencies. Settings and passwords: agents/deploy.env
 // (outside git, see "Hosting" in README.md). Only committed files of app/ on a clean main are uploaded, and of
 // those only the ones that differ from the live site or are missing there (DEPLOY-5: one FTP login per file).
-// Remote files are only added or overwritten, never deleted (the host's .htaccess / password files stay).
+// Remote files are only added or overwritten, never deleted (the host's .htaccess / password files stay) - except by
+// --delete-orphans (DEPLOY-6): only names that are not in app/, after a reviewed plan, a copy of every file and never
+// .htaccess*, .ftpquota or cgi-bin.
 // Before an upload, a dry run or a zip, nothing is sent unless: the site still asks for the password
 // (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
 // CACHE_NAME in sw.js is not the live one (a forgotten version bump would leave phones on old files).
@@ -40,20 +42,32 @@ const USAGE = [
   '                  over FTPS to the LIVE site (index.html last), then compare every file',
   '  --orphans       list the files on the server that are not in app/ (deleted or renamed in app/; an upload never',
   '                  deletes): every folder of app/ over ONE FTP login, read only - nothing is deleted',
+  '  --delete-orphans --dry-run [--save-plan <file>] [--plan <file>]',
+  '                  rehearse the deletion of the orphans: the live site must equal app/ (all files compared), the',
+  '                  orphan folders are listed down to their last file, every file to delete is asked by its path',
+  '                  (SIZE); prints the plan ("DELE <path>" / "RMD <folder>"), --save-plan writes it - nothing deleted',
+  '  --delete-orphans --plan <file> --backup <folder>',
+  '                  DELETE the orphans on the LIVE server: the same checks and a fresh list, refused when it has a line',
+  '                  that is not in the plan file; every file is first downloaded to <folder> (new) with a sha256 list;',
+  '                  then files deepest first, then folders; never .htaccess*, .ftpquota, cgi-bin or a name of app/;',
+  '                  then the orphans are listed again (0 expected) and every file is compared, as after --upload',
   'Options:',
   '  --any-branch    allow a branch other than main (test uploads only)',
   '  --env <file>    settings file (default agents/deploy.env)',
   'No mode, an unknown argument or --help: this text, exit 2, nothing read or sent.',
 ].join('\n');
 
-const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload', '--orphans'];
-const OPTIONS = ['--any-branch', '--env'];
-const TAKES_VALUE = ['--zip', '--zip-changed', '--env'];
+const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload', '--orphans', '--delete-orphans'];
+const DELETE_OPTIONS = ['--backup', '--plan', '--save-plan'];
+const OPTIONS = ['--any-branch', '--env', ...DELETE_OPTIONS];
+const TAKES_VALUE = ['--zip', '--zip-changed', '--env', ...DELETE_OPTIONS];
 
-// argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload' | 'orphans', zip, env, anyBranch };
-// throws on an unknown or repeated argument, a missing value, no mode or two modes
+// argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload' | 'orphans' | 'delete-orphans', zip,
+// env, anyBranch, dryRun, backup, plan, savePlan }; throws on an unknown or repeated argument, a missing value, no mode or
+// two modes. DEPLOY-6: --dry-run next to --delete-orphans is its rehearsal (mode 'delete-orphans', dryRun); the real
+// deletion needs --plan (the reviewed plan of a dry run) and --backup (a new folder for the copies)
 function parseArgs(argv) {
-  const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false };
+  const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false, dryRun: false, backup: null, plan: null, savePlan: null };
   const seen = new Set();
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -65,15 +79,29 @@ function parseArgs(argv) {
       const v = argv[++i];
       if (!v || v.startsWith('-')) throw new Error(a + ' needs a file name');
       if (a === '--zip' || a === '--zip-changed') out.zip = v;
-      else out.env = path.resolve(v);
+      else if (a === '--env') out.env = path.resolve(v);
+      else out[{ '--backup': 'backup', '--plan': 'plan', '--save-plan': 'savePlan' }[a]] = path.resolve(v);
     }
     if (a === '--any-branch') out.anyBranch = true;
     if (MODES.includes(a)) {
-      if (out.mode) throw new Error('only one mode: --' + out.mode + ' and ' + a);
-      out.mode = a.slice(2);
+      const pair = [out.mode, a.slice(2)].sort().join(' ');
+      if (pair === 'delete-orphans dry-run') { out.mode = 'delete-orphans'; out.dryRun = true; }
+      else if (out.mode) throw new Error('only one mode: --' + out.mode + ' and ' + a);
+      else out.mode = a.slice(2);
     }
   }
-  if (!out.help && !out.mode) throw new Error('no mode given - one of ' + MODES.join(', '));
+  if (out.help) return out;
+  if (!out.mode) throw new Error('no mode given - one of ' + MODES.join(', '));
+  const given = DELETE_OPTIONS.filter((o) => seen.has(o));
+  if (out.mode !== 'delete-orphans' && given.length) throw new Error(given[0] + ' only with --delete-orphans');
+  if (out.mode === 'delete-orphans') {
+    if (out.dryRun && out.backup) throw new Error('--backup only for the real deletion (without --dry-run)');
+    if (!out.dryRun && out.savePlan) throw new Error('--save-plan only with --dry-run');
+    if (!out.dryRun && (!out.plan || !out.backup)) {
+      throw new Error('--delete-orphans deletes on the live server: it needs --plan <file> (from --dry-run --save-plan) and --backup <new folder>' +
+        ' - or add --dry-run to rehearse');
+    }
+  }
   return out;
 }
 
@@ -121,10 +149,16 @@ function ftpUrl(cfg, rel) {
   return 'ftp://' + cfg.host + encodePath(cfg.dir) + encodePath(rel);
 }
 
+// one curl config line (curl -K): key = "value" with \ and " escaped. DEPLOY-6: a value with a control character
+// (a new line would start another option) is refused - names from a server listing go into these lines
+function configLine(key, value) {
+  if (/[\u0000-\u001f\u007f]/.test(value)) throw new Error('curl config ' + key + ': control character in ' + JSON.stringify(value));
+  return key + ' = "' + value.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+}
+
 // curl config line for the login, read from stdin (-K -) so the password never shows in the process list
 function curlUserConfig(user, pass) {
-  const quote = (s) => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-  return 'user = "' + quote(user + ':' + pass) + '"\n';
+  return configLine('user', user + ':' + pass) + '\n';
 }
 
 // opts.input: text for stdin; opts.env: extra environment variables (GIT_INDEX_FILE for the small zip)
@@ -336,13 +370,171 @@ function orphans(listing, files) {
   return out.sort();
 }
 
+// ---- DEPLOY-6: --delete-orphans ----
+
+// one curl run over ONE FTP login (curl keeps the connection for every URL of a run): the login and the lines (url /
+// output / quote ...) go through stdin (-K -), so neither the password nor hundreds of paths reach the command line
+function curlRun(cfg, args, lines) {
+  const input = curlUserConfig(cfg.user, cfg.pass) + lines.map((l) => l + '\n').join('');
+  const r = spawnSync('curl', ['--silent', '--show-error', '--ssl-reqd', ...args, '-K', '-'], { input, encoding: 'utf8' });
+  if (r.error) throw new Error('curl not found: ' + r.error.message);
+  return r;
+}
+
+// MLSD answer -> [{ name, type, size }]: "fact=value;...; name" (RFC 3659), type lower case ('file', 'dir' or another
+// one such as a link), size a number or null; '.' and '..' (cdir / pdir) are left out. A line without facts = error.
+function parseMlsd(text) {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line) continue;
+    const m = /^((?:[^;= ]+=[^;]*;)+) (.+)$/.exec(line);
+    if (!m) throw new Error('MLSD line not understood: ' + JSON.stringify(line.slice(0, 80)));
+    const facts = {};
+    for (const f of m[1].split(';').filter(Boolean)) facts[f.slice(0, f.indexOf('=')).toLowerCase()] = f.slice(f.indexOf('=') + 1);
+    const type = (facts.type || '').toLowerCase();
+    if (type === 'cdir' || type === 'pdir') continue;
+    out.push({ name: m[2], type, size: /^\d+$/.test(facts.size || '') ? Number(facts.size) : null });
+  }
+  return out;
+}
+
+// the entries of each folder (rel, '' or ending with '/') over ONE FTP login: Map folder -> parseMlsd entries. MLSD
+// tells files from folders (NLST does not). Each listing goes to its own file in a temporary folder, removed by name.
+function listTyped(cfg, folders) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-mlsd-'));
+  const out = folders.map((f, i) => path.join(tmp, i + '.txt'));
+  try {
+    const lines = [];
+    folders.forEach((f, i) => lines.push(configLine('url', ftpUrl(cfg, f)), configLine('output', out[i])));
+    const r = curlRun(cfg, ['--max-time', '300', '-X', 'MLSD'], lines);
+    if (r.status !== 0) throw new Error('FTP listing (MLSD) failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
+    return new Map(folders.map((f, i) => [f, parseMlsd(fs.existsSync(out[i]) ? fs.readFileSync(out[i], 'utf8') : '')]));
+  } finally {
+    for (const f of out) if (fs.existsSync(f)) fs.unlinkSync(f);
+    fs.rmdirSync(tmp);
+  }
+}
+
+// quote commands (DELE / RMD / SIZE ...) in ONE FTP session; curl sends them right after the login (before any CWD),
+// so paths are relative to the login folder, and it stops at the first one the server refuses (exit 21) - the
+// commands after it are not sent. The transfer itself is the name list of the app folder, dropped.
+function ftpQuote(cfg, commands) {
+  const tmp = path.join(os.tmpdir(), 'deploy-quote-' + process.pid + '-' + Date.now() + '.txt');
+  try {
+    const lines = commands.map((c) => configLine('quote', c));
+    lines.push(configLine('url', ftpUrl(cfg, '')), configLine('output', tmp));
+    const r = curlRun(cfg, ['--max-time', '600', '--list-only'], lines);
+    if (r.status !== 0) {
+      throw new Error('FTP commands stopped (curl ' + r.status + '): ' + (r.stderr || '').trim() +
+        ' - the server refused one of them; the ones after it were not sent');
+    }
+  } finally {
+    if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+  }
+}
+
+// downloads each file of the plan to <dir>/files/<rel> over ONE FTP login (binary, folders made by curl)
+function fetchFiles(cfg, rels, dir) {
+  if (!rels.length) return;
+  const lines = [];
+  for (const rel of rels) lines.push(configLine('url', ftpUrl(cfg, rel)), configLine('output', backupPath(dir, rel)));
+  const r = curlRun(cfg, ['--max-time', '600', '--create-dirs'], lines);
+  if (r.status !== 0) throw new Error('backup download failed (curl ' + r.status + '): ' + (r.stderr || '').trim() + ' - nothing deleted');
+}
+function backupPath(dir, rel) {
+  return path.join(dir, 'files', ...rel.split('/'));
+}
+
+// how deep the orphan folders may go (a loop of links or a runaway tree stops here)
+const MAX_DEPTH = 12;
+
+// what --delete-orphans would delete: level0 = listTyped of every folder of app/, listMore(folders) = listTyped of more
+// folders (one FTP login per level). An orphan folder is listed down to its last file; it is deleted only when all of it
+// can be. Returns { files: [{ rel, size }], dirs: [rel], refused: [why] } - refused non-empty = delete nothing.
+function orphanPlan(level0, files, listMore) {
+  const known = new Set(files);
+  const appDirs = new Set(appFolders(files));
+  const plan = { files: [], dirs: [], refused: [] };
+  const typed = new Map();
+  for (const [dir, entries] of level0) for (const e of entries) typed.set(dir + e.name, e);
+  let queue = [];
+  const take = (rel, e) => {
+    if (e.type === 'file') {
+      if (e.size === null) plan.refused.push(rel + ': no size in the listing - the backup could not be checked');
+      plan.files.push({ rel, size: e.size });
+    } else if (e.type === 'dir') {
+      plan.dirs.push(rel);
+      queue.push(rel + '/');
+    } else plan.refused.push(rel + ': type "' + e.type + '" (neither a file nor a folder, e.g. a link) - not deleted');
+  };
+  const names = new Map([...level0].map(([dir, entries]) => [dir, entries.map((e) => e.name)]));
+  for (const rel of orphans(names, files)) take(rel, typed.get(rel));
+  for (let depth = 1; queue.length; depth++) {
+    if (depth > MAX_DEPTH) {
+      plan.refused.push('orphan folders deeper than ' + MAX_DEPTH + ' levels: ' + queue.join(', '));
+      break;
+    }
+    const listing = listMore(queue);
+    queue = [];
+    for (const [dir, entries] of listing) {
+      for (const e of entries) {
+        if (SERVER_ONLY.test(e.name)) plan.refused.push(dir + e.name + ': a server file (.htaccess*, .ftpquota, cgi-bin) inside an orphan folder - not deleted');
+        else take(dir + e.name, e);
+      }
+    }
+  }
+  plan.files.sort((a, b) => a.rel.localeCompare(b.rel));
+  plan.dirs.sort();
+  // the last guard, whatever a listing said: nothing of app/, no server file at any depth, no odd path
+  for (const rel of [...plan.files.map((f) => f.rel), ...plan.dirs]) {
+    const parts = rel.split('/');
+    if (known.has(rel) || appDirs.has(rel + '/') || parts.some((p) => !p || SERVER_ONLY.test(p)) || /[\u0000-\u001f\u007f]/.test(rel)) {
+      throw new Error('internal: the plan would delete ' + JSON.stringify(rel) + ' - stopped, nothing deleted');
+    }
+  }
+  return plan;
+}
+
+// the plan as FTP commands: every file first (deepest first), then the folders (deepest first, each one empty by then).
+// base = the app folder relative to the login folder (cfg.dir without its leading '/'); base '' = the plan file's lines.
+function deleteCommands(plan, base = '') {
+  const deepFirst = (a, b) => b.split('/').length - a.split('/').length || a.localeCompare(b);
+  return [
+    ...plan.files.map((f) => f.rel).sort(deepFirst).map((rel) => 'DELE ' + base + rel),
+    ...plan.dirs.slice().sort(deepFirst).map((rel) => 'RMD ' + base + rel),
+  ];
+}
+
+// a plan file (--save-plan of a dry run): one "DELE <path>" / "RMD <folder>" per line
+function readPlan(file) {
+  if (!fs.existsSync(file)) throw new Error('--plan: ' + file + ' does not exist (write it with --delete-orphans --dry-run --save-plan)');
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean);
+  for (const l of lines) if (!/^(DELE|RMD) \S/.test(l)) throw new Error('--plan: line not understood: ' + JSON.stringify(l.slice(0, 80)));
+  return new Set(lines);
+}
+
+// copies that do not match the listing (missing, another size); the sha256 list "<sha256>  <rel>" is written next to them
+function checkBackup(plan, dir) {
+  const problems = [];
+  const sums = [];
+  for (const f of plan.files) {
+    const p = backupPath(dir, f.rel);
+    if (!fs.existsSync(p)) { problems.push(f.rel + ': no copy in ' + dir); continue; }
+    const buf = fs.readFileSync(p);
+    if (buf.length !== f.size) problems.push(f.rel + ': copy has ' + buf.length + ' bytes, the server listed ' + f.size);
+    sums.push(crypto.createHash('sha256').update(buf).digest('hex') + '  ' + f.rel);
+  }
+  fs.writeFileSync(path.join(dir, 'sha256.txt'), sums.join('\n') + (sums.length ? '\n' : ''));
+  return problems;
+}
+
 // network retries for each live request (D34: one dropped HTTPS connection used to end a 10-minute run of ~2900 files)
 // D35: each attempt (answer and body) has timeoutMs, so a hung connection becomes a network error that is retried
 const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 60000 };
 
 // what main() reads from git and the network and how it sends a file; the tests swap these for fakes
 // (DEPLOY-5: a run of main without git fetch, curl or the live site)
-const IO = { net: NET, send: upload, list: listFolders, checkRepo, pushedHead, headBlobs };
+const IO = { net: NET, send: upload, list: listFolders, listTyped, quote: ftpQuote, fetchFiles, checkRepo, pushedHead, headBlobs };
 
 // errors worth another attempt: the time limit, fetch's network failures ("fetch failed", "terminated") and any error
 // while reading the body; anything else thrown by fetch (e.g. "Failed to parse URL") is not retried
@@ -549,6 +741,90 @@ async function preflight(cfg, repo, files, blobs, io = IO) {
   return { refused, changed };
 }
 
+function refuseDelete(reasons, what) {
+  for (const p of reasons) console.log('  REFUSED: ' + p);
+  console.log('delete-orphans refused (' + reasons.length + ') - ' + what);
+  return 1;
+}
+
+// DEPLOY-6: --delete-orphans [--dry-run]. Every check comes before the first FTP command that changes anything, and any
+// refusal deletes nothing: the live site must equal app/ at HEAD (else the live version may still use a name HEAD
+// dropped), the fresh plan must not refuse anything and, for the real run, must have no line outside the reviewed plan
+// file; then every file is copied and the copies are checked against the listed sizes. Returns the exit code.
+async function deleteOrphans(cfg, repo, files, blobs, opts, io = IO) {
+  // the local files first: a wrong name must not cost a network run
+  const saved = opts.plan ? readPlan(opts.plan) : null;
+  if (opts.savePlan && fs.existsSync(opts.savePlan)) throw new Error('--save-plan: ' + opts.savePlan + ' already exists - pick a new name');
+  if (opts.backup) {
+    if (fs.existsSync(opts.backup)) throw new Error('--backup: ' + opts.backup + ' already exists - pick a new folder (a copy is never overwritten)');
+    if (isInside(opts.backup, APP)) throw new Error('--backup: not inside app/');
+  }
+  const refused = [];
+  const pre = await preflight(cfg, repo, files, blobs, io);
+  refused.push(...pre.refused);
+  if (pre.changed.length) {
+    refused.push(pre.changed.length + ' file(s) of app/ differ from the live site or are missing there (' + pre.changed.slice(0, 3).join(', ') +
+      (pre.changed.length > 3 ? ', ...' : '') + ') - the live version may still use names that app/ at ' + repo.sha + ' no longer has: upload first');
+  }
+  if (refused.length) return refuseDelete(refused, 'nothing listed or deleted');
+
+  const listMore = (folders) => io.listTyped(cfg, folders);
+  const plan = orphanPlan(io.listTyped(cfg, appFolders(files)), files, listMore);
+  const lines = deleteCommands(plan);
+  for (const l of lines) console.log('  ' + (opts.dryRun ? 'would ' : '') + l);
+  refused.push(...plan.refused);
+  if (saved) {
+    for (const l of saved) if (!lines.includes(l)) console.log('  already gone (in the plan, not on the server): ' + l);
+    const extra = lines.filter((l) => !saved.has(l));
+    if (extra.length) {
+      refused.push(extra.length + ' line(s) not in the plan ' + opts.plan + ': ' + extra.slice(0, 5).join(', ') + (extra.length > 5 ? ', ...' : '') +
+        ' - orphans nobody reviewed: ask before deleting them');
+    }
+  }
+  if (refused.length) return refuseDelete(refused, 'nothing deleted');
+  if (!lines.length) {
+    console.log('no orphans on the server: nothing to delete' + (opts.savePlan ? ', no plan written' : ''));
+    return 0;
+  }
+  const counts = plan.files.length + ' file(s) and ' + plan.dirs.length + ' folder(s)';
+  const base = cfg.dir.slice(1);
+  if (opts.dryRun) {
+    // the rehearsal: every file path the deletion would send, asked with SIZE in one session (this server answers SIZE
+    // only in binary mode: TYPE I first); a path the server does not know stops it
+    if (plan.files.length) io.quote(cfg, ['TYPE I', ...plan.files.map((f) => 'SIZE ' + base + f.rel)]);
+    if (opts.savePlan) fs.writeFileSync(opts.savePlan, lines.join('\n') + '\n');
+    console.log('dry run: ' + counts + ' would be deleted (every file found by its path on the server)' +
+      (opts.savePlan ? '; plan written to ' + opts.savePlan : '') + ' - nothing deleted');
+    return 0;
+  }
+
+  fs.mkdirSync(opts.backup, { recursive: true });
+  io.fetchFiles(cfg, plan.files.map((f) => f.rel), opts.backup);
+  fs.writeFileSync(path.join(opts.backup, 'plan.txt'), lines.join('\n') + '\n');
+  const bad = checkBackup(plan, opts.backup);
+  if (bad.length) return refuseDelete(bad.map((b) => 'backup ' + b), 'nothing deleted');
+  console.log('backup: ' + plan.files.length + ' file(s) in ' + opts.backup + ' (sha256.txt, plan.txt)');
+
+  const problems = [];
+  try {
+    io.quote(cfg, deleteCommands(plan, base));
+    console.log('deleted: ' + counts);
+  } catch (err) {
+    problems.push(err.message);
+  }
+  // a fresh look: what is left (0 expected), then every app file as after an upload
+  const after = orphanPlan(io.listTyped(cfg, appFolders(files)), files, listMore);
+  const left = deleteCommands(after);
+  for (const l of left) console.log('  still on the server: ' + l);
+  if (left.length) problems.push(left.length + ' orphan(s) still on the server');
+  problems.push(...after.refused);
+  problems.push(...await checkLive(cfg, files, blobs, io.net));
+  for (const p of problems) console.log('  CHECK: ' + p);
+  console.log(problems.length ? 'delete check FAILED (' + problems.length + ') - the copies are in ' + opts.backup
+    : 'delete check OK: no orphans left, ' + cfg.url + ' = app/ at ' + repo.sha + '; copies in ' + opts.backup);
+  return problems.length ? 1 : 0;
+}
+
 async function main(argv, io = IO) {
   // first, before the settings file, git or the network: a typo must never reach the live site (D29)
   let opts;
@@ -579,9 +855,10 @@ async function main(argv, io = IO) {
     for (const rel of extra) { const dir = rel.replace(/[^/]*$/, '') || './'; perFolder.set(dir, (perFolder.get(dir) || 0) + 1); }
     const counts = [...perFolder].map(([dir, n]) => dir + ' ' + n).join(', ');
     console.log('orphans: ' + extra.length + ' name(s) on the server not in app/ at ' + repo.sha + ' (' + folders.length + ' folders listed' +
-      (counts ? '; ' + counts : '') + ') - nothing deleted; delete by hand in the file manager if wanted');
+      (counts ? '; ' + counts : '') + ') - nothing deleted; to delete them: --delete-orphans --dry-run first (see --help)');
     return 0;
   }
+  if (opts.mode === 'delete-orphans') return deleteOrphans(cfg, repo, files, blobs, opts, io);
   if (opts.mode !== 'check-only') {
     const pre = await preflight(cfg, repo, files, blobs, io);
     for (const f of pre.changed) console.log('  changed ' + f);
@@ -638,4 +915,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, configLine, curlUserConfig, parseMlsd, listTyped, ftpQuote, fetchFiles, orphanPlan, deleteCommands, readPlan, checkBackup, backupPath, deleteOrphans, MAX_DEPTH, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
