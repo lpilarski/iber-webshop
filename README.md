@@ -93,7 +93,8 @@ Hilfe und endet mit Code 2, ohne etwas zu lesen oder zu senden (früher startete
 Vor dem Hochladen (auch bei `--dry-run`, `--zip` und `--zip-changed`) wird nichts gesendet, wenn die Seite ohne Login nicht
 mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/main`) oder Dateien sich von der
 Live-Seite unterscheiden, `CACHE_NAME` in `sw.js` aber noch der live Wert ist (Version nicht hochgezählt).
-Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (ohne FTP-Liste nicht prüfbar).
+Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (Hochladen löscht nie). `--orphans` listet sie: jeder
+Ordner von `app/` per FTP in EINEM Login, nur lesen, nichts wird gelöscht (Löschen von Hand im Dateimanager).
 
 Ohne Login öffnen sich auf dem Server nur Manifest und Icons (für die Installation: Chrome baut das Icon auf einem
 Google-Server ohne Passwort). Die Zeilen dafür stehen am Ende der `.htaccess` auf dem Server, eine Kopie ohne Passwortzeilen

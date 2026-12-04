@@ -37,17 +37,19 @@ const USAGE = [
   '  --dry-run       run the checks and print what would be uploaded (the changed files), upload nothing',
   '  --upload        run the checks, upload the files of app/ that differ from the live site or are missing there',
   '                  over FTPS to the LIVE site (index.html last), then compare every file',
+  '  --orphans       list the files on the server that are not in app/ (deleted or renamed in app/; an upload never',
+  '                  deletes): every folder of app/ over ONE FTP login, read only - nothing is deleted',
   'Options:',
   '  --any-branch    allow a branch other than main (test uploads only)',
   '  --env <file>    settings file (default agents/deploy.env)',
   'No mode, an unknown argument or --help: this text, exit 2, nothing read or sent.',
 ].join('\n');
 
-const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload'];
+const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload', '--orphans'];
 const OPTIONS = ['--any-branch', '--env'];
 const TAKES_VALUE = ['--zip', '--zip-changed', '--env'];
 
-// argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload', zip, env, anyBranch };
+// argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload' | 'orphans', zip, env, anyBranch };
 // throws on an unknown or repeated argument, a missing value, no mode or two modes
 function parseArgs(argv) {
   const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false };
@@ -282,13 +284,64 @@ function upload(cfg, rel) {
   if (r.status !== 0) throw new Error('upload ' + rel + ' failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
 }
 
+// D9d: the names in each folder of app/ on the server, Map folder ('' or 'img/') -> names. ONE curl run with one URL per
+// folder: curl keeps the FTP connection for the URLs of one run, so this is one login (IP blacklist after many, D10b).
+// --list-only = NLST: names only, a subfolder is listed by its name. Each listing goes to its own file in a temporary
+// folder, removed by name afterwards (never recursively).
+function listFolders(cfg, folders) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-list-'));
+  const out = folders.map((f, i) => path.join(tmp, i + '.txt'));
+  try {
+    const args = ['--silent', '--show-error', '--ssl-reqd', '--max-time', '300', '--list-only', '-K', '-'];
+    folders.forEach((f, i) => args.push('-o', out[i], ftpUrl(cfg, f)));
+    const r = spawnSync('curl', args, { input: curlUserConfig(cfg.user, cfg.pass), encoding: 'utf8' });
+    if (r.error) throw new Error('curl not found: ' + r.error.message);
+    if (r.status !== 0) throw new Error('FTP listing failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
+    return new Map(folders.map((f, i) => [f, fs.readFileSync(out[i], 'utf8').split(/\r?\n/).filter(Boolean)]));
+  } finally {
+    for (const f of out) if (fs.existsSync(f)) fs.unlinkSync(f);
+    fs.rmdirSync(tmp);
+  }
+}
+
+// every folder of the app files ('' = the app folder itself, then 'css/', 'img/', 'img/icons/' ...), sorted
+function appFolders(files) {
+  const dirs = new Set(['']);
+  for (const rel of files) {
+    const parts = rel.split('/').slice(0, -1);
+    for (let i = 1; i <= parts.length; i++) dirs.add(parts.slice(0, i).join('/') + '/');
+  }
+  return [...dirs].sort();
+}
+
+// server files that are not app files: the password / public lines (.htaccess and its copies), the FTP quota file and
+// the host's own cgi-bin folder (made by DirectAdmin with the subdomain)
+const SERVER_ONLY = /^(\.|\.\.|\.htaccess.*|\.ftpquota|cgi-bin)$/;
+
+// names listed on the server that are neither an app file nor an app folder (a name in a folder that is not in app/
+// at all is not listed: only folders of app/ are asked)
+function orphans(listing, files) {
+  const known = new Set(files);
+  const folders = new Set(appFolders(files));
+  const out = [];
+  for (const [dir, names] of listing) {
+    for (const listed of names) {
+      const name = listed.replace(/^.*\//, ''); // some servers answer NLST with the folder in front
+      const rel = dir + name;
+      if (SERVER_ONLY.test(name) || known.has(rel) || folders.has(rel + '/')) continue;
+      out.push(rel);
+    }
+  }
+  return out.sort();
+}
+
 // network retries for each live request (D34: one dropped HTTPS connection used to end a 10-minute run of ~2900 files)
 // D35: each attempt (answer and body) has timeoutMs, so a hung connection becomes a network error that is retried
 const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 60000 };
 
 // what main() reads from git and the network and how it sends a file; the tests swap these for fakes
 // (DEPLOY-5: a run of main without git fetch, curl or the live site)
-const IO = { net: NET, send: upload, checkRepo, pushedHead, headBlobs };
+const IO = { net: NET, send: upload, list: listFolders, checkRepo, pushedHead, headBlobs };
 
 // errors worth another attempt: the time limit, fetch's network failures ("fetch failed", "terminated") and any error
 // while reading the body; anything else thrown by fetch (e.g. "Failed to parse URL") is not retried
@@ -449,6 +502,17 @@ async function main(argv, io = IO) {
 
   const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
   console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
+  if (opts.mode === 'orphans') {
+    const folders = appFolders(files);
+    const extra = orphans(io.list(cfg, folders), files);
+    for (const rel of extra) console.log('  only on the server ' + rel);
+    const perFolder = new Map();
+    for (const rel of extra) { const dir = rel.replace(/[^/]*$/, '') || './'; perFolder.set(dir, (perFolder.get(dir) || 0) + 1); }
+    const counts = [...perFolder].map(([dir, n]) => dir + ' ' + n).join(', ');
+    console.log('orphans: ' + extra.length + ' name(s) on the server not in app/ at ' + repo.sha + ' (' + folders.length + ' folders listed' +
+      (counts ? '; ' + counts : '') + ') - nothing deleted; delete by hand in the file manager if wanted');
+    return 0;
+  }
   if (opts.mode !== 'check-only') {
     const pre = await preflight(cfg, repo, files, blobs, io);
     for (const f of pre.changed) console.log('  changed ' + f);
@@ -505,4 +569,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };

@@ -596,3 +596,55 @@ test('checkHttpRedirect (D10a): http 301 -> the https address is fine, a passwor
   assert.deepEqual(asked, [], 'and nothing is asked');
 });
 
+// D9d: files deleted or renamed in app/ stay on the server (an upload never deletes); --orphans lists them
+test('appFolders / orphans (D9d): every folder of app/, server names that are neither an app file nor an app folder', () => {
+  const files = ['index.html', 'sw.js', 'img/a.jpg', 'img/products/thumbs/x.jpg', 'js/app.js'];
+  assert.deepEqual(d.appFolders(files), ['', 'img/', 'img/products/', 'img/products/thumbs/', 'js/']);
+  const listing = new Map([
+    ['', ['.', '..', '.htaccess', '.htaccess-kopia', '.htaccess-kopia2', '.ftpquota', 'cgi-bin', 'index.html', 'sw.js', 'img', 'js', 'old.html', 'css']],
+    ['img/', ['a.jpg', 'products', 'b-old.jpg']],
+    ['img/products/', ['thumbs']],
+    ['img/products/thumbs/', ['img/products/thumbs/x.jpg', 'img/products/thumbs/y-old.jpg']], // NLST with the folder in front
+    ['js/', ['app.js']],
+  ]);
+  assert.deepEqual(d.orphans(listing, files), ['css', 'img/b-old.jpg', 'img/products/thumbs/y-old.jpg', 'old.html'],
+    'a folder that is not in app/ (css) is named too; .htaccess*, .ftpquota and cgi-bin are server files');
+  assert.deepEqual(d.orphans(new Map([['', ['index.html']]]), ['index.html']), []);
+  for (const n of ['.htaccess', '.htaccess-kopia2', '.ftpquota', 'cgi-bin', '.', '..']) assert.match(n, d.SERVER_ONLY);
+  for (const n of ['htaccess', 'x.htaccess', '.ftpquota.bak', 'a.', 'cgi-bin2']) assert.doesNotMatch(n, d.SERVER_ONLY);
+});
+
+test('--orphans (D9d): one listing of every folder, the extra names printed, nothing sent, deleted or fetched', async () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const blobs = new Map(['index.html', 'img/a.jpg', 'img/products/thumbs/x.jpg'].map((f) => [f, d.gitBlobId(Buffer.from(f))]));
+  const lists = [];
+  const io = {
+    net: { fetch: async () => { throw new Error('no HTTP request in --orphans'); }, tries: 1, pauseMs: 0, timeoutMs: 1000 },
+    send: () => { throw new Error('nothing is sent in --orphans'); },
+    list: (cfg, folders) => {
+      lists.push(cfg.host + ' ' + folders.join(','));
+      return new Map([['', ['.htaccess', 'index.html', 'img']], ['img/', ['a.jpg', 'products']], ['img/products/', ['thumbs']],
+        ['img/products/thumbs/', ['x.jpg', 'old-1.jpg', 'old-2.jpg']]]);
+    },
+    checkRepo: () => ({ branch: 'main', sha: head.slice(0, 7), head }),
+    pushedHead: () => head,
+    headBlobs: () => blobs,
+  };
+  const env = path.join(os.tmpdir(), 'deploy-test-orphans-' + process.pid + '-' + Date.now() + '.env');
+  fs.writeFileSync(env, 'FTP_HOST=ftp.x.test\nFTP_USER=u\nFTP_PASS=p\nAPP_URL=https://x.test/\n');
+  const said = [];
+  const log = console.log;
+  console.log = (s) => said.push(String(s));
+  try {
+    assert.equal(await d.main(['--orphans', '--env', env], io), 0, said.join('\n'));
+  } finally {
+    console.log = log;
+    fs.unlinkSync(env);
+  }
+  assert.deepEqual(lists, ['ftp.x.test ,img/,img/products/,img/products/thumbs/'], 'one listing call with every folder');
+  assert.deepEqual(said.filter((s) => s.startsWith('  only on the server ')), ['  only on the server img/products/thumbs/old-1.jpg', '  only on the server img/products/thumbs/old-2.jpg']);
+  assert.match(said[said.length - 1], /^orphans: 2 name\(s\) on the server not in app\/ at [0-9a-f]{7} \(4 folders listed; img\/products\/thumbs\/ 2\) - nothing deleted/);
+  assert.equal(d.IO.list, d.listFolders, 'the real run lists with curl');
+  assert.equal(d.parseArgs(['--orphans']).mode, 'orphans');
+  assert.throws(() => d.parseArgs(['--orphans', '--upload']), /only one mode/);
+});
