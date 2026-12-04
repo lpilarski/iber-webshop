@@ -95,6 +95,11 @@ mit 401 antwortet (Passwortschutz aus), `HEAD` nicht gepusht ist (≠ `origin/ma
 Live-Seite unterscheiden, `CACHE_NAME` in `sw.js` aber noch der live Wert ist (Version nicht hochgezählt).
 Dateien, die in `app/` gelöscht wurden, bleiben auf dem Server (ohne FTP-Liste nicht prüfbar).
 
+Ohne Login öffnen sich auf dem Server nur Manifest und Icons (für die Installation: Chrome baut das Icon auf einem
+Google-Server ohne Passwort). Die Zeilen dafür stehen am Ende der `.htaccess` auf dem Server, eine Kopie ohne Passwortzeilen
+in `tools/htaccess-public.txt`. Neues oder umbenanntes Icon = Namen dort UND auf dem Server ergänzen; `test/pwa.test.cjs`
+prüft die Namen, `--check-only` (und die Prüfung nach dem Hochladen) fragt ohne Login: diese Dateien 200, `js/data.js` 401.
+
 ## Tests
 
     node --test test/

@@ -6,6 +6,8 @@
 // Before an upload, a dry run or a zip, nothing is sent unless: the site still asks for the password
 // (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
 // CACHE_NAME in sw.js is not the live one (a forgotten version bump would leave phones on old files).
+// The check (--check-only, and after an upload) also asks without login: the files named in tools/htaccess-public.txt
+// (manifest + icons, for the install) answer 200, js/data.js still 401 (D41).
 //
 // Usage: see USAGE below. Exactly one mode flag is required; no flag, an unknown argument or --help prints
 // the usage and exits 2 before anything is read or sent (D29: "--help" used to start a live FTP upload).
@@ -25,7 +27,8 @@ const PLACEHOLDER = /^wpisz-tu-/;
 const USAGE = [
   'Usage: node tools/deploy.cjs <mode> [--any-branch] [--env <file>]',
   'Modes (exactly one):',
-  '  --check-only    only compare the live site with app/ (nothing sent)',
+  '  --check-only    only compare the live site with app/ (nothing sent); like the check after an upload it also',
+  '                  asks without login: manifest + icons (tools/htaccess-public.txt) 200, js/data.js 401',
   '  --zip <file>    run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual',
   '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
   '  --zip-changed <file>  like --zip, but only the files that differ from the live site or are missing there',
@@ -338,18 +341,51 @@ function changedFiles(entries, blobs) {
 }
 
 // compares every app file on the live site with its committed blob; also checks that the password prompt is on
+// and (D41, needs no login, so also without APP_USER) which files open without it
 async function checkLive(cfg, files, blobs, net = NET) {
   const problems = [];
   const live = await fetchLive(cfg, files, net);
   if (cfg.appUser) {
     if (live.anonStatus !== 401) problems.push('without login ' + cfg.url + ' answers ' + live.anonStatus + ', expected 401 (password)');
+    for (const e of live.entries) {
+      if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
+      else if (changedFiles([e], blobs).length) problems.push(e.rel + ': live file differs from app/');
+    }
   } else {
     problems.push('APP_USER / APP_PASS not set - live files not compared');
-    return problems;
   }
-  for (const e of live.entries) {
-    if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
-    else if (changedFiles([e], blobs).length) problems.push(e.rel + ': live file differs from app/');
+  problems.push(...await checkPublic(cfg, files, net));
+  return problems;
+}
+
+// D41: the FilesMatch name pattern of tools/htaccess-public.txt (the lines on the server that let the manifest and
+// the icons open without the password); FilesMatch tests the file name only, so the pattern is tested on the base name
+const PUBLIC_LIST = path.join(__dirname, 'htaccess-public.txt');
+function publicPattern(text = fs.readFileSync(PUBLIC_LIST, 'utf8')) {
+  const m = /^<FilesMatch "([^"]+)">\s*$/m.exec(text);
+  if (!m) throw new Error('no <FilesMatch "..."> line in ' + path.basename(PUBLIC_LIST));
+  return new RegExp(m[1]);
+}
+function publicFiles(files, pattern = publicPattern()) {
+  return files.filter((rel) => pattern.test(path.posix.basename(rel)));
+}
+// one file with prices that must stay behind the password (a FilesMatch that is too wide would open it too)
+const PRIVATE_PROBE = 'js/data.js';
+
+// D41: without login the public files answer 200 (else the installed app gets a white-framed icon) and
+// PRIVATE_PROBE still answers 401
+async function checkPublic(cfg, files, net = NET) {
+  const problems = [];
+  const anon = async (rel) => (await fetchOnce(cfg.url + encodePath(rel), { redirect: 'manual' }, rel + ' (without login)', net)).status;
+  const pub = publicFiles(files);
+  if (!pub.length) problems.push('no file of app/ matches tools/htaccess-public.txt - manifest and icons would stay behind the password');
+  for (const rel of pub) {
+    const status = await anon(rel);
+    if (status !== 200) problems.push('without login ' + rel + ' answers ' + status + ', expected 200 (public for the install, tools/htaccess-public.txt)');
+  }
+  if (files.includes(PRIVATE_PROBE)) {
+    const status = await anon(PRIVATE_PROBE);
+    if (status !== 401) problems.push('without login ' + PRIVATE_PROBE + ' answers ' + status + ', expected 401 (password)');
   }
   return problems;
 }
@@ -447,4 +483,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };

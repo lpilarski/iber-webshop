@@ -88,3 +88,17 @@ test('index.html loads css/js as file?v=<N> with N = the CACHE_NAME number, so a
   assert.deepEqual(refs, ['css/app.css', 'js/moloka.js', 'js/success.js', 'js/bergman.js', 'js/data.js', 'js/store.js', 'js/frames.js', 'js/app.js'].map((f) => f + '?v=' + n));
   for (const r of refs) assert.ok(fs.existsSync(path.join(APP, r.split('?')[0])), r);
 });
+
+// D41: the server lets only the files named in tools/htaccess-public.txt open without the password; Chrome builds the
+// installed app on a Google server without a login, so a manifest or icon outside that list gets a white-framed icon
+test('manifest and every icon it or index.html names open without login (tools/htaccess-public.txt), nothing else in app/ does', () => {
+  const { publicPattern, publicFiles, PRIVATE_PROBE } = require('../tools/deploy.cjs');
+  const pattern = publicPattern();
+  const links = [...html.matchAll(/<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/apple-touch-icon.png']);
+  const named = [...new Set([...links, ...manifest.icons.map((i) => i.src)])].sort();
+  for (const rel of named) assert.match(path.posix.basename(rel), pattern, rel + ': add its name to tools/htaccess-public.txt and the server .htaccess');
+  // FilesMatch tests only the name, in every folder: no other app file (a product photo, a page) may share one of these names
+  assert.deepEqual(publicFiles(listFiles(APP)).sort(), named);
+  assert.ok(fs.existsSync(path.join(APP, PRIVATE_PROBE)) && !pattern.test(path.posix.basename(PRIVATE_PROBE)), PRIVATE_PROBE + ' stays private');
+});

@@ -1,0 +1,14 @@
+# D41: the lines at the end of public_html/app/.htaccess on the server (IKONA-1, 2026-12-04) that let ONLY these
+# files open without the password: Chrome builds the installed app (WebAPK) on a Google server that has no login,
+# so the manifest and its icons must answer 200 without login, or the icon gets a white frame. Everything else stays 401.
+# The server file holds the password lines too - it is never uploaded or overwritten by tools (deploy.cjs never sends it).
+# A new or renamed icon in app/manifest.webmanifest or app/index.html: add its file name here AND on the server
+# (by hand, after a copy of the server file). test/pwa.test.cjs checks the names, deploy.cjs --check-only the server.
+# Apache / LiteSpeed match FilesMatch against the file name only (no folder). LiteSpeed ignored "Require all granted".
+
+<FilesMatch "^(manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-maskable-512\.png|apple-touch-icon\.png)$">
+  Satisfy Any
+  Order allow,deny
+  Allow from all
+</FilesMatch>
+AddType application/manifest+json .webmanifest

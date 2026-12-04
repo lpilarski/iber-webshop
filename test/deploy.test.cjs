@@ -471,9 +471,9 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
   };
   const expected = ['js/app.js', 'manifest.webmanifest', 'sw.js', 'index.html'];
   let fetched = [];
-  const fake = async (url) => {
+  const fake = async (url, opts) => {
     const rel = decodeURIComponent(url.replace('https://x.test/', ''));
-    fetched.push(rel);
+    fetched.push((opts.headers && opts.headers.Authorization ? '' : 'anon ') + rel); // 'anon ' = without login
     const status = rel === '' ? 401 : rel in live ? 200 : 404;
     return { status, arrayBuffer: async () => (status === 200 ? live[rel] : Buffer.alloc(0)) };
   };
@@ -508,8 +508,9 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
     assert.equal(await run('--upload'), 0, said.join('\n'));
     assert.deepEqual(sent, expected, 'only the changed / missing files, in upload order, index.html last');
     assert.ok(said.includes('uploaded 4 of 7 files; now comparing all of them with the live site'), said.join('\n'));
-    const afterUpload = fetched.slice(fetched.lastIndexOf('') + 1); // the requests of checkLive (after its 401 probe)
-    assert.deepEqual(afterUpload.slice().sort(), Object.keys(local).sort(), 'the check after the upload reads every file');
+    const afterUpload = fetched.slice(fetched.lastIndexOf('anon ') + 1); // the requests of checkLive (after its 401 probe)
+    assert.deepEqual(afterUpload.filter((r) => !r.startsWith('anon ')).sort(), Object.keys(local).sort(), 'the check after the upload reads every file');
+    assert.deepEqual(afterUpload.filter((r) => r.startsWith('anon ')), ['anon manifest.webmanifest'], 'D41: the public files asked without login');
     assert.match(said[said.length - 1], /^deploy check OK: https:\/\/x\.test\/ = app\/ at /);
 
     sent.length = 0;
@@ -522,4 +523,44 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
   }
   assert.equal(d.IO.send.name, 'upload', 'the real run sends with curl');
   assert.equal(d.IO.net, d.NET);
+});
+
+// D41: the check after an upload (and --check-only) asks without login: the files of tools/htaccess-public.txt 200
+// (the installed app's icon is built by Google without a login), js/data.js 401
+test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data.js 401, against a local server', async () => {
+  const p = d.publicPattern();
+  for (const n of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) assert.match(n, p);
+  for (const n of ['xicon-192.png', 'icon-192.png.bak', 'index.html', 'data.js', 'icon-1920.png']) assert.doesNotMatch(n, p);
+  assert.throws(() => d.publicPattern('Satisfy Any\n'), /no <FilesMatch "..."> line in htaccess-public\.txt/);
+  assert.deepEqual(d.publicFiles(['index.html', 'img/icons/icon-192.png', 'manifest.webmanifest', 'js/data.js']), ['img/icons/icon-192.png', 'manifest.webmanifest']);
+
+  const files = ['index.html', 'manifest.webmanifest', 'img/icons/icon-192.png', 'js/data.js'];
+  const blobs = new Map(files.map((f) => [f, d.gitBlobId(Buffer.from(f))]));
+  const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
+  let open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png']); // what the server lets in without login
+  const seen = [];
+  const server = http.createServer((req, res) => {
+    seen.push((req.headers.authorization ? '' : 'anon ') + req.url);
+    if (req.headers.authorization !== auth && !open.has(req.url)) { res.statusCode = 401; return res.end('login'); }
+    res.end(req.url.slice(1));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  try {
+    const cfg = { url: 'http://127.0.0.1:' + server.address().port + '/', appUser: 'u', appPass: 'p' };
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), [], 'as on the server now: no problem');
+    assert.deepEqual(seen.filter((s) => s.startsWith('anon ')), ['anon /', 'anon /manifest.webmanifest', 'anon /img/icons/icon-192.png', 'anon /js/data.js']);
+
+    open = new Set(['/manifest.webmanifest']); // a renamed icon not added to the server list
+    assert.deepEqual(await d.checkPublic(cfg, files), ['without login img/icons/icon-192.png answers 401, expected 200 (public for the install, tools/htaccess-public.txt)']);
+    open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png', '/js/data.js']); // a FilesMatch that is too wide
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), ['without login js/data.js answers 200, expected 401 (password)']);
+    assert.deepEqual(await d.checkPublic(cfg, ['index.html']), ['no file of app/ matches tools/htaccess-public.txt - manifest and icons would stay behind the password']);
+    // without the app login the files are not compared, but the public check still runs (it needs no login)
+    open = new Set();
+    assert.deepEqual(await d.checkLive({ ...cfg, appUser: '' }, files, blobs), ['APP_USER / APP_PASS not set - live files not compared',
+      'without login manifest.webmanifest answers 401, expected 200 (public for the install, tools/htaccess-public.txt)',
+      'without login img/icons/icon-192.png answers 401, expected 200 (public for the install, tools/htaccess-public.txt)']);
+  } finally {
+    server.close();
+  }
 });
