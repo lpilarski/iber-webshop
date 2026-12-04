@@ -106,8 +106,10 @@ Google-Server ohne Passwort). Die Zeilen dafür stehen am Ende der `.htaccess` a
 in `tools/htaccess-public.txt`. Neues oder umbenanntes Icon = Namen dort UND auf dem Server ergänzen; `test/pwa.test.cjs`
 prüft die Namen, `--check-only` (und die Prüfung nach dem Hochladen) fragt ohne Login: diese Dateien 200, `js/data.js` 401.
 Dieselbe Datei enthält die übrigen Serverzeilen ohne Passwort: `http://` leitet mit 301 auf `https://` um, bevor nach dem
-Passwort gefragt wird, und jede Antwort hat `Cache-Control: private, no-cache` (Preise nie in einem fremden Cache);
-`--check-only` prüft beides.
+Passwort gefragt wird, und jede Antwort ist `Cache-Control: private` (Preise nie in einem fremden Cache): HTML / JS / CSS /
+`sw.js` / Manifest `private, no-cache` (immer neu gefragt), Bilder `private, max-age=86400` (ein Tag ohne neue Anfrage - ein
+unter demselben Namen ersetztes Foto erscheint bis zu einem Tag später). `--check-only` prüft beides, den Cache-Control
+jeder Datei genau gegen die Zeilen dieser Datei.
 
 ## Tests
 
