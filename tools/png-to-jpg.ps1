@@ -1,7 +1,8 @@
 # Converts manufacturer PNG photos to JPEG for the app (MOLOKA-6: Moloka MR01-MR06 are PNG on the site, 1.3 MB each).
 # Same pixel size; transparency flattened onto white (the app shows photos with mix-blend-mode multiply, white = tile tone);
-# white point 250 (off-white background -> 255, see below); JPEG quality 90. Deterministic for the same input on this station: tools/import-brand.cjs --check converts again and
-# compares the sha with the file in the app.
+# white point 250 (off-white background -> 255, see below); JPEG quality 90. Deterministic for the same input on this station; another station or
+# Windows version may encode other bytes, so tools/import-brand.cjs keeps the sha of every result in tools/<brand>-made.json
+# and its --check compares with that instead of converting again (D20a).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools/png-to-jpg.ps1 <list.txt>
 #   list.txt: one "<source.png>|<target.jpg>[|<width>|<height>]" per line (UTF-8); an existing target is overwritten.
 #   width / height = a bigger white canvas with the photo centred at its own size (a photo in another aspect than the

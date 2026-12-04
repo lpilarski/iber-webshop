@@ -34,6 +34,11 @@ Der Zustand (Warenkorb, Favoriten, Anmeldung, Bestellungen) liegt im `localStora
   | Success | `Oko Optical/Zdjecia ze strony moonlight.pl 2026-11-30`                      | `tools/success-models.json`  |
   | Bergman | `Bergman-Prostaf- Kollektion/Zdjecia ze strony bergman.pl 2026-11-30`        | `tools/bergman-models.json`  |
 
+  Was eine Umwandlung ergab (PNG-Fotos → JPEG, Miniaturen), schreibt der Import nach `tools/<marke>-made.json`
+  (Eingabe, Skript, sha256 des Ergebnisses; nicht von Hand ändern). Ein Lauf wandelt nur um, was der App fehlt oder
+  veraltet ist; `--check` vergleicht die App damit und wandelt nichts um – auf einem anderen Rechner kann Windows aus
+  denselben Pixeln andere JPEG-Bytes machen.
+
   Preis und Bestand sind auch dort Demowerte.
 - Die Logo-Dateien in `app/img/` sind 1:1 aus `iber EYEWEAR-LENSES-2025.eps` (in Kurven) umgewandelt.
 

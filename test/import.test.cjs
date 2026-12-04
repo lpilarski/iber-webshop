@@ -96,3 +96,178 @@ test('command line (D38b): a failure is one line "import-brand: ..." on stderr a
   assert.equal(r.stdout, '');
   assert.equal(r.stderr, 'import-brand: usage: node tools/import-brand.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]\n');
 });
+
+// D20a: --check compares the app's converted photos and thumbnails with tools/<brand>-made.json and converts nothing (GDI+ may
+// encode other JPEG bytes on another station); the import converts only what the app does not have with the recorded sha.
+// placeAll runs with app files in memory and a fake script whose output bytes depend on the "station".
+const crypto = require('node:crypto');
+const { placeAll, madeJson, readMade, scriptId, OUT_IMG, OUT_THUMB, THUMB } = require('../tools/import-brand.cjs');
+const hash = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const SRC = path.join(__dirname, 'no-such-download');
+
+function fakeWorld(station) {
+  const disk = new Map();
+  const calls = [];
+  const io = {
+    ps(script, list) {
+      const lines = fs.readFileSync(list, 'utf8').split('\n').filter(Boolean);
+      calls.push({ script, lines });
+      for (const line of lines) {
+        const [from, to] = line.split('|');
+        const input = disk.has(from) ? disk.get(from) : fs.readFileSync(from);
+        fs.writeFileSync(to, Buffer.concat([Buffer.from(script + '@' + station + ':'), input]));
+      }
+    },
+    sha256: (f) => hash(disk.has(f) ? disk.get(f) : fs.readFileSync(f)),
+    exists: (f) => disk.has(f) || [...disk.keys()].some((k) => path.dirname(k) === f),
+    copy(from, to) {
+      assert.equal(disk.has(to), false, 'copy over ' + to);
+      disk.set(to, disk.has(from) ? disk.get(from) : fs.readFileSync(from));
+    },
+    mkdir() {},
+    readdir: (dir) => [...disk.keys()].filter((k) => path.dirname(k) === dir).map((k) => path.basename(k))
+  };
+  return { disk, calls, io };
+}
+
+// one PNG model colour (front with a thumbnail + links) and one JPEG colour (front with a thumbnail)
+function copiesOf(disk) {
+  const src = (name, text) => {
+    const f = path.join(SRC, name);
+    disk.set(f, Buffer.from(text));
+    return { from: f, sha: hash(text) };
+  };
+  return [
+    { ...src('ZZ1 C1 front.png', 'png front'), to: path.join(OUT_IMG, 'zz-test1-c1-front.jpg'), convert: true, canvas: { w: 40, h: 30 }, thumb: true },
+    { ...src('ZZ1 C1 links.png', 'png links'), to: path.join(OUT_IMG, 'zz-test1-c1-links.jpg'), convert: true, canvas: null, thumb: false },
+    { ...src('ZZ2 C1 front.jpg', 'jpg front'), to: path.join(OUT_IMG, 'zz-test2-c1-front.jpg'), convert: false, canvas: null, thumb: true }
+  ];
+}
+
+const CONFIG = { out: 'app/js/zztest.js' };
+const run = (world, check, record) => withTempFolder(PREFIX, (inTmp) => placeAll(copiesOf(world.disk), CONFIG, check, inTmp, record, world.io));
+const appFiles = (disk) => [...disk.keys()].filter((k) => k.startsWith(OUT_IMG)).map((k) => path.relative(OUT_IMG, k).replace(/\\/g, '/')).sort();
+
+test('placeAll (D20a): the first import converts and copies everything, the record names every made file with its sha', () => {
+  const w = fakeWorld('A');
+  const r = run(w, false, {});
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.converted, 4);
+  assert.deepEqual(w.calls.map((c) => [c.script, c.lines.length]), [['png-to-jpg.ps1', 2], ['resize-jpg.ps1', 2]]);
+  assert.match(w.calls[0].lines[0], /\|40\|30$/);
+  assert.deepEqual([r.copied, r.thumbs], [3, 2]);
+  assert.deepEqual(appFiles(w.disk), ['thumbs/zz-test1-c1-front.jpg', 'thumbs/zz-test2-c1-front.jpg',
+    'zz-test1-c1-front.jpg', 'zz-test1-c1-links.jpg', 'zz-test2-c1-front.jpg']);
+  assert.deepEqual(Object.keys(r.made).sort(), ['img/products/thumbs/zz-test1-c1-front.jpg', 'img/products/thumbs/zz-test2-c1-front.jpg',
+    'img/products/zz-test1-c1-front.jpg', 'img/products/zz-test1-c1-links.jpg']);
+  const front = path.join(OUT_IMG, 'zz-test1-c1-front.jpg');
+  assert.deepEqual(r.made['img/products/zz-test1-c1-front.jpg'], {
+    from: scriptId('png-to-jpg.ps1') + ' ' + hash('png front') + ' canvas 40x30', sha: hash(w.disk.get(front)) });
+  // the thumbnail of a PNG is made from the converted photo: its sha is in "from"
+  assert.equal(r.made['img/products/thumbs/zz-test1-c1-front.jpg'].from, scriptId('resize-jpg.ps1') + ' ' + hash(w.disk.get(front)) + ' long ' + THUMB);
+  assert.equal(w.disk.get(path.join(OUT_THUMB, 'zz-test1-c1-front.jpg')).toString(), 'resize-jpg.ps1@A:png-to-jpg.ps1@A:png front');
+  assert.equal(r.made['img/products/thumbs/zz-test2-c1-front.jpg'].from, scriptId('resize-jpg.ps1') + ' ' + hash('jpg front') + ' long ' + THUMB);
+  // the record survives its own JSON
+  assert.deepEqual(readMade(madeJson(r.made), 'x'), r.made);
+});
+
+test('placeAll (D20a): --check on another station converts nothing and is up to date (other JPEG bytes there do not matter)', () => {
+  const a = fakeWorld('A');
+  const first = run(a, false, {});
+  const b = fakeWorld('B');
+  for (const [k, v] of a.disk) b.disk.set(k, v);
+  const r = run(b, true, first.made);
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(b.calls, []);
+  assert.equal(r.converted, 0);
+  assert.equal(madeJson(r.made), madeJson(first.made));
+  // the import there too: nothing converted, nothing copied, the record unchanged
+  const again = run(b, false, first.made);
+  assert.deepEqual(again.problems, []);
+  assert.deepEqual(b.calls, []);
+  assert.deepEqual([again.copied, again.thumbs], [0, 0]);
+  assert.equal(madeJson(again.made), madeJson(first.made));
+});
+
+test('placeAll (D20a): --check without a record entry is a problem for every made file and still converts nothing', () => {
+  const a = fakeWorld('A');
+  run(a, false, {});
+  a.calls.length = 0;
+  const r = run(a, true, {});
+  assert.deepEqual(a.calls, []);
+  assert.deepEqual(r.problems, [
+    'no recorded conversion for ' + path.join('app', 'img', 'products', 'zz-test1-c1-front.jpg') + ' (the import without --check makes it)',
+    'no recorded conversion for ' + path.join('app', 'img', 'products', 'zz-test1-c1-links.jpg') + ' (the import without --check makes it)',
+    'no recorded thumbnail for ' + path.join('app', 'img', 'products', 'thumbs', 'zz-test2-c1-front.jpg') + ' (the import without --check makes it)'
+  ]);
+  assert.deepEqual(r.made, {});
+});
+
+test('placeAll (D20a): a hand-edited photo or thumbnail is still found by --check (the app file has not the recorded sha)', () => {
+  const a = fakeWorld('A');
+  const first = run(a, false, {});
+  a.disk.set(path.join(OUT_IMG, 'zz-test1-c1-links.jpg'), Buffer.from('edited'));
+  a.disk.set(path.join(OUT_THUMB, 'zz-test2-c1-front.jpg'), Buffer.from('edited'));
+  a.disk.delete(path.join(OUT_THUMB, 'zz-test1-c1-front.jpg'));
+  a.calls.length = 0;
+  const r = run(a, true, first.made);
+  assert.deepEqual(a.calls, []);
+  assert.deepEqual(r.problems, [
+    'missing thumbnail: ' + path.join('app', 'img', 'products', 'thumbs', 'zz-test1-c1-front.jpg'),
+    'different photo already in the app: ' + path.join('app', 'img', 'products', 'zz-test1-c1-links.jpg'),
+    'different thumbnail already in the app: ' + path.join('app', 'img', 'products', 'thumbs', 'zz-test2-c1-front.jpg')
+  ]);
+  // the old entries stay: the record is not what hides the problem
+  assert.equal(madeJson(r.made), madeJson(first.made));
+});
+
+test('placeAll (D20a): the import converts only what is missing or out of date, never overwrites a different app file', () => {
+  const a = fakeWorld('A');
+  const first = run(a, false, {});
+  const b = fakeWorld('B');
+  for (const [k, v] of a.disk) b.disk.set(k, v);
+  b.disk.delete(path.join(OUT_THUMB, 'zz-test2-c1-front.jpg'));
+  b.disk.set(path.join(OUT_IMG, 'zz-test1-c1-links.jpg'), Buffer.from('edited'));
+  const r = run(b, false, first.made);
+  assert.deepEqual(b.calls.map((c) => [c.script, c.lines.length]), [['png-to-jpg.ps1', 1], ['resize-jpg.ps1', 1]]);
+  assert.match(b.calls[0].lines[0], /ZZ1 C1 links\.png\|/);
+  assert.match(b.calls[1].lines[0], /ZZ2 C1 front\.jpg\|/);
+  assert.deepEqual(r.problems, ['different photo already in the app: ' + path.join('app', 'img', 'products', 'zz-test1-c1-links.jpg')]);
+  assert.equal(b.disk.get(path.join(OUT_IMG, 'zz-test1-c1-links.jpg')).toString(), 'edited');
+  assert.equal(r.thumbs, 1);
+  // the missing thumbnail made on station B gets B's sha; the photo with a problem keeps its old entry
+  const t = 'img/products/thumbs/zz-test2-c1-front.jpg';
+  assert.equal(r.made[t].sha, hash(Buffer.from('resize-jpg.ps1@B:jpg front')));
+  assert.deepEqual(r.made['img/products/zz-test1-c1-links.jpg'], first.made['img/products/zz-test1-c1-links.jpg']);
+});
+
+test('placeAll (D20a): another "from" (changed script, other canvas) = out of date: --check reports it, the import makes it again', () => {
+  const a = fakeWorld('A');
+  const first = run(a, false, {});
+  const old = JSON.parse(JSON.stringify(first.made));
+  old['img/products/zz-test1-c1-front.jpg'].from = 'png-to-jpg.ps1@000000000000 ' + hash('png front') + ' canvas 40x30';
+  a.calls.length = 0;
+  const r = run(a, true, old);
+  assert.deepEqual(a.calls, []);
+  assert.deepEqual(r.problems, ['no recorded conversion for ' + path.join('app', 'img', 'products', 'zz-test1-c1-front.jpg') + ' (the import without --check makes it)']);
+  const again = run(a, false, old);
+  assert.deepEqual(again.problems, []);
+  assert.deepEqual(a.calls.map((c) => [c.script, c.lines.length]), [['png-to-jpg.ps1', 1]]);
+  assert.equal(madeJson(again.made), madeJson(first.made));
+});
+
+test('placeAll (D20a): an entry of a file the models file no longer has is dropped from the new record', () => {
+  const a = fakeWorld('A');
+  const first = run(a, false, {});
+  const old = { ...first.made, 'img/products/zz-gone-c1-front.jpg': { from: 'x', sha: hash('x') } };
+  const r = run(a, true, old);
+  assert.deepEqual(r.problems, []);
+  assert.equal(madeJson(r.made), madeJson(first.made));
+  assert.notEqual(madeJson(r.made), madeJson(old));
+});
+
+test('readMade (D20a): a broken record stops the import with its name', () => {
+  assert.throws(() => readMade('{', 'tools/x-made.json'), (e) => e instanceof ImportError && /^tools\/x-made\.json: not JSON/.test(e.message));
+  assert.throws(() => readMade('{"files":[]}', 'tools/x-made.json'), { message: 'tools/x-made.json: no "files" object' });
+  assert.throws(() => readMade('{"files":{"a.jpg":{"from":"f","sha":"12"}}}', 'tools/x-made.json'), { message: 'tools/x-made.json: bad entry a.jpg' });
+});
