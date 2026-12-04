@@ -390,6 +390,8 @@ svg { display: block; }
 .swatch__pic { display: block; aspect-ratio: 1 / 1; background: var(--paper-2); border-radius: 12px; overflow: hidden; }
 .swatch__pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; filter: var(--photo-filter); }
 .swatch--photo.on { color: var(--ink); font-weight: 500; }
+/* a colour that is not available any more (MOLOKA-10): still there, dimmed; the stock line says "nicht verfügbar" */
+.swatch--out .swatch__pic, .swatch--out .swatch__pic + span { opacity: 0.45; }
 /* the bar under the chosen tile sits on top of the colour code, under the rounded box: a border on the box itself
    would bend with its corners */
 .swatch__pic + span { border-top: 3px solid transparent; padding-top: 4px; }

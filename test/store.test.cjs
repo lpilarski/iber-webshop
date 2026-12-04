@@ -301,6 +301,18 @@ test('product photos: real Moloka models (MR09 first, MM2629 colours C1-C6) have
     for (const c of p.colors) assert.deepEqual(c.photos.map((f) => f.src.replace(/^.*-/, '')), ['front.jpg', 'links.jpg']);
   }
   for (const id of ['ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']) assert.equal(moloka.find((p) => p.id === id).photoFit.aspect, 2.5, id);
+  // MOLOKA-10 (FILIP 2026-12-04 18:41 "zostawiamy stare kolory, ale podajemy ze nicht verfuegbar"): the 4 colours the maker took off its
+  // site stay with their photos and are "out"; every other Moloka colour is in stock. A model starts with its first orderable colour.
+  const outColours = moloka.flatMap((p) => p.colors.filter((c) => c.stock === 'out').map((c) => p.id + '/' + c.key));
+  assert.deepEqual(outColours, ['mr-04/c2', 'k-2620/c2', 'k-2625/c1', 'z-02/c1']);
+  for (const id of ['k-2625', 'z-02']) {
+    const p = moloka.find((x) => x.id === id);
+    assert.equal(p.colors[0].stock, 'out');
+    assert.equal(S.firstAvailableColor(p).key, 'c3', id + ' starts with C3');
+  }
+  assert.equal(S.firstAvailableColor(moloka.find((p) => p.id === 'mr-04')).key, 'c1');
+  assert.equal(S.firstAvailableColor({ colors: [{ key: 'a', stock: 'out' }, { key: 'b', stock: 'out' }] }).key, 'a', 'all out: the first colour');
+  assert.equal(S.firstAvailableColor({ colors: [{ key: 'a', stock: 'out' }, { key: 'b', stock: 'low' }] }).key, 'b');
   // SUCCESS-1 / BERGMAN-4: the real Success and Bergman models have photos too; the other collections are still drawings
   const real = D.PRODUCTS.filter((p) => ['moloka', 'success', 'bergman'].includes(p.collection));
   assert.deepEqual(withPhotos, real.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));

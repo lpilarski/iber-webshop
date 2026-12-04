@@ -29,6 +29,13 @@
     return null;
   }
 
+  // The colour a model starts with (tile picture, product page): the first one that can be ordered; a model whose colours are all
+  // "out" starts with its first colour. Colours the maker no longer lists stay in the app as 'out' (MOLOKA-10, FILIP 2026-12-04 18:41).
+  function firstAvailableColor(product) {
+    for (var i = 0; i < product.colors.length; i++) if (product.colors[i].stock !== 'out') return product.colors[i];
+    return product.colors[0];
+  }
+
   // Returns a new cart; the same model in the same colour is merged into one line.
   function cartAdd(cart, item) {
     var qty = Math.max(1, Math.floor(item.qty || 1));
@@ -503,6 +510,7 @@
     canSeePrices: canSeePrices,
     findProduct: findProduct,
     findColor: findColor,
+    firstAvailableColor: firstAvailableColor,
     cartAdd: cartAdd,
     cartSetQty: cartSetQty,
     cartCount: cartCount,

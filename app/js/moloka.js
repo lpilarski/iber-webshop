@@ -919,7 +919,7 @@
             "key": "c2",
             "name": "C2",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/mr04-c2-front.jpg",
@@ -3388,7 +3388,7 @@
             "key": "c2",
             "name": "C2",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/k2620-c2-front.jpg",
@@ -4010,7 +4010,7 @@
             "key": "c1",
             "name": "C1",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/k2625-c1-front.jpg",
@@ -4807,7 +4807,7 @@
             "key": "c1",
             "name": "C1",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/z02-c1-front.jpg",

@@ -356,6 +356,13 @@ function build(folder, catalogFile, config) {
         : { w: Math.round((s.h * model.w) / model.h), h: s.h };
     };
 
+    // MOLOKA-10 (FILIP 2026-12-04 18:41 "zostawiamy stare kolory, ale podajemy ze nicht verfuegbar", "musimy miec taka baze tez
+    // wyprzedanych modeli"): "unavailable" = colours the maker no longer lists on its site; they stay in the app with stock 'out'
+    // ("Derzeit nicht verfügbar", no ordering). Only colours the model has photos for.
+    const unavailable = entry.unavailable || [];
+    if (!Array.isArray(unavailable) || !unavailable.length && entry.unavailable !== undefined) fail(entry.model + ': "unavailable" must be a list of colour codes');
+    for (const c of unavailable) if (!codes.includes(c)) fail(entry.model + ': "unavailable" colour ' + c + ' has no photos');
+    if (new Set(unavailable).size !== unavailable.length) fail(entry.model + ': "unavailable" lists a colour twice');
     const colors = codes.map((code) => {
       const shots = rows.filter((r) => r.kolor === code).map((r) => {
         const key = viewKey(r.widok);
@@ -374,7 +381,7 @@ function build(folder, catalogFile, config) {
         photo.alt = name + ' ' + code + ' – ' + (ACCESSORY_ALT[extra] || VIEW_ALT[base] + (VIEW_EXTRA[extra] || ''));
         return photo;
       });
-      return { key: code.toLowerCase(), name: code, hex: null, stock: 'in', photos };
+      return { key: code.toLowerCase(), name: code, hex: null, stock: unavailable.includes(code) ? 'out' : 'in', photos };
     });
 
     // Most photos are 1920x1920 with the frame across ~89 % of the width; a model shot differently (other aspect,

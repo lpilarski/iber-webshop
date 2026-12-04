@@ -83,7 +83,7 @@
   // Tile/list picture: the colour's first real photo when it has one (its thumbnail; full = the full photo, product page),
   // otherwise the SVG drawing.
   function picture(product, colorKey, full) {
-    var color = S.findColor(product, colorKey) || product.colors[0];
+    var color = S.findColor(product, colorKey) || S.firstAvailableColor(product);
     if (color.photos && color.photos.length) {
       var photo = color.photos[0];
       return '<img class="frame photo" src="' + esc(full ? photo.src : thumbSrc(photo)) + '" alt="' + esc(photo.alt) + '"' + scaleAttr(product, 4 / 3, true) +
@@ -419,7 +419,7 @@
     var line = lineOf(collection, product.line);
     setTop('#/start?c=' + collection.id + (line ? '&l=' + line.id : ''));
     setTab('');
-    var selected = product.colors[0].key;
+    var selected = S.firstAvailableColor(product).key;
     var shotIndex = 0; // gallery photo shown; kept when only the quantity changes
     var qty = 1;
     var priced = S.canSeePrices(state.session);
@@ -444,7 +444,7 @@
           // a real colour shows its front photo in a square box (KOLORY-1, as woodyseyewear.com: FILIP 15:05),
           // there is no colour value from the manufacturer; a demo colour shows its hex dot
           if (c.photos) {
-            return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
+            return '<button class="swatch swatch--photo' + (c.key === selected ? ' on' : '') + (c.stock === 'out' ? ' swatch--out' : '') + '" data-color="' + c.key + '" aria-label="' + esc(c.name) + '">' +
               '<span class="swatch__pic"><img src="' + esc(thumbSrc(c.photos[0])) + '" alt=""' + scaleAttr(product, 1, false) +
               ' loading="lazy" decoding="async"></span><span>' + esc(c.name) + '</span></button>';
           }
