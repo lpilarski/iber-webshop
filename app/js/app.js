@@ -62,8 +62,9 @@
 
   function isMetal(product) { return /Edelstahl|Titan/.test(product.material); }
 
-  // tile backgrounds: soft warm tones, kept light (JASNO-1: FILIP 13:39, each tone halfway to white, same hue)
-  var TONES = ['#f7f6f3', '#f4f2ee', '#faf9f7', '#f1eeea', '#f6f5f3'];
+  // tile backgrounds: soft warm tones, kept light (JASNO-1: FILIP 13:39, each tone halfway to white, same hue);
+  // KONTRAST-1 (FILIP 2026-12-04 17:37): the darker tones 30% closer to white, the lighter ones 20%, never white
+  var TONES = ['#f9f8f5', '#f7f6f3', '#fbfaf9', '#f5f3f0', '#f8f7f5'];
   // tile picture shapes; which one a tile gets = its place in the grid (S.tileShapes, STRONA-2), not its product
   var RATIOS = ['4 / 5', '1 / 1', '3 / 4', '5 / 4', '4 / 5', '1 / 1'];
 
