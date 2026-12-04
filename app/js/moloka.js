@@ -7386,6 +7386,449 @@
         "sun": false,
         "clipOn": false,
         "source": "https://molokaeyewear.pl/moloka/moloka-hypnotize-mm2432"
+      },
+      {
+        "id": "mg-39304",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MG39304",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/mg39304-c1-front.jpg",
+                "thumb": "img/products/thumbs/mg39304-c1-front.jpg",
+                "alt": "MOLOKA MG39304 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mg39304-c1-links.jpg",
+                "alt": "MOLOKA MG39304 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/mg39304-c1-rechts.jpg",
+                "alt": "MOLOKA MG39304 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mg39304-c1-seite.jpg",
+                "alt": "MOLOKA MG39304 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.967,
+          "aspect": 2.5
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 142
+        },
+        "material": "Edelstahl / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mg39304"
+      },
+      {
+        "id": "omb-864211",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA OMB864211",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/omb864211-c2-front.jpg",
+                "thumb": "img/products/thumbs/omb864211-c2-front.jpg",
+                "alt": "ZORELLA OMB864211 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/omb864211-c2-front-clip.jpg",
+                "alt": "ZORELLA OMB864211 C2 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/omb864211-c2-links.jpg",
+                "alt": "ZORELLA OMB864211 C2 – Ansicht links"
+              },
+              {
+                "src": "img/products/omb864211-c2-links-clip.jpg",
+                "alt": "ZORELLA OMB864211 C2 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/omb864211-c3-front.jpg",
+                "thumb": "img/products/thumbs/omb864211-c3-front.jpg",
+                "alt": "ZORELLA OMB864211 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/omb864211-c3-front-clip.jpg",
+                "alt": "ZORELLA OMB864211 C3 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/omb864211-c3-links.jpg",
+                "alt": "ZORELLA OMB864211 C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/omb864211-c3-links-clip.jpg",
+                "alt": "ZORELLA OMB864211 C3 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/omb864211-c4-front.jpg",
+                "thumb": "img/products/thumbs/omb864211-c4-front.jpg",
+                "alt": "ZORELLA OMB864211 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/omb864211-c4-front-clip.jpg",
+                "alt": "ZORELLA OMB864211 C4 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/omb864211-c4-links.jpg",
+                "alt": "ZORELLA OMB864211 C4 – Ansicht links"
+              },
+              {
+                "src": "img/products/omb864211-c4-links-clip.jpg",
+                "alt": "ZORELLA OMB864211 C4 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 56,
+          "bridge": 19,
+          "temple": 148
+        },
+        "material": "Edelstahl / Acetat",
+        "gender": "Herren",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "clipOn": true,
+        "source": "https://molokaeyewear.pl/moloka/zorella-omb864211"
+      },
+      {
+        "id": "omb-854204",
+        "collection": "moloka",
+        "line": "zorella",
+        "name": "ZORELLA OMB854204",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/omb854204-c1-front.jpg",
+                "thumb": "img/products/thumbs/omb854204-c1-front.jpg",
+                "alt": "ZORELLA OMB854204 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/omb854204-c1-front-clip.jpg",
+                "alt": "ZORELLA OMB854204 C1 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/omb854204-c1-links.jpg",
+                "alt": "ZORELLA OMB854204 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/omb854204-c1-links-clip.jpg",
+                "alt": "ZORELLA OMB854204 C1 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/omb854204-c4-front.jpg",
+                "thumb": "img/products/thumbs/omb854204-c4-front.jpg",
+                "alt": "ZORELLA OMB854204 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/omb854204-c4-front-clip.jpg",
+                "alt": "ZORELLA OMB854204 C4 – Vorderansicht mit Sonnenclip"
+              },
+              {
+                "src": "img/products/omb854204-c4-links.jpg",
+                "alt": "ZORELLA OMB854204 C4 – Ansicht links"
+              },
+              {
+                "src": "img/products/omb854204-c4-links-clip.jpg",
+                "alt": "ZORELLA OMB854204 C4 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 55,
+          "bridge": 19,
+          "temple": 145
+        },
+        "material": "Edelstahl / Acetat",
+        "gender": "Herren",
+        "price": 59.9,
+        "isNew": false,
+        "sun": true,
+        "clipOn": true,
+        "source": "https://molokaeyewear.pl/moloka/zorella-omb854204"
+      },
+      {
+        "id": "ap-6",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AP6",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ap6-c1-front.jpg",
+                "thumb": "img/products/thumbs/ap6-c1-front.jpg",
+                "alt": "SATURA AP6 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap6-c1-links.jpg",
+                "alt": "SATURA AP6 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap6-c1-rechts.jpg",
+                "alt": "SATURA AP6 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap6-c1-seite.jpg",
+                "alt": "SATURA AP6 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 53,
+          "bridge": 18,
+          "temple": 145
+        },
+        "material": "Edelstahl / Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap6"
+      },
+      {
+        "id": "ap-1",
+        "collection": "moloka",
+        "line": "satura",
+        "name": "SATURA AP1",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ap1-c1-front.jpg",
+                "thumb": "img/products/thumbs/ap1-c1-front.jpg",
+                "alt": "SATURA AP1 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ap1-c1-links.jpg",
+                "alt": "SATURA AP1 C1 – Ansicht links"
+              },
+              {
+                "src": "img/products/ap1-c1-rechts.jpg",
+                "alt": "SATURA AP1 C1 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/ap1-c1-seite.jpg",
+                "alt": "SATURA AP1 C1 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "size": {
+          "lens": 54,
+          "bridge": 22,
+          "temple": 145
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-satura-ap1"
+      },
+      {
+        "id": "mq-6673a",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MQ6673A",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/mq6673a-c3-front.jpg",
+                "thumb": "img/products/thumbs/mq6673a-c3-front.jpg",
+                "alt": "MOLOKA MQ6673A C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mq6673a-c3-links.jpg",
+                "alt": "MOLOKA MQ6673A C3 – Ansicht links"
+              },
+              {
+                "src": "img/products/mq6673a-c3-rechts.jpg",
+                "alt": "MOLOKA MQ6673A C3 – Ansicht rechts"
+              },
+              {
+                "src": "img/products/mq6673a-c3-seite.jpg",
+                "alt": "MOLOKA MQ6673A C3 – Seitenansicht"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.871,
+          "aspect": 2.62
+        },
+        "size": null,
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mq6673a"
+      },
+      {
+        "id": "ms-8201",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MS8201",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ms8201-c1-front.jpg",
+                "thumb": "img/products/thumbs/ms8201-c1-front.jpg",
+                "alt": "MOLOKA MS8201 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ms8201-c1-seite.jpg",
+                "alt": "MOLOKA MS8201 C1 – Seitenansicht"
+              },
+              {
+                "src": "img/products/ms8201-c1-perspektive.jpg",
+                "alt": "MOLOKA MS8201 C1 – Ansicht von oben"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ms8201-c3-front.jpg",
+                "thumb": "img/products/thumbs/ms8201-c3-front.jpg",
+                "alt": "MOLOKA MS8201 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ms8201-c3-seite.jpg",
+                "alt": "MOLOKA MS8201 C3 – Seitenansicht"
+              },
+              {
+                "src": "img/products/ms8201-c3-perspektive.jpg",
+                "alt": "MOLOKA MS8201 C3 – Ansicht von oben"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/ms8201-c4-front.jpg",
+                "thumb": "img/products/thumbs/ms8201-c4-front.jpg",
+                "alt": "MOLOKA MS8201 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ms8201-c4-seite.jpg",
+                "alt": "MOLOKA MS8201 C4 – Seitenansicht"
+              },
+              {
+                "src": "img/products/ms8201-c4-perspektive.jpg",
+                "alt": "MOLOKA MS8201 C4 – Ansicht von oben"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.96,
+          "aspect": 1
+        },
+        "size": {
+          "lens": 54,
+          "bridge": 19,
+          "temple": 142
+        },
+        "material": "Acetat",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": false,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-ms8201"
       }
     ]
   };

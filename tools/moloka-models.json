@@ -97,6 +97,13 @@
     { "model": "MG6993A", "frame": 0.958, "why": "as MS8480" },
     { "model": "MG6988A", "frame": 0.957, "why": "as MS8480" },
     { "model": "MM2602" },
-    { "model": "MM2432", "frame": 0.48, "why": "FOTO-2: 1920x1280 photos with the frame across 47-49 % of the width (others ~89 %); FILIP 2026-11-29 13:14: enlarge to the size of the others" }
+    { "model": "MM2432", "frame": 0.48, "why": "FOTO-2: 1920x1280 photos with the frame across 47-49 % of the width (others ~89 %); FILIP 2026-11-29 13:14: enlarge to the size of the others" },
+    { "model": "MG39304", "frame": 0.967, "gone": true, "unavailable": ["C1"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); whole model gone; photos 1920x768 (2.5:1), frame measured on the C1 front (measure.cjs)" },
+    { "model": "OMB864211", "gone": true, "unavailable": ["C2"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); C2 gone, C3 and C4 still on the site" },
+    { "model": "OMB854204", "gone": true, "unavailable": ["C1"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); C1 gone, C4 still on the site" },
+    { "model": "AP6", "gone": true, "unavailable": ["C1"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); whole model gone" },
+    { "model": "AP1", "gone": true, "unavailable": ["C1"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); whole model gone" },
+    { "model": "MQ6673A", "frame": 0.871, "aspect": 2.62, "gone": true, "unavailable": ["C3"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); whole model gone; photos 2.62 / 2.64 / 2.37 / 2.48 : 1, aspect and frame of the C3 front" },
+    { "model": "MS8201", "frame": 0.96, "gone": true, "unavailable": ["C1"], "why": "MOLOKA-11: taken off molokaeyewear.pl since 2026-11-29 (FILIP 2026-12-04 18:47 dodaj, 18:51 tak); C1 gone, C3 and C4 still on the site; square photos with the frame across 96 % (others ~89 %), measured on the C1 front" }
   ]
 }
