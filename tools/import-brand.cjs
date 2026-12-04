@@ -11,7 +11,8 @@
 // The first photo of every colour (the front view) also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1,
 // D19a): long side THUMB px, made by tools/resize-jpg.ps1 from the app photo; tiles, the Neu strip, colour swatches and
 // cart lines load it and only ever show a colour's first photo, the product gallery loads the full photos (D26: the
-// other views get no thumbnail, nothing would load it).
+// other views get no thumbnail, nothing would load it). CLIP-2: a clip-on model's tile also shows the colour's first clip
+// photo, so that one gets a thumbnail too.
 // Never overwrites a different existing photo or thumbnail; --check writes nothing and fails when the app is not up to
 // date (also for a missing thumbnail or a file in thumbs/ that no photo has; thumbnails of the other brands are the ones
 // their generated files in app/js load).
@@ -378,10 +379,14 @@ function build(folder, catalogFile, config) {
         if (key === null) fail(entry.model + ' ' + code + ': unknown view "' + r.widok + '"');
         return { row: r, key };
       }).sort((a, b) => a.key - b.key);
+      // CLIP-2 (FILIP 2026-12-04 21:26/21:27): a clip-on model's tile slides to the colour's first clip photo, so that one
+      // gets a thumbnail too (the clip view comes right after the same view without it: the second photo)
+      const firstClip = shots.findIndex(({ row }) => row.widok.split(' ')[1] === 'clip');
       const photos = shots.map(({ row }, n) => {
         const file = (entry.model + '-' + code + '-' + row.widok).replace(/\s+/g, '-').toLowerCase() + '.jpg';
-        // only a colour's first photo gets a thumbnail (D26): it is the only one tiles, Neu, swatches and cart show
-        const thumb = n === 0;
+        // thumbnails only for what small pictures show (D26): a colour's first photo (tiles, Neu, swatches, cart) and the
+        // first clip photo of a clip-on model (CLIP-2 tile); the product gallery loads the full photos
+        const thumb = n === 0 || n === firstClip;
         copies.push({ from: path.join(folder, row.plik), to: path.join(OUT_IMG, file), sha: row.sha256, convert: /\.png$/i.test(row.plik),
           canvas: canvasOf(row), thumb });
         const [base, extra] = row.widok.split(' ');

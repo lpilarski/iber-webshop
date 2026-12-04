@@ -5878,6 +5878,7 @@
               },
               {
                 "src": "img/products/mc2625-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2625-c2-front-clip.jpg",
                 "alt": "SATURA MC2625 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -5932,6 +5933,7 @@
               },
               {
                 "src": "img/products/mc2624-c1-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2624-c1-front-clip.jpg",
                 "alt": "SATURA MC2624 C1 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -5965,6 +5967,7 @@
               },
               {
                 "src": "img/products/mc2624-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2624-c3-front-clip.jpg",
                 "alt": "SATURA MC2624 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6115,6 +6118,7 @@
               },
               {
                 "src": "img/products/mc2623-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2623-c2-front-clip.jpg",
                 "alt": "SATURA MC2623 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6148,6 +6152,7 @@
               },
               {
                 "src": "img/products/mc2623-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2623-c3-front-clip.jpg",
                 "alt": "SATURA MC2623 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6202,6 +6207,7 @@
               },
               {
                 "src": "img/products/mc2622-c1-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2622-c1-front-clip.jpg",
                 "alt": "SATURA MC2622 C1 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6235,6 +6241,7 @@
               },
               {
                 "src": "img/products/mc2622-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2622-c2-front-clip.jpg",
                 "alt": "SATURA MC2622 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6268,6 +6275,7 @@
               },
               {
                 "src": "img/products/mc2622-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2622-c3-front-clip.jpg",
                 "alt": "SATURA MC2622 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6418,6 +6426,7 @@
               },
               {
                 "src": "img/products/mc2621-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/mc2621-c2-front-clip.jpg",
                 "alt": "SATURA MC2621 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -6518,6 +6527,7 @@
               },
               {
                 "src": "img/products/cp11-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/cp11-c3-front-clip.jpg",
                 "alt": "SATURA CP11 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -7457,6 +7467,7 @@
               },
               {
                 "src": "img/products/omb864211-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/omb864211-c2-front-clip.jpg",
                 "alt": "ZORELLA OMB864211 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -7482,6 +7493,7 @@
               },
               {
                 "src": "img/products/omb864211-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/omb864211-c3-front-clip.jpg",
                 "alt": "ZORELLA OMB864211 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -7507,6 +7519,7 @@
               },
               {
                 "src": "img/products/omb864211-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/omb864211-c4-front-clip.jpg",
                 "alt": "ZORELLA OMB864211 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -7553,6 +7566,7 @@
               },
               {
                 "src": "img/products/omb854204-c1-front-clip.jpg",
+                "thumb": "img/products/thumbs/omb854204-c1-front-clip.jpg",
                 "alt": "ZORELLA OMB854204 C1 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -7578,6 +7592,7 @@
               },
               {
                 "src": "img/products/omb854204-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/omb854204-c4-front-clip.jpg",
                 "alt": "ZORELLA OMB854204 C4 – Vorderansicht mit Sonnenclip"
               },
               {

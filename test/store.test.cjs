@@ -1067,15 +1067,25 @@ function jpegSize(buf) {
   return null;
 }
 
-test('thumbnails (MINI-1, D19a, D26): the first photo of every colour has a smaller JPEG copy, long side 600 px, the other views none, and no thumbnail is left over', () => {
+test('thumbnails (MINI-1, D19a, D26, CLIP-2): the first photo of every colour and the clip photo of a clip-on colour have a smaller JPEG copy, long side 600 px, the other views none, and no thumbnail is left over', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const APP = path.join(__dirname, '..', 'app');
-  const colours = D.PRODUCTS.flatMap((p) => p.colors.filter((c) => c.photos));
+  const colours = D.PRODUCTS.flatMap((p) => p.colors.filter((c) => c.photos).map((c) => ({ c, clipOn: p.clipOn })));
   assert.ok(colours.length > 200, 'the real models have photos');
-  // D26: tiles, Neu, swatches and cart lines only show photos[0]; the gallery loads the full photos, so other views get no thumbnail
-  for (const c of colours) for (const photo of c.photos.slice(1)) assert.equal(photo.thumb, undefined, photo.src + ': no thumbnail');
-  const photos = colours.map((c) => c.photos[0]);
+  // D26: tiles, Neu, swatches and cart lines only show photos[0]; the gallery loads the full photos, so other views get no thumbnail.
+  // CLIP-2: a clip-on model's tile slides to photos[1], the colour's first clip photo (every colour of a clip-on model has one there)
+  const clipPhotos = [];
+  for (const { c, clipOn } of colours) {
+    const small = clipOn ? 2 : 1;
+    if (clipOn) {
+      assert.match(c.photos[1].src, /-clip\.jpg$/, c.photos[1].src + ': the second photo of a clip-on colour is its clip photo');
+      clipPhotos.push(c.photos[1]);
+    }
+    for (const photo of c.photos.slice(small)) assert.equal(photo.thumb, undefined, photo.src + ': no thumbnail');
+  }
+  assert.equal(clipPhotos.length, 159, 'clip photos with a thumbnail (73 clip-on models, 159 colours)');
+  const photos = colours.map(({ c }) => c.photos[0]).concat(clipPhotos);
   for (const photo of photos) {
     assert.equal(photo.thumb, photo.src.replace('img/products/', 'img/products/thumbs/'), photo.src + ': thumbnail next to it');
     const full = fs.readFileSync(path.join(APP, photo.src));

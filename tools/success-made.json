@@ -317,37 +317,73 @@
       "from": "resize-jpg.ps1@535601614db7 e14c46758087e5c895f05dffaf3afec7c60bd00683118c1deca4b7e36fcf8a45 long 600",
       "sha": "98dde698cf2259702de8a5886ea165a95b2a01cc5b959f0e33e707e2db1036aa"
     },
+    "img/products/thumbs/cla-xs-7580-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 2045ae1c0d08f5ecc4c3d4561103adac2913f092810853b72b1679e0f9b8f3e8 long 600",
+      "sha": "32fd5a0440655da7d92260e90c350dcc63aa07186b21e0529b25cae8b473b0a1"
+    },
     "img/products/thumbs/cla-xs-7580-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 93d562e94417bee18aa20a069e9b1acdfae6200494f296f8d01ff3f3da5f4dc9 long 600",
       "sha": "c2684e96d27153f6063552a71f28e44da68d2c4337619062c2eaae088db8baee"
+    },
+    "img/products/thumbs/cla-xs-7580-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 095983958f62d8eb08be56bc2ecde63e3a2acda00cb61c7714b804f95d084d3d long 600",
+      "sha": "cc205d6aabd59f83254a475641aa545075ac216a6a9d29b508ea4df07c85317b"
     },
     "img/products/thumbs/cla-xs-7580-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 564f90cbbe0bcb7ffbaf707f8d158ff382dc73ec3f8722fa8f399a633d7d3cae long 600",
       "sha": "2db087190836bc0f60ca2ba4cec3904844091cf953b19beebaf555a483cb1530"
     },
+    "img/products/thumbs/cla-xs-7580-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 ba022e394ff2554ad2a911f5f162550d98dfe85c8a746422de0f140c052e6a86 long 600",
+      "sha": "e574978967579e04ad00355c683ae2dcd0da3ce64387737ee8b02cdae01c79ce"
+    },
     "img/products/thumbs/cla-xs-7580-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 88de87e6ded30f547ea971fb798ae27a46a8567ac9c35ab584597bde6d44b21c long 600",
       "sha": "d48b6860dfc91484e2d9394296a5eea88a576f531a375a346e28b16d479f9684"
+    },
+    "img/products/thumbs/cla-xs-7580-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 35689ce1eec4472a3bf0ddcd0946865f86765a0907f73a1e6da0b567a4a9a25e long 600",
+      "sha": "452691d13c22ae724844eff93e7e5f42414eee4d0f8943dd71c814fbc1d1e635"
     },
     "img/products/thumbs/cla-xs-7580-c5-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 84fdb5fe231b90db4ccc28a1fec6040deb79a9929c817a4ecc02949deda6acca long 600",
       "sha": "5c3390874eb61e84e0be275cbe570198d8682dcd712541e47f4a82a7cc5a4b92"
     },
+    "img/products/thumbs/cla-xs-7580-c5-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 ccfa98a1d46a2b7023eeb5d831055d8f90f8edf71b718ac0355120d97dc79692 long 600",
+      "sha": "36d865037be5a1745868ade4f5283eea9c716be6895533c18bd2d045b5020fe1"
+    },
     "img/products/thumbs/cn-xs-6728-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 49ae704c6dd14d2e8e0d1409c5a1799b4b74bfe8b0aa0b7b643dd1975b12b031 long 600",
       "sha": "ff1f1351792f05671daefa97f1cae0b1baddb6f458c5bfec9208f9d026c0f922"
+    },
+    "img/products/thumbs/cn-xs-6728-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 aaa8bf1868cb6663b133a5c67e856aaf95df3efc1aea1a1721182d44e60fa20a long 600",
+      "sha": "8199ef73898903daa5662c352464ac40f6007571d83c7244eff2c0c9d4386cdf"
     },
     "img/products/thumbs/cn-xs-6728-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 bdfe19e2b1ed0cbecc4f0b23facd29268ca6c1195243d586a7ee1cdbd7abcf57 long 600",
       "sha": "b4091eba0cd0b6036a3788003f93495c40c076e56ab61e6320207ed691e04d10"
     },
+    "img/products/thumbs/cn-xs-6728-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 c2ad9d38198f0fb905e2fe45bfa5914d82b9ffbbce1e21970e4d030034d5c45e long 600",
+      "sha": "62aa80eabaab76161af99dbf9cbcbe90881b9a5f27d95e9e7f4b4a4581fb5a1c"
+    },
     "img/products/thumbs/cn-xs-6728-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 4a4b110d91819d284781aa0f44f2cf8038336d87c061544a6e9c476a29b341c1 long 600",
       "sha": "8a75c426923be76fd380b148fbcbc8e5f8b1bc92474761d89c362e0974668607"
     },
+    "img/products/thumbs/cn-xs-6728-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 87d675100155d45ed781b3c46159c12eb1b6cbfed9142cd64a2d1a0835fea14b long 600",
+      "sha": "fc66138e62a7a0820a65261b1d09a0cc47435f2abdee224fce59fa97ac9d1d13"
+    },
     "img/products/thumbs/cn-xs-6728-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 3466396a03de9b418bfcf51bc6135f45575b085bd52e02b12931195dd8ebad33 long 600",
       "sha": "20964b3122e96918187a152a582cff221cfcf77bd5d78f2f23f7e7a413f90fa1"
+    },
+    "img/products/thumbs/cn-xs-6728-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 fecae64798dd81df20e17076543c2a93f61d1f1f935b7fc40e03392d82c48781 long 600",
+      "sha": "0163bac8e6bcc478f456aba752532fc98b49e3293ed95fd917834b5196b3345b"
     },
     "img/products/thumbs/cw-xs-6687-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 cf56a9e26d885af578773649bb79f95e39a59116dd4661785e8a7474c3f79b34 long 600",
@@ -709,49 +745,97 @@
       "from": "resize-jpg.ps1@535601614db7 5eeb9a422cf981f1098fa68357cdcddcbfc9cb57afa85991fd56e281e09490d8 long 600",
       "sha": "62cc53466686ac8d543e62b7208a70e0cf77b59f3032c70dd6bc16af12e4c9de"
     },
+    "img/products/thumbs/dw-xs-6730-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 e77a58c304a44cbe69d3bf65944b129f549d2a79414c572527d6bc453a2305f1 long 600",
+      "sha": "710274f345bbb577f0656a3e20ff7fd7b00f070094043fa230051e46374804de"
+    },
     "img/products/thumbs/dw-xs-6730-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 5c9e7631506d43e6aa955e037f793fd4f17cc0b3af4048df99623e36fb56f563 long 600",
       "sha": "c220fe620a14f553382095f010301183f7508abc50d31a9696dde1f6ae3f0aba"
+    },
+    "img/products/thumbs/dw-xs-6730-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 d584f3e3cf225421e9d57ca3867fc2d67ce615a1f55b9b12a689b45bbb7aa9e6 long 600",
+      "sha": "ca71728972a34452608bc2c475eda0e06de2b012def278b04066564b5ea75829"
     },
     "img/products/thumbs/dw-xs-6730-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 e3635a4aaa6f47ea3fef3bd223ae949e0bcfd5a22b2f5b723cbda286d9433e9d long 600",
       "sha": "7c69204a34863bf44ad5c2cc5061b69f24db78c0db0f08656e9077173bffb3ec"
     },
+    "img/products/thumbs/dw-xs-6730-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 307ecd2fa22b7a6c35f1ca5579f24a3be6636163e017b284169c2d7c69eefe86 long 600",
+      "sha": "6a7d739896b730e314c7e1d337a3a76686396530f26fcc179539b0487b2b0252"
+    },
     "img/products/thumbs/dw-xs-6730-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 957e3494b3c2925831b4fbd6675e2eb71acadf556857b3b8628577c1bb83feab long 600",
       "sha": "852d9c860b7bdcc313b9784a68bc76f2ba85950a4641c7bd83389dc212cdd69c"
+    },
+    "img/products/thumbs/dw-xs-6730-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 1f71db3f6260b51cef7a2069c0c89c5ee2689457b59c6641bf3abfc1d6693078 long 600",
+      "sha": "ffd11e97eca0686f4a83c0853635008efcbdc758f8e1755315d32bb70a7376f2"
     },
     "img/products/thumbs/dza-xs-6672-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 976d094ae92301fdbd92969358fccfc4bfb7bd611079ed8ce741eb7b6e7302f3 long 600",
       "sha": "560fbd0adf4b0ab433ab66d52e7deb45a7c577e6cd15f689a940fd575de9b5d1"
     },
+    "img/products/thumbs/dza-xs-6672-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 b2a894e87591fbc31a285f968d8f577dc28a3026ecb9626f1e2af10cf9f4fdba long 600",
+      "sha": "547a922f2c344e10029098cf95fae36ebaf97b98601b4f6772b8a3c264fd360a"
+    },
     "img/products/thumbs/dza-xs-6672-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 77d277137c795a4f53d634cd89e2c79c80473e751f6a36156bbf725b542e96a0 long 600",
       "sha": "6e4da8d9c122b421044353569e8ad2744830a93e06542a6d471210973b35b64f"
+    },
+    "img/products/thumbs/dza-xs-6672-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 8f69cfc179da1a263954032462f7576ef8e8d2cbb95e4123ecb10b3e25a4fe13 long 600",
+      "sha": "b9fdb5ca81b2132784b20d6591ed683eb83380d1642a55955647196067fc03b2"
     },
     "img/products/thumbs/dza-xs-6672-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 be7f1136a9ae78c111f8841cac1cf4c3ee352f16b09cb1cf84fffcf15e5034d4 long 600",
       "sha": "4a1b898ea4e41ca5d7124e6a6929955622a694c3468c2f56224f06cb5126227e"
     },
+    "img/products/thumbs/dza-xs-6672-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 a4a7273e7b99398e5c313def5d0ef3c94c33bc66524591d5d74c91cb31c82a94 long 600",
+      "sha": "a2d6b0ac03e48e16ad86ff31df5ac13036975884630e706a756fc2783fffc833"
+    },
     "img/products/thumbs/dza-xs-6672-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 e29344cd2f79824877098bccf33b507d3c79e4d4cb0c94d76ac5b5aa1f26823a long 600",
       "sha": "dcb0ae7fbbada43c2345cae25676a5a14ae1c3ad048cfb82343b0399a29017d9"
+    },
+    "img/products/thumbs/dza-xs-6672-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 e3b2c7f3618634eeadde04904793632e5ef344aca253236cb2b3cffdda139ef3 long 600",
+      "sha": "6a4232968b5432107f86401cb493bae061501d6c9a3faeef50bdd071f0a7efe8"
     },
     "img/products/thumbs/eaa-xs-6783-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 ab0a486d16c546c885076cd6dcd208822c4d59d751c67d426b3ae3323b625e4f long 600",
       "sha": "823f1221288d43d9ee006630377d92b51e0cc3a5aec4c0c5c1f5fd89c4bdf2ef"
     },
+    "img/products/thumbs/eaa-xs-6783-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 7da66eaf6d74f89f06905c94754906b9d01bb749229a43bcd044afcce553742d long 600",
+      "sha": "aea919a5136a0249310d70c6882bce8dd50c225a9ea128e2eff8efef62713624"
+    },
     "img/products/thumbs/eaa-xs-6783-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 4d22158408a2fc10998355e8028979b88fc9b5764a806fa112b8efccd3256e0c long 600",
       "sha": "da3a764483c901dde7881acb9017d51e155704e097cfa905cb09939d6ddd6945"
+    },
+    "img/products/thumbs/eaa-xs-6783-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 637ca0f8a7bf4d88645d80a49dd930aa530c9cae7fc98bef83c22a6114cd5550 long 600",
+      "sha": "b03197202b532d07e3cf872dfdc88e1ce612dad25c43c8c082761d0bf6a99be9"
     },
     "img/products/thumbs/eaa-xs-6783-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 ea4545acc4ef3572c8ca9f893296fa89ad9f71df2a25c1724ab37fa207096a6f long 600",
       "sha": "14558245fa1523594c3c90d5374705610c65bcd250cafe2fa80886adf1c32466"
     },
+    "img/products/thumbs/eaa-xs-6783-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 102200a4fa95e5a24cd8963441fb72d02a230552b6d40b997812771a66c68f4c long 600",
+      "sha": "72356292fc2941316837e165d09918bec268623d8598a3ae7e92e0587a63a148"
+    },
     "img/products/thumbs/eaa-xs-6783-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 ec4c8a5f9f35837dd8e8c7c73ec2509c5f0cfcb861d222e039d1b8aced8249f5 long 600",
       "sha": "561e9286a2263f849009f08e589456ff562d870b318a9549a4d918ee1cbdbe94"
+    },
+    "img/products/thumbs/eaa-xs-6783-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 353775a4faa81e572a9c5c86096a99f3a192bbda7a52de39a00aae1d346fe623 long 600",
+      "sha": "a138e28a1b287a82ee5f69b2c69acba5ab98c738a13ba804a8efc2e7ed2a4cfd"
     },
     "img/products/thumbs/ef-xs-6642-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 cc69af04f8da5c7c6712dff157c0e5124b7ed70494bfbadae7987f877b1c8a74 long 600",
@@ -965,21 +1049,41 @@
       "from": "resize-jpg.ps1@535601614db7 17d950e2abf910a8857fc04c96c8de804f5160215332d178d34458825e639c81 long 600",
       "sha": "853b0211fc117a0230ece54b478a66d00d9942677627b89c1d113ac8eb53d456"
     },
+    "img/products/thumbs/ema-xs-6781-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 aa00460e03a1accf0bb69204a13802dec63be5f0d8e9b9af7646499b9ce06274 long 600",
+      "sha": "6cbd4ea73139be896248ca708ae6de5c4d557811a452cfdc1dea8e9dc1f0c457"
+    },
     "img/products/thumbs/ema-xs-6781-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 3e51cd445fb2c18b20c00749a3b679b84ed6e37ca3fb420127dd174dab73e298 long 600",
       "sha": "bd1a89c30709876dd639a8198e6055ca9eca60f868afd148545efe7087dc6c2c"
+    },
+    "img/products/thumbs/ema-xs-6781-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 4de821c22117fd424f9cab2e93e31a8fc630fc8f0d62295db3ab340e61a16a32 long 600",
+      "sha": "2afaf41339e3328925ca266e72c33e095c5f24720c354382dd5e0503ee32d972"
     },
     "img/products/thumbs/ema-xs-6781-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 16ed7a02ee9ccf16c6a3e698d1ffc1a3e9b2ef53635a7f3b60c7a0cad7555086 long 600",
       "sha": "d0efe20884fc830af84791c1db07165bc1206d6ab8bbaf971db223c2fc0c3b1b"
     },
+    "img/products/thumbs/ema-xs-6781-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 b6d2f099bebdf30a49a1decdf18705a367aecbbcc856372c4d7927db82200850 long 600",
+      "sha": "091f2e092dcbccc90367fa100ba135fb9f4ca51653d9b007f609e6e43cd6eb10"
+    },
     "img/products/thumbs/ema-xs-6781-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 323a6d2524893ffa3ec21ff900e25f021a71eb7eb90a6b6cd29b1410b7c6c951 long 600",
       "sha": "39908a1b37cbc75862cc171225762e41eb83ab5f4ad8d70fd0b29f6382a978c0"
     },
+    "img/products/thumbs/ema-xs-6781-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 60b0737d2b94e1061a51ea59d6b509de5464605b6dcee7fcb735948bb64a82dd long 600",
+      "sha": "95500cca43d0609571785595c67fab1c83999edd79f14d057eff412146052d17"
+    },
     "img/products/thumbs/ema-xs-6781-c5-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 6a70b33a7387bc96b31c0452e24f76641d5ce7068d210832d6394554407e80fb long 600",
       "sha": "803f8de2bd9ea36ab563caf8b409506e59593647fcdc13bc36dd0537d08d1f34"
+    },
+    "img/products/thumbs/ema-xs-6781-c5-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 d0877478605d701bea6cb4271d60a82ed60ab4e085fb0dcc40b803ca63fc5d88 long 600",
+      "sha": "e0043548d8ddec1acb4e77599dce10238f1fb97d6c8092ee521092797fbefcbe"
     },
     "img/products/thumbs/ez-xs-6692-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 61e770013ee3728337c103635cbfb85de70e2cfaf70a7deed332b882baf32ad9 long 600",
@@ -1025,17 +1129,33 @@
       "from": "resize-jpg.ps1@535601614db7 73e35e03e10856e23523e8e106b7b9cb85684bc60536a3de147a5617fbce01c7 long 600",
       "sha": "9240910c83097f3abb217bc4875c148185de457e23ff16b7c9bd33de60c0dec5"
     },
+    "img/products/thumbs/ga-xs-6729-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 f7e23fb9f892a75c74f3e79766b7e9a78ba78fb5893d2d6e5bc377d6d40a868f long 600",
+      "sha": "cde3e92aa662ec68789a7fc81f3daf17bfb492a6b723336ae7261a297a326ca3"
+    },
     "img/products/thumbs/ga-xs-6729-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 483dd3e0e67ca6ba39b3fcb8a6903022ab82bc615515c9a59faf9dd5f9b94722 long 600",
       "sha": "4e9535f4525c80c033bc8369f60b0fe8630846866bb3947326a8e1a377b11b34"
+    },
+    "img/products/thumbs/ga-xs-6729-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 de00861bb9e10aed86742f7de5ffefe288e5660e3895b061d62181ed761c95f1 long 600",
+      "sha": "89c0165d6572e19cc0c084dae93667718ba50809147810f5a5b47a3947b53012"
     },
     "img/products/thumbs/ga-xs-6729-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 0a17f39f6247ffa8562d97b497b0dfffcd7b24e2aa2a477b729ba983cb1f346f long 600",
       "sha": "57ebd69c67c5eb22182eb4c7f6bacf8264c03f76b4452365ba61cb989d00d599"
     },
+    "img/products/thumbs/ga-xs-6729-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 497b8ef4a86562484c13b64a94c57dc6eaf25fee326367eb96a2b9d2ea945491 long 600",
+      "sha": "e46f3417b0ea6ca23264f4bb3bb7e865ff4f7baf5cf0502c003e6d51e6aa5804"
+    },
     "img/products/thumbs/ga-xs-6729-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 21678d1d2859fab42647f7aa57b6d4666cbeffdcfce4adee1cda0b54861e6ea4 long 600",
       "sha": "04afe521ddd86903189e9ad9b153dbd15e0036deaa35dc98757d6ee2b7df850b"
+    },
+    "img/products/thumbs/ga-xs-6729-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 dc21f376f02c282af255026c634fc225f0704c3fae08bc5f36e8a67b4b9acb55 long 600",
+      "sha": "f05c452012e83542c6367b22e16feef898764b5b9fcf97aa9edaeea4d77beffc"
     },
     "img/products/thumbs/gb-xs-6688-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 c5754170e6370e35fcbd8667015133987f9ce4d8210694efad9a8510af4f709f long 600",
@@ -1165,17 +1285,33 @@
       "from": "resize-jpg.ps1@535601614db7 6d03d140c9dfecb0cf4a5df28179ed317f083f76a8bce56b2f5a41a62de58918 long 600",
       "sha": "b15c38546cfba42712452c2ccf257614acec54b8c62e3e00614065a0a424e64e"
     },
+    "img/products/thumbs/gka-xs-6675-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 26aef240d1469263ca88e5eeefa3c77ea5266d0a21e04ed5b57a24b0faef7827 long 600",
+      "sha": "e51d691387b900491d4ce8eca221cc83b2e862d9ab6611b9830966434be56a44"
+    },
     "img/products/thumbs/gka-xs-6675-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 9543156bf1c00deb3a86ec1daecf323fdabeef7ac8f12d5ecc98186ee9b4efa0 long 600",
       "sha": "8b27fa6886043a04f718a239c2e124f82b46633240f4d1d6f65a24bf414a5d21"
+    },
+    "img/products/thumbs/gka-xs-6675-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 90c30a642f4394e2b2d4aa1f8344f1286c0c3e0b720082bd3d5cd383c2bee7d0 long 600",
+      "sha": "eefd6bda028d8d176cc4784b77fa48b3dbf0695693be2301f15237d6ec27d77d"
     },
     "img/products/thumbs/gka-xs-6675-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 b0c3cffe2bf034bcaf6e67e15403209c48bf69be00434d989c72eb7428fff269 long 600",
       "sha": "fe387dc2288e861a0c7cc3cbb8d03e953921e7efd1f13a48fb17736f28642e65"
     },
+    "img/products/thumbs/gka-xs-6675-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 6be87d11348a0077d86f458be1004484f0dc429a0d158ecca9339afa53603329 long 600",
+      "sha": "74da9af9e38758733702587ed3c406cc55fb8e094318a7fb4cc2281eccbffbd6"
+    },
     "img/products/thumbs/gka-xs-6675-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 4bcc21bc8078030e176c17959d151568857312976a5b7bc0f6263192ea9f96c0 long 600",
       "sha": "9ceb83f7051104686f53be7705df93b6202691b4f6234adfd740ebbabc002990"
+    },
+    "img/products/thumbs/gka-xs-6675-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 1527d94d7be5d3032a54a698be7eb45b6c72929cfadc790f63688c196190a26f long 600",
+      "sha": "432902310bfbb53f5e54460258e244ebdffa6c25ef0d9a775a3944a79c3937f6"
     },
     "img/products/thumbs/gl-xs-6768-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 222c8cfee326996c0743fe96087590930d555cd7957e29f636fc7d59128582a4 long 600",
@@ -1193,13 +1329,25 @@
       "from": "resize-jpg.ps1@535601614db7 93cbe51a67687274b73e6d02cc888d9925b5876b2fa6e6b0e8336b718657d274 long 600",
       "sha": "07c41252ca0585c949498ee3ebc4c3e9bac05e87e3c2d01372ae153f670b8571"
     },
+    "img/products/thumbs/gln-xs-6731-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 406dd106db8778f242fb8746099c91ea895f054f1c2c932dfc60f7da9a52ccb9 long 600",
+      "sha": "8b3282b2167fb6eed83a836ffb3dae838b9886cf6819f9011e0e2e176fbe581b"
+    },
     "img/products/thumbs/gln-xs-6731-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 d4a481433bd9f15bd79500fadd436d3db34dea79662b99ba83154204b547df21 long 600",
       "sha": "d708a6d33aa094e0b91e4bda9946e316769847b2503b704d9cf9520ba07c3f58"
     },
+    "img/products/thumbs/gln-xs-6731-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 ec63ef135ad5a2d78c4bb3102aa552581356e55ade2b07d4f59c010022150ca3 long 600",
+      "sha": "4c9feed562ccd65072e61b2a66895c675700a84397306a8ed1da8a12c639b865"
+    },
     "img/products/thumbs/gln-xs-6731-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 19ee4d0b772eb41005639e78e237920bfd5efcafe5f39af2a8d1988264eedff7 long 600",
       "sha": "9d9f659df9056f1b4f0783c6197eebbd7831ef3abfa45e8dc195ab91dec2c19c"
+    },
+    "img/products/thumbs/gln-xs-6731-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 201bcc1c050d1a9cb97525b3fe00dc080cfa9d4ba0171f3be3c07cbfde501e02 long 600",
+      "sha": "8a25142160c56fb79e4c258b14feab33749850b8c3608d8207c6a6a278395629"
     },
     "img/products/thumbs/gm-xs-6734-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 6b5f6bb83a1333c29d31c0c435292672d7e6260150a9428e6415fc10ea9dd151 long 600",
@@ -1253,21 +1401,41 @@
       "from": "resize-jpg.ps1@535601614db7 bf81ad279370218499acce68c2749c849c82bed2ab1c7d6cfe810f7e28ee6bda long 600",
       "sha": "e46439ea2adb9565c99fa87666158e48b0e185fec4aafb68b4983064373294b8"
     },
+    "img/products/thumbs/gna-xs-6782-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 d09fd87565094d69035dbfeb40c3899b5ac8d0a1cf01f0efdef5fbc05d6e9f8b long 600",
+      "sha": "a28ff6d028fd39e17d1db66d4345c6eea85dd30f91a4b78a9907b835cc844e0a"
+    },
     "img/products/thumbs/gna-xs-6782-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 17e20b4f88646c6b492ad45f76a052cc660109adc7f02b37fd412e4e1b0ff369 long 600",
       "sha": "8623773b6cb43c9b3336cb82f9cd9bbdc6d50d08975274f2dfa3894507347ffb"
+    },
+    "img/products/thumbs/gna-xs-6782-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 25f565f660790df90957ade3ffe465c4117f4d9d9834268e3e1336578425c997 long 600",
+      "sha": "95a65491c837a8595aa272a4f7046ad7d27b5a75400f7d2e3f3eebaac11391fc"
     },
     "img/products/thumbs/gna-xs-6782-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 c574c8b5b4d7b54d3e69374a30fa07706ae12e3c92582c6546a24dabaa114841 long 600",
       "sha": "ee183bab64b913a29b53f5687a0a216ec97ed4825d2c2bed9e439a86e5f6eee8"
     },
+    "img/products/thumbs/gna-xs-6782-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 cc97c998ebeb7b96a8302f26d660b896e4624b462038619446b75396314485a5 long 600",
+      "sha": "29d649804f196f2bcf6f2764ab3df3d34c53ccc129ce4dd2cf0d0c1e7369d1ec"
+    },
     "img/products/thumbs/gna-xs-6782-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 c715ec4dbd29f0946f80073ef72e4f7ca64bc2e9721326a1da562a1fcba9f2da long 600",
       "sha": "5e560a4ededec9c1fd91d941fd84453546d8d08f02e23de0505539a1f306f24f"
     },
+    "img/products/thumbs/gna-xs-6782-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 32f38430581355c6bcfeb955c86d1326595a7e6dd3cd2c0e16204015cc9762e4 long 600",
+      "sha": "d3be1c99d14763de36b7a83a66c3f2117ac4643b2f91c3c0926434a4bcfd9a71"
+    },
     "img/products/thumbs/gna-xs-6782-c5-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 c8a0ba981f7a661f92be4639f02cb95710e7886b2c73ea2525233fff00c16681 long 600",
       "sha": "86e707015b6d1570a259bc6e471e6ee483f601b9c2aede181aa0f2c43bea0bc4"
+    },
+    "img/products/thumbs/gna-xs-6782-c5-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 cdd0c696339d9b62e676c4f4138c0903952581e4974e1de3e4bd3670f97c6b1c long 600",
+      "sha": "1b2588d4ef182fcab7c260087885c8d4ade5dbd629f253f8e76ce28c1a71f57f"
     },
     "img/products/thumbs/gp-xs-6693-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 5865aa28e416de10e72f28ec5fcdb6bff44d010566db772b5b2a6ed5d786ff0c long 600",
@@ -1301,17 +1469,33 @@
       "from": "resize-jpg.ps1@535601614db7 3e8a96cc3c19653562646dca19f45eab39f88413d5d949b6b1defc4cc33658a7 long 600",
       "sha": "62320fd771705d9cdebec44605145c0c22f568a07a4ac516e1afd55d131db4e8"
     },
+    "img/products/thumbs/gpa-xs-6674-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 39312ed19c35089cad00de0abfc0776e66a1a6988623c3565c463769f41b33ce long 600",
+      "sha": "f3a3a8f1db003cb61d33f09003b57238687d7aaa486fa62c780483e893bc33e7"
+    },
     "img/products/thumbs/gpa-xs-6674-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 5c75192d1fcb2e0776a708408cb51ea59ea770c2ce67cb6ed23e0fe5b5d519e1 long 600",
       "sha": "0cc9302c0b17d13c21caf1fc16dd1eade3966381d38713c53db51e7a01498186"
+    },
+    "img/products/thumbs/gpa-xs-6674-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 b8f59741b833c2283201f6fecc929f3ee99391fad689b585d22d7ba15e7eac63 long 600",
+      "sha": "5298565c27eb4dfe71155ae45776b6d2ef7fa64f90cc7b7be21312fd03acddc5"
     },
     "img/products/thumbs/gpa-xs-6674-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 511f29b86556b68e87d59c3c283e0f1bca34b8ca0f253a921936f9b8d9f265f1 long 600",
       "sha": "d7839afde732847a5b9a6713a0fb98381b58776b8da36e683b0e84b1602b3d75"
     },
+    "img/products/thumbs/gpa-xs-6674-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 487a682f908e6796905aee5581480171e8be4ff231a1e01929063b4944b226d0 long 600",
+      "sha": "a7802942ca2e99e2b71bb1916a6e24bcd663d9d747d89152fac4e934886e8e22"
+    },
     "img/products/thumbs/gpa-xs-6674-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 25f6040ed4e0664a45e51690077c17dc7474b16660f79ac6160a6928f311beeb long 600",
       "sha": "2cefadd797f9a13b3ffa33d31825e2c093ce9ff995cb3d89c3ccac9f09d9fa54"
+    },
+    "img/products/thumbs/gpa-xs-6674-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 c3be5d83da5bb8f8ccb8b23ef16cd6146ea39f7e1fc6cb16dadacc7fccba6318 long 600",
+      "sha": "43cb4ebe57ecfcfcf0b4d9e8d5b2da85210005dd4db96cf1591ab3e7651f471b"
     },
     "img/products/thumbs/gr-xs-6645-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 3c742addbe6827f7e4c56f87acfb9838448f96edf3065d90d4ff25d88035a721 long 600",
@@ -1385,13 +1569,25 @@
       "from": "resize-jpg.ps1@535601614db7 7eadc0d3ad62efd63e51ea0735842708f4fd61f65efe13f112bff4d0201c31df long 600",
       "sha": "cdb30d488476079f25edad87c5cd695d97b025f92fee6edc6dc09baee0af93cb"
     },
+    "img/products/thumbs/hfa-bis-6780-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 ae275e5e72d76805b7564559baef2eeebd43061f33bf864215b3b15d61e0e1ce long 600",
+      "sha": "e548baee46f8dc886e9003ad0f81e9e098bf3f5b2e51ae3711c570dad37dd499"
+    },
     "img/products/thumbs/hfa-bis-6780-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 a42ac6f1357382901bb5837ac89d2435de830abb16cbba9bf87e559405d1a2a7 long 600",
       "sha": "663fc3ab2a9348b2b3cc261d5e85caf10839c1db6ae17a1a0c5618aa97e53110"
     },
+    "img/products/thumbs/hfa-bis-6780-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 f8555cb3e744d20e15558780c60ef9821a1580ada0a5b76edf197566df4ba449 long 600",
+      "sha": "d571d931855b02f6fc9d7a13deafe1ca288e32695f0d4cdae3a64648f50cb546"
+    },
     "img/products/thumbs/hfa-bis-6780-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 f4a97c18b1c245bccb87a84ab017660b2d982d3cf4849994305a8b45a4fa8761 long 600",
       "sha": "b07098859e139ec0b01006df24e7f0fd7c24d744967de0686dd6300f45e243a2"
+    },
+    "img/products/thumbs/hfa-bis-6780-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 6ac72a567252687a3237d5828998c7a1be800a57f8d8c91ec4b3b5fca00b3ec2 long 600",
+      "sha": "38311c90b3fe16721efc7d176c24455315b4f2cb60e334d22802f661cd433a5e"
     },
     "img/products/thumbs/hfb-cys-6753-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 bc59ea87a888a0c96c3a3b5ee07e28503beedc40fb099dc0c0de99720960d793 long 600",
@@ -1709,17 +1905,33 @@
       "from": "resize-jpg.ps1@535601614db7 a1f0f2deefe235fdb46f01bf9a6acffad4d612a857e6fab1d9a4c12e688fbdea long 600",
       "sha": "2ed796433fc38171474166fb7719389250f8e7b5872b1c65531979f7efec22a6"
     },
+    "img/products/thumbs/je-bis-6779-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 d4dece09f84e9425ef76a473d32a4da6d79a14fd50c84e8fc7dff28fe0a37e01 long 600",
+      "sha": "ffdc2a92eb9e204c3cb42df5d32b6b04aca2d11014364a595edda3ba01a3db87"
+    },
     "img/products/thumbs/je-bis-6779-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 fa1c918e188311850131df3cec388a6a27f4e65f6cf02182824e7efba8ba9551 long 600",
       "sha": "1e9e7f05e4d85e4c32525801bc9504ced1388dca647bc6222321372a03b94ca5"
+    },
+    "img/products/thumbs/je-bis-6779-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 1d5666e9a2cd612d87417f721ef5fac501f924d0b6f67b98ed485c39cd3ddf5e long 600",
+      "sha": "67a1825524adb8c816c97a5dd30d87251f5445a060279807b8be78df8b3b7048"
     },
     "img/products/thumbs/je-bis-6779-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 15df153e0ee218d298804cc3ca76419094fc3d832fede2641dcf4b4a2af7b09f long 600",
       "sha": "4ce2cb7ada36118f25b7d32fc53da8208c2ef7c42e73124a43bc7fcdd40fc538"
     },
+    "img/products/thumbs/je-bis-6779-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 8fb96021a912d3921a07c5eb4f08c1406ead4aa1769d78b3e739c4fe0c7e4192 long 600",
+      "sha": "c8aac28e5ebb5c34f68b4e4d5b2ed96607191e1f449e932b67cb633eeea63bcd"
+    },
     "img/products/thumbs/je-bis-6779-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 3f13298a25af53fa22840313c20911901c6642c7aa50f14c326623b08fadc824 long 600",
       "sha": "bb02d71dd9e0014d5a2d8623ac967f386faa3d0bec8d148c8ca5dba9a1cfe461"
+    },
+    "img/products/thumbs/je-bis-6779-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 2cf6833dee9ea2a85f7ac4f8bca4aa650657dfcb8b7bff6e8b2d5784195dfb17 long 600",
+      "sha": "2028f90d876b5a839df588503cba0f0147e2cf6875e757d7ca32205b16e5ef51"
     },
     "img/products/thumbs/jg-mts-6665-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 43f4cadc08fbd2184a6420089551a18a8dcba961ff437dc8ca4f9f994f77a183 long 600",
@@ -2001,21 +2213,41 @@
       "from": "resize-jpg.ps1@535601614db7 21b97d277ac2cb5462796163de2cc8066a61a1773f228643f18f1fab928550a1 long 600",
       "sha": "9cbc5a46a3b47bb3ac050bb97c95841e85e1727363685e83047b28d8e7f50e0b"
     },
+    "img/products/thumbs/kl-xs-7614-c1-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 c74f278c428b61558a29035305e2711ed11e3cea796d5448674eac9450d8c09f long 600",
+      "sha": "3c1f6c2b0dd70bb91ab9ef0fb90328fc09faa3fc7abcc62f7a56ecc5601325eb"
+    },
     "img/products/thumbs/kl-xs-7614-c2-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 9488d09265462b63aa58404d510583d6c5033229def7f5f0c3456e88260d39d6 long 600",
       "sha": "35566c9fbfdf9557d6488b54d09379e5dc3f41fe3bb8177815c4aae8e3cecf87"
+    },
+    "img/products/thumbs/kl-xs-7614-c2-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 520a8e5d68e00bee26dfb61e60f504098ee90d00fb3fea4cbd9faf34d4724f04 long 600",
+      "sha": "1dea8b1b14ca4b49448768b7d327179af73275ebab44748d530773f457ba748f"
     },
     "img/products/thumbs/kl-xs-7614-c3-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 55558ad32c7508d271eb964788e7fa80ded67c5a4a757a5678082571f5abc3ed long 600",
       "sha": "2e642fea83aa3c0c56b4741ac25da753569f50f1061bd25183ca3b6a9d3975b7"
     },
+    "img/products/thumbs/kl-xs-7614-c3-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 c7e03af98f020ecc6affd70226490234b06dca9e7e86b771db5d897fad577a8b long 600",
+      "sha": "b523a020b45f2d1decd0ffcfa97421f57091f4d6ef7dc1db826eb750963cc827"
+    },
     "img/products/thumbs/kl-xs-7614-c4-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 8b7160fa30a16ada79ac24308e646f6c8e6fb5535be364fe2711a818d0d8da8b long 600",
       "sha": "1cc8c2c1f9c7df58a69a4d30333c55aa2b33880f81dbaef0ead85e384ebcbc31"
     },
+    "img/products/thumbs/kl-xs-7614-c4-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 cf19b0ebee7ab629d268883e8d6cec47faaaf8d77a7392450f41b1c1f327178c long 600",
+      "sha": "088c8fbb983349a98c34d90a8e5d07f52e66fee65f85452d43a8f34751f7f2f1"
+    },
     "img/products/thumbs/kl-xs-7614-c5-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 b08571acb894315993c14d61a75b5076eaae55267f92aa110db25c619d81a67a long 600",
       "sha": "40451cebec649827dd5fc281f7c56012b93cc88f7bf12481370560f55650139e"
+    },
+    "img/products/thumbs/kl-xs-7614-c5-links-clip.jpg": {
+      "from": "resize-jpg.ps1@535601614db7 024c98a2932cb4c28e6b4bba3b38dff4207dd3e1612a8e1ab2ed07e4bcb6f09b long 600",
+      "sha": "b80b8ddf283e75ae269352aad9c9283c39f8ba54004ff4ff6aac7cdf466022b9"
     },
     "img/products/thumbs/oks-6648-c1-front.jpg": {
       "from": "resize-jpg.ps1@535601614db7 77fc720bf9d1357668f3c891fb397f74a264d8cf645931b9272c820ee3d03552 long 600",

@@ -26,6 +26,7 @@
               },
               {
                 "src": "img/products/cla-xs-7580-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/cla-xs-7580-c1-links-clip.jpg",
                 "alt": "CLA XS 7580 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -43,6 +44,7 @@
               },
               {
                 "src": "img/products/cla-xs-7580-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/cla-xs-7580-c2-links-clip.jpg",
                 "alt": "CLA XS 7580 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -60,6 +62,7 @@
               },
               {
                 "src": "img/products/cla-xs-7580-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/cla-xs-7580-c3-links-clip.jpg",
                 "alt": "CLA XS 7580 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -77,6 +80,7 @@
               },
               {
                 "src": "img/products/cla-xs-7580-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/cla-xs-7580-c4-links-clip.jpg",
                 "alt": "CLA XS 7580 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -94,6 +98,7 @@
               },
               {
                 "src": "img/products/cla-xs-7580-c5-links-clip.jpg",
+                "thumb": "img/products/thumbs/cla-xs-7580-c5-links-clip.jpg",
                 "alt": "CLA XS 7580 C5 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -136,6 +141,7 @@
               },
               {
                 "src": "img/products/ema-xs-6781-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/ema-xs-6781-c1-links-clip.jpg",
                 "alt": "EMA XS 6781 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -153,6 +159,7 @@
               },
               {
                 "src": "img/products/ema-xs-6781-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/ema-xs-6781-c2-links-clip.jpg",
                 "alt": "EMA XS 6781 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -170,6 +177,7 @@
               },
               {
                 "src": "img/products/ema-xs-6781-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/ema-xs-6781-c3-links-clip.jpg",
                 "alt": "EMA XS 6781 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -187,6 +195,7 @@
               },
               {
                 "src": "img/products/ema-xs-6781-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/ema-xs-6781-c4-links-clip.jpg",
                 "alt": "EMA XS 6781 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -204,6 +213,7 @@
               },
               {
                 "src": "img/products/ema-xs-6781-c5-links-clip.jpg",
+                "thumb": "img/products/thumbs/ema-xs-6781-c5-links-clip.jpg",
                 "alt": "EMA XS 6781 C5 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -246,6 +256,7 @@
               },
               {
                 "src": "img/products/gna-xs-6782-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/gna-xs-6782-c1-links-clip.jpg",
                 "alt": "GNA XS 6782 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -263,6 +274,7 @@
               },
               {
                 "src": "img/products/gna-xs-6782-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/gna-xs-6782-c2-links-clip.jpg",
                 "alt": "GNA XS 6782 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -280,6 +292,7 @@
               },
               {
                 "src": "img/products/gna-xs-6782-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/gna-xs-6782-c3-links-clip.jpg",
                 "alt": "GNA XS 6782 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -297,6 +310,7 @@
               },
               {
                 "src": "img/products/gna-xs-6782-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/gna-xs-6782-c4-links-clip.jpg",
                 "alt": "GNA XS 6782 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -314,6 +328,7 @@
               },
               {
                 "src": "img/products/gna-xs-6782-c5-links-clip.jpg",
+                "thumb": "img/products/thumbs/gna-xs-6782-c5-links-clip.jpg",
                 "alt": "GNA XS 6782 C5 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -356,6 +371,7 @@
               },
               {
                 "src": "img/products/eaa-xs-6783-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/eaa-xs-6783-c1-links-clip.jpg",
                 "alt": "EAA XS 6783 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -373,6 +389,7 @@
               },
               {
                 "src": "img/products/eaa-xs-6783-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/eaa-xs-6783-c2-links-clip.jpg",
                 "alt": "EAA XS 6783 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -390,6 +407,7 @@
               },
               {
                 "src": "img/products/eaa-xs-6783-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/eaa-xs-6783-c3-links-clip.jpg",
                 "alt": "EAA XS 6783 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -407,6 +425,7 @@
               },
               {
                 "src": "img/products/eaa-xs-6783-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/eaa-xs-6783-c4-links-clip.jpg",
                 "alt": "EAA XS 6783 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -449,6 +468,7 @@
               },
               {
                 "src": "img/products/kl-xs-7614-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/kl-xs-7614-c1-links-clip.jpg",
                 "alt": "KL XS 7614 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -466,6 +486,7 @@
               },
               {
                 "src": "img/products/kl-xs-7614-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/kl-xs-7614-c2-links-clip.jpg",
                 "alt": "KL XS 7614 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -483,6 +504,7 @@
               },
               {
                 "src": "img/products/kl-xs-7614-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/kl-xs-7614-c3-links-clip.jpg",
                 "alt": "KL XS 7614 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -500,6 +522,7 @@
               },
               {
                 "src": "img/products/kl-xs-7614-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/kl-xs-7614-c4-links-clip.jpg",
                 "alt": "KL XS 7614 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -517,6 +540,7 @@
               },
               {
                 "src": "img/products/kl-xs-7614-c5-links-clip.jpg",
+                "thumb": "img/products/thumbs/kl-xs-7614-c5-links-clip.jpg",
                 "alt": "KL XS 7614 C5 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -559,6 +583,7 @@
               },
               {
                 "src": "img/products/je-bis-6779-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/je-bis-6779-c1-links-clip.jpg",
                 "alt": "JE BIS 6779 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -576,6 +601,7 @@
               },
               {
                 "src": "img/products/je-bis-6779-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/je-bis-6779-c2-links-clip.jpg",
                 "alt": "JE BIS 6779 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -593,6 +619,7 @@
               },
               {
                 "src": "img/products/je-bis-6779-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/je-bis-6779-c3-links-clip.jpg",
                 "alt": "JE BIS 6779 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -610,6 +637,7 @@
               },
               {
                 "src": "img/products/je-bis-6779-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/je-bis-6779-c4-links-clip.jpg",
                 "alt": "JE BIS 6779 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -652,6 +680,7 @@
               },
               {
                 "src": "img/products/hfa-bis-6780-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/hfa-bis-6780-c1-links-clip.jpg",
                 "alt": "HFA BIS 6780 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -669,6 +698,7 @@
               },
               {
                 "src": "img/products/hfa-bis-6780-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/hfa-bis-6780-c2-links-clip.jpg",
                 "alt": "HFA BIS 6780 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -686,6 +716,7 @@
               },
               {
                 "src": "img/products/hfa-bis-6780-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/hfa-bis-6780-c3-links-clip.jpg",
                 "alt": "HFA BIS 6780 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6029,6 +6060,7 @@
               },
               {
                 "src": "img/products/gln-xs-6731-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/gln-xs-6731-c1-links-clip.jpg",
                 "alt": "GLN XS 6731 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6046,6 +6078,7 @@
               },
               {
                 "src": "img/products/gln-xs-6731-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/gln-xs-6731-c2-links-clip.jpg",
                 "alt": "GLN XS 6731 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6063,6 +6096,7 @@
               },
               {
                 "src": "img/products/gln-xs-6731-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/gln-xs-6731-c3-links-clip.jpg",
                 "alt": "GLN XS 6731 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6105,6 +6139,7 @@
               },
               {
                 "src": "img/products/cn-xs-6728-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/cn-xs-6728-c1-links-clip.jpg",
                 "alt": "CN XS 6728 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6122,6 +6157,7 @@
               },
               {
                 "src": "img/products/cn-xs-6728-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/cn-xs-6728-c2-links-clip.jpg",
                 "alt": "CN XS 6728 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6139,6 +6175,7 @@
               },
               {
                 "src": "img/products/cn-xs-6728-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/cn-xs-6728-c3-links-clip.jpg",
                 "alt": "CN XS 6728 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6156,6 +6193,7 @@
               },
               {
                 "src": "img/products/cn-xs-6728-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/cn-xs-6728-c4-links-clip.jpg",
                 "alt": "CN XS 6728 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6198,6 +6236,7 @@
               },
               {
                 "src": "img/products/ga-xs-6729-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/ga-xs-6729-c1-links-clip.jpg",
                 "alt": "GA XS 6729 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6215,6 +6254,7 @@
               },
               {
                 "src": "img/products/ga-xs-6729-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/ga-xs-6729-c2-links-clip.jpg",
                 "alt": "GA XS 6729 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6232,6 +6272,7 @@
               },
               {
                 "src": "img/products/ga-xs-6729-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/ga-xs-6729-c3-links-clip.jpg",
                 "alt": "GA XS 6729 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6249,6 +6290,7 @@
               },
               {
                 "src": "img/products/ga-xs-6729-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/ga-xs-6729-c4-links-clip.jpg",
                 "alt": "GA XS 6729 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6291,6 +6333,7 @@
               },
               {
                 "src": "img/products/dw-xs-6730-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/dw-xs-6730-c1-links-clip.jpg",
                 "alt": "DW XS 6730 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6308,6 +6351,7 @@
               },
               {
                 "src": "img/products/dw-xs-6730-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/dw-xs-6730-c2-links-clip.jpg",
                 "alt": "DW XS 6730 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6325,6 +6369,7 @@
               },
               {
                 "src": "img/products/dw-xs-6730-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/dw-xs-6730-c3-links-clip.jpg",
                 "alt": "DW XS 6730 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -6342,6 +6387,7 @@
               },
               {
                 "src": "img/products/dw-xs-6730-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/dw-xs-6730-c4-links-clip.jpg",
                 "alt": "DW XS 6730 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10384,6 +10430,7 @@
               },
               {
                 "src": "img/products/gka-xs-6675-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/gka-xs-6675-c1-links-clip.jpg",
                 "alt": "GKA XS 6675 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10401,6 +10448,7 @@
               },
               {
                 "src": "img/products/gka-xs-6675-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/gka-xs-6675-c2-links-clip.jpg",
                 "alt": "GKA XS 6675 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10418,6 +10466,7 @@
               },
               {
                 "src": "img/products/gka-xs-6675-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/gka-xs-6675-c3-links-clip.jpg",
                 "alt": "GKA XS 6675 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10435,6 +10484,7 @@
               },
               {
                 "src": "img/products/gka-xs-6675-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/gka-xs-6675-c4-links-clip.jpg",
                 "alt": "GKA XS 6675 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10477,6 +10527,7 @@
               },
               {
                 "src": "img/products/dza-xs-6672-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/dza-xs-6672-c1-links-clip.jpg",
                 "alt": "DZA XS 6672 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10494,6 +10545,7 @@
               },
               {
                 "src": "img/products/dza-xs-6672-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/dza-xs-6672-c2-links-clip.jpg",
                 "alt": "DZA XS 6672 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10511,6 +10563,7 @@
               },
               {
                 "src": "img/products/dza-xs-6672-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/dza-xs-6672-c3-links-clip.jpg",
                 "alt": "DZA XS 6672 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10528,6 +10581,7 @@
               },
               {
                 "src": "img/products/dza-xs-6672-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/dza-xs-6672-c4-links-clip.jpg",
                 "alt": "DZA XS 6672 C4 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10570,6 +10624,7 @@
               },
               {
                 "src": "img/products/gpa-xs-6674-c1-links-clip.jpg",
+                "thumb": "img/products/thumbs/gpa-xs-6674-c1-links-clip.jpg",
                 "alt": "GPA XS 6674 C1 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10587,6 +10642,7 @@
               },
               {
                 "src": "img/products/gpa-xs-6674-c2-links-clip.jpg",
+                "thumb": "img/products/thumbs/gpa-xs-6674-c2-links-clip.jpg",
                 "alt": "GPA XS 6674 C2 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10604,6 +10660,7 @@
               },
               {
                 "src": "img/products/gpa-xs-6674-c3-links-clip.jpg",
+                "thumb": "img/products/thumbs/gpa-xs-6674-c3-links-clip.jpg",
                 "alt": "GPA XS 6674 C3 – Ansicht links mit Sonnenclip"
               }
             ]
@@ -10621,6 +10678,7 @@
               },
               {
                 "src": "img/products/gpa-xs-6674-c4-links-clip.jpg",
+                "thumb": "img/products/thumbs/gpa-xs-6674-c4-links-clip.jpg",
                 "alt": "GPA XS 6674 C4 – Ansicht links mit Sonnenclip"
               }
             ]

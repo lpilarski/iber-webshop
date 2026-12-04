@@ -39,6 +39,7 @@
               },
               {
                 "src": "img/products/5978-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/5978-c3-front-clip.jpg",
                 "alt": "BERGMAN 5978 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -94,6 +95,7 @@
               },
               {
                 "src": "img/products/8940-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/8940-c3-front-clip.jpg",
                 "alt": "ORANGE 8940 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -119,6 +121,7 @@
               },
               {
                 "src": "img/products/8940-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/8940-c6-front-clip.jpg",
                 "alt": "ORANGE 8940 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -169,6 +172,7 @@
               },
               {
                 "src": "img/products/bc104-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc104-c2-front-clip.jpg",
                 "alt": "BERGMAN BC104 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -194,6 +198,7 @@
               },
               {
                 "src": "img/products/bc104-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc104-c3-front-clip.jpg",
                 "alt": "BERGMAN BC104 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -244,6 +249,7 @@
               },
               {
                 "src": "img/products/bc145-c8-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc145-c8-front-clip.jpg",
                 "alt": "BERGMAN BC145 C8 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -273,6 +279,7 @@
               },
               {
                 "src": "img/products/bc145-c9-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc145-c9-front-clip.jpg",
                 "alt": "BERGMAN BC145 C9 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -328,6 +335,7 @@
               },
               {
                 "src": "img/products/bc156-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc156-c3-front-clip.jpg",
                 "alt": "BERGMAN BC156 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -357,6 +365,7 @@
               },
               {
                 "src": "img/products/bc156-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc156-c4-front-clip.jpg",
                 "alt": "BERGMAN BC156 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -412,6 +421,7 @@
               },
               {
                 "src": "img/products/bc194-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc194-c2-front-clip.jpg",
                 "alt": "BERGMAN BC194 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -437,6 +447,7 @@
               },
               {
                 "src": "img/products/bc194-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc194-c4-front-clip.jpg",
                 "alt": "BERGMAN BC194 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -487,6 +498,7 @@
               },
               {
                 "src": "img/products/bc214-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc214-c4-front-clip.jpg",
                 "alt": "BERGMAN BC214 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -516,6 +528,7 @@
               },
               {
                 "src": "img/products/bc214-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc214-c6-front-clip.jpg",
                 "alt": "BERGMAN BC214 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -571,6 +584,7 @@
               },
               {
                 "src": "img/products/bc230-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc230-c6-front-clip.jpg",
                 "alt": "BERGMAN BC230 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -626,6 +640,7 @@
               },
               {
                 "src": "img/products/bc310-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc310-c6-front-clip.jpg",
                 "alt": "BERGMAN BC310 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -676,6 +691,7 @@
               },
               {
                 "src": "img/products/bc326-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc326-c3-front-clip.jpg",
                 "alt": "BERGMAN BC326 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -705,6 +721,7 @@
               },
               {
                 "src": "img/products/bc326-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc326-c6-front-clip.jpg",
                 "alt": "BERGMAN BC326 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -760,6 +777,7 @@
               },
               {
                 "src": "img/products/bc340-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc340-c3-front-clip.jpg",
                 "alt": "BERGMAN BC340 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -789,6 +807,7 @@
               },
               {
                 "src": "img/products/bc340-c10-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc340-c10-front-clip.jpg",
                 "alt": "BERGMAN BC340 C10 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -844,6 +863,7 @@
               },
               {
                 "src": "img/products/bc355-c8-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc355-c8-front-clip.jpg",
                 "alt": "BERGMAN BC355 C8 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -894,6 +914,7 @@
               },
               {
                 "src": "img/products/bc404-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc404-c3-front-clip.jpg",
                 "alt": "BERGMAN BC404 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -944,6 +965,7 @@
               },
               {
                 "src": "img/products/bc423-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc423-c3-front-clip.jpg",
                 "alt": "BERGMAN BC423 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -973,6 +995,7 @@
               },
               {
                 "src": "img/products/bc423-c10-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc423-c10-front-clip.jpg",
                 "alt": "BERGMAN BC423 C10 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1028,6 +1051,7 @@
               },
               {
                 "src": "img/products/bc443-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc443-c3-front-clip.jpg",
                 "alt": "BERGMAN BC443 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1083,6 +1107,7 @@
               },
               {
                 "src": "img/products/bc448-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc448-c3-front-clip.jpg",
                 "alt": "BERGMAN BC448 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1112,6 +1137,7 @@
               },
               {
                 "src": "img/products/bc448-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc448-c5-front-clip.jpg",
                 "alt": "BERGMAN BC448 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1167,6 +1193,7 @@
               },
               {
                 "src": "img/products/bc465-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc465-c5-front-clip.jpg",
                 "alt": "BERGMAN BC465 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1192,6 +1219,7 @@
               },
               {
                 "src": "img/products/bc465-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc465-c6-front-clip.jpg",
                 "alt": "BERGMAN BC465 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1242,6 +1270,7 @@
               },
               {
                 "src": "img/products/bc474-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc474-c3-front-clip.jpg",
                 "alt": "BERGMAN BC474 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1271,6 +1300,7 @@
               },
               {
                 "src": "img/products/bc474-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc474-c4-front-clip.jpg",
                 "alt": "BERGMAN BC474 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1326,6 +1356,7 @@
               },
               {
                 "src": "img/products/bc482-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc482-c6-front-clip.jpg",
                 "alt": "BERGMAN BC482 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1381,6 +1412,7 @@
               },
               {
                 "src": "img/products/bc525-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc525-c2-front-clip.jpg",
                 "alt": "BERGMAN BC525 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1406,6 +1438,7 @@
               },
               {
                 "src": "img/products/bc525-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc525-c5-front-clip.jpg",
                 "alt": "BERGMAN BC525 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1456,6 +1489,7 @@
               },
               {
                 "src": "img/products/bc585-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc585-c3-front-clip.jpg",
                 "alt": "BERGMAN BC585 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1511,6 +1545,7 @@
               },
               {
                 "src": "img/products/bc614-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc614-c3-front-clip.jpg",
                 "alt": "BERGMAN BC614 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1536,6 +1571,7 @@
               },
               {
                 "src": "img/products/bc614-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc614-c5-front-clip.jpg",
                 "alt": "BERGMAN BC614 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1586,6 +1622,7 @@
               },
               {
                 "src": "img/products/bc633-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc633-c3-front-clip.jpg",
                 "alt": "BERGMAN BC633 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1615,6 +1652,7 @@
               },
               {
                 "src": "img/products/bc633-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc633-c4-front-clip.jpg",
                 "alt": "BERGMAN BC633 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1670,6 +1708,7 @@
               },
               {
                 "src": "img/products/bc654-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc654-c4-front-clip.jpg",
                 "alt": "BERGMAN BC654 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1699,6 +1738,7 @@
               },
               {
                 "src": "img/products/bc654-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc654-c6-front-clip.jpg",
                 "alt": "BERGMAN BC654 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1754,6 +1794,7 @@
               },
               {
                 "src": "img/products/bc717-c10-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc717-c10-front-clip.jpg",
                 "alt": "BERGMAN BC717 C10 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1809,6 +1850,7 @@
               },
               {
                 "src": "img/products/bc723-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc723-c3-front-clip.jpg",
                 "alt": "BERGMAN BC723 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1838,6 +1880,7 @@
               },
               {
                 "src": "img/products/bc723-c8-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc723-c8-front-clip.jpg",
                 "alt": "BERGMAN BC723 C8 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1893,6 +1936,7 @@
               },
               {
                 "src": "img/products/bc728-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc728-c2-front-clip.jpg",
                 "alt": "BERGMAN BC728 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1918,6 +1962,7 @@
               },
               {
                 "src": "img/products/bc728-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc728-c3-front-clip.jpg",
                 "alt": "BERGMAN BC728 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -1968,6 +2013,7 @@
               },
               {
                 "src": "img/products/bc781-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc781-c3-front-clip.jpg",
                 "alt": "BERGMAN BC781 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2018,6 +2064,7 @@
               },
               {
                 "src": "img/products/bc810-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc810-c5-front-clip.jpg",
                 "alt": "BERGMAN BC810 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2043,6 +2090,7 @@
               },
               {
                 "src": "img/products/bc810-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc810-c6-front-clip.jpg",
                 "alt": "BERGMAN BC810 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2093,6 +2141,7 @@
               },
               {
                 "src": "img/products/bc812-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc812-c3-front-clip.jpg",
                 "alt": "BERGMAN BC812 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2148,6 +2197,7 @@
               },
               {
                 "src": "img/products/bc873-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc873-c6-front-clip.jpg",
                 "alt": "BERGMAN BC873 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2203,6 +2253,7 @@
               },
               {
                 "src": "img/products/bc910-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc910-c3-front-clip.jpg",
                 "alt": "BERGMAN BC910 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2232,6 +2283,7 @@
               },
               {
                 "src": "img/products/bc910-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc910-c6-front-clip.jpg",
                 "alt": "BERGMAN BC910 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2287,6 +2339,7 @@
               },
               {
                 "src": "img/products/bc925-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc925-c3-front-clip.jpg",
                 "alt": "BERGMAN BC925 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2312,6 +2365,7 @@
               },
               {
                 "src": "img/products/bc925-c7-front-clip.jpg",
+                "thumb": "img/products/thumbs/bc925-c7-front-clip.jpg",
                 "alt": "BERGMAN BC925 C7 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2362,6 +2416,7 @@
               },
               {
                 "src": "img/products/nc121-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc121-c3-front-clip.jpg",
                 "alt": "NORDIK NC121 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2417,6 +2472,7 @@
               },
               {
                 "src": "img/products/nc170-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc170-c3-front-clip.jpg",
                 "alt": "NORDIK NC170 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2446,6 +2502,7 @@
               },
               {
                 "src": "img/products/nc170-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc170-c4-front-clip.jpg",
                 "alt": "NORDIK NC170 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2501,6 +2558,7 @@
               },
               {
                 "src": "img/products/nc204-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc204-c3-front-clip.jpg",
                 "alt": "NORDIK NC204 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2530,6 +2588,7 @@
               },
               {
                 "src": "img/products/nc204-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc204-c5-front-clip.jpg",
                 "alt": "NORDIK NC204 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2585,6 +2644,7 @@
               },
               {
                 "src": "img/products/nc257-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc257-c3-front-clip.jpg",
                 "alt": "NORDIK NC257 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2614,6 +2674,7 @@
               },
               {
                 "src": "img/products/nc257-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc257-c6-front-clip.jpg",
                 "alt": "NORDIK NC257 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2669,6 +2730,7 @@
               },
               {
                 "src": "img/products/nc368-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc368-c3-front-clip.jpg",
                 "alt": "NORDIK NC368 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2698,6 +2760,7 @@
               },
               {
                 "src": "img/products/nc368-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc368-c6-front-clip.jpg",
                 "alt": "NORDIK NC368 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2753,6 +2816,7 @@
               },
               {
                 "src": "img/products/nc410-c2-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc410-c2-front-clip.jpg",
                 "alt": "NORDIK NC410 C2 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2782,6 +2846,7 @@
               },
               {
                 "src": "img/products/nc410-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc410-c4-front-clip.jpg",
                 "alt": "NORDIK NC410 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2837,6 +2902,7 @@
               },
               {
                 "src": "img/products/nc436-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc436-c5-front-clip.jpg",
                 "alt": "NORDIK NC436 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2866,6 +2932,7 @@
               },
               {
                 "src": "img/products/nc436-c9-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc436-c9-front-clip.jpg",
                 "alt": "NORDIK NC436 C9 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2921,6 +2988,7 @@
               },
               {
                 "src": "img/products/nc548-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc548-c3-front-clip.jpg",
                 "alt": "NORDIK NC548 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2946,6 +3014,7 @@
               },
               {
                 "src": "img/products/nc548-c7-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc548-c7-front-clip.jpg",
                 "alt": "NORDIK NC548 C7 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -2996,6 +3065,7 @@
               },
               {
                 "src": "img/products/nc614-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc614-c3-front-clip.jpg",
                 "alt": "NORDIK NC614 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3051,6 +3121,7 @@
               },
               {
                 "src": "img/products/nc722-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc722-c5-front-clip.jpg",
                 "alt": "NORDIK NC722 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3076,6 +3147,7 @@
               },
               {
                 "src": "img/products/nc722-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc722-c6-front-clip.jpg",
                 "alt": "NORDIK NC722 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3126,6 +3198,7 @@
               },
               {
                 "src": "img/products/nc761-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc761-c4-front-clip.jpg",
                 "alt": "NORDIK NC761 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3151,6 +3224,7 @@
               },
               {
                 "src": "img/products/nc761-c5-front-clip.jpg",
+                "thumb": "img/products/thumbs/nc761-c5-front-clip.jpg",
                 "alt": "NORDIK NC761 C5 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3201,6 +3275,7 @@
               },
               {
                 "src": "img/products/oc186-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc186-c3-front-clip.jpg",
                 "alt": "ORANGE OC186 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3226,6 +3301,7 @@
               },
               {
                 "src": "img/products/oc186-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc186-c6-front-clip.jpg",
                 "alt": "ORANGE OC186 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3276,6 +3352,7 @@
               },
               {
                 "src": "img/products/oc212-c10-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc212-c10-front-clip.jpg",
                 "alt": "ORANGE OC212 C10 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3326,6 +3403,7 @@
               },
               {
                 "src": "img/products/oc255-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc255-c6-front-clip.jpg",
                 "alt": "ORANGE OC255 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3351,6 +3429,7 @@
               },
               {
                 "src": "img/products/oc255-c7-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc255-c7-front-clip.jpg",
                 "alt": "ORANGE OC255 C7 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3401,6 +3480,7 @@
               },
               {
                 "src": "img/products/oc277-c3-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc277-c3-front-clip.jpg",
                 "alt": "ORANGE OC277 C3 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3426,6 +3506,7 @@
               },
               {
                 "src": "img/products/oc277-c4-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc277-c4-front-clip.jpg",
                 "alt": "ORANGE OC277 C4 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3476,6 +3557,7 @@
               },
               {
                 "src": "img/products/oc320-c9-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc320-c9-front-clip.jpg",
                 "alt": "ORANGE OC320 C9 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3526,6 +3608,7 @@
               },
               {
                 "src": "img/products/oc501-c6-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc501-c6-front-clip.jpg",
                 "alt": "ORANGE OC501 C6 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3551,6 +3634,7 @@
               },
               {
                 "src": "img/products/oc501-c7-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc501-c7-front-clip.jpg",
                 "alt": "ORANGE OC501 C7 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3601,6 +3685,7 @@
               },
               {
                 "src": "img/products/oc580-c7-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc580-c7-front-clip.jpg",
                 "alt": "ORANGE OC580 C7 – Vorderansicht mit Sonnenclip"
               },
               {
@@ -3626,6 +3711,7 @@
               },
               {
                 "src": "img/products/oc580-c10-front-clip.jpg",
+                "thumb": "img/products/thumbs/oc580-c10-front-clip.jpg",
                 "alt": "ORANGE OC580 C10 – Vorderansicht mit Sonnenclip"
               },
               {
