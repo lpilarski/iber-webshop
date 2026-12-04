@@ -476,7 +476,8 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
     const rel = decodeURIComponent(url.replace('https://x.test/', ''));
     fetched.push((opts.headers && opts.headers.Authorization ? '' : 'anon ') + rel); // 'anon ' = without login
     const status = rel === '' ? 401 : rel in live ? 200 : 404;
-    return { status, arrayBuffer: async () => (status === 200 ? live[rel] : Buffer.alloc(0)) };
+    // D44: Cache-Control as the server sets it (the lines of tools/htaccess-public.txt)
+    return { status, headers: new Headers({ 'Cache-Control': d.expectedCache(rel) }), arrayBuffer: async () => (status === 200 ? live[rel] : Buffer.alloc(0)) };
   };
   const sent = [];
   let pushed = head;
@@ -540,11 +541,12 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
   const blobs = new Map(files.map((f) => [f, d.gitBlobId(Buffer.from(f))]));
   const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
   let open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png']); // what the server lets in without login
-  let cacheControl = 'private, no-cache,public'; // as the server answers since DLUG-G (D10d; ",public" from the parent site)
+  // D44: as the server answers since D44 (the Cache-Control of tools/htaccess-public.txt per file); a function to break it
+  let cacheControl = (url) => d.expectedCache(url.slice(1));
   const seen = [];
   const server = http.createServer((req, res) => {
     seen.push((req.headers.authorization ? '' : 'anon ') + req.url);
-    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('Cache-Control', cacheControl(req.url));
     if (req.headers.authorization !== auth && !open.has(req.url)) { res.statusCode = 401; return res.end('login'); }
     res.end(req.url.slice(1));
   });
@@ -561,9 +563,20 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
     assert.deepEqual(await d.checkPublic(cfg, ['index.html']), ['no file of app/ matches tools/htaccess-public.txt - manifest and icons would stay behind the password']);
     // D10d: the file with prices sent "public" again (the Header line gone from the server)
     open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png']);
-    cacheControl = 'public, max-age=31536000,public';
-    assert.deepEqual(await d.checkLive(cfg, files, blobs), ['js/data.js: Cache-Control "public, max-age=31536000,public", expected "private" (tools/htaccess-public.txt, D10d)']);
-    cacheControl = 'private, no-cache,public';
+    const asNow = cacheControl;
+    cacheControl = (url) => (url === '/js/data.js' ? 'public, max-age=31536000,public' : asNow(url));
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), ['js/data.js: Cache-Control "public, max-age=31536000,public", expected "private, no-cache" (tools/htaccess-public.txt, D44)']);
+    // D44: as before D44 - ",public" appended by the parent site to everything, images "no-cache"
+    cacheControl = () => 'private, no-cache,public';
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), [
+      'index.html: Cache-Control "private, no-cache,public", expected "private, no-cache" (tools/htaccess-public.txt, D44)',
+      'manifest.webmanifest: Cache-Control "private, no-cache,public", expected "private, no-cache" (tools/htaccess-public.txt, D44)',
+      'img/icons/icon-192.png: Cache-Control "private, no-cache,public", expected "private, max-age=86400" (tools/htaccess-public.txt, D44)',
+      'js/data.js: Cache-Control "private, no-cache,public", expected "private, no-cache" (tools/htaccess-public.txt, D44)']);
+    // the images FilesMatch gone from the server: photos "no-cache" again (each one asked at every opening of the grid)
+    cacheControl = () => 'private, no-cache';
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), ['img/icons/icon-192.png: Cache-Control "private, no-cache", expected "private, max-age=86400" (tools/htaccess-public.txt, D44)']);
+    cacheControl = asNow;
     // without the app login the files are not compared, but the public check still runs (it needs no login)
     open = new Set();
     assert.deepEqual(await d.checkLive({ ...cfg, appUser: '' }, files, blobs), ['APP_USER / APP_PASS not set - live files not compared',
@@ -572,6 +585,53 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
   } finally {
     server.close();
   }
+});
+
+// D44: the Cache-Control per file comes from the Header lines of tools/htaccess-public.txt (one source for the check)
+test('cacheRules / expectedCache / cacheProblems (D44): Cache-Control per file from tools/htaccess-public.txt, exact, "private" only', () => {
+  const rules = d.cacheRules();
+  assert.equal(rules.fallback, 'private, no-cache');
+  const want = {
+    'index.html': 'private, no-cache', 'sw.js': 'private, no-cache', 'manifest.webmanifest': 'private, no-cache',
+    'js/data.js': 'private, no-cache', 'css/app.css': 'private, no-cache',
+    'img/products/thumbs/5978-c3-front.jpg': 'private, max-age=86400', 'img/success-logo.png': 'private, max-age=86400',
+    'img/iber-logo.svg': 'private, max-age=86400', 'img/icons/icon-192.png': 'private, max-age=86400',
+    'img/x.jpg.bak': 'private, no-cache', 'notes.txt': 'private, no-cache', // no FilesMatch: the plain line
+  };
+  for (const [rel, value] of Object.entries(want)) assert.equal(d.expectedCache(rel, rules), value, rel);
+  // every file of app/ falls under one of the values the server sends (no file type without a decision)
+  const git = (...a) => spawnSync('git', a, { cwd: path.resolve(__dirname, '..') });
+  const all = git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'app/').stdout.toString().trim().split('\n').map((f) => f.replace(/^app\//, ''));
+  const exts = new Map();
+  for (const rel of all) exts.set(rel.replace(/^.*\./, ''), d.expectedCache(rel, rules));
+  for (const [ext, value] of exts) {
+    assert.equal(value, /^(jpe?g|png|svg|webp|gif)$/.test(ext) ? 'private, max-age=86400' : 'private, no-cache', '.' + ext);
+  }
+
+  // a later block wins, as on the server; the public FilesMatch (no Header) changes nothing
+  const text = 'Header always set Cache-Control "private, no-cache"\n<FilesMatch "\\.png$">\n  Header always set Cache-Control "private, max-age=60"\n' +
+    '</FilesMatch>\n<FilesMatch "^a\\.png$">\n  Header always set Cache-Control "private, max-age=1"\n</FilesMatch>\n';
+  const r = d.cacheRules(text);
+  assert.deepEqual([d.expectedCache('x/a.png', r), d.expectedCache('b.png', r), d.expectedCache('a.png.js', r)], ['private, max-age=1', 'private, max-age=60', 'private, no-cache']);
+  assert.throws(() => d.cacheRules('<FilesMatch "x">\n  Header always set Cache-Control "private"\n</FilesMatch>\n'), /0 "Header always set Cache-Control" line\(s\) outside FilesMatch, expected 1/);
+  assert.throws(() => d.cacheRules('Header always set Cache-Control "public, max-age=1"\n'), /must be "private" and not "public"/);
+  assert.throws(() => d.cacheRules('Header always set Cache-Control "private"\n<FilesMatch "x">\n  Header always set Cache-Control "private, public"\n</FilesMatch>\n'), /must be "private" and not "public"/);
+  assert.throws(() => d.cacheRules('Header always set Cache-Control "no-cache"\n'), /must be "private"/);
+  assert.throws(() => d.filesMatchBlocks('<FilesMatch "a">\n<FilesMatch "b">\n</FilesMatch>\n</FilesMatch>\n'), /<FilesMatch> inside <FilesMatch>/);
+  assert.throws(() => d.filesMatchBlocks('<FilesMatch "a">\n  Satisfy Any\n'), /<FilesMatch> without <\/FilesMatch>/);
+  assert.throws(() => d.filesMatchBlocks('</FilesMatch>\n'), /<\/FilesMatch> without <FilesMatch>/);
+  assert.equal(d.filesMatchBlocks('# <FilesMatch "a">\n').length, 0, 'a comment line is not a block');
+  assert.match('icon-192.png', d.publicPattern(), 'the public block is the one with "Satisfy Any", not the first or the last');
+  assert.doesNotMatch('a.jpg', d.publicPattern());
+
+  // only answers 200 are checked; more than 5 wrong = 5 named and a count
+  const e = (rel, cacheControl, status = 200) => ({ rel, status, cacheControl });
+  assert.deepEqual(d.cacheProblems([e('index.html', 'private, no-cache'), e('a.jpg', 'private, max-age=86400'), e('gone.js', '', 404)], rules), []);
+  const many = Array.from({ length: 7 }, (_, i) => e('img/p' + i + '.jpg', 'private, no-cache'));
+  const out = d.cacheProblems(many, rules);
+  assert.equal(out.length, 6);
+  assert.equal(out[0], 'img/p0.jpg: Cache-Control "private, no-cache", expected "private, max-age=86400" (tools/htaccess-public.txt, D44)');
+  assert.equal(out[5], '... and 2 more file(s) with another Cache-Control');
 });
 
 // D10a: http:// answers 301 to the https address (the server's Rewrite lines, tools/htaccess-public.txt)

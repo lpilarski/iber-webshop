@@ -9,9 +9,14 @@
 #   icon gets a white frame. Everything else stays 401. A new or renamed icon in app/manifest.webmanifest or
 #   app/index.html: add its file name here AND on the server. Apache / LiteSpeed match FilesMatch against the file name
 #   only (no folder). LiteSpeed ignored "Require all granted".
-# - Header (D10d, DLUG-G): every answer "private, no-cache": the host sent "public" with max-age up to 1 year, so a shared
-#   cache could keep files with prices; the server still appends ",public" (parent site), "private" wins for shared caches.
-# test/pwa.test.cjs checks the names, deploy.cjs --check-only the server (200 / 401, http 301, "private").
+# - Cache (D10d DLUG-G, D44): nothing may be kept by a shared cache (prices), so every answer is "private". The parent site
+#   sets Expires per type (images 4 months, js / css 1 year) and appended ",public" to images; ExpiresActive Off stops both.
+#   html / js / css still got ",public" from the parent after our plain Header line (most likely a FilesMatch there; the
+#   parent file is outside the FTP login), so the same value stands again in a FilesMatch of ours, which runs after it
+#   (tried on the server). html / js / css / sw.js / manifest: "private, no-cache" (always asked again, 304 when
+#   unchanged). Images: "private, max-age=86400" - a grid of ~2850 photos is not asked again for a day; a photo replaced
+#   under the same name shows the old one for up to a day (new photo = new name, or wait).
+# test/pwa.test.cjs checks the names, deploy.cjs --check-only the server (200 / 401, http 301, the Cache-Control of every file).
 
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
@@ -22,4 +27,11 @@ RewriteRule ^ https://app.i-ber.de%{REQUEST_URI} [R=301,L]
   Allow from all
 </FilesMatch>
 AddType application/manifest+json .webmanifest
+ExpiresActive Off
 Header always set Cache-Control "private, no-cache"
+<FilesMatch "\.(html?|js|css|webmanifest)$">
+  Header always set Cache-Control "private, no-cache"
+</FilesMatch>
+<FilesMatch "\.(jpe?g|png|svg|webp|gif)$">
+  Header always set Cache-Control "private, max-age=86400"
+</FilesMatch>

@@ -7,7 +7,8 @@
 // (401 without login), HEAD is pushed (= origin/<branch>), and when files differ from the live site,
 // CACHE_NAME in sw.js is not the live one (a forgotten version bump would leave phones on old files).
 // The check (--check-only, and after an upload) also asks without login: the files named in tools/htaccess-public.txt
-// (manifest + icons, for the install) answer 200, js/data.js still 401 (D41).
+// (manifest + icons, for the install) answer 200, js/data.js still 401 (D41); and every file has the Cache-Control
+// the lines of that file set ("private", never "public"; D44).
 //
 // Usage: see USAGE below. Exactly one mode flag is required; no flag, an unknown argument or --help prints
 // the usage and exits 2 before anything is read or sent (D29: "--help" used to start a live FTP upload).
@@ -29,7 +30,7 @@ const USAGE = [
   'Modes (exactly one):',
   '  --check-only    only compare the live site with app/ (nothing sent); like the check after an upload it also',
   '                  asks without login: manifest + icons (tools/htaccess-public.txt) 200, js/data.js 401,',
-  '                  http:// 301 to https://; js/data.js with login has Cache-Control "private"',
+  '                  http:// 301 to https://; with login every file has the Cache-Control of tools/htaccess-public.txt',
   '  --zip <file>    run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual',
   '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
   '  --zip-changed <file>  like --zip, but only the files that differ from the live site or are missing there',
@@ -406,11 +407,9 @@ async function checkLive(cfg, files, blobs, net = NET) {
       if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
       else if (changedFiles([e], blobs).length) problems.push(e.rel + ': live file differs from app/');
     }
-    // D10d: the server sends files with prices "public" (a shared cache may keep them); the .htaccess line sets "private"
-    const probe = live.entries.find((e) => e.rel === PRIVATE_PROBE && e.status === 200);
-    if (probe && !/\bprivate\b/i.test(probe.cacheControl)) {
-      problems.push(PRIVATE_PROBE + ': Cache-Control "' + probe.cacheControl + '", expected "private" (tools/htaccess-public.txt, D10d)');
-    }
+    // D10d / D44: the host sent files with prices "public" (a shared cache may keep them) and the parent site appended
+    // ",public"; every file must have the Cache-Control of the .htaccess lines (tools/htaccess-public.txt)
+    problems.push(...cacheProblems(live.entries));
   } else {
     problems.push('APP_USER / APP_PASS not set - live files not compared');
   }
@@ -433,13 +432,83 @@ async function checkHttpRedirect(cfg, net = NET) {
     ' (tools/htaccess-public.txt, D10a: a login over http goes unencrypted)'];
 }
 
-// D41: the FilesMatch name pattern of tools/htaccess-public.txt (the lines on the server that let the manifest and
-// the icons open without the password); FilesMatch tests the file name only, so the pattern is tested on the base name
 const PUBLIC_LIST = path.join(__dirname, 'htaccess-public.txt');
-function publicPattern(text = fs.readFileSync(PUBLIC_LIST, 'utf8')) {
-  const m = /^<FilesMatch "([^"]+)">\s*$/m.exec(text);
-  if (!m) throw new Error('no <FilesMatch "..."> line in ' + path.basename(PUBLIC_LIST));
-  return new RegExp(m[1]);
+const readPublicList = () => fs.readFileSync(PUBLIC_LIST, 'utf8');
+
+// the <FilesMatch "..."> blocks of tools/htaccess-public.txt in file order: [{ pattern, lines }] (lines trimmed, '#' lines
+// left out); a block inside a block or one without its end is an error (the file would not mean what the check reads)
+function filesMatchBlocks(text) {
+  const blocks = [];
+  let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    if (raw.startsWith('#')) continue;
+    const open = /^<FilesMatch "([^"]+)">\s*$/.exec(raw);
+    if (open) {
+      if (cur) throw new Error('<FilesMatch> inside <FilesMatch> in ' + path.basename(PUBLIC_LIST));
+      cur = { pattern: new RegExp(open[1]), lines: [] };
+      blocks.push(cur);
+    } else if (/^<\/FilesMatch>\s*$/.test(raw)) {
+      if (!cur) throw new Error('</FilesMatch> without <FilesMatch> in ' + path.basename(PUBLIC_LIST));
+      cur = null;
+    } else if (cur) cur.lines.push(raw.trim());
+  }
+  if (cur) throw new Error('<FilesMatch> without </FilesMatch> in ' + path.basename(PUBLIC_LIST));
+  return blocks;
+}
+
+// D41: the name pattern of the FilesMatch block with "Satisfy Any" (the lines on the server that let the manifest and
+// the icons open without the password); FilesMatch tests the file name only, so the pattern is tested on the base name
+function publicPattern(text = readPublicList()) {
+  const block = filesMatchBlocks(text).find((b) => b.lines.includes('Satisfy Any'));
+  if (!block) throw new Error('no <FilesMatch "..."> line in ' + path.basename(PUBLIC_LIST) + ' with "Satisfy Any" under it');
+  return block.pattern;
+}
+
+// D44: the Cache-Control the server sets, from the "Header always set Cache-Control" lines of tools/htaccess-public.txt:
+// { fallback, rules: [{ pattern, value }] } - fallback = the line outside any FilesMatch, rules = the lines inside one, in
+// file order (a later block wins, as on the server). Every value must say "private" and never "public" (prices).
+function cacheRules(text = readPublicList()) {
+  const HEADER = /^Header always set Cache-Control "([^"]*)"$/;
+  const name = path.basename(PUBLIC_LIST);
+  const blocks = filesMatchBlocks(text); // first: refuses nested / unclosed blocks, so depth below is 0 or 1
+  const fallbacks = [];
+  let depth = 0;
+  for (const raw of text.split(/\r?\n/)) {
+    if (raw.startsWith('#')) continue;
+    if (/^<FilesMatch /.test(raw)) depth++;
+    else if (/^<\/FilesMatch>/.test(raw)) depth--;
+    else if (!depth && HEADER.test(raw.trim())) fallbacks.push(HEADER.exec(raw.trim())[1]);
+  }
+  if (fallbacks.length !== 1) throw new Error(name + ': ' + fallbacks.length + ' "Header always set Cache-Control" line(s) outside FilesMatch, expected 1');
+  const rules = [];
+  for (const b of blocks) {
+    for (const line of b.lines) {
+      const m = HEADER.exec(line);
+      if (m) rules.push({ pattern: b.pattern, value: m[1] });
+    }
+  }
+  for (const value of [fallbacks[0], ...rules.map((r) => r.value)]) {
+    if (!/\bprivate\b/.test(value) || /\bpublic\b/.test(value)) throw new Error(name + ': Cache-Control "' + value + '" must be "private" and not "public" (prices, D10d)');
+  }
+  return { fallback: fallbacks[0], rules };
+}
+
+// the Cache-Control expected for one app file (tested on its base name, like FilesMatch)
+function expectedCache(rel, rules = cacheRules()) {
+  const base = path.posix.basename(rel);
+  let value = rules.fallback;
+  for (const r of rules.rules) if (r.pattern.test(base)) value = r.value;
+  return value;
+}
+
+// D44: every live answer with its Cache-Control exactly as tools/htaccess-public.txt sets it (a ",public" appended by the
+// parent site, a FilesMatch gone from the server); at most 5 files named, then a count
+function cacheProblems(entries, rules = cacheRules()) {
+  const bad = entries.filter((e) => e.status === 200 && e.cacheControl !== expectedCache(e.rel, rules));
+  const out = bad.slice(0, 5).map((e) => e.rel + ': Cache-Control "' + e.cacheControl + '", expected "' + expectedCache(e.rel, rules) +
+    '" (tools/htaccess-public.txt, D44)');
+  if (bad.length > 5) out.push('... and ' + (bad.length - 5) + ' more file(s) with another Cache-Control');
+  return out;
 }
 function publicFiles(files, pattern = publicPattern()) {
   return files.filter((rel) => pattern.test(path.posix.basename(rel)));
@@ -569,4 +638,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
