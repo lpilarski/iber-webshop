@@ -1028,7 +1028,7 @@ test('NCE tagline (NCE-1, FILIP 20:14): "Unsere Klassiker" instead of "Titan und
 
 test('Bergman tagline (BERGMAN-5, P33 FILIP 20:22 "zmien na clipy"): about the clips, not the steel', () => {
   const bergman = D.COLLECTIONS.find((c) => c.id === 'bergman');
-  assert.equal(bergman.tagline, 'Clip-Ons – Sonnenclip inklusive');
+  assert.equal(bergman.tagline, 'Sonnenbrillen & Clip-Ons – Sonnenclip inklusive');
   assert.ok(D.COLLECTIONS.every((c) => !/Klare Linien|feiner Edelstahl/.test(c.tagline)));
 });
 
@@ -1040,7 +1040,7 @@ test('mood card line (BERGMAN-5, FILIP 20:24): the photo\'s own line, else the c
   assert.equal(S.moodLine(c, null), 'T');
   const bergman = D.COLLECTIONS.find((b) => b.id === 'bergman');
   assert.equal(S.moodLine(bergman, 'img/mood/bergman-1-sun.jpg'), 'Sonnenbrillen mit Stil');
-  assert.equal(S.moodLine(bergman, 'img/mood/bergman-2-korrektion.jpg'), 'Clip-Ons – Sonnenclip inklusive');
+  assert.equal(S.moodLine(bergman, 'img/mood/bergman-2-korrektion.jpg'), 'Sonnenbrillen & Clip-Ons – Sonnenclip inklusive');
   // every own line belongs to a photo of that collection (no line left for a photo that is gone)
   for (const col of D.COLLECTIONS) {
     for (const src of Object.keys(col.moodLines || {})) assert.ok(col.moodPhotos.includes(src), col.id + ' ' + src);

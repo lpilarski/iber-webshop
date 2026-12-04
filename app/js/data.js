@@ -46,7 +46,7 @@
     { id: 'success', name: 'Success', tagline: 'Kinderfassungen – flexibel und robust', tone: '#ffffff', light: true,
       logo: { src: 'img/success-logo.png', width: 1086, height: 362 },
       moodPhotos: ['img/mood/success-1.jpg', 'img/mood/success-2.jpg', 'img/mood/success-3.jpg'], moodPerPage: 1 },
-    { id: 'bergman', name: 'Bergman', tagline: 'Clip-Ons – Sonnenclip inklusive', tone: '#ffffff', light: true,
+    { id: 'bergman', name: 'Bergman', tagline: 'Sonnenbrillen & Clip-Ons – Sonnenclip inklusive', tone: '#ffffff', light: true,
       logo: { src: 'img/bergman-logo.svg', width: 1935, height: 915 }, lines: bergmanLines(),
       moodPhotos: ['img/mood/bergman-1-sun.jpg', 'img/mood/bergman-2-korrektion.jpg', 'img/mood/bergman-3-man.jpg'], moodPerPage: 1,
       // BERGMAN-5 (FILIP 20:24): the woman in sunglasses gets a sunglasses line - Bergman sunglasses come next
