@@ -1593,6 +1593,40 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/hfb-cys-6753-c1-front.jpg",
+                "thumb": "img/products/thumbs/hfb-cys-6753-c1-front.jpg",
+                "alt": "HFB CYS 6753 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/hfb-cys-6753-c1-links.jpg",
+                "alt": "HFB CYS 6753 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/hfb-cys-6753-c2-front.jpg",
+                "thumb": "img/products/thumbs/hfb-cys-6753-c2-front.jpg",
+                "alt": "HFB CYS 6753 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/hfb-cys-6753-c2-links.jpg",
+                "alt": "HFB CYS 6753 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -1625,7 +1659,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/25093-hfb-cys-6753-c3-success-5904310387590.html"
+        "source": "https://moonlight.pl/de/katalog/25091-hfb-cys-6753-c1-success-5904310387576.html"
       },
       {
         "id": "gda-cys-6754",
@@ -2293,6 +2327,23 @@
                 "alt": "GF RBS 6758 C2 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gf-rbs-6758-c3-front.jpg",
+                "thumb": "img/products/thumbs/gf-rbs-6758-c3-front.jpg",
+                "alt": "GF RBS 6758 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gf-rbs-6758-c3-links.jpg",
+                "alt": "GF RBS 6758 C3 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -2511,6 +2562,23 @@
               {
                 "src": "img/products/cz-xs-6741-c7-links.jpg",
                 "alt": "CZ XS 6741 C7 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c8",
+            "name": "C8",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cz-xs-6741-c8-front.jpg",
+                "thumb": "img/products/thumbs/cz-xs-6741-c8-front.jpg",
+                "alt": "CZ XS 6741 C8 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cz-xs-6741-c8-links.jpg",
+                "alt": "CZ XS 6741 C8 – Ansicht links"
               }
             ]
           },
@@ -3505,6 +3573,23 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/xs-6724-c1-front.jpg",
+                "thumb": "img/products/thumbs/xs-6724-c1-front.jpg",
+                "alt": "XS 6724 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/xs-6724-c1-links.jpg",
+                "alt": "XS 6724 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c2",
             "name": "C2",
             "hex": null,
@@ -3554,7 +3639,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24910-xs-6724-c2-success-5904310384438.html"
+        "source": "https://moonlight.pl/de/katalog/24909-xs-6724-c1-success-5904310384421.html"
       },
       {
         "id": "xs-6725",
@@ -3640,6 +3725,40 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cjb-xs-6717-c1-front.jpg",
+                "thumb": "img/products/thumbs/cjb-xs-6717-c1-front.jpg",
+                "alt": "CJB XS 6717 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cjb-xs-6717-c1-links.jpg",
+                "alt": "CJB XS 6717 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cjb-xs-6717-c2-front.jpg",
+                "thumb": "img/products/thumbs/cjb-xs-6717-c2-front.jpg",
+                "alt": "CJB XS 6717 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cjb-xs-6717-c2-links.jpg",
+                "alt": "CJB XS 6717 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -3672,7 +3791,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24893-cjb-xs-6717-c3-success-5904310384230.html"
+        "source": "https://moonlight.pl/de/katalog/24891-cjb-xs-6717-c1-success-5904310384216.html"
       },
       {
         "id": "cwb-xs-6718",
@@ -3681,6 +3800,23 @@
         "name": "CWB XS 6718",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cwb-xs-6718-c1-front.jpg",
+                "thumb": "img/products/thumbs/cwb-xs-6718-c1-front.jpg",
+                "alt": "CWB XS 6718 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cwb-xs-6718-c1-links.jpg",
+                "alt": "CWB XS 6718 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -3695,6 +3831,23 @@
               {
                 "src": "img/products/cwb-xs-6718-c2-links.jpg",
                 "alt": "CWB XS 6718 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cwb-xs-6718-c3-front.jpg",
+                "thumb": "img/products/thumbs/cwb-xs-6718-c3-front.jpg",
+                "alt": "CWB XS 6718 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cwb-xs-6718-c3-links.jpg",
+                "alt": "CWB XS 6718 C3 – Ansicht links"
               }
             ]
           }
@@ -3714,7 +3867,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24895-cwb-xs-6718-c2-success-5904310384254.html"
+        "source": "https://moonlight.pl/de/katalog/24894-cwb-xs-6718-c1-success-5904310384247.html"
       },
       {
         "id": "dka-xs-6720",
@@ -3737,6 +3890,40 @@
               {
                 "src": "img/products/dka-xs-6720-c1-links.jpg",
                 "alt": "DKA XS 6720 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dka-xs-6720-c2-front.jpg",
+                "thumb": "img/products/thumbs/dka-xs-6720-c2-front.jpg",
+                "alt": "DKA XS 6720 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dka-xs-6720-c2-links.jpg",
+                "alt": "DKA XS 6720 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dka-xs-6720-c3-front.jpg",
+                "thumb": "img/products/thumbs/dka-xs-6720-c3-front.jpg",
+                "alt": "DKA XS 6720 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dka-xs-6720-c3-links.jpg",
+                "alt": "DKA XS 6720 C3 – Ansicht links"
               }
             ]
           }
@@ -3765,6 +3952,40 @@
         "name": "JM CYS 6682",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jm-cys-6682-c1-front.jpg",
+                "thumb": "img/products/thumbs/jm-cys-6682-c1-front.jpg",
+                "alt": "JM CYS 6682 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jm-cys-6682-c1-links.jpg",
+                "alt": "JM CYS 6682 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jm-cys-6682-c2-front.jpg",
+                "thumb": "img/products/thumbs/jm-cys-6682-c2-front.jpg",
+                "alt": "JM CYS 6682 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jm-cys-6682-c2-links.jpg",
+                "alt": "JM CYS 6682 C2 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c3",
             "name": "C3",
@@ -3798,7 +4019,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24860-jm-cys-6682-c3-success-5904310381376.html"
+        "source": "https://moonlight.pl/de/katalog/24699-jm-cys-6682-c1-success-5904310381352.html"
       },
       {
         "id": "eg-xs-6743",
@@ -3927,6 +4148,23 @@
             ]
           },
           {
+            "key": "c8",
+            "name": "C8",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eg-xs-6743-c8-front.jpg",
+                "thumb": "img/products/thumbs/eg-xs-6743-c8-front.jpg",
+                "alt": "EG XS 6743 C8 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eg-xs-6743-c8-links.jpg",
+                "alt": "EG XS 6743 C8 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c9",
             "name": "C9",
             "hex": null,
@@ -3968,6 +4206,23 @@
         "name": "GC XS 6744",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gc-xs-6744-c1-front.jpg",
+                "thumb": "img/products/thumbs/gc-xs-6744-c1-front.jpg",
+                "alt": "GC XS 6744 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gc-xs-6744-c1-links.jpg",
+                "alt": "GC XS 6744 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -4037,6 +4292,23 @@
             ]
           },
           {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gc-xs-6744-c6-front.jpg",
+                "thumb": "img/products/thumbs/gc-xs-6744-c6-front.jpg",
+                "alt": "GC XS 6744 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gc-xs-6744-c6-links.jpg",
+                "alt": "GC XS 6744 C6 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c7",
             "name": "C7",
             "hex": null,
@@ -4069,7 +4341,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24834-gc-xs-6744-c2-success-5904310386463.html"
+        "source": "https://moonlight.pl/de/katalog/24833-gc-xs-6744-c1-success-5904310386456.html"
       },
       {
         "id": "el-xs-6733",
@@ -4789,6 +5061,74 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jr-xs-6714-c1-front.jpg",
+                "thumb": "img/products/thumbs/jr-xs-6714-c1-front.jpg",
+                "alt": "JR XS 6714 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jr-xs-6714-c1-links.jpg",
+                "alt": "JR XS 6714 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jr-xs-6714-c2-front.jpg",
+                "thumb": "img/products/thumbs/jr-xs-6714-c2-front.jpg",
+                "alt": "JR XS 6714 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jr-xs-6714-c2-links.jpg",
+                "alt": "JR XS 6714 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jr-xs-6714-c3-front.jpg",
+                "thumb": "img/products/thumbs/jr-xs-6714-c3-front.jpg",
+                "alt": "JR XS 6714 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jr-xs-6714-c3-links.jpg",
+                "alt": "JR XS 6714 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jr-xs-6714-c4-front.jpg",
+                "thumb": "img/products/thumbs/jr-xs-6714-c4-front.jpg",
+                "alt": "JR XS 6714 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jr-xs-6714-c4-links.jpg",
+                "alt": "JR XS 6714 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c5",
             "name": "C5",
             "hex": null,
@@ -4838,7 +5178,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24729-jr-xs-6714-c5-success-5904310383318.html"
+        "source": "https://moonlight.pl/de/katalog/24725-jr-xs-6714-c1-success-5904310383271.html"
       },
       {
         "id": "js-xs-6715",
@@ -4847,6 +5187,23 @@
         "name": "JS XS 6715",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/js-xs-6715-c1-front.jpg",
+                "thumb": "img/products/thumbs/js-xs-6715-c1-front.jpg",
+                "alt": "JS XS 6715 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/js-xs-6715-c1-links.jpg",
+                "alt": "JS XS 6715 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -4861,6 +5218,23 @@
               {
                 "src": "img/products/js-xs-6715-c2-links.jpg",
                 "alt": "JS XS 6715 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/js-xs-6715-c3-front.jpg",
+                "thumb": "img/products/thumbs/js-xs-6715-c3-front.jpg",
+                "alt": "JS XS 6715 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/js-xs-6715-c3-links.jpg",
+                "alt": "JS XS 6715 C3 – Ansicht links"
               }
             ]
           },
@@ -4931,7 +5305,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24732-js-xs-6715-c2-success-5904310383653.html"
+        "source": "https://moonlight.pl/de/katalog/24731-js-xs-6715-c1-success-5904310383646.html"
       },
       {
         "id": "gln-xs-6731",
@@ -5309,6 +5683,23 @@
               {
                 "src": "img/products/il-cys-6706-c1-links.jpg",
                 "alt": "IL CYS 6706 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/il-cys-6706-c2-front.jpg",
+                "thumb": "img/products/thumbs/il-cys-6706-c2-front.jpg",
+                "alt": "IL CYS 6706 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/il-cys-6706-c2-links.jpg",
+                "alt": "IL CYS 6706 C2 – Ansicht links"
               }
             ]
           },
@@ -5919,6 +6310,23 @@
                 "alt": "HF BIS 6684 C2 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/hf-bis-6684-c3-front.jpg",
+                "thumb": "img/products/thumbs/hf-bis-6684-c3-front.jpg",
+                "alt": "HF BIS 6684 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/hf-bis-6684-c3-links.jpg",
+                "alt": "HF BIS 6684 C3 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -5961,6 +6369,40 @@
                 "alt": "GS MGS 6707 C1 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gs-mgs-6707-c2-front.jpg",
+                "thumb": "img/products/thumbs/gs-mgs-6707-c2-front.jpg",
+                "alt": "GS MGS 6707 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gs-mgs-6707-c2-links.jpg",
+                "alt": "GS MGS 6707 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gs-mgs-6707-c3-front.jpg",
+                "thumb": "img/products/thumbs/gs-mgs-6707-c3-front.jpg",
+                "alt": "GS MGS 6707 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gs-mgs-6707-c3-links.jpg",
+                "alt": "GS MGS 6707 C3 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -6001,6 +6443,23 @@
               {
                 "src": "img/products/ixf-ybs-6638-c1-links.jpg",
                 "alt": "IXF YBS 6638 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ixf-ybs-6638-c2-front.jpg",
+                "thumb": "img/products/thumbs/ixf-ybs-6638-c2-front.jpg",
+                "alt": "IXF YBS 6638 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ixf-ybs-6638-c2-links.jpg",
+                "alt": "IXF YBS 6638 C2 – Ansicht links"
               }
             ]
           },
@@ -6199,6 +6658,40 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/itf-ybs-6633-c1-front.jpg",
+                "thumb": "img/products/thumbs/itf-ybs-6633-c1-front.jpg",
+                "alt": "ITF YBS 6633 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/itf-ybs-6633-c1-links.jpg",
+                "alt": "ITF YBS 6633 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/itf-ybs-6633-c2-front.jpg",
+                "thumb": "img/products/thumbs/itf-ybs-6633-c2-front.jpg",
+                "alt": "ITF YBS 6633 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/itf-ybs-6633-c2-links.jpg",
+                "alt": "ITF YBS 6633 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -6231,7 +6724,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24600-itf-ybs-6633-c3-success-5904310378765.html"
+        "source": "https://moonlight.pl/de/katalog/24598-itf-ybs-6633-c1-success-5904310378741.html"
       },
       {
         "id": "ivf-ybs-6634",
@@ -6240,6 +6733,23 @@
         "name": "IVF YBS 6634",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ivf-ybs-6634-c1-front.jpg",
+                "thumb": "img/products/thumbs/ivf-ybs-6634-c1-front.jpg",
+                "alt": "IVF YBS 6634 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ivf-ybs-6634-c1-links.jpg",
+                "alt": "IVF YBS 6634 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -6290,7 +6800,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24602-ivf-ybs-6634-c2-success-5904310378789.html"
+        "source": "https://moonlight.pl/de/katalog/24601-ivf-ybs-6634-c1-success-5904310378772.html"
       },
       {
         "id": "iwf-ybs-6635",
@@ -6299,6 +6809,23 @@
         "name": "IWF YBS 6635",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/iwf-ybs-6635-c1-front.jpg",
+                "thumb": "img/products/thumbs/iwf-ybs-6635-c1-front.jpg",
+                "alt": "IWF YBS 6635 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/iwf-ybs-6635-c1-links.jpg",
+                "alt": "IWF YBS 6635 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -6349,7 +6876,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24605-iwf-ybs-6635-c2-success-5904310378819.html"
+        "source": "https://moonlight.pl/de/katalog/24604-iwf-ybs-6635-c1-success-5904310378802.html"
       },
       {
         "id": "izf-ybs-6636",
@@ -6389,6 +6916,23 @@
               {
                 "src": "img/products/izf-ybs-6636-c2-links.jpg",
                 "alt": "IZF YBS 6636 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/izf-ybs-6636-c3-front.jpg",
+                "thumb": "img/products/thumbs/izf-ybs-6636-c3-front.jpg",
+                "alt": "IZF YBS 6636 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/izf-ybs-6636-c3-links.jpg",
+                "alt": "IZF YBS 6636 C3 – Ansicht links"
               }
             ]
           }
@@ -6431,6 +6975,40 @@
               {
                 "src": "img/products/jg-mts-6665-c1-links.jpg",
                 "alt": "JG MTS 6665 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jg-mts-6665-c2-front.jpg",
+                "thumb": "img/products/thumbs/jg-mts-6665-c2-front.jpg",
+                "alt": "JG MTS 6665 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jg-mts-6665-c2-links.jpg",
+                "alt": "JG MTS 6665 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jg-mts-6665-c3-front.jpg",
+                "thumb": "img/products/thumbs/jg-mts-6665-c3-front.jpg",
+                "alt": "JG MTS 6665 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jg-mts-6665-c3-links.jpg",
+                "alt": "JG MTS 6665 C3 – Ansicht links"
               }
             ]
           }
@@ -6832,6 +7410,23 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/bj-xs-6700-c1-front.jpg",
+                "thumb": "img/products/thumbs/bj-xs-6700-c1-front.jpg",
+                "alt": "BJ XS 6700 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/bj-xs-6700-c1-links.jpg",
+                "alt": "BJ XS 6700 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c2",
             "name": "C2",
             "hex": null,
@@ -6983,7 +7578,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24535-bj-xs-6700-c2-success-5904310382410.html"
+        "source": "https://moonlight.pl/de/katalog/24534-bj-xs-6700-c1-success-5904310382403.html"
       },
       {
         "id": "cz-xs-6701",
@@ -7010,6 +7605,23 @@
             ]
           },
           {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cz-xs-6701-c2-front.jpg",
+                "thumb": "img/products/thumbs/cz-xs-6701-c2-front.jpg",
+                "alt": "CZ XS 6701 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cz-xs-6701-c2-links.jpg",
+                "alt": "CZ XS 6701 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -7023,6 +7635,23 @@
               {
                 "src": "img/products/cz-xs-6701-c3-links.jpg",
                 "alt": "CZ XS 6701 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cz-xs-6701-c4-front.jpg",
+                "thumb": "img/products/thumbs/cz-xs-6701-c4-front.jpg",
+                "alt": "CZ XS 6701 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cz-xs-6701-c4-links.jpg",
+                "alt": "CZ XS 6701 C4 – Ansicht links"
               }
             ]
           },
@@ -7078,6 +7707,23 @@
             ]
           },
           {
+            "key": "c8",
+            "name": "C8",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cz-xs-6701-c8-front.jpg",
+                "thumb": "img/products/thumbs/cz-xs-6701-c8-front.jpg",
+                "alt": "CZ XS 6701 C8 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cz-xs-6701-c8-links.jpg",
+                "alt": "CZ XS 6701 C8 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c9",
             "name": "C9",
             "hex": null,
@@ -7123,7 +7769,7 @@
             "key": "c1",
             "name": "C1",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/as-xs-6702-c1-front.jpg",
@@ -7272,6 +7918,23 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dd-xs-6704-c1-front.jpg",
+                "thumb": "img/products/thumbs/dd-xs-6704-c1-front.jpg",
+                "alt": "DD XS 6704 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dd-xs-6704-c1-links.jpg",
+                "alt": "DD XS 6704 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c2",
             "name": "C2",
             "hex": null,
@@ -7372,7 +8035,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24500-dd-xs-6704-c2-success-5904310382656.html"
+        "source": "https://moonlight.pl/de/katalog/24499-dd-xs-6704-c1-success-5904310382649.html"
       },
       {
         "id": "ih-xs-6699",
@@ -7381,6 +8044,23 @@
         "name": "IH XS 6699",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ih-xs-6699-c1-front.jpg",
+                "thumb": "img/products/thumbs/ih-xs-6699-c1-front.jpg",
+                "alt": "IH XS 6699 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ih-xs-6699-c1-links.jpg",
+                "alt": "IH XS 6699 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -7448,7 +8128,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24490-ih-xs-6699-c2-success-5904310382373.html"
+        "source": "https://moonlight.pl/de/katalog/24489-ih-xs-6699-c1-success-5904310382366.html"
       },
       {
         "id": "bb-xs-6694",
@@ -7729,6 +8409,23 @@
             ]
           },
           {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cw-xs-6687-c3-front.jpg",
+                "thumb": "img/products/thumbs/cw-xs-6687-c3-front.jpg",
+                "alt": "CW XS 6687 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cw-xs-6687-c3-links.jpg",
+                "alt": "CW XS 6687 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c4",
             "name": "C4",
             "hex": null,
@@ -7776,6 +8473,23 @@
               {
                 "src": "img/products/cw-xs-6687-c6-links.jpg",
                 "alt": "CW XS 6687 C6 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c7",
+            "name": "C7",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cw-xs-6687-c7-front.jpg",
+                "thumb": "img/products/thumbs/cw-xs-6687-c7-front.jpg",
+                "alt": "CW XS 6687 C7 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cw-xs-6687-c7-links.jpg",
+                "alt": "CW XS 6687 C7 – Ansicht links"
               }
             ]
           },
@@ -8042,6 +8756,23 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/bt-xs-6686-c1-front.jpg",
+                "thumb": "img/products/thumbs/bt-xs-6686-c1-front.jpg",
+                "alt": "BT XS 6686 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/bt-xs-6686-c1-links.jpg",
+                "alt": "BT XS 6686 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c2",
             "name": "C2",
             "hex": null,
@@ -8072,6 +8803,23 @@
               {
                 "src": "img/products/bt-xs-6686-c3-links.jpg",
                 "alt": "BT XS 6686 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/bt-xs-6686-c4-front.jpg",
+                "thumb": "img/products/thumbs/bt-xs-6686-c4-front.jpg",
+                "alt": "BT XS 6686 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/bt-xs-6686-c4-links.jpg",
+                "alt": "BT XS 6686 C4 – Ansicht links"
               }
             ]
           },
@@ -8108,7 +8856,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24455-bt-xs-6686-c2-success-5904310381772.html"
+        "source": "https://moonlight.pl/de/katalog/24454-bt-xs-6686-c1-success-5904310381765.html"
       },
       {
         "id": "gn-xs-6643",
@@ -8338,6 +9086,23 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c1-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c1-front.jpg",
+                "alt": "EH XS 6668 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c1-links.jpg",
+                "alt": "EH XS 6668 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c2",
             "name": "C2",
             "hex": null,
@@ -8358,7 +9123,7 @@
             "key": "c3",
             "name": "C3",
             "hex": null,
-            "stock": "in",
+            "stock": "out",
             "photos": [
               {
                 "src": "img/products/eh-xs-6668-c3-front.jpg",
@@ -8368,6 +9133,108 @@
               {
                 "src": "img/products/eh-xs-6668-c3-links.jpg",
                 "alt": "EH XS 6668 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c4-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c4-front.jpg",
+                "alt": "EH XS 6668 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c4-links.jpg",
+                "alt": "EH XS 6668 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c5-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c5-front.jpg",
+                "alt": "EH XS 6668 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c5-links.jpg",
+                "alt": "EH XS 6668 C5 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c6-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c6-front.jpg",
+                "alt": "EH XS 6668 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c6-links.jpg",
+                "alt": "EH XS 6668 C6 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c7",
+            "name": "C7",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c7-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c7-front.jpg",
+                "alt": "EH XS 6668 C7 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c7-links.jpg",
+                "alt": "EH XS 6668 C7 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c8",
+            "name": "C8",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c8-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c8-front.jpg",
+                "alt": "EH XS 6668 C8 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c8-links.jpg",
+                "alt": "EH XS 6668 C8 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c9",
+            "name": "C9",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/eh-xs-6668-c9-front.jpg",
+                "thumb": "img/products/thumbs/eh-xs-6668-c9-front.jpg",
+                "alt": "EH XS 6668 C9 – Vorderansicht"
+              },
+              {
+                "src": "img/products/eh-xs-6668-c9-links.jpg",
+                "alt": "EH XS 6668 C9 – Ansicht links"
               }
             ]
           }
@@ -8387,7 +9254,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24436-eh-xs-6668-c2-success-5904310380478.html"
+        "source": "https://moonlight.pl/de/katalog/24435-eh-xs-6668-c1-success-5904310380461.html"
       },
       {
         "id": "bh-xs-6666",
@@ -8617,6 +9484,23 @@
             ]
           },
           {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ih-xs-6646-c2-front.jpg",
+                "thumb": "img/products/thumbs/ih-xs-6646-c2-front.jpg",
+                "alt": "IH XS 6646 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ih-xs-6646-c2-links.jpg",
+                "alt": "IH XS 6646 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -8630,6 +9514,23 @@
               {
                 "src": "img/products/ih-xs-6646-c3-links.jpg",
                 "alt": "IH XS 6646 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ih-xs-6646-c4-front.jpg",
+                "thumb": "img/products/thumbs/ih-xs-6646-c4-front.jpg",
+                "alt": "IH XS 6646 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ih-xs-6646-c4-links.jpg",
+                "alt": "IH XS 6646 C4 – Ansicht links"
               }
             ]
           },
@@ -8693,6 +9594,23 @@
             ]
           },
           {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/cys-6627-c2-front.jpg",
+                "thumb": "img/products/thumbs/cys-6627-c2-front.jpg",
+                "alt": "CYS 6627 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/cys-6627-c2-links.jpg",
+                "alt": "CYS 6627 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c3",
             "name": "C3",
             "hex": null,
@@ -8734,6 +9652,23 @@
         "name": "GKA XS 6675",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gka-xs-6675-c1-front.jpg",
+                "thumb": "img/products/thumbs/gka-xs-6675-c1-front.jpg",
+                "alt": "GKA XS 6675 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gka-xs-6675-c1-links-clip.jpg",
+                "alt": "GKA XS 6675 C1 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -8801,7 +9736,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": true,
-        "source": "https://moonlight.pl/de/katalog/24405-gka-xs-6675-c2-success-5904310381147.html"
+        "source": "https://moonlight.pl/de/katalog/24404-gka-xs-6675-c1-success-5904310381130.html"
       },
       {
         "id": "dza-xs-6672",
@@ -8810,6 +9745,23 @@
         "name": "DZA XS 6672",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dza-xs-6672-c1-front.jpg",
+                "thumb": "img/products/thumbs/dza-xs-6672-c1-front.jpg",
+                "alt": "DZA XS 6672 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dza-xs-6672-c1-links-clip.jpg",
+                "alt": "DZA XS 6672 C1 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -8877,7 +9829,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": true,
-        "source": "https://moonlight.pl/de/katalog/24397-dza-xs-6672-c2-success-5904310381024.html"
+        "source": "https://moonlight.pl/de/katalog/24396-dza-xs-6672-c1-success-5904310381017.html"
       },
       {
         "id": "gpa-xs-6674",
@@ -8886,6 +9838,23 @@
         "name": "GPA XS 6674",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gpa-xs-6674-c1-front.jpg",
+                "thumb": "img/products/thumbs/gpa-xs-6674-c1-front.jpg",
+                "alt": "GPA XS 6674 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gpa-xs-6674-c1-links-clip.jpg",
+                "alt": "GPA XS 6674 C1 – Ansicht links mit Sonnenclip"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -8953,7 +9922,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": true,
-        "source": "https://moonlight.pl/de/katalog/24401-gpa-xs-6674-c2-success-5904310381109.html"
+        "source": "https://moonlight.pl/de/katalog/24400-gpa-xs-6674-c1-success-5904310381093.html"
       },
       {
         "id": "oks-6648",
@@ -9758,6 +10727,23 @@
             ]
           },
           {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/is-xs-6647-c4-front.jpg",
+                "thumb": "img/products/thumbs/is-xs-6647-c4-front.jpg",
+                "alt": "IS XS 6647 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/is-xs-6647-c4-links.jpg",
+                "alt": "IS XS 6647 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c5",
             "name": "C5",
             "hex": null,
@@ -9817,6 +10803,57 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dh-xs-6667-c1-front.jpg",
+                "thumb": "img/products/thumbs/dh-xs-6667-c1-front.jpg",
+                "alt": "DH XS 6667 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dh-xs-6667-c1-links.jpg",
+                "alt": "DH XS 6667 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dh-xs-6667-c2-front.jpg",
+                "thumb": "img/products/thumbs/dh-xs-6667-c2-front.jpg",
+                "alt": "DH XS 6667 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dh-xs-6667-c2-links.jpg",
+                "alt": "DH XS 6667 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dh-xs-6667-c3-front.jpg",
+                "thumb": "img/products/thumbs/dh-xs-6667-c3-front.jpg",
+                "alt": "DH XS 6667 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dh-xs-6667-c3-links.jpg",
+                "alt": "DH XS 6667 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c4",
             "name": "C4",
             "hex": null,
@@ -9849,6 +10886,23 @@
                 "alt": "DH XS 6667 C5 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c6",
+            "name": "C6",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/dh-xs-6667-c6-front.jpg",
+                "thumb": "img/products/thumbs/dh-xs-6667-c6-front.jpg",
+                "alt": "DH XS 6667 C6 – Vorderansicht"
+              },
+              {
+                "src": "img/products/dh-xs-6667-c6-links.jpg",
+                "alt": "DH XS 6667 C6 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -9866,7 +10920,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24334-dh-xs-6667-c4-success-5904310380430.html"
+        "source": "https://moonlight.pl/de/katalog/24331-dh-xs-6667-c1-success-5904310380409.html"
       },
       {
         "id": "ad-xs-6644",
@@ -9875,6 +10929,40 @@
         "name": "AD XS 6644",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ad-xs-6644-c1-front.jpg",
+                "thumb": "img/products/thumbs/ad-xs-6644-c1-front.jpg",
+                "alt": "AD XS 6644 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ad-xs-6644-c1-links.jpg",
+                "alt": "AD XS 6644 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ad-xs-6644-c2-front.jpg",
+                "thumb": "img/products/thumbs/ad-xs-6644-c2-front.jpg",
+                "alt": "AD XS 6644 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ad-xs-6644-c2-links.jpg",
+                "alt": "AD XS 6644 C2 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c3",
             "name": "C3",
@@ -9889,6 +10977,23 @@
               {
                 "src": "img/products/ad-xs-6644-c3-links.jpg",
                 "alt": "AD XS 6644 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ad-xs-6644-c4-front.jpg",
+                "thumb": "img/products/thumbs/ad-xs-6644-c4-front.jpg",
+                "alt": "AD XS 6644 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ad-xs-6644-c4-links.jpg",
+                "alt": "AD XS 6644 C4 – Ansicht links"
               }
             ]
           }
@@ -9908,7 +11013,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24323-ad-xs-6644-c3-success-5904310379151.html"
+        "source": "https://moonlight.pl/de/katalog/24321-ad-xs-6644-c1-success-5904310379137.html"
       },
       {
         "id": "ef-xs-6642",
@@ -9917,6 +11022,23 @@
         "name": "EF XS 6642",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ef-xs-6642-c1-front.jpg",
+                "thumb": "img/products/thumbs/ef-xs-6642-c1-front.jpg",
+                "alt": "EF XS 6642 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ef-xs-6642-c1-links.jpg",
+                "alt": "EF XS 6642 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -9931,6 +11053,23 @@
               {
                 "src": "img/products/ef-xs-6642-c2-links.jpg",
                 "alt": "EF XS 6642 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ef-xs-6642-c3-front.jpg",
+                "thumb": "img/products/thumbs/ef-xs-6642-c3-front.jpg",
+                "alt": "EF XS 6642 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ef-xs-6642-c3-links.jpg",
+                "alt": "EF XS 6642 C3 – Ansicht links"
               }
             ]
           },
@@ -9950,6 +11089,23 @@
                 "alt": "EF XS 6642 C4 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ef-xs-6642-c5-front.jpg",
+                "thumb": "img/products/thumbs/ef-xs-6642-c5-front.jpg",
+                "alt": "EF XS 6642 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ef-xs-6642-c5-links.jpg",
+                "alt": "EF XS 6642 C5 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -9967,7 +11123,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24317-ef-xs-6642-c2-success-5904310379045.html"
+        "source": "https://moonlight.pl/de/katalog/24316-ef-xs-6642-c1-success-5904310379038.html"
       },
       {
         "id": "at-xs-6640",
@@ -9976,6 +11132,23 @@
         "name": "AT XS 6640",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/at-xs-6640-c1-front.jpg",
+                "thumb": "img/products/thumbs/at-xs-6640-c1-front.jpg",
+                "alt": "AT XS 6640 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/at-xs-6640-c1-links.jpg",
+                "alt": "AT XS 6640 C1 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c2",
             "name": "C2",
@@ -10026,7 +11199,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24314-at-xs-6640-c2-success-5904310378963.html"
+        "source": "https://moonlight.pl/de/katalog/24313-at-xs-6640-c1-success-5904310378956.html"
       },
       {
         "id": "gp-xs-6693",
@@ -10035,6 +11208,40 @@
         "name": "GP XS 6693",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gp-xs-6693-c1-front.jpg",
+                "thumb": "img/products/thumbs/gp-xs-6693-c1-front.jpg",
+                "alt": "GP XS 6693 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gp-xs-6693-c1-links.jpg",
+                "alt": "GP XS 6693 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gp-xs-6693-c2-front.jpg",
+                "thumb": "img/products/thumbs/gp-xs-6693-c2-front.jpg",
+                "alt": "GP XS 6693 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gp-xs-6693-c2-links.jpg",
+                "alt": "GP XS 6693 C2 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c3",
             "name": "C3",
@@ -10085,7 +11292,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24233-gp-xs-6693-c3-success-5904310382144.html"
+        "source": "https://moonlight.pl/de/katalog/24231-gp-xs-6693-c1-success-5904310382120.html"
       },
       {
         "id": "gn-xs-6697",
@@ -10108,6 +11315,23 @@
               {
                 "src": "img/products/gn-xs-6697-c1-links.jpg",
                 "alt": "GN XS 6697 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gn-xs-6697-c2-front.jpg",
+                "thumb": "img/products/thumbs/gn-xs-6697-c2-front.jpg",
+                "alt": "GN XS 6697 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gn-xs-6697-c2-links.jpg",
+                "alt": "GN XS 6697 C2 – Ansicht links"
               }
             ]
           },
@@ -10169,6 +11393,40 @@
                 "alt": "GR XS 6698 C1 – Ansicht links"
               }
             ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gr-xs-6698-c2-front.jpg",
+                "thumb": "img/products/thumbs/gr-xs-6698-c2-front.jpg",
+                "alt": "GR XS 6698 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gr-xs-6698-c2-links.jpg",
+                "alt": "GR XS 6698 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gr-xs-6698-c3-front.jpg",
+                "thumb": "img/products/thumbs/gr-xs-6698-c3-front.jpg",
+                "alt": "GR XS 6698 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gr-xs-6698-c3-links.jpg",
+                "alt": "GR XS 6698 C3 – Ansicht links"
+              }
+            ]
           }
         ],
         "photoFit": {
@@ -10196,6 +11454,57 @@
         "shape": null,
         "colors": [
           {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gk-xs-6685-c1-front.jpg",
+                "thumb": "img/products/thumbs/gk-xs-6685-c1-front.jpg",
+                "alt": "GK XS 6685 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gk-xs-6685-c1-links.jpg",
+                "alt": "GK XS 6685 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gk-xs-6685-c2-front.jpg",
+                "thumb": "img/products/thumbs/gk-xs-6685-c2-front.jpg",
+                "alt": "GK XS 6685 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gk-xs-6685-c2-links.jpg",
+                "alt": "GK XS 6685 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gk-xs-6685-c3-front.jpg",
+                "thumb": "img/products/thumbs/gk-xs-6685-c3-front.jpg",
+                "alt": "GK XS 6685 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gk-xs-6685-c3-links.jpg",
+                "alt": "GK XS 6685 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
             "key": "c4",
             "name": "C4",
             "hex": null,
@@ -10209,6 +11518,23 @@
               {
                 "src": "img/products/gk-xs-6685-c4-links.jpg",
                 "alt": "GK XS 6685 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/gk-xs-6685-c5-front.jpg",
+                "thumb": "img/products/thumbs/gk-xs-6685-c5-front.jpg",
+                "alt": "GK XS 6685 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/gk-xs-6685-c5-links.jpg",
+                "alt": "GK XS 6685 C5 – Ansicht links"
               }
             ]
           }
@@ -10228,7 +11554,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24226-gk-xs-6685-c4-success-5904310381741.html"
+        "source": "https://moonlight.pl/de/katalog/24223-gk-xs-6685-c1-success-5904310381710.html"
       },
       {
         "id": "ez-xs-6692",
@@ -10237,6 +11563,40 @@
         "name": "EZ XS 6692",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ez-xs-6692-c1-front.jpg",
+                "thumb": "img/products/thumbs/ez-xs-6692-c1-front.jpg",
+                "alt": "EZ XS 6692 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ez-xs-6692-c1-links.jpg",
+                "alt": "EZ XS 6692 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ez-xs-6692-c2-front.jpg",
+                "thumb": "img/products/thumbs/ez-xs-6692-c2-front.jpg",
+                "alt": "EZ XS 6692 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ez-xs-6692-c2-links.jpg",
+                "alt": "EZ XS 6692 C2 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c3",
             "name": "C3",
@@ -10270,7 +11630,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24230-ez-xs-6692-c3-success-5904310382113.html"
+        "source": "https://moonlight.pl/de/katalog/24228-ez-xs-6692-c1-success-5904310382090.html"
       },
       {
         "id": "jd-xs-6658",
@@ -10279,6 +11639,40 @@
         "name": "JD XS 6658",
         "shape": null,
         "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jd-xs-6658-c1-front.jpg",
+                "thumb": "img/products/thumbs/jd-xs-6658-c1-front.jpg",
+                "alt": "JD XS 6658 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jd-xs-6658-c1-links.jpg",
+                "alt": "JD XS 6658 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jd-xs-6658-c2-front.jpg",
+                "thumb": "img/products/thumbs/jd-xs-6658-c2-front.jpg",
+                "alt": "JD XS 6658 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jd-xs-6658-c2-links.jpg",
+                "alt": "JD XS 6658 C2 – Ansicht links"
+              }
+            ]
+          },
           {
             "key": "c3",
             "name": "C3",
@@ -10312,7 +11706,7 @@
         "isNew": false,
         "sun": false,
         "clipOn": false,
-        "source": "https://moonlight.pl/de/katalog/24180-jd-xs-6658-c3-success-5904310380089.html"
+        "source": "https://moonlight.pl/de/katalog/24178-jd-xs-6658-c1-success-5904310380065.html"
       },
       {
         "id": "jc-xs-6657",
@@ -10335,6 +11729,40 @@
               {
                 "src": "img/products/jc-xs-6657-c1-links.jpg",
                 "alt": "JC XS 6657 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jc-xs-6657-c2-front.jpg",
+                "thumb": "img/products/thumbs/jc-xs-6657-c2-front.jpg",
+                "alt": "JC XS 6657 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jc-xs-6657-c2-links.jpg",
+                "alt": "JC XS 6657 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/jc-xs-6657-c3-front.jpg",
+                "thumb": "img/products/thumbs/jc-xs-6657-c3-front.jpg",
+                "alt": "JC XS 6657 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/jc-xs-6657-c3-links.jpg",
+                "alt": "JC XS 6657 C3 – Ansicht links"
               }
             ]
           }
@@ -10377,6 +11805,23 @@
               {
                 "src": "img/products/ys-5884-c1-links.jpg",
                 "alt": "YS 5884 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "out",
+            "photos": [
+              {
+                "src": "img/products/ys-5884-c2-front.jpg",
+                "thumb": "img/products/thumbs/ys-5884-c2-front.jpg",
+                "alt": "YS 5884 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/ys-5884-c2-links.jpg",
+                "alt": "YS 5884 C2 – Ansicht links"
               }
             ]
           },

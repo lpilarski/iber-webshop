@@ -389,12 +389,34 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
     'IH XS 6646', 'CYS 6627', 'GKA XS 6675', 'DZA XS 6672', 'GPA XS 6674', 'OKS 6648', 'OKS 6650', 'OKS 6651', 'OKS 6652', 'OKS 6655',
     'OKS 6671', 'OKS 6654', 'OKS 6653', 'IS XS 6647', 'DH XS 6667', 'AD XS 6644', 'EF XS 6642', 'AT XS 6640', 'GP XS 6693', 'GN XS 6697',
     'GR XS 6698', 'GK XS 6685', 'EZ XS 6692', 'JD XS 6658', 'JC XS 6657', 'YS 5884']);
-  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 432);
-  // SUCCESS-3: only the colours in stock, so BJ XS 6700 starts at C2 and has 8 colours
-  assert.deepEqual(S.findProduct(D.PRODUCTS, 'bj-xs-6700').colors.map((c) => c.name), ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
-  // the site lists only the colours in stock: XS 6724 starts at C2, CZ XS 6741 has no C8; up to 9 colours (EI XS 7576)
-  assert.deepEqual(S.findProduct(D.PRODUCTS, 'xs-6724').colors.map((c) => c.name), ['C2', 'C3']);
-  assert.deepEqual(S.findProduct(D.PRODUCTS, 'cz-xs-6741').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C9']);
+  // SUCCESS-4 (FILIP 2026-12-04 19:29, 20:22, 20:25 "Tylko te 87"): 432 colours of the "verfugbar" list + the 85 colours of the same
+  // models that moonlight.pl lists only without that filter
+  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 517);
+  // SUCCESS-3 had only the colours in stock (BJ XS 6700 from C2, XS 6724 from C2, CZ XS 6741 without C8); SUCCESS-4 adds the others as
+  // "nicht verfuegbar" (stock 'out') and a model starts on its first colour that can be ordered
+  const names = (id, want) => S.findProduct(D.PRODUCTS, id).colors.filter((c) => (want === 'out') === (c.stock === 'out')).map((c) => c.name);
+  assert.deepEqual(names('bj-xs-6700', 'in'), ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
+  assert.deepEqual(names('bj-xs-6700', 'out'), ['C1']);
+  assert.equal(S.firstAvailableColor(S.findProduct(D.PRODUCTS, 'bj-xs-6700')).name, 'C2');
+  assert.deepEqual(names('xs-6724', 'in'), ['C2', 'C3']);
+  assert.deepEqual(names('cz-xs-6741', 'in'), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C9']);
+  assert.deepEqual(S.findProduct(D.PRODUCTS, 'cz-xs-6741').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
+  // exactly these Success colours are "nicht verfuegbar": the 85 added + AS XS 6702 C1 and EH XS 6668 C3, which were on the list at
+  // SUCCESS-3 and are off it since (agents/chat/artefakty/SUCCESS-4/run/split2.out)
+  const outColours = success.flatMap((p) => p.colors.filter((c) => c.stock === 'out').map((c) => p.id + '/' + c.key));
+  assert.equal(outColours.length, 87);
+  assert.deepEqual(success.filter((p) => p.colors.some((c) => c.stock === 'out')).length, 47);
+  assert.deepEqual(outColours.filter((x) => /^(as-xs-6702|eh-xs-6668)\//.test(x)),
+    ['as-xs-6702/c1', 'eh-xs-6668/c1', 'eh-xs-6668/c3', 'eh-xs-6668/c4', 'eh-xs-6668/c5', 'eh-xs-6668/c6', 'eh-xs-6668/c7', 'eh-xs-6668/c8', 'eh-xs-6668/c9']);
+  assert.deepEqual(names('eh-xs-6668', 'in'), ['C2']);
+  assert.deepEqual(outColours.filter((x) => /^(hfb-cys-6753|gf-rbs-6758|ys-5884|jr-xs-6714)\//.test(x)),
+    ['hfb-cys-6753/c1', 'hfb-cys-6753/c2', 'gf-rbs-6758/c3', 'jr-xs-6714/c1', 'jr-xs-6714/c2', 'jr-xs-6714/c3', 'jr-xs-6714/c4', 'ys-5884/c2']);
+  // every Success model still has a colour that can be ordered (none is gone as a whole), and it starts on it
+  for (const p of success) {
+    const first = S.firstAvailableColor(p);
+    assert.notEqual(first.stock, 'out', p.id + ' has a colour in stock');
+    assert.equal(first, p.colors.find((c) => c.stock !== 'out'), p.id + ' starts on its first orderable colour');
+  }
   assert.equal(S.findProduct(D.PRODUCTS, 'ei-xs-7576').colors.length, 9);
   assert.deepEqual(S.findProduct(D.PRODUCTS, 'jz-jo-6749').colors.map((c) => c.name), ['C1', 'C2', 'C3', 'C4', 'C5']);
   assert.ok(!D.PRODUCTS.some((p) => /^sx-/.test(p.id)), 'demo SX models are gone');
