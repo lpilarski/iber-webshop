@@ -1115,6 +1115,61 @@ test('thumbnails are used by tiles, the Neu strip, swatches and cart lines; the 
     'picture(product)', 'picture(own[0])', 'picture(p)', 'picture(p, color.key)']);
 });
 
+test('clip slide (CLIP-2, FILIP 2026-12-04 21:26/21:27): every clip-on tile slides to the clip photo of its colour, on a computer on hover, on a phone every 3 s', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  // data: all 73 clip-on models of the three brands, nothing else
+  const clipOn = D.PRODUCTS.filter((p) => p.clipOn);
+  assert.equal(clipOn.length, 73);
+  for (const p of D.PRODUCTS) {
+    const photo = S.clipSlidePhoto(p);
+    if (!p.clipOn) { assert.equal(photo, null, p.id); continue; }
+    assert.equal(photo, S.firstAvailableColor(p).photos[1], p.id + ': the clip photo of the colour the tile shows');
+    assert.match(photo.src, /-clip\.jpg$/, p.id);
+    assert.ok(photo.thumb, p.id + ': with a thumbnail');
+  }
+  assert.deepEqual([...new Set(clipOn.map((p) => p.collection))].sort(), ['bergman', 'moloka', 'success']);
+  // a clip-on model whose first colours are out slides to the clip photo of its first orderable one; no thumbnail = no slide
+  const ph = (n) => ({ src: n + '.jpg', thumb: 't/' + n + '.jpg' });
+  const fake = { clipOn: true, colors: [{ stock: 'out', photos: [ph('a'), ph('a-clip')] }, { stock: 'in', photos: [ph('b'), ph('b-clip')] }] };
+  assert.equal(S.clipSlidePhoto(fake).src, 'b-clip.jpg');
+  assert.equal(S.clipSlidePhoto({ clipOn: true, colors: [{ stock: 'in', photos: [ph('c'), { src: 'c-clip.jpg' }] }] }), null);
+  assert.equal(S.clipSlidePhoto({ clipOn: true, colors: [{ stock: 'in', hex: '#000' }] }), null);
+
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
+  // the tile: a second photo (thumbnail, same scale, not lazy, hidden from a screen reader) only for a clip-on model
+  assert.match(app, /var clip = S\.clipSlidePhoto\(product\);/);
+  assert.match(app, /'<a class="tile__img' \+ \(clip \? ' tile__img--clip' : ''\) \+ '"/);
+  assert.match(app, /picture\(product\) \+ \(clip \? clipPhoto\(product, clip\) : ''\)/);
+  const clipImg = app.slice(app.indexOf('function clipPhoto('), app.indexOf('var clipSlides'));
+  assert.match(clipImg, /class="frame photo photo--clip" src="' \+ esc\(thumbSrc\(photo\)\)/);
+  assert.match(clipImg, /alt="" aria-hidden="true"' \+\s+scaleAttr\(product, 4 \/ 3, true\)/);
+  assert.doesNotMatch(clipImg, /loading=/);
+  // the phone: ONE timer of 3 s for all tiles on screen, stopped with none on screen or a hidden page, a fresh start on every render
+  assert.equal((app.match(/setInterval\(/g) || []).length, 1);
+  assert.match(app, /clipSlides\.timer = setInterval\(clipTick, 3000\)/);
+  assert.match(app, /var run = clipSlides\.visible\.length > 0 && !document\.hidden;/);
+  assert.match(app, /if \(clipSlides\.io\) clipSlides\.io\.disconnect\(\);/);
+  assert.match(app, /if \(!matchMedia\('\(hover: none\)'\)\.matches \|\| matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+  assert.match(app, /document\.addEventListener\('visibilitychange', clipTimer\);/);
+  assert.equal((app.match(/startClipSlides\(\);/g) || []).length, 2, 'after every route and every feed render (search)');
+  assert.match(app, /matchMedia\('\(hover: hover\) and \(prefers-reduced-motion: no-preference\)'\)/);
+
+  const css = fs.readFileSync(path.join(__dirname, '..', 'app', 'css', 'app.css'), 'utf8');
+  const base = css.slice(0, css.indexOf('@media'));
+  assert.match(base, /\.tile__img:hover \.frame:not\(\.photo--clip\) \{ transform: scale\(1\.04\); \}/);
+  assert.match(base, /\.tile__img--clip > \.photo \{ grid-area: 1 \/ 1; \}/);
+  assert.match(base, /\.tile__img \.frame \{ width: 100%; transition: transform \.4s ease, translate \.4s ease; \}/);
+  // "translate", not transform: a photo's own "scale" (FOTO-2, below 1 for Bergman and Success) would shrink a transform's distance
+  // and the frame sliding out drops the hover zoom, or 1.04 of it would stay in the tile (seen on Moloka, scale 1)
+  assert.deepEqual(base.slice(base.indexOf('.tile__img--clip > .photo {'), base.indexOf('.tile__meta {')).match(/transform[^;]*;/g), ['transform: none;']);
+  assert.match(base, /\.tile__img--clip > \.photo--clip \{ translate: calc\(100% \+ 18px\) 0; \}/);
+  assert.match(base, /\.tile__img--clip\.is-clip > \.photo:not\(\.photo--clip\),\n\.hover-clip \.tile__img--clip:hover > \.photo:not\(\.photo--clip\) \{ translate: calc\(-100% - 18px\) 0; transform: none; \}/);
+  assert.match(base, /\.tile__img--clip\.is-clip > \.photo--clip,\n\.hover-clip \.tile__img--clip:hover > \.photo--clip \{ translate: none; \}/);
+  // the slide distance = the tile padding
+  assert.match(base, /\.tile__img \{[^}]*padding: 18px;/);
+});
+
 test('photo counter (SWIPE-1, text P28 FILIP 14:59): "1 / 2" on the product gallery, nothing for a single photo', () => {
   assert.equal(S.photoCounter(0, 2), '1 / 2');
   assert.equal(S.photoCounter(1, 2), '2 / 2');

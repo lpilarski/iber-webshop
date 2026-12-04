@@ -36,6 +36,14 @@
     return product.colors[0];
   }
 
+  // CLIP-2 (FILIP 2026-12-04 21:26/21:27): the photo a clip-on model's tile slides to = the clip photo of the colour the tile
+  // shows (its second photo, with a thumbnail from tools/import-brand.cjs); null for every other model (the tile stays still)
+  function clipSlidePhoto(product) {
+    if (!product.clipOn) return null;
+    var photos = firstAvailableColor(product).photos || [];
+    return photos[1] && photos[1].thumb ? photos[1] : null;
+  }
+
   // Returns a new cart; the same model in the same colour is merged into one line.
   function cartAdd(cart, item) {
     var qty = Math.max(1, Math.floor(item.qty || 1));
@@ -511,6 +519,7 @@
     findProduct: findProduct,
     findColor: findColor,
     firstAvailableColor: firstAvailableColor,
+    clipSlidePhoto: clipSlidePhoto,
     cartAdd: cartAdd,
     cartSetQty: cartSetQty,
     cartCount: cartCount,

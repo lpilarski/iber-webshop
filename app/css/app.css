@@ -200,8 +200,21 @@ svg { display: block; }
   position: relative;
   overflow: hidden;
 }
-.tile__img .frame { width: 100%; transition: transform .4s ease; }
-.tile__img:hover .frame { transform: scale(1.04); }
+.tile__img .frame { width: 100%; transition: transform .4s ease, translate .4s ease; }
+.tile__img:hover .frame:not(.photo--clip) { transform: scale(1.04); }
+/* CLIP-2 (FILIP 2026-12-04 21:26/21:27): a clip-on tile slides from the frame to its clip photo - on a computer while the pointer
+   is on it, on a phone every 3 s (.is-clip, app.js clip slides); both photos in the same grid cell, the clip photo waiting just
+   past the right edge (100% + the tile padding), clipped by the tile. The photos move themselves, not a box around them: a moved
+   box would be a layer of its own and the photos' multiply into the tile tone would show their white studio background.
+   "translate", not transform: the photo's own "scale" (FOTO-2) would shrink a transform's distance too and let the waiting
+   photo peek into the tile; the frame leaving the tile drops the hover zoom (1.04) for the same reason. .hover-clip on <html> = a pointer that hovers, no reduced motion (set by app.js: the media queries
+   here are all width queries) */
+.tile__img--clip > .photo { grid-area: 1 / 1; }
+.tile__img--clip > .photo--clip { translate: calc(100% + 18px) 0; }
+.tile__img--clip.is-clip > .photo:not(.photo--clip),
+.hover-clip .tile__img--clip:hover > .photo:not(.photo--clip) { translate: calc(-100% - 18px) 0; transform: none; }
+.tile__img--clip.is-clip > .photo--clip,
+.hover-clip .tile__img--clip:hover > .photo--clip { translate: none; }
 .tile__meta { display: block; padding: 8px 4px 0; text-align: center; } /* LOSOWO-1: names centred (FILIP 17:12) */
 .tile__name { display: block; font-size: 14px; font-weight: 500; }
 .tile__colors { font-size: 12px; font-weight: 300; white-space: nowrap; } /* FARBEN-1: "- 3 Farben" smaller and light (FILIP 19:19), after the name */

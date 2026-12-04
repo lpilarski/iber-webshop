@@ -176,10 +176,11 @@
   function tile(product, index, withColors, ratio) {
     var fav = state.favs.indexOf(product.id) >= 0;
     var colors = withColors ? S.colorCountLabel(product) : '';
+    var clip = S.clipSlidePhoto(product);
     return (
       '<article class="tile">' +
-      '<a class="tile__img" href="#/p/' + product.id + '" style="aspect-ratio:' + ratio +
-      ';background:' + TONES[index % TONES.length] + '">' + picture(product) +
+      '<a class="tile__img' + (clip ? ' tile__img--clip' : '') + '" href="#/p/' + product.id + '" style="aspect-ratio:' + ratio +
+      ';background:' + TONES[index % TONES.length] + '">' + picture(product) + (clip ? clipPhoto(product, clip) : '') +
       badges(product) + '</a>' +
       '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + product.id + '" aria-label="Merken">' + heartSvg(fav) + '</button>' +
       '<a class="tile__meta" href="#/p/' + product.id + '">' +
@@ -189,6 +190,54 @@
       '</a></article>'
     );
   }
+
+  // CLIP-2 (FILIP 2026-12-04 21:26/21:27): the clip photo a clip-on tile slides to, waiting beside the tile (app.css); same scale as
+  // the first photo. Not lazy: off to the side it is clipped away, so a lazy image would only start loading when it slides in.
+  // The link's first photo already names the model, so this one is decoration for a screen reader
+  function clipPhoto(product, photo) {
+    return '<img class="frame photo photo--clip" src="' + esc(thumbSrc(photo)) + '" alt="" aria-hidden="true"' +
+      scaleAttr(product, 4 / 3, true) + ' decoding="async">';
+  }
+
+  // CLIP-2 on a phone (no hover, FILIP 21:27 "samo co 3 s"): every clip-on tile on screen shows its clip photo, then the frame
+  // alone, by turns every 3 s - ONE timer for all of them, so they move together. It runs only while such a tile is on screen and
+  // the page is visible; every render of a view starts again from scratch (old observer and timer gone). Reduced motion: none.
+  var clipSlides = { io: null, timer: null, visible: [], on: false };
+  function clipTick() {
+    clipSlides.on = !clipSlides.on;
+    clipSlides.visible.forEach(function (el) { el.classList.toggle('is-clip', clipSlides.on); });
+  }
+  function clipTimer() {
+    var run = clipSlides.visible.length > 0 && !document.hidden;
+    if (run && !clipSlides.timer) clipSlides.timer = setInterval(clipTick, 3000);
+    if (!run && clipSlides.timer) { clearInterval(clipSlides.timer); clipSlides.timer = null; }
+  }
+  function startClipSlides() {
+    if (clipSlides.io) clipSlides.io.disconnect();
+    clipSlides.io = null;
+    clipSlides.visible = [];
+    clipSlides.on = false;
+    clipTimer();
+    if (!window.matchMedia || !window.IntersectionObserver) return;
+    if (!matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var tiles = $view.querySelectorAll('.tile__img--clip');
+    if (!tiles.length) return;
+    clipSlides.io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var at = clipSlides.visible.indexOf(entry.target);
+        if (entry.isIntersecting && at < 0) clipSlides.visible.push(entry.target);
+        if (!entry.isIntersecting && at >= 0) clipSlides.visible.splice(at, 1);
+      });
+      clipTimer();
+    });
+    [].forEach.call(tiles, function (el) { clipSlides.io.observe(el); });
+  }
+  document.addEventListener('visibilitychange', clipTimer);
+  // on a computer the tile slides while the pointer is on it (app.css .hover-clip), unless the system asks for reduced motion
+  var hoverClip = window.matchMedia && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  function setHoverClip() { document.documentElement.classList.toggle('hover-clip', Boolean(hoverClip && hoverClip.matches)); }
+  setHoverClip();
+  if (hoverClip && hoverClip.addEventListener) hoverClip.addEventListener('change', setHoverClip);
 
   // Mood card for a collection (dark, or light with dark text), mixed into the "Alle" feed: a drawn frame from
   // the collection, or the first product's photo when its models are real ones without a drawing.
@@ -348,6 +397,7 @@
         (c ? '<h2 class="section-title">' + (line ? esc(c.name) + ' · ' + esc(line.name) : 'Alle Modelle ' + esc(c.name)) +
           ' <span>(' + list.length + ')</span></h2>' : '') +
         masonry(shown, mood, true) + pager(page, pages, base);
+      startClipSlides();
     }
 
     document.getElementById('search').addEventListener('input', function (e) {
@@ -774,6 +824,7 @@
       case 'danke': viewThanks(parts[1] || ''); break;
       default: viewStart(params);
     }
+    startClipSlides();
     // a page link under the grid goes to the top of the grid (STRONA-1), every other change to the top of the page
     var feed = toFeed && document.getElementById('feed');
     toFeed = false;
