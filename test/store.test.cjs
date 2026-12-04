@@ -238,12 +238,12 @@ test('collection tones: light flag matches a light tone (dark text), every colle
   }
 });
 
-test('product photos: real Moloka models (MM2629 first, colours C1-C6) have photos in app/ as JPEGs, sizes are optional', () => {
+test('product photos: real Moloka models (MR09 first, MM2629 colours C1-C6) have photos in app/ as JPEGs, sizes are optional', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  assert.equal(D.PRODUCTS[0].id, 'mm-2629');
-  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false)[0].id, 'mm-2629');
-  assert.equal(S.filterProducts(D.PRODUCTS, null, '', true)[0].id, 'mm-2629');
+  assert.equal(D.PRODUCTS[0].id, 'mr-09');
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false)[0].id, 'mr-09');
+  assert.equal(S.filterProducts(D.PRODUCTS, null, '', true)[0].id, 'mr-09');
   const withPhotos = [];
   for (const p of D.PRODUCTS) {
     assert.ok(p.size === null || [p.size.lens, p.size.bridge, p.size.temple].every((n) => n > 0), p.id + ' size');
@@ -260,9 +260,12 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   }
   // MOLOKA-5: every colour of every Moloka model is real (with photos), the other collections are still drawings
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
-  assert.equal(moloka.length, 85);
+  assert.equal(moloka.length, 87);
   // MOLOKA-6 (FILIP 2026-11-29 13:56): 20 more + MR01-MR06 (P14 "Tak dodaj", PNG converted), newest first = the manufacturer's site order (import-brand refuses another)
-  assert.deepEqual(moloka.map((p) => p.id), ['mm-2629', 'mm-2628', 'mm-2627', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
+  assert.deepEqual(moloka.map((p) => p.id), [
+    // MOLOKA-10 (FILIP 2026-12-04 18:30/18:31, new on the site: MR09 and MR08, flag "new"): at the top, where the site lists them
+    'mr-09', 'mr-08',
+    'mm-2629', 'mm-2628', 'mm-2627', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'mm-2626', 'mm-2625', 'mm-2624', 'mm-2623', 'mm-2622',
     'mm-2621', 'mm-2620', 'mm-2619', 'mm-2618', 'mm-2617', 'mm-2616', 'mm-2615', 'mm-2614', 'mm-2613', 'mm-2608', 'aj-8', 'ag-18-1',
     'ap-14-1', 'ap-5-1', 'k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',
     // MOLOKA-7 (FILIP 2026-11-29 17:15, P16 "kolejne 20 wg strony"): the next 20 not yet in the app, in site order
@@ -285,16 +288,31 @@ test('product photos: real Moloka models (MM2629 first, colours C1-C6) have phot
   assert.equal(moloka.find((p) => p.id === 'cp-11').size, null);
   // MOLOKA-9: MS8471B has no measurements on the site; MS/MG photos are 1920x768, scaled by photoFit like RSD6018
   assert.equal(moloka.find((p) => p.id === 'ms-8471b').size, null);
+  // MOLOKA-10: MR09 / MR08 = 5 colours of 2 photos (links, front), "new" on the site, metal = Edelstahl, JPEGs 1920x1281 (3:2) with a measured frame
+  for (const [id, size, frame] of [['mr-09', { lens: 53, bridge: 20, temple: 145 }, 0.742], ['mr-08', { lens: 51, bridge: 21, temple: 145 }, 0.739]]) {
+    const p = moloka.find((x) => x.id === id);
+    assert.equal(p.isNew, true, id + ' is new');
+    assert.equal(p.material, 'Edelstahl');
+    assert.equal(p.gender, 'Damen');
+    assert.equal(p.line, null);
+    assert.deepEqual(p.size, size);
+    assert.deepEqual(p.photoFit, { frame, aspect: 1.5 });
+    assert.deepEqual(p.colors.map((c) => c.key), ['c1', 'c2', 'c3', 'c4', 'c5']);
+    for (const c of p.colors) assert.deepEqual(c.photos.map((f) => f.src.replace(/^.*-/, '')), ['front.jpg', 'links.jpg']);
+  }
   for (const id of ['ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a']) assert.equal(moloka.find((p) => p.id === id).photoFit.aspect, 2.5, id);
   // SUCCESS-1 / BERGMAN-4: the real Success and Bergman models have photos too; the other collections are still drawings
   const real = D.PRODUCTS.filter((p) => ['moloka', 'success', 'bergman'].includes(p.collection));
   assert.deepEqual(withPhotos, real.flatMap((p) => p.colors.map((c) => p.id + '/' + c.key)));
   // FILIP 2026-11-28/29: SATURA (P8) and 51-20-140; now with all six colours, so C6 is no longer in the name,
   // KOLORY-2 (FILIP 2026-11-29 15:20): C6 no longer first (it was only his first upload), colours C1-C6, front first
-  assert.equal(D.PRODUCTS[0].name, 'SATURA MM2629');
-  assert.deepEqual(D.PRODUCTS[0].size, { lens: 51, bridge: 20, temple: 140 });
-  assert.deepEqual(D.PRODUCTS[0].colors.map((c) => c.key), ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']);
-  assert.equal(D.PRODUCTS[0].colors[0].photos[0].src, 'img/products/mm2629-c1-front.jpg');
+  // (MM2629 is the third model since MOLOKA-10: MR09 and MR08 are above it)
+  const mm2629 = S.findProduct(D.PRODUCTS, 'mm-2629');
+  assert.equal(D.PRODUCTS[2], mm2629);
+  assert.equal(mm2629.name, 'SATURA MM2629');
+  assert.deepEqual(mm2629.size, { lens: 51, bridge: 20, temple: 140 });
+  assert.deepEqual(mm2629.colors.map((c) => c.key), ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']);
+  assert.equal(mm2629.colors[0].photos[0].src, 'img/products/mm2629-c1-front.jpg');
   // every real model lists its colours in number order (C1, C2, ... C10), none moved to the front
   const colourNo = (c) => Number(c.name.slice(1));
   for (const p of moloka) {
@@ -466,7 +484,7 @@ test('lines: Moloka has sub-collections (FILIP 2026-11-29), every line has model
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'kanza')), ['k-2624', 'k-2623', 'k-2622', 'k-2621', 'k-2620',
     'k-2619', 'k-2618', 'k-2617', 'k-2616', 'k-2615', 'k-2626', 'k-2625']);
   // no line = the whole brand, models without a line (MOLOKA MM2628) included
-  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 85);
+  assert.equal(S.filterProducts(D.PRODUCTS, 'moloka', '', false).length, 87);
   const zorella = ['rsd-6018', 'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01'];
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', 'zorella', false)), zorella);
   assert.deepEqual(ids(S.filterProducts(D.PRODUCTS, 'moloka', '', false, 'zorella')), zorella);
@@ -490,7 +508,7 @@ test('materials: acetate frames say "Acetat" everywhere, never "Kunststoff" (FIL
 test('materials: a maker metal is "Edelstahl" in every brand, never "Metall" (MAT-2, FILIP 2026-11-30 14:55-14:57)', () => {
   for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /metal/i, p.id + ' material');
   const moloka = D.PRODUCTS.filter((p) => p.collection === 'moloka');
-  assert.equal(moloka.filter((p) => p.material === 'Edelstahl').length, 42);
+  assert.equal(moloka.filter((p) => p.material === 'Edelstahl').length, 44);
   assert.equal(moloka.filter((p) => p.material === 'Edelstahl / Acetat').length, 8);
   // BERGMAN-4: bergman.pl's "Metal" = "Edelstahl" too
   assert.equal(S.findProduct(D.PRODUCTS, 'bergman-5978').material, 'Edelstahl');
@@ -532,7 +550,7 @@ test('photo scale: a model shot with more margin looks as big as the others in e
       }
     }
   }
-  assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
+  assert.deepEqual(D.PRODUCTS.filter((p) => p.photoFit).map((p) => p.id), ['mr-09', 'mr-08', 'mr-05', 'mr-06', 'mr-04', 'mr-03', 'mr-01', 'rsd-6018',
     'rsd-6015', 'rsd-6014', 'rsd-6013', 'rsd-6012', 'rsd-6011', 'rsd-6010', 'z-06', 'z-05', 'z-04', 'z-02', 'z-01',
     'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432',
     // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 121 models of pages 1-9 (SUCCESS-2, SUCCESS-3)

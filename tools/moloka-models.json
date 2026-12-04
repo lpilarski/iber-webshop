@@ -11,6 +11,8 @@
     { "id": "zorella", "name": "Zorella", "source": "ZORELLA" }
   ],
   "models": [
+    { "model": "MR09", "frame": 0.742, "why": "MOLOKA-10: new on the site 2026-12-04 (FILIP 18:30/18:31), JPEG 1920x1281 (3:2), frame measured on the C1 front (measure.cjs)" },
+    { "model": "MR08", "frame": 0.739, "why": "as MR09" },
     { "model": "MM2629", "line": "SATURA", "why": "FILIP P8 2026-11-29: SATURA MM2629 (the site shows no line); colours C1-C6 like every model (FILIP 15:20: C6 was first only because it was uploaded first)" },
     { "model": "MM2628" },
     { "model": "MM2627" },

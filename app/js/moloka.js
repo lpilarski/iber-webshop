@@ -32,6 +32,226 @@
     ],
     "products": [
       {
+        "id": "mr-09",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR09",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr09-c1-front.jpg",
+                "thumb": "img/products/thumbs/mr09-c1-front.jpg",
+                "alt": "MOLOKA MR09 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr09-c1-links.jpg",
+                "alt": "MOLOKA MR09 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr09-c2-front.jpg",
+                "thumb": "img/products/thumbs/mr09-c2-front.jpg",
+                "alt": "MOLOKA MR09 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr09-c2-links.jpg",
+                "alt": "MOLOKA MR09 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr09-c3-front.jpg",
+                "thumb": "img/products/thumbs/mr09-c3-front.jpg",
+                "alt": "MOLOKA MR09 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr09-c3-links.jpg",
+                "alt": "MOLOKA MR09 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr09-c4-front.jpg",
+                "thumb": "img/products/thumbs/mr09-c4-front.jpg",
+                "alt": "MOLOKA MR09 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr09-c4-links.jpg",
+                "alt": "MOLOKA MR09 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr09-c5-front.jpg",
+                "thumb": "img/products/thumbs/mr09-c5-front.jpg",
+                "alt": "MOLOKA MR09 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr09-c5-links.jpg",
+                "alt": "MOLOKA MR09 C5 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.742,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 53,
+          "bridge": 20,
+          "temple": 145
+        },
+        "material": "Edelstahl",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": true,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr09"
+      },
+      {
+        "id": "mr-08",
+        "collection": "moloka",
+        "line": null,
+        "name": "MOLOKA MR08",
+        "shape": null,
+        "colors": [
+          {
+            "key": "c1",
+            "name": "C1",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr08-c1-front.jpg",
+                "thumb": "img/products/thumbs/mr08-c1-front.jpg",
+                "alt": "MOLOKA MR08 C1 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr08-c1-links.jpg",
+                "alt": "MOLOKA MR08 C1 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c2",
+            "name": "C2",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr08-c2-front.jpg",
+                "thumb": "img/products/thumbs/mr08-c2-front.jpg",
+                "alt": "MOLOKA MR08 C2 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr08-c2-links.jpg",
+                "alt": "MOLOKA MR08 C2 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c3",
+            "name": "C3",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr08-c3-front.jpg",
+                "thumb": "img/products/thumbs/mr08-c3-front.jpg",
+                "alt": "MOLOKA MR08 C3 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr08-c3-links.jpg",
+                "alt": "MOLOKA MR08 C3 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c4",
+            "name": "C4",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr08-c4-front.jpg",
+                "thumb": "img/products/thumbs/mr08-c4-front.jpg",
+                "alt": "MOLOKA MR08 C4 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr08-c4-links.jpg",
+                "alt": "MOLOKA MR08 C4 – Ansicht links"
+              }
+            ]
+          },
+          {
+            "key": "c5",
+            "name": "C5",
+            "hex": null,
+            "stock": "in",
+            "photos": [
+              {
+                "src": "img/products/mr08-c5-front.jpg",
+                "thumb": "img/products/thumbs/mr08-c5-front.jpg",
+                "alt": "MOLOKA MR08 C5 – Vorderansicht"
+              },
+              {
+                "src": "img/products/mr08-c5-links.jpg",
+                "alt": "MOLOKA MR08 C5 – Ansicht links"
+              }
+            ]
+          }
+        ],
+        "photoFit": {
+          "frame": 0.739,
+          "aspect": 1.5
+        },
+        "size": {
+          "lens": 51,
+          "bridge": 21,
+          "temple": 145
+        },
+        "material": "Edelstahl",
+        "gender": "Damen",
+        "price": 59.9,
+        "isNew": true,
+        "sun": false,
+        "clipOn": false,
+        "source": "https://molokaeyewear.pl/moloka/moloka-mr08"
+      },
+      {
         "id": "mm-2629",
         "collection": "moloka",
         "line": "satura",
