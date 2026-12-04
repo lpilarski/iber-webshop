@@ -372,7 +372,10 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
   const success = D.PRODUCTS.filter((p) => p.collection === 'success');
   // the listing's order (import refuses another), 11 models, 49 colours (48 of page 1 + JZ JO 6749 C5 from page 2,
   // SUCCESS-1a, FILIP 13:59)
-  assert.deepEqual(success.map((p) => p.name), ['GP XS 6769', 'KC XS 6770', 'CG XS 6764', 'IC XS 6765', 'EH XS 6766', 'EZ XS 6767',
+  assert.deepEqual(success.map((p) => p.name), [
+    // SUCCESS-5 (FILIP 2026-12-04 P48 "dodaj nowosci", 20:44): the 7 models new at the top of the listing since 2026-11-30
+    'CLA XS 7580', 'EMA XS 6781', 'GNA XS 6782', 'EAA XS 6783', 'KL XS 7614', 'JE BIS 6779', 'HFA BIS 6780',
+    'GP XS 6769', 'KC XS 6770', 'CG XS 6764', 'IC XS 6765', 'EH XS 6766', 'EZ XS 6767',
     'GL XS 6768', 'C XS 6762', 'AD XS 6763', 'JO 6750', 'JZ JO 6749',
     // SUCCESS-2 (FILIP 2026-11-30 16:21): pages 2-5 of the same listing, 50 models, 191 colours
     'IF CYS 6752', 'HJ CYS 6755', 'HKA CYS 6756', 'HTA CYS 6757', 'JX CYS 6751', 'HFB CYS 6753', 'GDA CYS 6754', 'GK XS 7577',
@@ -390,8 +393,8 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
     'OKS 6671', 'OKS 6654', 'OKS 6653', 'IS XS 6647', 'DH XS 6667', 'AD XS 6644', 'EF XS 6642', 'AT XS 6640', 'GP XS 6693', 'GN XS 6697',
     'GR XS 6698', 'GK XS 6685', 'EZ XS 6692', 'JD XS 6658', 'JC XS 6657', 'YS 5884']);
   // SUCCESS-4 (FILIP 2026-12-04 19:29, 20:22, 20:25 "Tylko te 87"): 432 colours of the "verfugbar" list + the 85 colours of the same
-  // models that moonlight.pl lists only without that filter
-  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 517);
+  // models that moonlight.pl lists only without that filter; SUCCESS-5: + 31 colours of the 7 new models + DC XS 6690 C1 (back in stock)
+  assert.equal(success.reduce((n, p) => n + p.colors.length, 0), 549);
   // SUCCESS-3 had only the colours in stock (BJ XS 6700 from C2, XS 6724 from C2, CZ XS 6741 without C8); SUCCESS-4 adds the others as
   // "nicht verfuegbar" (stock 'out') and a model starts on its first colour that can be ordered
   const names = (id, want) => S.findProduct(D.PRODUCTS, id).colors.filter((c) => (want === 'out') === (c.stock === 'out')).map((c) => c.name);
@@ -427,7 +430,8 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
   // 3/4 view, then on JO / JZ JO the frame with its strap ("set"); the "Magnetclip" models of page 5 (SUCCESS-2, FILIP 16:21
   // "na stronie 5 sa clipy") show the 3/4 view with the sun clip on, the front (tile) without it
   // SUCCESS-3: three more "Magnetclip" models on page 8
-  const clipModels = ['gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730', 'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674'];
+  // SUCCESS-5: the 7 new models are all "Magnetclip"
+  const clipModels = ['cla-xs-7580', 'ema-xs-6781', 'gna-xs-6782', 'eaa-xs-6783', 'kl-xs-7614', 'je-bis-6779', 'hfa-bis-6780', 'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730', 'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674'];
   // SUCCESS-3: "Typ: Sonnenbrillen" (the kids' OKS models, pages 6, 8, 9) = sunglasses, "Sonnenbrille" as at Moloka (P31)
   const sunModels = ['oks-6649', 'oks-6648', 'oks-6650', 'oks-6651', 'oks-6652', 'oks-6655', 'oks-6671', 'oks-6654', 'oks-6653'];
   for (const p of success) {
@@ -462,7 +466,9 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
     'jj-cys-6679', 'jk-cys-6680',
     // SUCCESS-3: pages 6-9
     'jo-cys-6711', 'id-cys-6713', 'hb-bis-6683', 'hf-bis-6684', 'gs-mgs-6707', 'ixf-ybs-6638', 'jaf-ybs-6639', 'iyf-ybs-6637',
-    'itf-ybs-6633', 'ivf-ybs-6634', 'iwf-ybs-6635', 'izf-ybs-6636', 'cys-6627', 'jd-xs-6658', 'jc-xs-6657'];
+    'itf-ybs-6633', 'ivf-ybs-6634', 'iwf-ybs-6635', 'izf-ybs-6636', 'cys-6627', 'jd-xs-6658', 'jc-xs-6657',
+    // SUCCESS-5: site "Metall"
+    'je-bis-6779', 'hfa-bis-6780'];
   for (const p of success) {
     // SUCCESS-3: the site's "Titan" (YS 5884) = the app's "Titan"
     const want = acetat.includes(p.id) ? 'Acetat' : metal.includes(p.id) ? 'Edelstahl' : p.id === 'ys-5884' ? 'Titan' : 'Kunststoff - TR-90';
@@ -470,7 +476,12 @@ test('Success: real models from moonlight.pl pages 1-9 replace the demo SX 201-2
   }
   for (const p of D.PRODUCTS) assert.doesNotMatch(p.material, /pebax/i, p.id + ' material');
   // "Neu" flag on the site: the XS models yes, JO / JZ JO no
-  assert.deepEqual(success.filter((p) => p.isNew).length, 9);
+  // SUCCESS-5: + the 7 new models, all "Neu" on the site
+  assert.deepEqual(success.filter((p) => p.isNew).length, 16);
+  assert.deepEqual(success.slice(0, 7).map((p) => p.isNew), [true, true, true, true, true, true, true]);
+  // DC XS 6690 C1 is back on the verfugbar list: in stock, the model starts on it
+  assert.deepEqual(names('dc-xs-6690', 'in'), ['C1', 'C2', 'C3', 'C4', 'C5']);
+  assert.equal(S.firstAvailableColor(S.findProduct(D.PRODUCTS, 'dc-xs-6690')).name, 'C1');
   // ids are unique across all collections
   assert.equal(new Set(D.PRODUCTS.map((p) => p.id)).size, D.PRODUCTS.length);
 });
@@ -607,7 +618,7 @@ test('photo scale: a model shot with more margin looks as big as the others in e
   assert.equal(S.photoScale(S.findProduct(D.PRODUCTS, 'mm-2629'), 1, false), 1, 'square photos are not scaled');
   assert.equal(S.photoScale(D.PRODUCTS.find((p) => !p.colors[0].photos), 1, false), 1, 'drawn demo model');
   const successIds = D.PRODUCTS.filter((p) => p.collection === 'success').map((p) => p.id);
-  assert.equal(successIds.length, 121);
+  assert.equal(successIds.length, 128);
   const bergmanIds = D.PRODUCTS.filter((p) => p.collection === 'bergman').map((p) => p.id);
   assert.equal(bergmanIds.length, 51);
   // every model with photos that are not square has photoFit, and its aspect is the real one
@@ -629,7 +640,7 @@ test('photo scale: a model shot with more margin looks as big as the others in e
     'ms-8480', 'ms-8471b', 'mg-6993a', 'mg-6988a', 'mm-2432',
     // MOLOKA-11: MG39304 and MQ6673A (wide photos), MS8201 (square, frame across 96 %)
     'mg-39304', 'mq-6673a', 'ms-8201',
-    // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 121 models of pages 1-9 (SUCCESS-2, SUCCESS-3)
+    // SUCCESS-1: every Success photo is 1600x800 (2:1) - all 128 models (pages 1-9, SUCCESS-2, SUCCESS-3; SUCCESS-5 the 7 new ones)
     ...successIds,
     // BERGMAN-4: every bergman.pl photo is 900x415 (2.17:1)
     ...bergmanIds]);
@@ -1006,7 +1017,10 @@ test('clip-on frames (CLIP-1, FILIP 12:26 / 12:33): the models with "mit Sonnenc
   // SUCCESS-2: the four "Magnetclip" models of moonlight.pl page 5 (FILIP 16:21); SUCCESS-3: three more on page 8
   assert.deepEqual(clip, ['mc-2625', 'mc-2624', 'mc-2623', 'mc-2622', 'mc-2621', 'cp-11',
     // MOLOKA-11: the two Zorella OMB models come with "front clip" photos like MC2621-MC2625 (taken off the site, still in the app)
-    'omb-864211', 'omb-854204', 'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730',
+    'omb-864211', 'omb-854204',
+    // SUCCESS-5: the 7 new "Magnetclip" models at the top of Success
+    'cla-xs-7580', 'ema-xs-6781', 'gna-xs-6782', 'eaa-xs-6783', 'kl-xs-7614', 'je-bis-6779', 'hfa-bis-6780',
+    'gln-xs-6731', 'cn-xs-6728', 'ga-xs-6729', 'dw-xs-6730',
     'gka-xs-6675', 'dza-xs-6672', 'gpa-xs-6674',
     // BERGMAN-4 (FILIP 19:37 "te wszystkie clipy"): every model of bergman.pl/clip-all-pl
     ...D.PRODUCTS.filter((p) => p.collection === 'bergman').map((p) => p.id)]);
