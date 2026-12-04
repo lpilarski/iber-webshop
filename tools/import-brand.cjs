@@ -261,8 +261,17 @@ function build(folder, catalogFile, config) {
   const siteOrder = [...new Set(index.map((r) => r.model))];
   const wanted = config.models.map((m) => m.model);
   if (new Set(wanted).size !== wanted.length) fail('a model is listed twice in ' + modelsFile);
-  const sorted = wanted.slice().sort((a, b) => siteOrder.indexOf(a) - siteOrder.indexOf(b));
-  if (wanted.join() !== sorted.join()) fail(modelsFile + ' is not in site order (index.csv), expected: ' + sorted.join(', '));
+  // MOLOKA-11 (FILIP 2026-12-04 18:47 "dodaj", 18:51 "tak"): "gone": true = a model the maker took off its site (its pages are no
+  // longer in the listing, only in the 2026-11-29 index.csv). It is not in today's site order, so it goes AFTER every model that
+  // is, in index.csv order among its own kind; it must have "unavailable" colours (the colours that are gone), at least one
+  for (const m of config.models) {
+    if (m.gone !== undefined && m.gone !== true) fail(m.model + ': "gone" must be true');
+    if (m.gone && !(Array.isArray(m.unavailable) && m.unavailable.length)) fail(m.model + ': "gone" needs "unavailable" colours');
+  }
+  const goneOf = new Set(config.models.filter((m) => m.gone).map((m) => m.model));
+  const byIndex = (a, b) => siteOrder.indexOf(a) - siteOrder.indexOf(b);
+  const sorted = [...wanted.filter((m) => !goneOf.has(m)).sort(byIndex), ...wanted.filter((m) => goneOf.has(m)).sort(byIndex)];
+  if (wanted.join() !== sorted.join()) fail(modelsFile + ' is not in site order (index.csv; "gone" models last), expected: ' + sorted.join(', '));
   const copies = [];
   const products = config.models.map((entry) => {
     const rows = index.filter((r) => r.model === entry.model);
@@ -386,7 +395,18 @@ function build(folder, catalogFile, config) {
 
     // Most photos are 1920x1920 with the frame across ~89 % of the width; a model shot differently (other aspect,
     // more margin) is scaled in the app to the same frame size (FOTO-2). It needs its measured frame width.
-    const aspect = same(rows.map((r) => ratio(canvasOf(r) || sizeOf.get(r))), 'photo aspect', entry.model);
+    // MOLOKA-11: the site's photos of MQ6673A C3 are 2.62 / 2.64 / 2.37 / 2.48 : 1 (cut by hand, not by one template): "aspect" in the
+    // models file = the aspect of the cover colour's front photo then; it is only asked for when the views differ, and must be one
+    // of them (like "size", never replacing what the photos agree on)
+    const aspects = [...new Set(rows.map((r) => ratio(canvasOf(r) || sizeOf.get(r))))];
+    let aspect;
+    if (entry.aspect !== undefined) {
+      if (aspects.length < 2) fail(entry.model + ': "aspect" is set but the photos agree - remove it');
+      if (!aspects.includes(entry.aspect)) fail(entry.model + ': "aspect" ' + entry.aspect + ' is the aspect of no photo (' + aspects.join(', ') + ')');
+      aspect = entry.aspect;
+    } else {
+      aspect = same(aspects, 'photo aspect', entry.model);
+    }
     if (entry.frame !== undefined && !(entry.frame > 0 && entry.frame < 1)) fail(entry.model + ': frame must be a fraction (0..1)');
     if (aspect !== 1 && entry.frame === undefined) {
       fail(entry.model + ': photos are not square (' + aspect + '), set "frame" (frame width / photo width, front view of the cover ' +
@@ -681,5 +701,5 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 } else {
-  module.exports = { withTempFolder, ImportError, fail, loadConfig, placeAll, madeJson, readMade, madeFileOf, scriptId, OUT_IMG, OUT_THUMB, THUMB };
+  module.exports = { withTempFolder, ImportError, fail, loadConfig, build, placeAll, madeJson, readMade, madeFileOf, scriptId, OUT_IMG, OUT_THUMB, THUMB };
 }

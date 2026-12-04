@@ -271,3 +271,71 @@ test('readMade (D20a): a broken record stops the import with its name', () => {
   assert.throws(() => readMade('{"files":[]}', 'tools/x-made.json'), { message: 'tools/x-made.json: no "files" object' });
   assert.throws(() => readMade('{"files":{"a.jpg":{"from":"f","sha":"12"}}}', 'tools/x-made.json'), { message: 'tools/x-made.json: bad entry a.jpg' });
 });
+
+// MOLOKA-11: "gone" = a model the maker took off its site (only in the old index.csv): after every model that is on the site, with the
+// colours that are gone in "unavailable"; "aspect" = the aspect of the front photo when the views of a model differ (MQ6673A)
+const { build } = require('../tools/import-brand.cjs');
+
+function fakeDownload() {
+  // a folder with index.csv, catalog.json and JPEGs that only have a size (build reads the SOF marker, never decodes)
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-gone-'));
+  const jpeg = (w, h) => {
+    const b = Buffer.alloc(32);
+    b.set([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08], 0);
+    b.writeUInt16BE(h, 7);
+    b.writeUInt16BE(w, 9);
+    return b;
+  };
+  const rows = [['AAA', 'C1', 'front', 1000, 1000], ['BBB', 'C1', 'front', 1000, 1000], ['OLD', 'C1', 'front', 1000, 400], ['OLD', 'C1', 'links', 1000, 440],
+    ['GONE', 'C1', 'front', 1000, 1000]];
+  const csv = ['marka;linia;model;kolor;widok;plik;strona;zdjecie_url;sha256;uwaga'];
+  const pages = [];
+  for (const [model, colour, view, w, h] of rows) {
+    const file = model + '-' + colour + '-' + view + '.jpg';
+    fs.writeFileSync(path.join(dir, file), jpeg(w, h));
+    const url = 'https://site/' + model.toLowerCase() + '-' + colour.toLowerCase();
+    csv.push(['MOLOKA', '', model, colour, view, file, url, '', 'x', ''].join(';'));
+    if (!pages.some((p) => p.url === url)) pages.push({ url, text: '50-20-140', material: 'metal', type: 'damskie', offer: '' });
+  }
+  fs.writeFileSync(path.join(dir, 'index.csv'), csv.join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, 'catalog.json'), JSON.stringify(pages));
+  return dir;
+}
+
+function buildWith(models) {
+  const dir = fakeDownload();
+  try {
+    const config = { file: 'tools/test-models.json', site: 'moloka', collection: 'moloka', demoPrice: 59.9, lines: [], models };
+    return build(dir, path.join(dir, 'catalog.json'), config);
+  } finally {
+    for (const f of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, f));
+    fs.rmdirSync(dir);
+  }
+}
+
+const gone = (extra) => ({ model: 'GONE', gone: true, unavailable: ['C1'], ...extra });
+const productsOf = (r) => JSON.parse(/var api = ([\s\S]*?);\n  if \(typeof module/.exec(r.js)[1]).products;
+
+test('build (MOLOKA-11): a "gone" model comes after the models of the site, its colours are out, the others in stock', () => {
+  const products = productsOf(buildWith([{ model: 'AAA' }, { model: 'BBB' }, gone()]));
+  assert.deepEqual(products.map((p) => p.name), ['MOLOKA AAA', 'MOLOKA BBB', 'MOLOKA GONE']);
+  assert.deepEqual(products.map((p) => p.colors[0].stock), ['in', 'in', 'out']);
+  // a gone model between two models of the site is refused, so is any other order
+  assert.throws(() => buildWith([{ model: 'AAA' }, gone(), { model: 'BBB' }]), /not in site order [(]index[.]csv; "gone" models last[)], expected: AAA, BBB, GONE/);
+  assert.throws(() => buildWith([{ model: 'BBB' }, { model: 'AAA' }, gone()]), /not in site order/);
+});
+
+test('build (MOLOKA-11): "gone" must be true and needs "unavailable" colours (a model with nothing gone is on the site)', () => {
+  assert.throws(() => buildWith([{ model: 'AAA' }, { model: 'GONE', gone: true }]), /GONE: "gone" needs "unavailable" colours/);
+  assert.throws(() => buildWith([{ model: 'AAA' }, { model: 'GONE', gone: true, unavailable: [] }]), /GONE: "gone" needs "unavailable" colours/);
+  assert.throws(() => buildWith([{ model: 'AAA' }, gone({ gone: 'yes' })]), /GONE: "gone" must be true/);
+  assert.throws(() => buildWith([{ model: 'AAA' }, gone({ unavailable: ['C2'] })]), /"unavailable" colour C2 has no photos/);
+});
+
+test('build (MOLOKA-11): photos of different aspect need "aspect" (one of them); when they agree "aspect" is refused', () => {
+  assert.throws(() => buildWith([{ model: 'OLD', frame: 0.9 }]), /OLD: photo aspect differs between colours: 2.5 \| 2.27/);
+  const fit = (extra) => productsOf(buildWith([{ model: 'OLD', frame: 0.9, ...extra }]))[0].photoFit;
+  assert.deepEqual(fit({ aspect: 2.5 }), { frame: 0.9, aspect: 2.5 });
+  assert.throws(() => fit({ aspect: 2.4 }), /OLD: "aspect" 2.4 is the aspect of no photo \(2.5, 2.27\)/);
+  assert.throws(() => buildWith([{ model: 'AAA', frame: 0.9, aspect: 1 }]), /AAA: "aspect" is set but the photos agree - remove it/);
+});
