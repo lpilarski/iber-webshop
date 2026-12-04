@@ -327,7 +327,7 @@ function listFolders(cfg, folders) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-list-'));
   const out = folders.map((f, i) => path.join(tmp, i + '.txt'));
   try {
-    const args = ['--silent', '--show-error', '--ssl-reqd', '--max-time', '300', '--list-only', '-K', '-'];
+    const args = ['--silent', '--show-error', '--ssl-reqd', '--max-time', '300', ...MANY_URLS, '--list-only', '-K', '-'];
     folders.forEach((f, i) => args.push('-o', out[i], ftpUrl(cfg, f)));
     const r = spawnSync('curl', args, { input: curlUserConfig(cfg.user, cfg.pass), encoding: 'utf8' });
     if (r.error) throw new Error('curl not found: ' + r.error.message);
@@ -381,6 +381,12 @@ function curlRun(cfg, args, lines) {
   return r;
 }
 
+// for a run with many URLs: curl's exit code is otherwise that of the LAST transfer only, so a failed one in the middle
+// passed unseen (the backup rehearsal of DEPLOY-6: 1 of 417 copies missing, exit 0) - --fail-early makes any failure the
+// exit code; a dropped transfer is tried again (--retry-all-errors: also errors curl does not call transient; a partly
+// written output file is cleared before the next attempt)
+const MANY_URLS = ['--fail-early', '--retry', '3', '--retry-delay', '2', '--retry-all-errors'];
+
 // MLSD answer -> [{ name, type, size }]: "fact=value;...; name" (RFC 3659), type lower case ('file', 'dir' or another
 // one such as a link), size a number or null; '.' and '..' (cdir / pdir) are left out. A line without facts = error.
 function parseMlsd(text) {
@@ -406,7 +412,7 @@ function listTyped(cfg, folders) {
   try {
     const lines = [];
     folders.forEach((f, i) => lines.push(configLine('url', ftpUrl(cfg, f)), configLine('output', out[i])));
-    const r = curlRun(cfg, ['--max-time', '300', '-X', 'MLSD'], lines);
+    const r = curlRun(cfg, ['--max-time', '300', ...MANY_URLS, '-X', 'MLSD'], lines);
     if (r.status !== 0) throw new Error('FTP listing (MLSD) failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
     return new Map(folders.map((f, i) => [f, parseMlsd(fs.existsSync(out[i]) ? fs.readFileSync(out[i], 'utf8') : '')]));
   } finally {
@@ -438,7 +444,7 @@ function fetchFiles(cfg, rels, dir) {
   if (!rels.length) return;
   const lines = [];
   for (const rel of rels) lines.push(configLine('url', ftpUrl(cfg, rel)), configLine('output', backupPath(dir, rel)));
-  const r = curlRun(cfg, ['--max-time', '600', '--create-dirs'], lines);
+  const r = curlRun(cfg, ['--max-time', '600', ...MANY_URLS, '--create-dirs'], lines);
   if (r.status !== 0) throw new Error('backup download failed (curl ' + r.status + '): ' + (r.stderr || '').trim() + ' - nothing deleted');
 }
 function backupPath(dir, rel) {
@@ -915,4 +921,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, configLine, curlUserConfig, parseMlsd, listTyped, ftpQuote, fetchFiles, orphanPlan, deleteCommands, readPlan, checkBackup, backupPath, deleteOrphans, MAX_DEPTH, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, configLine, curlUserConfig, curlRun, MANY_URLS, parseMlsd, listTyped, ftpQuote, fetchFiles, orphanPlan, deleteCommands, readPlan, checkBackup, backupPath, deleteOrphans, MAX_DEPTH, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };

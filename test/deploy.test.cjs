@@ -72,6 +72,45 @@ test('curl reads that config line back to the exact login (real curl against a l
   }
 });
 
+// DEPLOY-6: in a run with many URLs curl returns the code of the LAST transfer only (the backup rehearsal: 1 of 417 copies
+// missing, exit 0); MANY_URLS makes a failure in the middle the exit code and retries a dropped transfer. Real curl, URLs
+// and outputs through stdin as in curlRun (async here: the local server lives in this process).
+test('MANY_URLS (DEPLOY-6, real curl): a dropped transfer is retried; one that keeps failing in the middle fails the run', { timeout: 60000 }, async (t) => {
+  if (spawnSync('curl', ['--version']).status !== 0) return t.skip('curl not installed');
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  let flaky = 0;
+  const server = http.createServer((req, res) => {
+    if (req.url === '/flaky' && ++flaky === 1) return req.socket.destroy(); // the first attempt: connection dropped, no answer
+    res.end('ok ' + req.url);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-many-'));
+  const outs = [0, 1, 2].map((i) => path.join(tmp, i + '.txt'));
+  const run = (args, urls) => new Promise((resolve) => {
+    const p = spawn('curl', ['--silent', '--max-time', '5', ...args, '-K', '-']);
+    p.on('close', resolve);
+    p.stdin.end(urls.map((u, i) => d.configLine('url', u) + '\n' + d.configLine('output', outs[i]) + '\n').join(''));
+  });
+  try {
+    const base = 'http://127.0.0.1:' + server.address().port;
+    const dead = 'http://127.0.0.1:1/'; // nothing listens there: connection refused
+    assert.equal(await run([], [base + '/a', dead, base + '/c']), 0, 'without MANY_URLS the failed middle transfer is hidden');
+    assert.equal(fs.existsSync(outs[1]), false);
+    fs.unlinkSync(outs[0]); fs.unlinkSync(outs[2]);
+    assert.notEqual(await run(d.MANY_URLS, [base + '/a', dead, base + '/c']), 0, 'with MANY_URLS it is the exit code');
+    if (fs.existsSync(outs[0])) fs.unlinkSync(outs[0]);
+    assert.equal(await run(d.MANY_URLS, [base + '/a', base + '/flaky', base + '/c']), 0);
+    assert.equal(flaky, 2, 'the dropped transfer was tried again');
+    assert.deepEqual(outs.map((o) => fs.readFileSync(o, 'utf8')), ['ok /a', 'ok /flaky', 'ok /c']);
+  } finally {
+    server.close();
+    for (const o of outs) if (fs.existsSync(o)) fs.unlinkSync(o);
+    fs.rmdirSync(tmp);
+  }
+});
+
 // D9: checks before an upload / zip
 const fs = require('node:fs');
 const os = require('node:os');
