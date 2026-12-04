@@ -1,14 +1,25 @@
-# D41: the lines at the end of public_html/app/.htaccess on the server (IKONA-1, 2026-12-04) that let ONLY these
-# files open without the password: Chrome builds the installed app (WebAPK) on a Google server that has no login,
-# so the manifest and its icons must answer 200 without login, or the icon gets a white frame. Everything else stays 401.
-# The server file holds the password lines too - it is never uploaded or overwritten by tools (deploy.cjs never sends it).
-# A new or renamed icon in app/manifest.webmanifest or app/index.html: add its file name here AND on the server
-# (by hand, after a copy of the server file). test/pwa.test.cjs checks the names, deploy.cjs --check-only the server.
-# Apache / LiteSpeed match FilesMatch against the file name only (no folder). LiteSpeed ignored "Require all granted".
+# The lines of public_html/app/.htaccess on the server WITHOUT its 6 password lines (AuthName ... ErrorDocument 401),
+# in the same order: the 3 Rewrite lines stand before the password lines, the rest after them.
+# The server file is never uploaded or overwritten by tools (deploy.cjs never sends it); a change there is made by hand
+# after a copy of the server file, and this file gets the same change.
+# - Rewrite (D10a, DLUG-G 2026-12-04): http:// answers 301 to https:// before the password prompt (LiteSpeed runs the
+#   rewrite first), so a login never goes over http unencrypted.
+# - FilesMatch (D41, IKONA-1 2026-12-04): ONLY these files open without the password: Chrome builds the installed app
+#   (WebAPK) on a Google server that has no login, so the manifest and its icons must answer 200 without login, or the
+#   icon gets a white frame. Everything else stays 401. A new or renamed icon in app/manifest.webmanifest or
+#   app/index.html: add its file name here AND on the server. Apache / LiteSpeed match FilesMatch against the file name
+#   only (no folder). LiteSpeed ignored "Require all granted".
+# - Header (D10d, DLUG-G): every answer "private, no-cache": the host sent "public" with max-age up to 1 year, so a shared
+#   cache could keep files with prices; the server still appends ",public" (parent site), "private" wins for shared caches.
+# test/pwa.test.cjs checks the names, deploy.cjs --check-only the server (200 / 401, http 301, "private").
 
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://app.i-ber.de%{REQUEST_URI} [R=301,L]
 <FilesMatch "^(manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-maskable-512\.png|apple-touch-icon\.png)$">
   Satisfy Any
   Order allow,deny
   Allow from all
 </FilesMatch>
 AddType application/manifest+json .webmanifest
+Header always set Cache-Control "private, no-cache"

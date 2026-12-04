@@ -472,6 +472,7 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
   const expected = ['js/app.js', 'manifest.webmanifest', 'sw.js', 'index.html'];
   let fetched = [];
   const fake = async (url, opts) => {
+    if (url === 'http://x.test/') { fetched.push('anon ' + url); return { status: 301, headers: new Headers({ Location: 'https://x.test/' }), arrayBuffer: async () => Buffer.alloc(0) }; }
     const rel = decodeURIComponent(url.replace('https://x.test/', ''));
     fetched.push((opts.headers && opts.headers.Authorization ? '' : 'anon ') + rel); // 'anon ' = without login
     const status = rel === '' ? 401 : rel in live ? 200 : 404;
@@ -510,7 +511,8 @@ test('--upload / --dry-run (DEPLOY-5): only changed or missing files are sent, s
     assert.ok(said.includes('uploaded 4 of 7 files; now comparing all of them with the live site'), said.join('\n'));
     const afterUpload = fetched.slice(fetched.lastIndexOf('anon ') + 1); // the requests of checkLive (after its 401 probe)
     assert.deepEqual(afterUpload.filter((r) => !r.startsWith('anon ')).sort(), Object.keys(local).sort(), 'the check after the upload reads every file');
-    assert.deepEqual(afterUpload.filter((r) => r.startsWith('anon ')), ['anon manifest.webmanifest'], 'D41: the public files asked without login');
+    assert.deepEqual(afterUpload.filter((r) => r.startsWith('anon ')), ['anon manifest.webmanifest', 'anon http://x.test/'],
+      'D41: the public files asked without login; D10a: the http address last');
     assert.match(said[said.length - 1], /^deploy check OK: https:\/\/x\.test\/ = app\/ at /);
 
     sent.length = 0;
@@ -538,9 +540,11 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
   const blobs = new Map(files.map((f) => [f, d.gitBlobId(Buffer.from(f))]));
   const auth = 'Basic ' + Buffer.from('u:p').toString('base64');
   let open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png']); // what the server lets in without login
+  let cacheControl = 'private, no-cache,public'; // as the server answers since DLUG-G (D10d; ",public" from the parent site)
   const seen = [];
   const server = http.createServer((req, res) => {
     seen.push((req.headers.authorization ? '' : 'anon ') + req.url);
+    res.setHeader('Cache-Control', cacheControl);
     if (req.headers.authorization !== auth && !open.has(req.url)) { res.statusCode = 401; return res.end('login'); }
     res.end(req.url.slice(1));
   });
@@ -555,6 +559,11 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
     open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png', '/js/data.js']); // a FilesMatch that is too wide
     assert.deepEqual(await d.checkLive(cfg, files, blobs), ['without login js/data.js answers 200, expected 401 (password)']);
     assert.deepEqual(await d.checkPublic(cfg, ['index.html']), ['no file of app/ matches tools/htaccess-public.txt - manifest and icons would stay behind the password']);
+    // D10d: the file with prices sent "public" again (the Header line gone from the server)
+    open = new Set(['/manifest.webmanifest', '/img/icons/icon-192.png']);
+    cacheControl = 'public, max-age=31536000,public';
+    assert.deepEqual(await d.checkLive(cfg, files, blobs), ['js/data.js: Cache-Control "public, max-age=31536000,public", expected "private" (tools/htaccess-public.txt, D10d)']);
+    cacheControl = 'private, no-cache,public';
     // without the app login the files are not compared, but the public check still runs (it needs no login)
     open = new Set();
     assert.deepEqual(await d.checkLive({ ...cfg, appUser: '' }, files, blobs), ['APP_USER / APP_PASS not set - live files not compared',
@@ -564,3 +573,26 @@ test('checkLive / checkPublic (D41): manifest + icons 200 without login, js/data
     server.close();
   }
 });
+
+// D10a: http:// answers 301 to the https address (the server's Rewrite lines, tools/htaccess-public.txt)
+test('checkHttpRedirect (D10a): http 301 -> the https address is fine, a password prompt or another target is a problem', async () => {
+  let answer;
+  const asked = [];
+  const net = { fetch: async (url, opts) => { asked.push(url + ' ' + opts.redirect); return answer; }, tries: 1, pauseMs: 0, timeoutMs: 1000 };
+  const reply = (status, location) => ({ status, headers: new Headers(location ? { Location: location } : {}), arrayBuffer: async () => Buffer.alloc(0) });
+  const cfg = { url: 'https://app.i-ber.de/' };
+  assert.equal(d.httpUrl(cfg), 'http://app.i-ber.de/');
+  answer = reply(301, 'https://app.i-ber.de/');
+  assert.deepEqual(await d.checkHttpRedirect(cfg, net), []);
+  assert.deepEqual(asked, ['http://app.i-ber.de/ manual'], 'one request, the redirect is not followed');
+  answer = reply(401);
+  assert.deepEqual(await d.checkHttpRedirect(cfg, net), ['http://app.i-ber.de/ answers 401, expected 301 -> https://app.i-ber.de/ (tools/htaccess-public.txt, D10a: a login over http goes unencrypted)']);
+  answer = reply(302, 'https://app.i-ber.de/');
+  assert.match((await d.checkHttpRedirect(cfg, net))[0], /^http:\/\/app\.i-ber\.de\/ answers 302 -> https:\/\/app\.i-ber\.de\/, expected 301/);
+  answer = reply(301, 'https://i-ber.de/');
+  assert.match((await d.checkHttpRedirect(cfg, net))[0], /answers 301 -> https:\/\/i-ber\.de\/, expected 301 -> https:\/\/app\.i-ber\.de\//);
+  asked.length = 0;
+  assert.deepEqual(await d.checkHttpRedirect({ url: 'http://127.0.0.1:1/' }, net), [], 'an http site (local test server) is not checked');
+  assert.deepEqual(asked, [], 'and nothing is asked');
+});
+

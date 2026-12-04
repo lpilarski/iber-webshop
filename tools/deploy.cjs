@@ -28,7 +28,8 @@ const USAGE = [
   'Usage: node tools/deploy.cjs <mode> [--any-branch] [--env <file>]',
   'Modes (exactly one):',
   '  --check-only    only compare the live site with app/ (nothing sent); like the check after an upload it also',
-  '                  asks without login: manifest + icons (tools/htaccess-public.txt) 200, js/data.js 401',
+  '                  asks without login: manifest + icons (tools/htaccess-public.txt) 200, js/data.js 401,',
+  '                  http:// 301 to https://; js/data.js with login has Cache-Control "private"',
   '  --zip <file>    run the checks and write app/ as a zip (LF line endings, = git blobs) for a manual',
   '                  upload in the host\'s file manager (FTP from abroad is cut, D10b); then --check-only',
   '  --zip-changed <file>  like --zip, but only the files that differ from the live site or are missing there',
@@ -306,7 +307,8 @@ async function fetchOnce(url, opts, label, net) {
     try {
       const res = await net.fetch(url, { ...opts, signal: AbortSignal.timeout(net.timeoutMs) });
       phase = 'body';
-      return { status: res.status, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null };
+      const headers = res.headers || new Headers();
+      return { status: res.status, headers, body: res.status === 200 ? Buffer.from(await res.arrayBuffer()) : null };
     } catch (err) {
       const why = err && err.name === 'TimeoutError' ? 'no answer within ' + net.timeoutMs + ' ms'
         : err.cause && err.cause.message ? err.message + ' (' + err.cause.message + ')' : err.message;
@@ -326,7 +328,7 @@ async function fetchLive(cfg, files, net = NET) {
   const auth = 'Basic ' + Buffer.from(cfg.appUser + ':' + cfg.appPass).toString('base64');
   for (const rel of files) {
     const res = await fetchOnce(cfg.url + encodePath(rel), { headers: { Authorization: auth } }, rel, net);
-    live.entries.push({ rel, status: res.status, body: res.body });
+    live.entries.push({ rel, status: res.status, body: res.body, cacheControl: res.headers.get('cache-control') || '' });
   }
   return live;
 }
@@ -351,11 +353,31 @@ async function checkLive(cfg, files, blobs, net = NET) {
       if (e.status !== 200) problems.push(e.rel + ': HTTP ' + e.status);
       else if (changedFiles([e], blobs).length) problems.push(e.rel + ': live file differs from app/');
     }
+    // D10d: the server sends files with prices "public" (a shared cache may keep them); the .htaccess line sets "private"
+    const probe = live.entries.find((e) => e.rel === PRIVATE_PROBE && e.status === 200);
+    if (probe && !/\bprivate\b/i.test(probe.cacheControl)) {
+      problems.push(PRIVATE_PROBE + ': Cache-Control "' + probe.cacheControl + '", expected "private" (tools/htaccess-public.txt, D10d)');
+    }
   } else {
     problems.push('APP_USER / APP_PASS not set - live files not compared');
   }
   problems.push(...await checkPublic(cfg, files, net));
+  problems.push(...await checkHttpRedirect(cfg, net));
   return problems;
+}
+
+// D10a: http:// must answer 301 to the https address before any password prompt (a login over http goes unencrypted).
+// Only an https site can be checked (the tests' local http servers have no http -> https pair).
+function httpUrl(cfg) {
+  return cfg.url.replace(/^https:/, 'http:');
+}
+async function checkHttpRedirect(cfg, net = NET) {
+  if (!/^https:/.test(cfg.url)) return [];
+  const res = await fetchOnce(httpUrl(cfg), { redirect: 'manual' }, httpUrl(cfg) + ' (without login)', net);
+  const to = res.headers.get('location') || '';
+  if (res.status === 301 && to === cfg.url) return [];
+  return [httpUrl(cfg) + ' answers ' + res.status + (to ? ' -> ' + to : '') + ', expected 301 -> ' + cfg.url +
+    ' (tools/htaccess-public.txt, D10a: a login over http goes unencrypted)'];
 }
 
 // D41: the FilesMatch name pattern of tools/htaccess-public.txt (the lines on the server that let the manifest and
@@ -483,4 +505,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, curlUserConfig, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
