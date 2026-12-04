@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Imports real models of a brand (manufacturer's photos and page data) into the app: Moloka (MOLOKA-5, FOTO-1 photos
-// from molokaeyewear.pl), Success (SUCCESS-1, photos from moonlight.pl) and Bergman (BERGMAN-4, clip-on frames of bergman.pl).
+// from molokaeyewear.pl), Success (SUCCESS-1, photos from moonlight.pl) and Bergman (BERGMAN-4, clip-on frames of bergman.pl;
+// BERGMAN-SUN-1, its sunglasses: a second models file of the same collection).
 //   node tools/import-brand.cjs <photo-folder> <catalog.json> [--models tools/<brand>-models.json] [--check]
 // <photo-folder> = download result (index.csv + MARKA\MODEL\"MODEL KOLOR widok.jpg"), <catalog.json> = page data per
 // colour page (FOTO-1: type, material, measurements, offer; SUCCESS-1: material, rim, gender, measurements, "Neu" flag).
 // The selection is the models file (default tools/moloka-models.json); its "site" says how to read the page data
-// ("moloka" default, "moonlight", "bergman"), "out" / "global" where the generated file goes (default app/js/moloka.js, IberMoloka).
+// ("moloka" default, "moonlight", "bergman", "bergman-sun"), "out" / "global" where the generated file goes (default app/js/moloka.js, IberMoloka).
 // Writes the generated file and copies the photos to app/img/products/<model>-<colour>-<view>.jpg byte for byte
 // (PNG photos converted to JPEG by tools/png-to-jpg.ps1, MOLOKA-6; spaces in a model name become "-").
 // The first photo of every colour (the front view) also gets a thumbnail app/img/products/thumbs/<same name> (MINI-1,
@@ -43,7 +44,8 @@ const VIEW_ALT = {
 };
 // a view may name what is on the frame: "front clip" = with its sun clip (CLIP-1), alt "... mit Sonnenclip". A clip view comes
 // right after the same view without it
-const VIEW_EXTRA = { clip: ' mit Sonnenclip' };
+// BERGMAN-SUN-1: "front kette" = a sunglasses frame with the chain bergman.pl shows it with (9 colours), alt "... mit Kette"
+const VIEW_EXTRA = { clip: ' mit Sonnenclip', kette: ' mit Kette' };
 // or show an accessory ALONE, without the frame: its alt names the accessory instead of the view. "front nachtclip" = the
 // night-driving clip sold for an extra price (BERGMAN-4, FILIP 2026-11-30 19:38), bergman.pl's photo is the yellow clip alone -
 // no temples, no nose pads (D33). Accessory views come last, after everything that is in the box
@@ -74,8 +76,10 @@ const MOONLIGHT = {
 // TR-90 as at Success, "Płyta" (sheet acetate) = "Acetat" as Moloka's "plastik", "Ultem" stays "Ultem"; "unisex" = the
 // app's "Damen & Herren" (Moloka "damskie meskie"), "dziecięce" = "Kinder" (Success). Rim "ramka" (full rim) / "żyłka"
 // (nylor) is not shown in the app, like Success "Vollrand". Anything new stops the import.
+// BERGMAN-SUN-1: "TPEE" (only the 9 Orange kids' sunglasses, a soft thermoplastic elastomer) = "Kunststoff - TPEE", named like
+// TR-90 (S1's default of the question to FILIP 2026-12-04, until he says otherwise)
 const BERGMAN = {
-  material: { Metal: 'Edelstahl', TR: 'Kunststoff - TR-90', 'Płyta': 'Acetat', Ultem: 'Ultem' },
+  material: { Metal: 'Edelstahl', TR: 'Kunststoff - TR-90', 'Płyta': 'Acetat', Ultem: 'Ultem', TPEE: 'Kunststoff - TPEE' },
   gender: { damskie: 'Damen', 'męskie': 'Herren', unisex: 'Damen & Herren', 'dziecięce': 'Kinder' },
   rim: ['ramka', 'żyłka']
 };
@@ -89,6 +93,8 @@ const HEADER = {
   moonlight: ' * Real models with the manufacturer\'s photos and data (moonlight.pl, SUCCESS-1 2026-11-30);\n' +
     ' * price and stock are demo values until the backend (D2). */\n',
   bergman: ' * Real Bergman clip-on models with the manufacturer\'s photos and data (bergman.pl, BERGMAN-4 2026-11-30);\n' +
+    ' * price and stock are demo values until the backend (D2). lines = the Bergman group\'s collections. */\n',
+  'bergman-sun': ' * Real Bergman sunglasses with the manufacturer\'s photos and data (bergman.pl/ss-all-pl, BERGMAN-SUN-1 2026-12-04);\n' +
     ' * price and stock are demo values until the backend (D2). lines = the Bergman group\'s collections. */\n'
 };
 
@@ -251,7 +257,30 @@ function bergmanFacts(pages, model) {
   };
 }
 
-const FACTS = { moloka: molokaFacts, moonlight: moonlightFacts, bergman: bergmanFacts };
+// bergman.pl sunglasses (BERGMAN-SUN-1, the ss-all-pl listing): the same filter words as the clip-on listing, but no clip
+// on any colour (a clip = stop: it would belong to the clip-on list); every model is sunglasses (sun -> "Sonnenbrille")
+function bergmanSunFacts(pages, model) {
+  const materials = [];
+  const genders = [];
+  for (const p of pages) {
+    if (!BERGMAN.material[p.material]) fail(model + ': unknown material "' + p.material + '"');
+    if (!BERGMAN.gender[p.gender]) fail(model + ': unknown gender "' + p.gender + '"');
+    if (!BERGMAN.rim.includes(p.rim)) fail(model + ': unknown rim type "' + p.rim + '"');
+    if ((p.clips && p.clips.length) || p.nightClip) fail(model + ' ' + p.colour + ': a clip on the sunglasses listing');
+    if (!materials.includes(BERGMAN.material[p.material])) materials.push(BERGMAN.material[p.material]);
+    if (!genders.includes(BERGMAN.gender[p.gender])) genders.push(BERGMAN.gender[p.gender]);
+  }
+  return {
+    material: materials.join(' / '),
+    gender: genders.join(' & '),
+    sun: true,
+    isNew: pages.some((p) => p.isNew)
+  };
+}
+
+const FACTS = { moloka: molokaFacts, moonlight: moonlightFacts, bergman: bergmanFacts, 'bergman-sun': bergmanSunFacts };
+// both bergman.pl lists: the site's collection is the app's line, the line is part of the name and of the id
+const BERGMAN_SITES = ['bergman', 'bergman-sun'];
 
 function build(folder, catalogFile, config) {
   const modelsFile = path.basename(config.file);
@@ -281,7 +310,7 @@ function build(folder, catalogFile, config) {
     let line = null;
     let name = entry.model; // moonlight: the model as the site writes it ("GP XS 6769")
     // Moloka: "SATURA MM2629"; Bergman (BERGMAN-4): the collection on the site is the line, "NORDIK NC722"
-    if (config.site === 'moloka' || config.site === 'bergman') {
+    if (config.site === 'moloka' || BERGMAN_SITES.includes(config.site)) {
       const source = entry.line || same(rows.map((r) => r.linia), 'line', entry.model) || (brand !== 'MOLOKA' ? brand : '');
       line = source ? lineBySource.get(source) : null;
       if (source && !line) fail(entry.model + ': line "' + source + '" is not in ' + modelsFile + ' lines');
@@ -348,6 +377,11 @@ function build(folder, catalogFile, config) {
     }
     if (config.site !== 'bergman' && rows.some((r) => r.widok.split(' ')[1] === 'nachtclip')) {
       fail(entry.model + ': a "nachtclip" photo, but only bergman.pl sells a night-driving clip');
+    }
+    // BERGMAN-SUN-1: sunglasses never show a sun clip; the chain photos only on bergman.pl's sunglasses (9 colours on 2026-12-04)
+    if (config.site === 'bergman-sun' && clipOn) fail(entry.model + ': a "<view> clip" photo on the sunglasses list');
+    if (config.site !== 'bergman-sun' && rows.some((r) => r.widok.split(' ')[1] === 'kette')) {
+      fail(entry.model + ': a "kette" photo, but only bergman.pl sunglasses are shown with a chain');
     }
 
     // photo sizes; a PNG (converted anyway) in another aspect than most photos of its model gets a white canvas in the
@@ -422,7 +456,7 @@ function build(folder, catalogFile, config) {
     // MM2629 -> mm-2629 (Moloka); GP XS 6769 -> gp-xs-6769 (moonlight); Bergman: line + model, NC722 -> nordik-nc722
     // (5978 alone would be a bare number, NC... would look like the demo NCE ids nc-501)
     const id = config.site === 'moloka' ? entry.model.replace(/^([A-Z]+)(\d)/, '$1-$2').toLowerCase()
-      : config.site === 'bergman' ? line.id + '-' + entry.model.toLowerCase()
+      : BERGMAN_SITES.includes(config.site) ? line.id + '-' + entry.model.toLowerCase()
         : entry.model.replace(/\s+/g, '-').toLowerCase();
     const product = {
       id,
@@ -459,7 +493,42 @@ function build(folder, catalogFile, config) {
     '  if (typeof module !== \'undefined\' && module.exports) module.exports = api;\n' +
     '  else root.' + config.global + ' = api;\n' +
     '})(this);\n';
-  return { js, copies };
+  return { js, copies, products };
+}
+
+// BERGMAN-SUN-1: two models files may now fill one collection (Bergman clip-ons and sunglasses), so a product id or a photo file
+// name of this models file must not be one another generated file (or a demo product of data.js) already has: refused, never
+// shared or overwritten. others = [{ name, ids: Set, files: Set }] (otherBrands)
+function checkClashes(products, others) {
+  for (const p of products) {
+    for (const o of others) if (o.ids.has(p.id)) fail(p.id + ': product id already in ' + o.name);
+    for (const c of p.colors) {
+      for (const ph of c.photos) {
+        const file = ph.src.replace(/^img\/products\//, '');
+        for (const o of others) if (o.files.has(file)) fail(p.id + ': photo ' + file + ' already in ' + o.name);
+      }
+    }
+  }
+}
+
+// the ids and photo files of every other brand's generated file and the demo product ids of app/js/data.js
+function otherBrands(config) {
+  const others = [];
+  for (const other of allConfigs()) {
+    if (other.out === config.out) continue;
+    const file = path.join(ROOT, other.out);
+    if (!fs.existsSync(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const api = JSON.parse(/var api = ([\s\S]*?);\n {2}if \(typeof module/.exec(text)[1]);
+    others.push({
+      name: other.out,
+      ids: new Set(api.products.map((p) => p.id)),
+      files: new Set([...text.matchAll(/"img\/products\/([^"/]+)"/g)].map((m) => m[1]))
+    });
+  }
+  const data = fs.readFileSync(path.join(ROOT, 'app', 'js', 'data.js'), 'utf8');
+  others.push({ name: 'app/js/data.js', ids: new Set([...data.matchAll(/\bp\('([^']+)'/g)].map((m) => m[1])), files: new Set() });
+  return others;
 }
 
 function sha256(file) {
@@ -487,7 +556,8 @@ function main() {
   const config = loadConfig(modelsFile);
   const OUT_JS = path.join(ROOT, config.out);
   const outName = config.out;
-  const { js, copies } = build(folder, catalogFile, config);
+  const { js, copies, products } = build(folder, catalogFile, config);
+  checkClashes(products, otherBrands(config));
   for (const c of copies) if (sha256(c.from) !== c.sha) fail('source photo changed since it was downloaded: ' + c.from);
   // PNG photos (MR01-MR06, 1.3 MB each) become JPEGs (tools/png-to-jpg.ps1, one batch): the app gets the converted
   // file. JPEGs stay byte for byte. Thumbnails: resize-jpg.ps1, one batch. What a conversion gave is kept in
@@ -706,5 +776,5 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 } else {
-  module.exports = { withTempFolder, ImportError, fail, loadConfig, build, placeAll, madeJson, readMade, madeFileOf, scriptId, OUT_IMG, OUT_THUMB, THUMB };
+  module.exports = { withTempFolder, ImportError, fail, loadConfig, build, checkClashes, otherBrands, placeAll, madeJson, readMade, madeFileOf, scriptId, OUT_IMG, OUT_THUMB, THUMB };
 }

@@ -339,3 +339,88 @@ test('build (MOLOKA-11): photos of different aspect need "aspect" (one of them);
   assert.throws(() => fit({ aspect: 2.4 }), /OLD: "aspect" 2.4 is the aspect of no photo \(2.5, 2.27\)/);
   assert.throws(() => buildWith([{ model: 'AAA', frame: 0.9, aspect: 1 }]), /AAA: "aspect" is set but the photos agree - remove it/);
 });
+
+// BERGMAN-SUN-1: bergman.pl's sunglasses = a second models file of the Bergman collection ("site": "bergman-sun")
+function sunDownload(rows, page) {
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'import-sun-'));
+  const b = Buffer.alloc(32);
+  b.set([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08], 0);
+  b.writeUInt16BE(415, 7);
+  b.writeUInt16BE(900, 9);
+  const csv = ['marka;linia;model;kolor;widok;plik;strona;zdjecie_url;sha256;uwaga'];
+  const pages = [];
+  for (const [model, colour, view] of rows) {
+    const file = model + '-' + colour + '-' + view.replace(' ', '-') + '.jpg';
+    fs.writeFileSync(path.join(dir, file), b);
+    const url = 'https://bergman.pl/model-podglad_pl.php?model__id=' + model + colour;
+    csv.push(['BERGMAN', 'ORANGE', model, colour, view, file, url, '', 'x', ''].join(';'));
+    if (!pages.some((p) => p.url === url)) {
+      pages.push({ url, colour, text: '48-18-130', material: 'TPEE', gender: 'dziecięce', rim: 'ramka', isNew: true, clips: [], nightClip: false, ...page });
+    }
+  }
+  fs.writeFileSync(path.join(dir, 'index.csv'), csv.join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, 'catalog.json'), JSON.stringify(pages));
+  return dir;
+}
+
+function buildSun(rows, page, site = 'bergman-sun') {
+  const dir = sunDownload(rows, page);
+  try {
+    const config = { file: 'tools/test-models.json', site, collection: 'bergman', demoPrice: 44.9,
+      lines: [{ id: 'orange', name: 'Orange', source: 'ORANGE' }], models: [{ model: 'O124', frame: 0.94 }] };
+    return productsOf(build(dir, path.join(dir, 'catalog.json'), config));
+  } finally {
+    for (const f of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, f));
+    fs.rmdirSync(dir);
+  }
+}
+
+test('build (BERGMAN-SUN-1): a bergman.pl sunglasses model - sun, no clip, line in name and id, TPEE, the chain photos after their view', () => {
+  const [p] = buildSun([['O124', 'C1', 'front'], ['O124', 'C1', 'links'], ['O124', 'C1', 'front kette'], ['O124', 'C1', 'links kette']]);
+  assert.equal(p.id, 'orange-o124');
+  assert.equal(p.name, 'ORANGE O124');
+  assert.equal(p.line, 'orange');
+  assert.equal(p.collection, 'bergman');
+  assert.equal(p.sun, true);
+  assert.equal(p.clipOn, false);
+  assert.equal(p.isNew, true);
+  assert.equal(p.material, 'Kunststoff - TPEE');
+  assert.equal(p.gender, 'Kinder');
+  assert.equal(p.nightClip, undefined);
+  assert.deepEqual(p.colors[0].photos.map((ph) => ph.alt), ['ORANGE O124 C1 – Vorderansicht', 'ORANGE O124 C1 – Vorderansicht mit Kette',
+    'ORANGE O124 C1 – Ansicht links', 'ORANGE O124 C1 – Ansicht links mit Kette']);
+  assert.deepEqual(p.colors[0].photos.map((ph) => Boolean(ph.thumb)), [true, false, false, false]);
+});
+
+test('build (BERGMAN-SUN-1): a clip on the sunglasses list, an unknown word or a chain photo of another list stops the import', () => {
+  assert.throws(() => buildSun([['O124', 'C1', 'front'], ['O124', 'C1', 'front clip']]), /O124: a "<view> clip" photo on the sunglasses list/);
+  assert.throws(() => buildSun([['O124', 'C1', 'front']], { clips: ['O124-C1-1'] }), /O124 C1: a clip on the sunglasses listing/);
+  assert.throws(() => buildSun([['O124', 'C1', 'front']], { nightClip: true }), /O124 C1: a clip on the sunglasses listing/);
+  assert.throws(() => buildSun([['O124', 'C1', 'front']], { material: 'Bambus' }), /O124: unknown material "Bambus"/);
+  // the clip-on list needs its "front clip" and never shows a chain
+  assert.throws(() => buildSun([['O124', 'C1', 'front'], ['O124', 'C1', 'front kette']], { clips: ['x'] }, 'bergman'),
+    /O124 C1: no "front clip" photo|O124: a "kette" photo, but only bergman.pl sunglasses are shown with a chain/);
+  assert.throws(() => buildSun([['O124', 'C1', 'front'], ['O124', 'C1', 'front clip'], ['O124', 'C1', 'front kette']], { clips: ['x'] }, 'bergman'),
+    /O124: a "kette" photo, but only bergman.pl sunglasses are shown with a chain/);
+});
+
+test('checkClashes (BERGMAN-SUN-1): a product id or photo file another generated file (or a demo model) has is refused, never shared', () => {
+  const { checkClashes, otherBrands, loadConfig } = require('../tools/import-brand.cjs');
+  const prod = (id, src) => ({ id, colors: [{ photos: [{ src: 'img/products/' + src }] }] });
+  const others = [{ name: 'app/js/bergman.js', ids: new Set(['bergman-5978']), files: new Set(['5978-c3-front.jpg']) },
+    { name: 'app/js/data.js', ids: new Set(['nc-501']), files: new Set() }];
+  assert.doesNotThrow(() => checkClashes([prod('bergman-b100', 'b100-c1-front.jpg')], others));
+  assert.throws(() => checkClashes([prod('bergman-5978', 'x.jpg')], others), { message: 'bergman-5978: product id already in app/js/bergman.js' });
+  assert.throws(() => checkClashes([prod('nc-501', 'x.jpg')], others), { message: 'nc-501: product id already in app/js/data.js' });
+  assert.throws(() => checkClashes([prod('bergman-b1', '5978-c3-front.jpg')], others),
+    { message: 'bergman-b1: photo 5978-c3-front.jpg already in app/js/bergman.js' });
+  // the real app: every brand against all the others (and data.js's demo models) - no clash today
+  const tools = path.join(__dirname, '..', 'tools');
+  const all = fs.readdirSync(tools).filter((f) => /-models\.json$/.test(f)).sort().map((f) => loadConfig(path.join(tools, f)));
+  assert.ok(all.length >= 3);
+  for (const config of all) {
+    const os = otherBrands(config);
+    assert.deepEqual(os.map((o) => o.name), all.filter((c) => c.out !== config.out).map((c) => c.out).sort().concat('app/js/data.js'));
+    checkClashes(require(path.join(__dirname, '..', config.out)).products, os);
+  }
+});
