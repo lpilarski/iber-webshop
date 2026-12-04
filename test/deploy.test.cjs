@@ -623,6 +623,8 @@ test('cacheRules / expectedCache / cacheProblems (D44): Cache-Control per file f
   assert.equal(d.filesMatchBlocks('# <FilesMatch "a">\n').length, 0, 'a comment line is not a block');
   assert.match('icon-192.png', d.publicPattern(), 'the public block is the one with "Satisfy Any", not the first or the last');
   assert.doesNotMatch('a.jpg', d.publicPattern());
+  const imagesFirst = '<FilesMatch "\\.jpg$">\n  Header always set Cache-Control "private, max-age=1"\n</FilesMatch>\n<FilesMatch "^icon\\.png$">\n  Satisfy Any\n</FilesMatch>\n';
+  assert.equal(String(d.publicPattern(imagesFirst)), String(/^icon\.png$/), 'a block before the public one is skipped');
 
   // only answers 200 are checked; more than 5 wrong = 5 named and a count
   const e = (rel, cacheControl, status = 200) => ({ rel, status, cacheControl });
