@@ -919,6 +919,46 @@ test('orphanPlan (DEPLOY-6): refuses a server file or a link inside an orphan fo
     () => new Map([['old/', [{ name: '', type: 'file', size: 1 }]]])), /internal: the plan would delete "old\/" - stopped, nothing deleted/);
 });
 
+test('D46: a server name with \\ : .. or reserved characters is refused in the plan; backupPath never leaves the backup folder', async () => {
+  const files = ['index.html', 'img/a.jpg'];
+  const bad = ['a\\..\\..\\x', 'x:stream', 'q"r', 'a<b', 'a|b', 'a?b', 'a*b', 'trail.', 'trail '];
+  for (const name of bad) {
+    const level0 = new Map([['', [{ name: 'index.html', type: 'file', size: 1 }, { name: 'img', type: 'dir', size: null }, { name, type: 'file', size: 1 }]],
+      ['img/', [{ name: 'a.jpg', type: 'file', size: 1 }]]]);
+    const plan = d.orphanPlan(level0, files, () => assert.fail('no listing deeper'));
+    assert.equal(plan.refused.length, 1, JSON.stringify(name));
+    assert.match(plan.refused[0], /a name that cannot be copied as a plain file/);
+    assert.deepEqual([plan.files, plan.dirs], [[], []], JSON.stringify(name) + ' is not planned');
+  }
+  // a bad name inside an orphan folder: refused, the folder is planned but nothing of it is deleted (the run refuses as a whole)
+  const nested = d.orphanPlan(new Map([['', [{ name: 'index.html', type: 'file', size: 1 }, { name: 'img', type: 'dir', size: null }, { name: 'old', type: 'dir', size: null }]],
+    ['img/', [{ name: 'a.jpg', type: 'file', size: 1 }]]]), files, () => new Map([['old/', [{ name: 'a:b', type: 'file', size: 1 }]]]));
+  assert.equal(nested.refused.length, 1);
+  assert.match(nested.refused[0], /"old\/a:b"/);
+  // the last guard and backupPath
+  assert.throws(() => d.backupPath(path.join(os.tmpdir(), 'bk'), 'a/../../x'), /not a plain file inside/);
+  assert.throws(() => d.backupPath(path.join(os.tmpdir(), 'bk'), 'x:stream'), /not a plain file inside/);
+  assert.equal(d.backupPath(path.join(os.tmpdir(), 'bk'), 'img/old name.jpg'), path.join(os.tmpdir(), 'bk', 'files', 'img', 'old name.jpg'));
+  // the whole run: a bad name on the server = refusal before any copy, DELE or file written
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  const ftp = fakeFtp({ ...app, ...ORPHANS6, 'x:stream': 'ads', 'a\\..\\..\\evil': 'e' });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-d46-'));
+  try {
+    const planFile = path.join(tmp, 'plan.txt');
+    fs.writeFileSync(planFile, PLAN6.join('\n') + '\n');
+    const backup = path.join(tmp, 'kopia');
+    const r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup], { app, ftp, live: { ...app } });
+    assert.equal(r.code, 1, r.said.join('\n'));
+    assert.ok(r.said.some((s) => /a name that cannot be copied/.test(s)), r.said.join('\n'));
+    assert.deepEqual(ftp.sent, [], 'no DELE / RMD');
+    assert.ok(!ftp.logins.some((l) => l.startsWith('fetch') || l.startsWith('quote')), 'no copy, no commands: ' + ftp.logins);
+    assert.equal(fs.existsSync(backup), false, 'nothing written for the backup');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 // main with the fake FTP and a fake live site (as in the DEPLOY-5 test): no network, no curl
 async function runDelete6(argv, { app, ftp, live, envExtra = '' }) {
   const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();

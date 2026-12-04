@@ -447,8 +447,17 @@ function fetchFiles(cfg, rels, dir) {
   const r = curlRun(cfg, ['--max-time', '600', ...MANY_URLS, '--create-dirs'], lines);
   if (r.status !== 0) throw new Error('backup download failed (curl ' + r.status + '): ' + (r.stderr || '').trim() + ' - nothing deleted');
 }
+// D46: a server name that would not stay one plain file name in a copy on Windows: "\" and "/" style escapes, ":" (an NTFS
+// stream), reserved characters, "." / "..", a trailing dot or space (Windows drops it, so two names collide)
+const UNSAFE_NAME = /[\\:"<>|?*]|^\.\.?$|[. ]$/;
+function unsafeName(rel) {
+  return rel.split('/').some((part) => UNSAFE_NAME.test(part));
+}
+// where the copy of rel goes; throws when that is not inside <dir>/files (a name that walks out of the backup folder)
 function backupPath(dir, rel) {
-  return path.join(dir, 'files', ...rel.split('/'));
+  const p = path.join(dir, 'files', ...rel.split('/'));
+  if (unsafeName(rel) || !isInside(p, path.join(dir, 'files'))) throw new Error('backup path for ' + JSON.stringify(rel) + ' is not a plain file inside ' + dir + ' - nothing written');
+  return p;
 }
 
 // how deep the orphan folders may go (a loop of links or a runaway tree stops here)
@@ -465,6 +474,10 @@ function orphanPlan(level0, files, listMore) {
   for (const [dir, entries] of level0) for (const e of entries) typed.set(dir + e.name, e);
   let queue = [];
   const take = (rel, e) => {
+    if (unsafeName(rel)) {
+      plan.refused.push(JSON.stringify(rel) + ': a name that cannot be copied as a plain file on this machine (\\ : " < > | ? *, "..", a trailing dot or space) - not deleted');
+      return; // not planned and a folder is not listed deeper
+    }
     if (e.type === 'file') {
       if (e.size === null) plan.refused.push(rel + ': no size in the listing - the backup could not be checked');
       plan.files.push({ rel, size: e.size });
@@ -494,7 +507,7 @@ function orphanPlan(level0, files, listMore) {
   // the last guard, whatever a listing said: nothing of app/, no server file at any depth, no odd path
   for (const rel of [...plan.files.map((f) => f.rel), ...plan.dirs]) {
     const parts = rel.split('/');
-    if (known.has(rel) || appDirs.has(rel + '/') || parts.some((p) => !p || SERVER_ONLY.test(p)) || /[\u0000-\u001f\u007f]/.test(rel)) {
+    if (known.has(rel) || appDirs.has(rel + '/') || parts.some((p) => !p || SERVER_ONLY.test(p)) || /[\u0000-\u001f\u007f]/.test(rel) || unsafeName(rel)) {
       throw new Error('internal: the plan would delete ' + JSON.stringify(rel) + ' - stopped, nothing deleted');
     }
   }
