@@ -959,6 +959,60 @@ test('D46: a server name with \\ : .. or reserved characters is refused in the p
   }
 });
 
+test('D47: names that differ only in letter case (file "x" and folder "X/") and Windows device names are refused in the plan, before any copy or DELE', async () => {
+  const files = ['index.html', 'img/a.jpg'];
+  const top = (more) => new Map([['', [{ name: 'index.html', type: 'file', size: 1 }, { name: 'img', type: 'dir', size: null }, ...more]],
+    ['img/', [{ name: 'a.jpg', type: 'file', size: 1 }]]]);
+  const file = (name) => ({ name, type: 'file', size: 1 });
+  // case: two files, a file and a folder, and a pair inside an orphan folder
+  const two = d.orphanPlan(top([file('A.jpg'), file('a.jpg')]), files, () => assert.fail('no listing deeper'));
+  assert.equal(two.refused.length, 1);
+  assert.match(two.refused[0], /^"(?:A\.jpg" and "a|a\.jpg" and "A)\.jpg": names that differ only in letter case/);
+  const mixed = d.orphanPlan(top([file('x'), { name: 'X', type: 'dir', size: null }]), files, () => new Map([['X/', []]]));
+  assert.equal(mixed.refused.length, 1);
+  assert.match(mixed.refused[0], /"X" and "x"|"x" and "X"/);
+  const inner = d.orphanPlan(top([{ name: 'old', type: 'dir', size: null }]), files, () => new Map([['old/', [file('B.jpg'), file('b.JPG')]]]));
+  assert.equal(inner.refused.length, 1);
+  assert.match(inner.refused[0], /^"old\/(?:B\.jpg" and "old\/b\.JPG|b\.JPG" and "old\/B\.jpg)": names that differ only in letter case/);
+  // the same name in two different folders and different names are fine
+  const fine = d.orphanPlan(top([{ name: 'old', type: 'dir', size: null }, file('a.jpg')]), files, () => new Map([['old/', [file('a.jpg'), file('b.jpg')]]]));
+  assert.deepEqual(fine.refused, []);
+  // device names: bare, with an extension, any case, in a folder name and inside an orphan folder
+  for (const name of ['CON', 'nul', 'Aux', 'PRN', 'COM1', 'com9', 'LPT3', 'con.txt', 'NUL.tar.gz']) {
+    const plan = d.orphanPlan(top([file(name)]), files, () => assert.fail('no listing deeper'));
+    assert.equal(plan.refused.length, 1, name);
+    assert.match(plan.refused[0], /a name that cannot be copied as a plain file.*device name/);
+    assert.deepEqual([plan.files, plan.dirs], [[], []], name + ' is not planned');
+  }
+  const inDir = d.orphanPlan(top([{ name: 'old', type: 'dir', size: null }]), files, () => new Map([['old/', [file('aux.js')]]]));
+  assert.equal(inDir.refused.length, 1);
+  assert.match(inDir.refused[0], /"old\/aux\.js"/);
+  for (const name of ['console.js', 'conx', 'COM0', 'COM10', 'LPT', 'nulled.png', 'a.con']) {
+    assert.deepEqual(d.orphanPlan(top([file(name)]), files, () => assert.fail('no listing deeper')).refused, [], name + ' is an ordinary name');
+  }
+  assert.throws(() => d.backupPath(path.join(os.tmpdir(), 'bk'), 'img/con.txt'), /not a plain file inside/);
+  // the whole run: a case pair on the server = refusal before any copy, DELE or file written
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();
+  const app = { ...APP6, 'sw.js': d.headText(head, 'sw.js') };
+  for (const extra of [{ 'Old.JPG': 'one', 'old.jpg': 'two' }, { 'nul.txt': 'dev' }]) {
+    const ftp = fakeFtp({ ...app, ...ORPHANS6, ...extra });
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-test-d47-'));
+    try {
+      const planFile = path.join(tmp, 'plan.txt');
+      fs.writeFileSync(planFile, PLAN6.join('\n') + '\n');
+      const backup = path.join(tmp, 'kopia');
+      const r = await runDelete6(['--delete-orphans', '--plan', planFile, '--backup', backup], { app, ftp, live: { ...app } });
+      assert.equal(r.code, 1, r.said.join('\n'));
+      assert.ok(r.said.some((s) => /letter case|device name/.test(s)), r.said.join('\n'));
+      assert.deepEqual(ftp.sent, [], 'no DELE / RMD');
+      assert.ok(!ftp.logins.some((l) => l.startsWith('fetch') || l.startsWith('quote')), 'no copy, no commands: ' + ftp.logins);
+      assert.equal(fs.existsSync(backup), false, 'nothing written for the backup');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+});
+
 // main with the fake FTP and a fake live site (as in the DEPLOY-5 test): no network, no curl
 async function runDelete6(argv, { app, ftp, live, envExtra = '' }) {
   const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: path.resolve(__dirname, '..') }).stdout.toString().trim();

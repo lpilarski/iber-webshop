@@ -449,7 +449,8 @@ function fetchFiles(cfg, rels, dir) {
 }
 // D46: a server name that would not stay one plain file name in a copy on Windows: "\" and "/" style escapes, ":" (an NTFS
 // stream), reserved characters, "." / "..", a trailing dot or space (Windows drops it, so two names collide)
-const UNSAFE_NAME = /[\\:"<>|?*]|^\.\.?$|[. ]$/;
+// D47: a Windows device name (CON, PRN, AUX, NUL, COM1-9, LPT1-9), also with an extension ("con.txt"), is no file name there
+const UNSAFE_NAME = /[\\:"<>|?*]|^\.\.?$|[. ]$|^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?$/i;
 function unsafeName(rel) {
   return rel.split('/').some((part) => UNSAFE_NAME.test(part));
 }
@@ -475,7 +476,7 @@ function orphanPlan(level0, files, listMore) {
   let queue = [];
   const take = (rel, e) => {
     if (unsafeName(rel)) {
-      plan.refused.push(JSON.stringify(rel) + ': a name that cannot be copied as a plain file on this machine (\\ : " < > | ? *, "..", a trailing dot or space) - not deleted');
+      plan.refused.push(JSON.stringify(rel) + ': a name that cannot be copied as a plain file on this machine (\\ : " < > | ? *, "..", a trailing dot or space, a device name such as CON or NUL) - not deleted');
       return; // not planned and a folder is not listed deeper
     }
     if (e.type === 'file') {
@@ -504,6 +505,14 @@ function orphanPlan(level0, files, listMore) {
   }
   plan.files.sort((a, b) => a.rel.localeCompare(b.rel));
   plan.dirs.sort();
+  // D47: NTFS does not tell "A.jpg" from "a.jpg" (nor a file "x" from a folder "X/"), so two such paths would share ONE copy
+  // and the size check could pass both; refuse the whole plan, nothing is deleted
+  const seen = new Map();
+  for (const rel of [...plan.files.map((f) => f.rel), ...plan.dirs]) {
+    const key = rel.toLowerCase();
+    if (seen.has(key)) plan.refused.push(JSON.stringify(seen.get(key)) + ' and ' + JSON.stringify(rel) + ': names that differ only in letter case - one copy on Windows would hold both - not deleted');
+    else seen.set(key, rel);
+  }
   // the last guard, whatever a listing said: nothing of app/, no server file at any depth, no odd path
   for (const rel of [...plan.files.map((f) => f.rel), ...plan.dirs]) {
     const parts = rel.split('/');
