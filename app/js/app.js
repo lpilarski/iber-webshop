@@ -588,13 +588,10 @@
       masonry(list, false);
     $view.onclick = function (e) {
       if (!e.target.closest('#fav-all')) return;
-      var cart = state.cart;
-      list.forEach(function (p) {
-        var color = p.colors.filter(function (c) { return c.stock !== 'out'; })[0];
-        if (color) cart = S.cartAdd(cart, { productId: p.id, color: color.key, qty: 1 });
-      });
-      setCart(cart);
-      toast('Favoriten im Warenkorb');
+      var res = S.cartAddFavorites(state.cart, list);
+      if (!res.added) { toast('Keine Fassung verfügbar'); return; }
+      setCart(res.cart);
+      toast(res.skipped ? res.added + ' im Warenkorb, ' + res.skipped + ' nicht verfügbar' : 'Favoriten im Warenkorb');
     };
   }
 

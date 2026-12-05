@@ -1356,3 +1356,43 @@ test('page links (D27b): only a plain main-button click changes the route here a
   assert.equal((app.match(/if \(e\.target\.closest\('\[data-pager\]'\) && S\.sameTabClick\(e\)\) toFeed = true;/g) || []).length, 1);
   assert.equal((app.match(/toFeed = true/g) || []).length, 1, 'no other place sets toFeed');
 });
+
+// DLUG-J (D48): Favoriten "Alle in den Warenkorb" counts what really went into the cart
+test('cartAddFavorites: all models orderable -> all added, none skipped', () => {
+  const r = S.cartAddFavorites([], [S.findProduct(D.PRODUCTS, 'k-2625'), S.findProduct(D.PRODUCTS, 'z-02')]);
+  assert.equal(r.added, 2);
+  assert.equal(r.skipped, 0);
+  assert.equal(r.cart.length, 2);
+});
+
+test('cartAddFavorites: a model whose first colour is out but a later one is available is added in that colour', () => {
+  const p = S.findProduct(D.PRODUCTS, 'k-2625');
+  assert.equal(p.colors[0].stock, 'out');
+  const r = S.cartAddFavorites([], [p]);
+  assert.equal(r.added, 1);
+  assert.equal(r.skipped, 0);
+  assert.deepEqual(r.cart, [{ productId: 'k-2625', color: S.firstAvailableColor(p).key, qty: 1 }]);
+  assert.notEqual(r.cart[0].color, p.colors[0].key);
+});
+
+test('cartAddFavorites: fully unavailable models are skipped, the cart stays as it was', () => {
+  const cart = [{ productId: 'mk-101', color: 'havana', qty: 2 }];
+  const out = ['mg-39304', 'ap-6'].map((id) => S.findProduct(D.PRODUCTS, id));
+  out.forEach((p) => assert.ok(p.colors.every((c) => c.stock === 'out')));
+  const none = S.cartAddFavorites(cart, out);
+  assert.equal(none.added, 0);
+  assert.equal(none.skipped, 2);
+  assert.deepEqual(none.cart, cart);
+  const mixed = S.cartAddFavorites(cart, out.concat([S.findProduct(D.PRODUCTS, 'z-02')]));
+  assert.equal(mixed.added, 1);
+  assert.equal(mixed.skipped, 2);
+  assert.equal(mixed.cart.length, 2);
+  assert.equal(cart.length, 1);
+});
+
+test('Favoriten "Alle in den Warenkorb" toast says what happened (app.js wiring)', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../app/js/app.js'), 'utf8');
+  assert.match(src, /S\.cartAddFavorites\(state\.cart, list\)/);
+  assert.match(src, /'Keine Fassung verfügbar'/);
+  assert.match(src, /' nicht verfügbar'/);
+});

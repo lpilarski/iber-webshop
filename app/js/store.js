@@ -59,6 +59,22 @@
     return next;
   }
 
+  // DLUG-J (D48): "Alle in den Warenkorb" on Favoriten - one piece of the first colour that can be ordered per model; a model whose
+  // colours are all 'out' is skipped. Returns { cart, added, skipped } so the toast can say what really happened.
+  function cartAddFavorites(cart, products) {
+    var added = 0;
+    var skipped = 0;
+    var next = cart;
+    products.forEach(function (p) {
+      var color = null;
+      for (var i = 0; i < p.colors.length; i++) if (p.colors[i].stock !== 'out') { color = p.colors[i]; break; }
+      if (!color) { skipped++; return; }
+      next = cartAdd(next, { productId: p.id, color: color.key, qty: 1 });
+      added++;
+    });
+    return { cart: next, added: added, skipped: skipped };
+  }
+
   // qty <= 0 removes the line.
   function cartSetQty(cart, productId, color, qty) {
     return cart
@@ -525,6 +541,7 @@
     firstAvailableColor: firstAvailableColor,
     clipSlidePhoto: clipSlidePhoto,
     cartAdd: cartAdd,
+    cartAddFavorites: cartAddFavorites,
     cartSetQty: cartSetQty,
     cartCount: cartCount,
     cartTotal: cartTotal,
