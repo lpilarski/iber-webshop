@@ -130,7 +130,7 @@ jeder Datei genau gegen die Zeilen dieser Datei.
 `test/server.test.cjs` braucht PHP 8.4 (`agents/php/8.4/php.exe`, außerhalb von git, oder `IBER_PHP=<php>`);
 ohne PHP schlagen diese Tests fehl, sie werden nicht übersprungen.
 
-## Backend (im Aufbau, noch nicht auf dem Server)
+## Backend (im Aufbau)
 
 PHP 8.4 ohne Framework (später MariaDB 10.11 über PDO). Aufteilung wie auf dem Server (Cyberfolks):
 
@@ -145,3 +145,18 @@ PHP 8.4 ohne Framework (später MariaDB 10.11 über PDO). Aufteilung wie auf dem
 - Jede Antwort: `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, CSP `default-src 'none'`.
 - `php server/bin/check-env.php` prüft PHP ≥ 8.4, pdo_mysql, sodium, openssl, mbstring, intl und Argon2id (Exit 1, wenn etwas fehlt).
 - Lokal ansehen: Ordner wie oben anlegen und `php -S 127.0.0.1:8090 -t <public_html/app> <public_html/app/api/index.php>`.
+
+Hochladen (BACKEND-3aW): ein zweites FTP-Konto, nur auf `iber-backend/` beschränkt (DirectAdmin → Konten FTP, Verzeichnis
+`/domains/i-ber.de/iber-backend`), Zugang nur lokal in `agents/backend.env` (`FTP_HOST`, `FTP_USER`, `FTP_PASS`; nie im Git, nie im Chat):
+
+    node tools/deploy.cjs --target backend --dry-run     # zeigt, was hochgeladen würde
+    node tools/deploy.cjs --target backend --upload      # lädt nur geänderte Dateien hoch, dann Vergleich + Prüfung der Live-API
+    node tools/deploy.cjs --target backend --check-only  # nur Vergleich + Live-API
+
+`server/` (ohne `public-api/`) geht mit dem Backend-Konto nach `iber-backend/`, `server/public-api/` mit dem App-Konto nach `api/`
+(`.htaccess` zuerst, `index.php` zuletzt). `VERSION` schreibt das Werkzeug (Sha von `main`); `config.php` entsteht aus
+`config.example.php` nur, wenn es fehlt, und wird nie überschrieben; `log/` und `sessions/` werden nie hochgeladen oder gelöscht.
+Verglichen wird per Download (`iber-backend/` hat keine Web-Adresse). Vorher muss die App mit dem passenden `sw.js` live sein
+(Service Worker lässt `/api/` aus), sonst Abbruch. Der Ordner `api/` auf dem Server gehört dem Backend: `--orphans` und
+`--delete-orphans` ignorieren ihn, in `app/` darf es keinen Ordner `api/` geben. Nach dem Upload fragt das Werkzeug die Live-API:
+`/api/health` 200 JSON (`no-store`, ohne `X-Powered-By`, richtige Version), ohne Login 401, `/api/nic` 404, POST ohne Origin 403.

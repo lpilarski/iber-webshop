@@ -352,7 +352,7 @@ test('parseArgs: each mode flag alone, with the options', () => {
   assert.equal(d.parseArgs(['--check-only']).mode, 'check-only');
   assert.equal(d.parseArgs(['--dry-run']).mode, 'dry-run');
   assert.equal(d.parseArgs(['--upload']).mode, 'upload');
-  const none = { dryRun: false, backup: null, plan: null, savePlan: null }; // DEPLOY-6: the --delete-orphans options
+  const none = { dryRun: false, backup: null, plan: null, savePlan: null, target: 'app', backendEnv: path.resolve(__dirname, '../agents/backend.env') }; // DEPLOY-6: the --delete-orphans options; BACKEND-3aW: the target
   assert.deepEqual(d.parseArgs(['--zip', 'a.zip']), { help: false, mode: 'zip', zip: 'a.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false, ...none });
   assert.deepEqual(d.parseArgs(['--zip-changed', 'b.zip']), { help: false, mode: 'zip-changed', zip: 'b.zip', env: path.resolve(__dirname, '../agents/deploy.env'), anyBranch: false, ...none });
   assert.deepEqual(d.parseArgs(['--any-branch', '--upload', '--env', 'x.env']), { help: false, mode: 'upload', zip: null, env, anyBranch: true, ...none });
@@ -1189,4 +1189,315 @@ test('--delete-orphans (DEPLOY-6): a plan file that is missing or not a plan is 
   assert.equal(d.IO.listTyped, d.listTyped);
   assert.equal(d.IO.quote, d.ftpQuote);
   assert.equal(d.IO.fetchFiles, d.fetchFiles);
+});
+
+// ---- BACKEND-3aW: --target backend ----
+
+test('parseArgs (BACKEND-3aW): --target backend takes check-only / dry-run / upload and its own settings file; the rest is refused', () => {
+  const r = (...a) => d.parseArgs(a);
+  assert.equal(r('--check-only').target, 'app');
+  const b = r('--target', 'backend', '--dry-run', '--backend-env', 'b.env');
+  assert.deepEqual([b.target, b.mode, b.backendEnv], ['backend', 'dry-run', path.resolve('b.env')]);
+  assert.equal(r('--upload', '--target', 'backend').backendEnv, path.resolve(__dirname, '../agents/backend.env'));
+  const bad = [
+    [['--target', 'backend'], /no mode given/],
+    [['--target', 'backend', '--zip', 'a.zip'], /--target backend works with --check-only, --dry-run, --upload only/],
+    [['--target', 'backend', '--orphans'], /--target backend works with/],
+    [['--target', 'backend', '--delete-orphans', '--dry-run'], /--target backend works with/],
+    [['--target', 'both', '--upload'], /--target must be app or backend/],
+    [['--target'], /--target needs a file name/],
+    [['--upload', '--backend-env', 'b.env'], /--backend-env only with --target backend/],
+    [['--target', 'app', '--target', 'backend', '--upload'], /--target given twice/],
+  ];
+  for (const [argv, re] of bad) assert.throws(() => d.parseArgs(argv), re, argv.join(' '));
+});
+
+test('api/ on the server belongs to the backend (BACKEND-3aW): never an orphan of app/, never in a deletion plan, not a name in app/', async () => {
+  assert.deepEqual(d.orphans(new Map([['', ['index.html', 'api', 'old.html', '.htaccess']], ['img/', ['api', 'x.jpg']]]), ['index.html', 'img/a.jpg']),
+    ['img/api', 'img/x.jpg', 'old.html'], 'only the top-level api/ is the backend\'s; img/api is an orphan like any other');
+  const files = ['index.html', 'img/a.jpg'];
+  const level0 = new Map([['', [{ name: 'index.html', type: 'file', size: 1 }, { name: 'api', type: 'dir', size: null }, { name: 'img', type: 'dir', size: null }]],
+    ['img/', [{ name: 'a.jpg', type: 'file', size: 1 }]]]);
+  const plan = d.orphanPlan(level0, files, () => assert.fail('api/ is not listed deeper'));
+  assert.deepEqual([plan.files, plan.dirs, plan.refused], [[], [], []]);
+  // the app folder itself may not hold api/: refused before the network
+  const env = path.join(os.tmpdir(), 'deploy-test-apires-' + process.pid + '-' + Date.now() + '.env');
+  fs.writeFileSync(env, 'FTP_HOST=ftp.x.test\nFTP_USER=u\nFTP_PASS=p\nAPP_USER=u\nAPP_PASS=p\nAPP_URL=https://x.test/\n');
+  try {
+    const io = { checkRepo: () => ({ branch: 'main', sha: 'abc', head: 'a'.repeat(40) }), headBlobs: () => new Map([['index.html', 'x'], ['api/x.php', 'y']]) };
+    await assert.rejects(d.main(['--orphans', '--env', env], io), /app\/api\/ is reserved/);
+  } finally {
+    fs.unlinkSync(env);
+  }
+});
+
+const SERVER_FILES = {
+  'bootstrap.php': '<?php // bootstrap', 'routes.php': '<?php // routes', 'config.example.php': "<?php return ['base_path' => '/api'];",
+  'src/Http.php': '<?php // http', 'bin/check-env.php': '<?php // check',
+  'public-api/index.php': '<?php // index', 'public-api/.htaccess': 'Options -Indexes',
+};
+const serverBlobs = (files = SERVER_FILES) => new Map(Object.entries(files).map(([f, c]) => [f, d.gitBlobId(Buffer.from(c))]));
+const readServerBlob = (files = SERVER_FILES) => {
+  const by = new Map(Object.values(files).map((c) => [d.gitBlobId(Buffer.from(c)), Buffer.from(c)]));
+  return (id) => by.get(id);
+};
+const HEAD3 = 'c'.repeat(40);
+
+test('backendItems (BACKEND-3aW): public-api -> api/ (index.php last), config.php from the example only if missing, VERSION = sha of HEAD, reserved names refused', () => {
+  const items = d.backendItems(serverBlobs(), HEAD3, readServerBlob());
+  assert.deepEqual(items.backend.map((i) => i.remote), ['config.php', 'bin/check-env.php', 'bootstrap.php', 'config.example.php', 'routes.php', 'src/Http.php', 'VERSION']);
+  assert.deepEqual(items.app.map((i) => i.remote), ['api/.htaccess', 'api/index.php'], 'index.php last');
+  const cfg = items.backend[0];
+  assert.equal(cfg.onlyIfMissing, true);
+  assert.equal(cfg.bytes.toString(), SERVER_FILES['config.example.php'], 'the example is the start of config.php');
+  assert.equal(items.backend.find((i) => i.remote === 'VERSION').bytes.toString(), HEAD3 + '\n');
+  assert.equal(items.backend.some((i) => i.remote.startsWith('public-api')), false);
+  for (const reserved of ['config.php', 'VERSION', 'log/php-error.log', 'sessions/sess_x', 'log']) {
+    assert.throws(() => d.backendItems(serverBlobs({ ...SERVER_FILES, [reserved]: 'x' }), HEAD3, readServerBlob({ ...SERVER_FILES, [reserved]: 'x' })), /belong to the server and are never deployed/, reserved);
+  }
+  for (const odd of ['a b.php', 'x/../y.php', 'x/./y.php', '../y.php', 'ü.php', 'a\\b.php', 'a:b.php', 'x//y.php']) {
+    assert.throws(() => d.backendItems(serverBlobs({ ...SERVER_FILES, [odd]: 'x' }), HEAD3, readServerBlob({ ...SERVER_FILES, [odd]: 'x' })), /a name the deploy does not send/, odd);
+  }
+  const noIndex = { ...SERVER_FILES };
+  delete noIndex['public-api/index.php'];
+  assert.throws(() => d.backendItems(serverBlobs(noIndex), HEAD3, readServerBlob(noIndex)), /public-api\/index\.php is missing/);
+  const noExample = { ...SERVER_FILES };
+  delete noExample['config.example.php'];
+  assert.throws(() => d.backendItems(serverBlobs(noExample), HEAD3, readServerBlob(noExample)), /config\.example\.php is missing/);
+});
+
+test('treeBlobs (BACKEND-3aW): the committed server/ of HEAD, names relative to it', () => {
+  const git = (...a) => spawnSync('git', a, { cwd: path.resolve(__dirname, '..') });
+  const head = git('rev-parse', 'HEAD').stdout.toString().trim();
+  const blobs = d.treeBlobs(head, 'server');
+  assert.equal(blobs.get('bootstrap.php'), git('rev-parse', head + ':server/bootstrap.php').stdout.toString().trim());
+  assert.ok(blobs.has('public-api/index.php'));
+  assert.equal([...blobs.keys()].some((k) => k.startsWith('server/')), false);
+  assert.throws(() => d.treeBlobs(head, 'no-such-folder'), /no committed files in no-such-folder\/ at/);
+});
+
+test('remoteDiff (BACKEND-3aW): level-by-level listing, size first, then ONE download for the rest; a missing folder is not asked; copies removed', () => {
+  const items = d.backendItems(serverBlobs(), HEAD3, readServerBlob()).backend;
+  const bytes = (rel) => items.find((i) => i.remote === rel).bytes.toString();
+  const ftp = fakeFtp({
+    'bootstrap.php': bytes('bootstrap.php'), // same
+    'routes.php': '<?php // ROUTES', // same size, other bytes -> found only by the download
+    'config.example.php': 'short', // other size -> no download needed
+    'config.php': 'a password is in here', // there, never compared
+    'src/Http.php': bytes('src/Http.php'), // same, in a folder
+    // bin/ missing, VERSION missing
+  });
+  const before = fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith('deploy-backend-'));
+  const state = d.remoteDiff({ host: 'h', dir: '/' }, items, ftp);
+  assert.deepEqual([...state].sort(([a], [b]) => a.localeCompare(b)), [
+    ['bin/check-env.php', 'missing'], ['bootstrap.php', 'same'], ['config.example.php', 'differs'],
+    ['config.php', 'same'], ['routes.php', 'differs'], ['src/Http.php', 'same'], ['VERSION', 'missing'],
+  ]);
+  assert.deepEqual(ftp.logins, ['list ', 'list src/', 'fetch 3'], 'bin/ is not in the root listing: not asked; one download login for 3 files');
+  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith('deploy-backend-')), before, 'the temporary copies are gone');
+  // an empty account: everything missing, one listing, nothing downloaded
+  const empty = fakeFtp({});
+  assert.equal([...d.remoteDiff({ host: 'h', dir: '/' }, items, empty).values()].every((v) => v === 'missing'), true);
+  assert.deepEqual(empty.logins, ['list ']);
+  // a folder where a file should be
+  const odd = fakeFtp({ 'bootstrap.php/x': 'y' });
+  assert.equal(d.remoteDiff({ host: 'h', dir: '/' }, items, odd).get('bootstrap.php'), 'differs');
+});
+
+// the live API of the fake site: headers per call, so a test can break one
+async function withApi(handler, fn) {
+  const server = http.createServer((req, res) => {
+    const auth = req.headers.authorization === 'Basic ' + Buffer.from('u:p').toString('base64');
+    const r = handler(req, auth);
+    res.writeHead(r.status, r.headers);
+    res.end(r.body || '');
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    return await fn({ url: 'http://127.0.0.1:' + server.address().port + '/', appUser: 'u', appPass: 'p' });
+  } finally {
+    server.close();
+  }
+}
+const GOOD_HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+const goodApi = (version, tweak = () => ({})) => (req, auth) => {
+  const path = req.url;
+  if (!auth) return { status: 401, headers: { 'Content-Type': 'text/html' }, body: 'login' };
+  const t = tweak(req.method, path);
+  if (t) return { status: 200, headers: GOOD_HEADERS, body: '{}', ...t };
+  if (req.method === 'GET' && path === '/api/health') return { status: 200, headers: GOOD_HEADERS, body: JSON.stringify({ ok: true, version }) };
+  if (req.method === 'POST') return { status: 403, headers: GOOD_HEADERS, body: '{"ok":false,"error":"origin_missing"}' };
+  return { status: 404, headers: GOOD_HEADERS, body: '{"ok":false,"error":"not_found"}' };
+};
+
+test('apiProblems (BACKEND-3aW): the live API as planned = no problem; each wrong answer is named', async () => {
+  const net = { fetch: (...a) => fetch(...a), tries: 1, pauseMs: 0, timeoutMs: 2000 };
+  const probe = (tweak) => withApi(goodApi(HEAD3, tweak), (cfg) => d.apiProblems(cfg, HEAD3, net));
+  assert.deepEqual(await probe(() => null), []);
+  assert.match((await probe((m, p) => (m === 'GET' && p === '/api/health' ? { headers: { ...GOOD_HEADERS, 'Cache-Control': 'private, no-cache' }, body: JSON.stringify({ ok: true, version: HEAD3 }) } : null))).join('\n'),
+    /GET api\/health: Cache-Control "private, no-cache", expected exactly "no-store"/);
+  assert.match((await probe((m, p) => (p === '/api/nic' ? { headers: { ...GOOD_HEADERS, 'X-Powered-By': 'WP Rocket' }, status: 404 } : null))).join('\n'), /GET api\/nic: X-Powered-By "WP Rocket" is sent/);
+  assert.match((await probe((m, p) => (m === 'GET' && p === '/api/health' ? { body: JSON.stringify({ ok: true, version: 'old' }) } : null))).join('\n'), /body is not \{"ok":true,"version":"ccccccc/);
+  assert.match((await probe((m) => (m === 'POST' ? { status: 200, headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' } } : null))).join('\n'),
+    /POST api\/health without Origin answers 200, expected 403[\s\S]*Content-Type "text\/html", expected JSON/);
+  assert.match((await probe((m, p) => (p === '/api/nic' ? { status: 200 } : null))).join('\n'), /GET api\/nic answers 200, expected 404/);
+  // the password protection must be on for api/ too
+  const open = await withApi((req) => ({ status: 200, headers: GOOD_HEADERS, body: JSON.stringify({ ok: true, version: HEAD3 }) }), (cfg) => d.apiProblems(cfg, HEAD3, net));
+  assert.match(open.join('\n'), /GET api\/health without login answers 200, expected 401/);
+  assert.deepEqual(await d.apiProblems({ url: 'http://x/', appUser: '' }, HEAD3, net), ['APP_USER / APP_PASS not set - the live API was not probed']);
+});
+
+// main --target backend with two fake FTP accounts and a fake live site
+function backendRig({ files = SERVER_FILES, liveSw = null, pushed = HEAD3 } = {}) {
+  const swBytes = Buffer.from("var CACHE_NAME = 'iber-shell-v63';");
+  const appBlobs = new Map([['sw.js', d.gitBlobId(swBytes)], ['index.html', d.gitBlobId(Buffer.from('i'))]]);
+  const ftpBack = fakeFtp({});
+  const ftpApp = fakeFtp({ 'index.html': 'i', 'sw.js': 'x', 'api/old-notes.txt': 'left alone' });
+  const state = { sw: liveSw || swBytes, pushed, apiHeaders: {}, sent: [] };
+  const apiUp = () => ftpApp.tree.has('api/index.php');
+  const fake = async (url, opts = {}) => {
+    if (url === 'http://x.test/') return { status: 301, headers: new Headers({ Location: 'https://x.test/' }), arrayBuffer: async () => Buffer.alloc(0) };
+    const rel = decodeURIComponent(url.replace('https://x.test/', ''));
+    const authed = !!(opts.headers && opts.headers.Authorization);
+    const reply = (status, headers, body = '') => ({ status, headers: new Headers(headers), arrayBuffer: async () => Buffer.from(status === 200 ? body : '') });
+    if (rel === '' || !authed) return reply(401, {});
+    if (rel === 'sw.js') return reply(200, {}, state.sw);
+    if (rel.startsWith('api/')) {
+      if (!apiUp()) return reply(404, { 'Content-Type': 'text/html', 'Cache-Control': 'private, no-cache' });
+      const version = ftpBack.tree.has('VERSION') ? ftpBack.tree.get('VERSION').bytes.toString().trim() : 'dev';
+      const h = { ...GOOD_HEADERS, ...state.apiHeaders };
+      if (rel === 'api/health' && (!opts.method || opts.method === 'GET')) return reply(200, h, JSON.stringify({ ok: true, version }));
+      return reply(opts.method === 'POST' ? 403 : 404, h);
+    }
+    return reply(404, {});
+  };
+  const put = (ftp, rel, bytes) => {
+    const parts = rel.split('/');
+    for (let i = 1; i < parts.length; i++) ftp.tree.set(parts.slice(0, i).join('/'), { type: 'dir' });
+    ftp.tree.set(rel, { type: 'file', bytes });
+  };
+  const io = {
+    net: { fetch: fake, tries: 1, pauseMs: 0, timeoutMs: 1000 },
+    send: () => assert.fail('the app files are not sent by --target backend'),
+    sendBytes: (cfg, rel, bytes) => {
+      state.sent.push((cfg.user === 'back' ? 'iber-backend/' : '') + rel);
+      put(cfg.user === 'back' ? ftpBack : ftpApp, rel, bytes);
+    },
+    listTyped: (cfg, folders) => (cfg.user === 'back' ? ftpBack : ftpApp).listTyped(cfg, folders),
+    fetchFiles: (cfg, rels, dir) => (cfg.user === 'back' ? ftpBack : ftpApp).fetchFiles(cfg, rels, dir),
+    checkRepo: (anyBranch, dirs) => { state.dirs = dirs; return { branch: 'main', sha: HEAD3.slice(0, 7), head: HEAD3 }; },
+    pushedHead: () => state.pushed,
+    headBlobs: () => appBlobs,
+    treeBlobs: () => serverBlobs(files),
+    readBlob: readServerBlob(files),
+  };
+  const envs = [];
+  const mk = (text) => { const f = path.join(os.tmpdir(), 'deploy-test-be-' + process.pid + '-' + Date.now() + '-' + envs.length + '.env'); fs.writeFileSync(f, text); envs.push(f); return f; };
+  const appEnv = mk('FTP_HOST=ftp.x.test\nFTP_USER=app\nFTP_PASS=p\nAPP_USER=u\nAPP_PASS=p\nAPP_URL=https://x.test/\n');
+  const backEnv = mk('FTP_HOST=ftp.x.test\nFTP_USER=back\nFTP_PASS=q\n');
+  const said = [];
+  const run = async (mode, extra = []) => {
+    said.length = 0; state.sent.length = 0;
+    const log = console.log;
+    console.log = (s) => said.push(String(s));
+    try {
+      return await d.main(['--target', 'backend', mode, '--env', appEnv, '--backend-env', backEnv, ...extra], io);
+    } finally {
+      console.log = log;
+    }
+  };
+  return { run, said, state, ftpBack, ftpApp, put, cleanup: () => envs.forEach((f) => fs.unlinkSync(f)), mk, appEnv, backEnv, io };
+}
+
+const FIRST_UPLOAD = ['iber-backend/config.php', 'iber-backend/bin/check-env.php', 'iber-backend/bootstrap.php', 'iber-backend/config.example.php',
+  'iber-backend/routes.php', 'iber-backend/src/Http.php', 'iber-backend/VERSION', 'api/.htaccess', 'api/index.php'];
+
+test('--target backend --dry-run / --upload (BACKEND-3aW): iber-backend first, api/index.php last, config.php only when missing, then every file and the live API checked', async () => {
+  const rig = backendRig();
+  try {
+    assert.equal(await rig.run('--dry-run'), 0, rig.said.join('\n'));
+    assert.deepEqual(rig.said.filter((s) => s.startsWith('  would upload ')).map((s) => s.slice(15).replace(/ \(missing\)$/, '')), FIRST_UPLOAD);
+    assert.ok(rig.said.includes('dry run: 9 of 9 files changed, nothing sent'), rig.said.join('\n'));
+    assert.deepEqual(rig.state.sent, [], 'a dry run sends nothing');
+    assert.deepEqual(rig.state.dirs, ['app', 'server'], 'both folders must be committed and clean');
+
+    assert.equal(await rig.run('--upload'), 0, rig.said.join('\n'));
+    assert.deepEqual(rig.state.sent, FIRST_UPLOAD);
+    assert.match(rig.said[rig.said.length - 1], /^deploy check OK: the backend = server\/ at ccccccc, https:\/\/x\.test\/api\/health answers/);
+    assert.equal(rig.ftpBack.tree.get('VERSION').bytes.toString(), HEAD3 + '\n');
+    assert.equal(rig.ftpApp.tree.get('api/old-notes.txt').bytes.toString(), 'left alone', 'nothing else in api/ is touched or deleted');
+
+    assert.equal(await rig.run('--upload'), 0);
+    assert.deepEqual(rig.state.sent, [], 'nothing changed: nothing sent');
+    assert.match(rig.said.join('\n'), /nothing to deploy: the backend on the server already = server\/ at ccccccc/);
+
+    // the server's config.php (with a password later) is never overwritten, whatever it holds
+    rig.put(rig.ftpBack, 'config.php', Buffer.from('<?php return ["db" => ["password" => "secret"]];'));
+    rig.put(rig.ftpBack, 'log/php-error.log', Buffer.from('log'));
+    rig.put(rig.ftpBack, 'sessions/sess_1', Buffer.from('s'));
+    assert.equal(await rig.run('--upload'), 0);
+    assert.deepEqual(rig.state.sent, []);
+    assert.equal(rig.ftpBack.tree.get('config.php').bytes.toString(), '<?php return ["db" => ["password" => "secret"]];');
+    assert.ok(rig.ftpBack.tree.has('log/php-error.log') && rig.ftpBack.tree.has('sessions/sess_1'), 'log/ and sessions/ untouched');
+    assert.equal(rig.ftpBack.sent.length, 0, 'the fake FTP got no DELE');
+
+    // a new commit: the changed file and VERSION go, the rest stays
+    const next = { ...SERVER_FILES, 'routes.php': '<?php // routes v2' };
+    rig.io.treeBlobs = () => serverBlobs(next);
+    rig.io.readBlob = readServerBlob(next);
+    assert.equal(await rig.run('--upload'), 0, rig.said.join('\n'));
+    assert.deepEqual(rig.state.sent, ['iber-backend/routes.php']);
+    assert.equal(await rig.run('--check-only'), 0);
+    assert.deepEqual(rig.state.sent, []);
+
+    // a file changed behind our back, or the API gone wrong, fails the check
+    rig.put(rig.ftpBack, 'src/Http.php', Buffer.from('<?php // edited by hand!!'));
+    assert.equal(await rig.run('--check-only'), 1);
+    assert.match(rig.said.join('\n'), /CHECK: iber-backend\/src\/Http\.php: differs from server\/ at ccccccc/);
+    rig.put(rig.ftpBack, 'src/Http.php', Buffer.from('<?php // http'));
+    rig.state.apiHeaders = { 'Cache-Control': 'private, no-cache' };
+    assert.equal(await rig.run('--check-only'), 1);
+    assert.match(rig.said.join('\n'), /CHECK: GET api\/health: Cache-Control "private, no-cache"/);
+  } finally {
+    rig.cleanup();
+  }
+});
+
+test('--target backend (BACKEND-3aW) refuses and sends nothing: live sw.js not HEAD\'s, HEAD not pushed, password off; the same FTP account twice', async () => {
+  const rig = backendRig({ liveSw: Buffer.from("var CACHE_NAME = 'iber-shell-v62';") });
+  try {
+    assert.equal(await rig.run('--upload'), 1);
+    assert.match(rig.said.join('\n'), /REFUSED: the live sw\.js differs from app\/sw\.js at ccccccc - upload the app first/);
+    assert.match(rig.said.join('\n'), /deploy refused \(1\) - nothing sent/);
+    assert.deepEqual(rig.state.sent, []);
+    assert.equal(await rig.run('--dry-run'), 1, 'a dry run is refused the same way');
+    assert.equal(await rig.run('--check-only'), 1, 'the check only reads: it is not refused, it reports the missing files');
+    assert.match(rig.said.join('\n'), /CHECK: iber-backend\/bootstrap\.php: missing on the server/);
+
+    rig.state.sw = Buffer.from("var CACHE_NAME = 'iber-shell-v63';");
+    rig.state.pushed = 'd'.repeat(40);
+    assert.equal(await rig.run('--upload'), 1);
+    assert.match(rig.said.join('\n'), /REFUSED: HEAD ccccccc is not origin\/main ddddddd/);
+    rig.state.pushed = '';
+    assert.equal(await rig.run('--upload'), 1);
+    assert.match(rig.said.join('\n'), /REFUSED: origin\/main does not exist/);
+    assert.deepEqual(rig.state.sent, []);
+
+    const same = rig.mk('FTP_HOST=ftp.x.test\nFTP_USER=app\nFTP_PASS=p\n');
+    await assert.rejects(d.main(['--target', 'backend', '--upload', '--env', rig.appEnv, '--backend-env', same], rig.io), /the same FTP account as deploy\.env/);
+    await assert.rejects(d.main(['--target', 'backend', '--upload', '--env', rig.appEnv, '--backend-env', rig.appEnv + '.nope'], rig.io), /missing .*\.nope .*iber-backend/);
+  } finally {
+    rig.cleanup();
+  }
+});
+
+test('--target backend (BACKEND-3aW): a name committed in server/ that belongs to the server (config.php, log/) stops the run before the network', async () => {
+  const bad = { ...SERVER_FILES, 'log/php-error.log': 'x' };
+  const rig = backendRig({ files: bad });
+  try {
+    await assert.rejects(rig.run('--upload'), /belong to the server and are never deployed/);
+    assert.deepEqual(rig.state.sent, []);
+  } finally {
+    rig.cleanup();
+  }
 });

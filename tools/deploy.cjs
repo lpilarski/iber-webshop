@@ -24,6 +24,7 @@ const { spawnSync } = require('node:child_process');
 const REPO = path.resolve(__dirname, '..');
 const APP = path.join(REPO, 'app');
 const DEFAULT_ENV = path.join(REPO, 'agents', 'deploy.env');
+const DEFAULT_BACKEND_ENV = path.join(REPO, 'agents', 'backend.env');
 const DEFAULT_URL = 'https://app.i-ber.de/';
 const PLACEHOLDER = /^wpisz-tu-/;
 
@@ -51,23 +52,29 @@ const USAGE = [
   '                  that is not in the plan file; every file is first downloaded to <folder> (new) with a sha256 list;',
   '                  then files deepest first, then folders; never .htaccess*, .ftpquota, cgi-bin or a name of app/;',
   '                  then the orphans are listed again (0 expected) and every file is compared, as after --upload',
+  '  --target backend  (with --check-only, --dry-run or --upload) BACKEND-3aW: the PHP backend instead of app/: server/ without',
+  '                  public-api/ -> iber-backend/ over the backend FTP account (agents/backend.env, closed in that folder),',
+  '                  server/public-api/ -> api/ of the app folder over the app account; refused unless the live sw.js = HEAD',
+  '                  (the service worker must skip /api/ first); then the live API is probed (no-store, 401, 404, 403)',
   'Options:',
   '  --any-branch    allow a branch other than main (test uploads only)',
   '  --env <file>    settings file (default agents/deploy.env)',
+  '  --backend-env <file>  settings file of the backend account (default agents/backend.env; only with --target backend)',
   'No mode, an unknown argument or --help: this text, exit 2, nothing read or sent.',
 ].join('\n');
 
 const MODES = ['--check-only', '--zip', '--zip-changed', '--dry-run', '--upload', '--orphans', '--delete-orphans'];
 const DELETE_OPTIONS = ['--backup', '--plan', '--save-plan'];
-const OPTIONS = ['--any-branch', '--env', ...DELETE_OPTIONS];
-const TAKES_VALUE = ['--zip', '--zip-changed', '--env', ...DELETE_OPTIONS];
+const OPTIONS = ['--any-branch', '--env', '--target', '--backend-env', ...DELETE_OPTIONS];
+const TAKES_VALUE = ['--zip', '--zip-changed', '--env', '--target', '--backend-env', ...DELETE_OPTIONS];
+const BACKEND_MODES = ['check-only', 'dry-run', 'upload'];
 
 // argv -> { help } or { mode: 'check-only' | 'zip' | 'zip-changed' | 'dry-run' | 'upload' | 'orphans' | 'delete-orphans', zip,
-// env, anyBranch, dryRun, backup, plan, savePlan }; throws on an unknown or repeated argument, a missing value, no mode or
+// env, anyBranch, dryRun, backup, plan, savePlan, target: 'app' | 'backend', backendEnv }; throws on an unknown or repeated argument, a missing value, no mode or
 // two modes. DEPLOY-6: --dry-run next to --delete-orphans is its rehearsal (mode 'delete-orphans', dryRun); the real
 // deletion needs --plan (the reviewed plan of a dry run) and --backup (a new folder for the copies)
 function parseArgs(argv) {
-  const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false, dryRun: false, backup: null, plan: null, savePlan: null };
+  const out = { help: false, mode: '', zip: null, env: DEFAULT_ENV, anyBranch: false, dryRun: false, backup: null, plan: null, savePlan: null, target: 'app', backendEnv: DEFAULT_BACKEND_ENV };
   const seen = new Set();
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -80,6 +87,11 @@ function parseArgs(argv) {
       if (!v || v.startsWith('-')) throw new Error(a + ' needs a file name');
       if (a === '--zip' || a === '--zip-changed') out.zip = v;
       else if (a === '--env') out.env = path.resolve(v);
+      else if (a === '--backend-env') out.backendEnv = path.resolve(v);
+      else if (a === '--target') {
+        if (v !== 'app' && v !== 'backend') throw new Error('--target must be app or backend');
+        out.target = v;
+      }
       else out[{ '--backup': 'backup', '--plan': 'plan', '--save-plan': 'savePlan' }[a]] = path.resolve(v);
     }
     if (a === '--any-branch') out.anyBranch = true;
@@ -94,6 +106,8 @@ function parseArgs(argv) {
   if (!out.mode) throw new Error('no mode given - one of ' + MODES.join(', '));
   const given = DELETE_OPTIONS.filter((o) => seen.has(o));
   if (out.mode !== 'delete-orphans' && given.length) throw new Error(given[0] + ' only with --delete-orphans');
+  if (out.target === 'backend' && !BACKEND_MODES.includes(out.mode)) throw new Error('--target backend works with ' + BACKEND_MODES.map((m) => '--' + m).join(', ') + ' only');
+  if (out.target !== 'backend' && seen.has('--backend-env')) throw new Error('--backend-env only with --target backend');
   if (out.mode === 'delete-orphans') {
     if (out.dryRun && out.backup) throw new Error('--backup only for the real deletion (without --dry-run)');
     if (!out.dryRun && out.savePlan) throw new Error('--save-plan only with --dry-run');
@@ -172,14 +186,17 @@ function git(args, opts = {}) {
 // committed files of app/ at rev: Map rel (to app/, '/' separators) -> blob id. D23a: the live site is compared with
 // these blobs, never with the files on disk - a step started in the same tree during a check (FARBEN-1 during
 // TABELKA-1W) used to show false "differs" lines
-function headBlobs(rev) {
+function treeBlobs(rev, dir) {
   const blobs = new Map();
-  for (const rec of git(['ls-tree', '-r', '-z', rev, '--', 'app/']).split('\0')) {
-    const m = /^\d+ blob ([0-9a-f]+)\tapp\/(.+)$/.exec(rec);
-    if (m) blobs.set(m[2], m[1]);
+  for (const rec of git(['ls-tree', '-r', '-z', rev, '--', dir + '/']).split('\0')) {
+    const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(rec);
+    if (m && m[2].startsWith(dir + '/')) blobs.set(m[2].slice(dir.length + 1), m[1]);
   }
-  if (!blobs.size) throw new Error('no committed files in app/ at ' + rev);
+  if (!blobs.size) throw new Error('no committed files in ' + dir + '/ at ' + rev);
   return blobs;
+}
+function headBlobs(rev) {
+  return treeBlobs(rev, 'app');
 }
 
 // git's id of a blob with this content ("blob <size>\0<bytes>"; sha1, or sha256 in a repo with 64-digit ids)
@@ -200,11 +217,11 @@ function branchProblem(branch, anyBranch) {
   return '';
 }
 
-function checkRepo(anyBranch) {
+function checkRepo(anyBranch, dirs = ['app']) {
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
   const problem = branchProblem(branch, anyBranch);
   if (problem) throw new Error(problem);
-  if (git(['status', '--porcelain', '--', 'app'])) throw new Error('app/ has uncommitted changes - commit first');
+  for (const dir of dirs) if (git(['status', '--porcelain', '--', dir])) throw new Error(dir + '/ has uncommitted changes - commit first');
   return { branch, sha: git(['rev-parse', '--short', 'HEAD']), head: git(['rev-parse', 'HEAD']) };
 }
 
@@ -311,9 +328,13 @@ function packChanged(changed, out, rev) {
 }
 
 function upload(cfg, rel) {
+  putFile(cfg, rel, path.join(APP, rel));
+}
+
+function putFile(cfg, rel, localFile) {
   const r = spawnSync('curl', [
     '--silent', '--show-error', '--ssl-reqd', '--ftp-create-dirs', '--max-time', '120',
-    '-K', '-', '-T', path.join(APP, rel), ftpUrl(cfg, rel),
+    '-K', '-', '-T', localFile, ftpUrl(cfg, rel),
   ], { input: curlUserConfig(cfg.user, cfg.pass), encoding: 'utf8' });
   if (r.error) throw new Error('curl not found: ' + r.error.message);
   if (r.status !== 0) throw new Error('upload ' + rel + ' failed (curl ' + r.status + '): ' + (r.stderr || '').trim());
@@ -353,6 +374,10 @@ function appFolders(files) {
 // the host's own cgi-bin folder (made by DirectAdmin with the subdomain)
 const SERVER_ONLY = /^(\.|\.\.|\.htaccess.*|\.ftpquota|cgi-bin)$/;
 
+// BACKEND-3aW: the folder api/ of the app folder on the server belongs to the backend (server/public-api/ is uploaded there by
+// --target backend), so it is never an orphan of app/ and app/ itself may not have a file inside it
+const BACKEND_API_DIR = 'api';
+
 // names listed on the server that are neither an app file nor an app folder (a name in a folder that is not in app/
 // at all is not listed: only folders of app/ are asked)
 function orphans(listing, files) {
@@ -363,7 +388,7 @@ function orphans(listing, files) {
     for (const listed of names) {
       const name = listed.replace(/^.*\//, ''); // some servers answer NLST with the folder in front
       const rel = dir + name;
-      if (SERVER_ONLY.test(name) || known.has(rel) || folders.has(rel + '/')) continue;
+      if (SERVER_ONLY.test(name) || known.has(rel) || folders.has(rel + '/') || rel === BACKEND_API_DIR) continue;
       out.push(rel);
     }
   }
@@ -516,7 +541,7 @@ function orphanPlan(level0, files, listMore) {
   // the last guard, whatever a listing said: nothing of app/, no server file at any depth, no odd path
   for (const rel of [...plan.files.map((f) => f.rel), ...plan.dirs]) {
     const parts = rel.split('/');
-    if (known.has(rel) || appDirs.has(rel + '/') || parts.some((p) => !p || SERVER_ONLY.test(p)) || /[\u0000-\u001f\u007f]/.test(rel) || unsafeName(rel)) {
+    if (known.has(rel) || appDirs.has(rel + '/') || parts[0] === BACKEND_API_DIR || parts.some((p) => !p || SERVER_ONLY.test(p)) || /[\u0000-\u001f\u007f]/.test(rel) || unsafeName(rel)) {
       throw new Error('internal: the plan would delete ' + JSON.stringify(rel) + ' - stopped, nothing deleted');
     }
   }
@@ -562,7 +587,7 @@ const NET = { fetch: (...a) => fetch(...a), tries: 3, pauseMs: 2000, timeoutMs: 
 
 // what main() reads from git and the network and how it sends a file; the tests swap these for fakes
 // (DEPLOY-5: a run of main without git fetch, curl or the live site)
-const IO = { net: NET, send: upload, list: listFolders, listTyped, quote: ftpQuote, fetchFiles, checkRepo, pushedHead, headBlobs };
+const IO = { net: NET, send: upload, sendBytes, list: listFolders, listTyped, quote: ftpQuote, fetchFiles, checkRepo, pushedHead, headBlobs, treeBlobs, readBlob: blobBytes };
 
 // errors worth another attempt: the time limit, fetch's network failures ("fetch failed", "terminated") and any error
 // while reading the body; anything else thrown by fetch (e.g. "Failed to parse URL") is not retried
@@ -853,6 +878,219 @@ async function deleteOrphans(cfg, repo, files, blobs, opts, io = IO) {
   return problems.length ? 1 : 0;
 }
 
+// ---- BACKEND-3aW: --target backend ----
+// server/ (committed, at HEAD) goes to two FTP accounts: everything except public-api/ -> iber-backend/ over the account of
+// agents/backend.env (closed in that folder, outside public_html), server/public-api/* -> api/ of the app folder over the app
+// account. Only committed bytes are sent (git blobs, never the disk); a file is sent only when the server's copy differs
+// (compared by downloading it: iber-backend/ has no web address). config.php is created from config.example.php only when it is
+// missing (never overwritten: from BACKEND-3b it holds the database password); VERSION = the sha of HEAD, written by the deploy;
+// log/ and sessions/ are never sent, listed for deletion or deleted.
+
+const PUBLIC_API_DIR = 'public-api/';
+const RESERVED_SERVER = /^(?:config\.php$|VERSION$|log(?:\/|$)|sessions(?:\/|$))/;
+// each part: letters, digits, . _ - (a leading dot is fine: .htaccess), never "." or ".."
+const BACKEND_NAME = /^(?!\.\.?(?:\/|$))[A-Za-z0-9._-]+(?:\/(?!\.\.?(?:\/|$))[A-Za-z0-9._-]+)*$/;
+
+function blobBytes(id) {
+  const r = spawnSync('git', ['cat-file', 'blob', id], { cwd: REPO, maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error('git cat-file ' + id + ': ' + String(r.stderr).trim());
+  return r.stdout;
+}
+
+// one temporary file for the upload, removed by its name (the bytes come from a git blob, not from the working tree)
+function sendBytes(cfg, rel, bytes) {
+  const tmp = path.join(os.tmpdir(), 'deploy-send-' + process.pid + '-' + Date.now() + '-' + path.basename(rel));
+  fs.writeFileSync(tmp, bytes);
+  try {
+    putFile(cfg, rel, tmp);
+  } finally {
+    if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+  }
+}
+
+// the files to send: { backend: [{ remote, bytes, onlyIfMissing? }], app: [...] } in upload order - iber-backend/ first (config.php
+// first, VERSION last), then api/.htaccess, api/index.php last (the API answers only when everything it needs is there)
+function backendItems(serverBlobs, head, readBlob = blobBytes) {
+  const backend = [];
+  const app = [];
+  for (const rel of [...serverBlobs.keys()].sort()) {
+    if (RESERVED_SERVER.test(rel)) throw new Error('server/' + rel + ' is committed, but config.php, VERSION, log/ and sessions/ belong to the server and are never deployed');
+    if (!BACKEND_NAME.test(rel)) throw new Error('server/' + rel + ': a name the deploy does not send (letters, digits, . _ - and / only)');
+    const bytes = readBlob(serverBlobs.get(rel));
+    if (rel.startsWith(PUBLIC_API_DIR)) app.push({ remote: BACKEND_API_DIR + '/' + rel.slice(PUBLIC_API_DIR.length), bytes });
+    else backend.push({ remote: rel, bytes });
+  }
+  if (!app.some((i) => i.remote === BACKEND_API_DIR + '/index.php')) throw new Error('server/public-api/index.php is missing at ' + head.slice(0, 7));
+  const example = backend.find((i) => i.remote === 'config.example.php');
+  if (!example) throw new Error('server/config.example.php is missing at ' + head.slice(0, 7));
+  backend.unshift({ remote: 'config.php', bytes: example.bytes, onlyIfMissing: true });
+  backend.push({ remote: 'VERSION', bytes: Buffer.from(head + '\n') });
+  const rank = (i) => (i.remote.endsWith('/index.php') ? 1 : 0);
+  app.sort((a, b) => rank(a) - rank(b) || a.remote.localeCompare(b.remote));
+  return { backend, app };
+}
+
+// removes the downloaded copies by name (files, then their folders deepest first), never recursively
+function removeCopies(tmp, rels) {
+  const files = path.join(tmp, 'files');
+  const dirs = new Set([files]);
+  for (const rel of rels) {
+    const p = backupPath(tmp, rel);
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+    for (let dir = path.dirname(p); isInside(dir, files); dir = path.dirname(dir)) dirs.add(dir);
+  }
+  for (const dir of [...dirs].sort((a, b) => b.length - a.length)) if (fs.existsSync(dir)) fs.rmdirSync(dir);
+  fs.rmdirSync(tmp);
+}
+
+// how each item stands on the server: Map remote -> 'same' | 'differs' | 'missing'. The folders are listed level by level (one FTP
+// login each, a folder that is not there is not asked), a file whose size differs is 'differs' at once, the others are downloaded
+// over ONE more login and compared byte for byte. An item with onlyIfMissing (config.php) is 'same' when any file is there.
+function remoteDiff(cfg, items, io = IO) {
+  const parentOf = (remote) => remote.slice(0, remote.lastIndexOf('/') + 1);
+  const depth = (folder) => folder.split('/').filter(Boolean).length;
+  const wanted = new Set(['']);
+  for (const it of items) {
+    const parts = parentOf(it.remote).split('/').filter(Boolean);
+    for (let i = 1; i <= parts.length; i++) wanted.add(parts.slice(0, i).join('/') + '/');
+  }
+  const listing = new Map();
+  for (let level = ['']; level.length;) {
+    const next = [];
+    for (const [folder, entries] of io.listTyped(cfg, level)) {
+      const byName = new Map(entries.map((e) => [e.name, e]));
+      listing.set(folder, byName);
+      for (const w of wanted) {
+        const e = depth(w) === depth(folder) + 1 && w.startsWith(folder) ? byName.get(w.slice(folder.length, -1)) : null;
+        if (e && e.type === 'dir') next.push(w);
+      }
+    }
+    level = next;
+  }
+  const state = new Map();
+  const toFetch = [];
+  for (const it of items) {
+    const dir = parentOf(it.remote);
+    const e = listing.has(dir) ? listing.get(dir).get(it.remote.slice(dir.length)) : null;
+    if (!e) state.set(it.remote, 'missing');
+    else if (e.type !== 'file') state.set(it.remote, 'differs');
+    else if (it.onlyIfMissing) state.set(it.remote, 'same');
+    else if (e.size !== null && e.size !== it.bytes.length) state.set(it.remote, 'differs');
+    else toFetch.push(it);
+  }
+  if (toFetch.length) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-backend-'));
+    const rels = toFetch.map((it) => it.remote);
+    try {
+      io.fetchFiles(cfg, rels, tmp);
+      for (const it of toFetch) state.set(it.remote, fs.readFileSync(backupPath(tmp, it.remote)).equals(it.bytes) ? 'same' : 'differs');
+    } finally {
+      removeCopies(tmp, rels);
+    }
+  }
+  return state;
+}
+
+// the live API with the app login: every answer JSON, Cache-Control exactly "no-store", no X-Powered-By; GET /api/health 200 with
+// the deployed version, /api/nic 404, a POST without Origin 403; without login 401 (the password of the app folder covers api/)
+async function apiProblems(cfg, version, net = NET) {
+  if (!cfg.appUser) return ['APP_USER / APP_PASS not set - the live API was not probed'];
+  const auth = { Authorization: 'Basic ' + Buffer.from(cfg.appUser + ':' + cfg.appPass).toString('base64') };
+  const ask = (rel, opts, note = '') => fetchOnce(cfg.url + 'api/' + rel, { redirect: 'manual', ...opts }, (opts.method || 'GET') + ' api/' + rel + note, net);
+  const problems = [];
+  const anon = await ask('health', {}, ' (without login)');
+  if (anon.status !== 401) problems.push('GET api/health without login answers ' + anon.status + ', expected 401 (the password of the app folder)');
+  const judge = (label, res, status) => {
+    if (res.status !== status) problems.push(label + ' answers ' + res.status + ', expected ' + status);
+    const type = res.headers.get('content-type') || '';
+    if (!/^application\/json\b/i.test(type)) problems.push(label + ': Content-Type "' + type + '", expected JSON');
+    const cache = res.headers.get('cache-control');
+    if (cache !== 'no-store') problems.push(label + ': Cache-Control "' + cache + '", expected exactly "no-store"');
+    if (res.headers.get('x-powered-by')) problems.push(label + ': X-Powered-By "' + res.headers.get('x-powered-by') + '" is sent, expected none');
+  };
+  const health = await ask('health', { headers: auth });
+  judge('GET api/health', health, 200);
+  if (health.status === 200) {
+    let body = null;
+    try { body = JSON.parse(health.body.toString('utf8')); } catch (err) { /* reported below */ }
+    if (!body || body.ok !== true || body.version !== version) problems.push('GET api/health: body is not {"ok":true,"version":"' + version.slice(0, 7) + '..."}');
+  }
+  judge('GET api/nic', await ask('nic', { headers: auth }), 404);
+  judge('POST api/health without Origin', await ask('health', { method: 'POST', headers: auth }), 403);
+  return problems;
+}
+
+// why the backend may not be sent now ([] = it may): the password on, HEAD pushed, the live sw.js = HEAD's (the service worker
+// that skips /api/ must be on the phones' side before the API exists)
+async function backendRefusals(cfg, repo, appBlobs, io = IO) {
+  const out = [];
+  const live = await fetchLive(cfg, ['sw.js'], io.net);
+  if (live.anonStatus !== 401) out.push('without login ' + cfg.url + ' answers ' + live.anonStatus + ', expected 401 - password protection is off');
+  if (!cfg.appUser) out.push('APP_USER / APP_PASS not set - cannot compare with the live site');
+  else if (live.entries[0].status !== 200) out.push('live sw.js: HTTP ' + live.entries[0].status + ' - cannot compare with the live site');
+  else if (changedFiles(live.entries, new Map([['sw.js', appBlobs.get('sw.js')]])).length) {
+    out.push('the live sw.js differs from app/sw.js at ' + repo.sha + ' - upload the app first (node tools/deploy.cjs --upload): the service worker must skip /api/ before the API exists');
+  }
+  const pushed = io.pushedHead(repo.branch);
+  if (!pushed) out.push('origin/' + repo.branch + ' does not exist - push first');
+  else if (pushed !== repo.head) out.push('HEAD ' + repo.head.slice(0, 7) + ' is not origin/' + repo.branch + ' ' + pushed.slice(0, 7) + ' - push (or pull) first');
+  return out;
+}
+
+// DEPLOY: node tools/deploy.cjs --target backend <--check-only | --dry-run | --upload>. Returns the exit code.
+async function mainBackend(opts, io = IO) {
+  const load = (file, hint) => {
+    if (!fs.existsSync(file)) throw new Error('missing ' + file + ' (' + hint + ')');
+    return settings(parseEnv(fs.readFileSync(file, 'utf8')));
+  };
+  const appCfg = load(opts.env, 'template: README.md, "Hosting"');
+  const backCfg = load(opts.backendEnv, 'the FTP account closed in iber-backend/: README.md, "Backend"');
+  if (backCfg.host === appCfg.host && backCfg.user === appCfg.user) {
+    throw new Error('backend.env holds the same FTP account as deploy.env - the backend needs its own account, closed in iber-backend/');
+  }
+  const repo = io.checkRepo(opts.anyBranch, ['app', 'server']);
+  const appBlobs = io.headBlobs(repo.head);
+  const items = backendItems(io.treeBlobs(repo.head, 'server'), repo.head, io.readBlob);
+  const all = [...items.backend.map((it) => ({ it, cfg: backCfg, where: 'iber-backend/' })), ...items.app.map((it) => ({ it, cfg: appCfg, where: '' }))];
+  console.log('deploy backend ' + repo.branch + ' ' + repo.sha + ': ' + all.length + ' files -> ftp://' + backCfg.host + ' (iber-backend/) and ftp://' + appCfg.host + ' (api/)');
+  const diff = () => new Map([
+    ...[...remoteDiff(backCfg, items.backend, io)].map(([k, v]) => ['iber-backend/' + k, v]),
+    ...[...remoteDiff(appCfg, items.app, io)].map(([k, v]) => [k, v]),
+  ]);
+  const name = (e) => e.where + e.it.remote;
+
+  if (opts.mode !== 'check-only') {
+    const refused = await backendRefusals(appCfg, repo, appBlobs, io);
+    if (refused.length) {
+      for (const p of refused) console.log('  REFUSED: ' + p);
+      console.log('deploy refused (' + refused.length + ') - nothing sent');
+      return 1;
+    }
+    const state = diff();
+    const toSend = all.filter((e) => state.get(name(e)) !== 'same');
+    if (!toSend.length) {
+      console.log('nothing to deploy: the backend on the server already = server/ at ' + repo.sha);
+      return 0;
+    }
+    if (opts.mode === 'dry-run') {
+      for (const e of toSend) console.log('  would upload ' + name(e) + (state.get(name(e)) === 'missing' ? ' (missing)' : ''));
+      console.log('dry run: ' + toSend.length + ' of ' + all.length + ' files changed, nothing sent');
+      return 0;
+    }
+    for (const e of toSend) {
+      io.sendBytes(e.cfg, e.it.remote, e.it.bytes);
+      console.log('  uploaded ' + name(e));
+    }
+    console.log('uploaded ' + toSend.length + ' of ' + all.length + ' files; now comparing all of them and asking the live API');
+  }
+  const problems = [];
+  for (const [file, st] of diff()) if (st !== 'same') problems.push(file + ': ' + (st === 'missing' ? 'missing on the server' : 'differs from server/ at ' + repo.sha));
+  problems.push(...await apiProblems(appCfg, repo.head, io.net));
+  for (const p of problems) console.log('  CHECK: ' + p);
+  console.log(problems.length ? 'deploy check FAILED (' + problems.length + ')' : 'deploy check OK: the backend = server/ at ' + repo.sha + ', ' + appCfg.url + 'api/health answers');
+  return problems.length ? 1 : 0;
+}
+
 async function main(argv, io = IO) {
   // first, before the settings file, git or the network: a typo must never reach the live site (D29)
   let opts;
@@ -866,12 +1104,16 @@ async function main(argv, io = IO) {
     console.error(USAGE);
     return 2;
   }
+  if (opts.target === 'backend') return mainBackend(opts, io);
   if (!fs.existsSync(opts.env)) throw new Error('missing ' + opts.env + ' (template: README.md, "Hosting")');
   const cfg = settings(parseEnv(fs.readFileSync(opts.env, 'utf8')));
   const zipOut = opts.zip;
   const repo = io.checkRepo(opts.anyBranch);
   const blobs = io.headBlobs(repo.head);
   const files = uploadOrder([...blobs.keys()]);
+  if (files.some((f) => f === BACKEND_API_DIR || f.startsWith(BACKEND_API_DIR + '/'))) {
+    throw new Error('app/' + BACKEND_API_DIR + '/ is reserved: the folder api/ on the server belongs to the backend (server/public-api/)');
+  }
 
   const target = zipOut ? path.resolve(zipOut) : 'ftp://' + cfg.host + cfg.dir;
   console.log('deploy ' + repo.branch + ' ' + repo.sha + ': ' + files.length + ' files -> ' + target);
@@ -943,4 +1185,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, configLine, curlUserConfig, curlRun, MANY_URLS, parseMlsd, listTyped, ftpQuote, fetchFiles, orphanPlan, deleteCommands, readPlan, checkBackup, backupPath, deleteOrphans, MAX_DEPTH, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
+module.exports = { backendItems, remoteDiff, apiProblems, backendRefusals, mainBackend, removeCopies, treeBlobs, BACKEND_API_DIR, USAGE, parseArgs, main, parseEnv, settings, uploadOrder, ftpUrl, configLine, curlUserConfig, curlRun, MANY_URLS, parseMlsd, listTyped, ftpQuote, fetchFiles, orphanPlan, deleteCommands, readPlan, checkBackup, backupPath, deleteOrphans, MAX_DEPTH, encodePath, cacheName, refusals, NET, IO, fetchLive, changedFiles, checkLive, checkPublic, checkHttpRedirect, listFolders, appFolders, orphans, SERVER_ONLY, httpUrl, publicPattern, publicFiles, PRIVATE_PROBE, filesMatchBlocks, cacheRules, expectedCache, cacheProblems, writeZip, subsetTree, packChanged, isInside, branchProblem, headBlobs, gitBlobId, headText };
