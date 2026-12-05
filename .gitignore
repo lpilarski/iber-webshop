@@ -2,3 +2,9 @@
 agents/
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Backend (server/ = iber-backend/ on the server): real config with passwords, deploy version, runtime folders
+server/config.php
+server/VERSION
+server/log/
+server/sessions/

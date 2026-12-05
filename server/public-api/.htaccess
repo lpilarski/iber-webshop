@@ -1,0 +1,11 @@
+# public_html/app/api/.htaccess on the server: every request below /api/ goes to index.php (the router decides: unknown = 404 JSON).
+# Own RewriteEngine On: the rewrite rules of public_html (WordPress) are not inherited (no RewriteOptions Inherit).
+# The password of public_html/app/.htaccess still applies here (Auth is inherited by subfolders) - checked live in BACKEND-3aW.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^ index.php [L]
+# The parent app/.htaccess sets "Cache-Control: private, no-cache" on every answer and public_html adds "X-Powered-By: WP Rocket";
+# an API answer is never stored anywhere (no-store, as index.php sends it) and names no software. Checked live in BACKEND-3aW.
+Header always set Cache-Control "no-store"
+Header always unset X-Powered-By

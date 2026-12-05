@@ -126,3 +126,22 @@ jeder Datei genau gegen die Zeilen dieser Datei.
 ## Tests
 
     node --test test/
+
+`test/server.test.cjs` braucht PHP 8.4 (`agents/php/8.4/php.exe`, außerhalb von git, oder `IBER_PHP=<php>`);
+ohne PHP schlagen diese Tests fehl, sie werden nicht übersprungen.
+
+## Backend (im Aufbau, noch nicht auf dem Server)
+
+PHP 8.4 ohne Framework (später MariaDB 10.11 über PDO). Aufteilung wie auf dem Server (Cyberfolks):
+
+| Repo | Server | |
+|---|---|---|
+| `server/` | `~/domains/i-ber.de/iber-backend/` (außerhalb von `public_html`) | Code, `config.php` (Passwörter, nie im Repo; Vorlage `server/config.example.php`), `VERSION`, `log/`, `sessions/` |
+| `server/public-api/` | `public_html/app/api/` | nur `index.php` (lädt `iber-backend/bootstrap.php`) und `.htaccess` (alles auf `index.php`) |
+
+- `GET /api/health` → `{"ok":true,"version":"<VERSION oder dev>"}`; `GET /api/csrf` → Token für den Header `X-CSRF-Token`.
+- Jede Änderung (POST / PUT / PATCH / DELETE) braucht vor dem Routing: `Origin` aus `allowed_origins`, `Content-Type: application/json`
+  und das CSRF-Token der Sitzung (sonst 403 / 415). Unbekannter Pfad = 404 JSON, Fehler = 500 JSON ohne Details (Details nur in `log/`).
+- Jede Antwort: `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, CSP `default-src 'none'`.
+- `php server/bin/check-env.php` prüft PHP ≥ 8.4, pdo_mysql, sodium, openssl, mbstring, intl und Argon2id (Exit 1, wenn etwas fehlt).
+- Lokal ansehen: Ordner wie oben anlegen und `php -S 127.0.0.1:8090 -t <public_html/app> <public_html/app/api/index.php>`.
