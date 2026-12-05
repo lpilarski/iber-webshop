@@ -9,7 +9,7 @@
 // SHELL again on every version. They are cached by the fetch handler below when a page shows them.
 'use strict';
 
-var CACHE_NAME = 'iber-shell-v62';
+var CACHE_NAME = 'iber-shell-v63';
 var SHELL = [
   './',
   'index.html',
@@ -85,7 +85,11 @@ function isHtml(res) {
 
 self.addEventListener('fetch', function (event) {
   var req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  var url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  // The API (BACKEND-3aW) is never touched by the service worker: its answers (CSRF token, later prices and personal data)
+  // go straight to the browser and are never kept here - Cache-Control: no-store does not stop cache.put below.
+  if (url.pathname === '/api' || url.pathname.indexOf('/api/') === 0) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

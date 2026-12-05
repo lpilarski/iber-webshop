@@ -124,6 +124,26 @@ test('POST and other origins are left to the browser', async () => {
   assert.deepEqual(sw.fetches, []);
 });
 
+// BACKEND-3aW: /api/ answers must never reach cache.put (no-store does not stop it) nor the offline fallback
+test('/api and /api/... (GET, also a navigation, with a query) are left to the browser: no fetch, no cache', async () => {
+  const sw = loadSw(() => fakeResponse({ contentType: 'application/json' }));
+  for (const p of ['/api', '/api/', '/api/health', '/api/csrf?x=1', '/api/a/b/c']) {
+    for (const req of [file(p), nav(p)]) {
+      assert.equal((await sw.dispatch(req)).responded, false, req.mode + ' ' + p);
+    }
+  }
+  assert.deepEqual(sw.fetches, [], 'the service worker fetched nothing');
+  assert.deepEqual(sw.puts, [], 'and kept nothing');
+});
+
+test('names that only look like /api stay on the normal path: /apix.js, /img/api/a.jpg, /API', async () => {
+  const sw = loadSw(() => fakeResponse({ contentType: 'text/javascript' }));
+  for (const p of ['/apix.js', '/img/api/a.jpg', '/api.js', '/API/x']) {
+    assert.equal((await sw.dispatch(file(p))).responded, true, p);
+  }
+  assert.equal(sw.fetches.length, 4);
+});
+
 test('install stores every SHELL file fetched with cache "reload", never from the HTTP cache (D8)', async () => {
   const handlers = {};
   const added = [];
